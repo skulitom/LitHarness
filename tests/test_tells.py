@@ -78,3 +78,6 @@ class TellsTests(unittest.TestCase):
         self.assertIn("The/A/An", adiag)
         self.assertIn("'-ly' adverbs", adiag)
         self.assertIn("questioning", adiag)
+        crutch = ("For one sick second he froze. The blow hit so hard his ribs cracked. "
+                  "The whole damn room shook. For one stupid heartbeat he stared.")
+        self.assertIn("crutches", "\n".join(tells.diagnose(crutch)))

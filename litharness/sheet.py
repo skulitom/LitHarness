@@ -107,9 +107,15 @@ def start(bible: str) -> dict[str, str]:
             continue
         brackets = re.findall(r"\[([^\[\]\n]+)\]", s)
         if not brackets:
+            if seen and s.startswith("```"):
+                break
             if seen or re.match(r"^(?:#|[A-Za-z][\w ]*:)", s):
                 break
             continue
+        if seen and any(ITEM_CARD.match(b) or ENTITY_CARD.match(b) or re.match(
+                r"^\s*(?:inscription|class\s+awakened|enemy\s+sigil|refinement|dispute|skill)\b", b, re.I)
+                for b in brackets):
+            break
         for inner in brackets:
             if pair := FIELD.match(inner):
                 out[pair[1]] = pair[2]

@@ -37,6 +37,10 @@ _CONTR = re.compile(r"\b\w+['’](?:t|s|re|ve|ll|d|m)\b", re.I)
 _SPATIAL_TIC = re.compile(r"\b(?:beneath|beside)\b", re.I)
 _GLUE_TIC = re.compile(r"\b(?:while|without)\b", re.I)
 _LY_WORD = re.compile(r"\b[a-z]{3,}ly\b", re.I)
+_CRUTCH = re.compile(
+    r"\b(?:for one \w+ (?:second|instant|heartbeat|moment)|"
+    r"so (?:hard|fast|badly|tight|loud) (?:his|her|he|she|it|the)\b|"
+    r"whole damn|do a damn thing)\b", re.I)
 _ARTICLES = frozenset({"the", "a", "an"})
 _SPEAKER_SWITCH = re.compile(
     r'["“][^"“”\n]{2,}["”][^"“”\n]{1,90}\b(?:asked|said|replied|called|whispered|muttered|snapped|yelled|shouted|added|answered)\b'
@@ -155,6 +159,7 @@ def shape(text: str) -> dict:
         "spatial_1k": 1000.0 * len(_SPATIAL_TIC.findall(prose)) / total_w,
         "glue_1k": 1000.0 * len(_GLUE_TIC.findall(prose)) / total_w,
         "ly_1k": 1000.0 * len(_LY_WORD.findall(prose)) / total_w,
+        "crutches": [m.group() for m in _CRUTCH.finditer(prose)],
         "start_article": sum(w in _ARTICLES for w in starts) / (len(starts) or 1),
         "word_len": float(mean(len(w) for w in WORD.findall(prose))) if WORD.findall(prose) else 0.0,
         "multi_speaker": sum(bool(_SPEAKER_SWITCH.search(p)) for p in paras),
@@ -213,6 +218,10 @@ def diagnose(text: str) -> list[str]:
     if s["quest_1k"] < 1.2 and words(text) >= 1000:
         notes.append(f"Almost no questioning thought or dialogue ({s['quest_1k']:.1f} '?'/1k vs genre ~6.4/1k). "
                      "Let the protagonist wonder, doubt, and puzzle out threats or build choices in real questions.")
+    if len(s["crutches"]) >= 3:
+        sample = ", ".join(repr(x) for x in s["crutches"][:4])
+        notes.append(f"Repeated stock action crutches ({len(s['crutches'])} hits: {sample}). "
+                     "Rewrite with fresh, varied physical phrasing instead of 'for one <adj> second' or 'so hard his...'.")
     for fam in over(text):
         sample = located[fam][0][:120] if located[fam] else ""
         notes.append(f"AI-tic '{fam}' above ceiling ({len(located[fam])} hits, e.g. {sample!r}). Rewrite naturally.")

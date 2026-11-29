@@ -60,5 +60,8 @@ for bold protagonists, plainspoken storytelling, questioning thought, varied sen
 diagnostics (`start_article`, `ly_1k`, `quest_1k`, `spatial_1k`, `glue_1k`, `word_len`,
 `multi_speaker`) and split `sheet.fields()` into `ENTITY_CARD` vs `ITEM_CARD` plus Ladder-jump
 guards so enemy appraisals and Skill/Item cards never corrupt hero stats while post-card `[Level:]`
-rises still land. Verified across 4 subgenres (`slot-v3` 6ch, `isekai-v3`, `cultivation-v3`,
-`hunter-62sol`): Prose-33 Mean |z| 0.64-0.71 vs Top-30 RR median 0.69 (old `slot`: 1.37).
+rises still land. Verified across 5 subgenres (`slot-v3` 6ch, `isekai-v3`, `cultivation-v3`,
+`dungeon-v3`, `hunter-62sol`): Wave 3 added anti-crutch detection (`for one <adj> second`,
+`so hard his...`, `whole damn`), grounded combat/banter pacing, and `sheet.start()` fence/card
+boundaries, cutting `dungeon-v3` to All-34 RMS 0.89 / Mean |z| 0.69 (Prose-33 0.80 / 0.64),
+matching Top-30 RoyalRoad's own real median (0.88 / 0.69) vs old `slot` (1.81 / 1.49).

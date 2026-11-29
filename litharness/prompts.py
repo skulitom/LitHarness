@@ -10,9 +10,10 @@ claim to have used any."""
 PITCH = """Develop the series bible for an original, high-energy LitRPG / Progression Fantasy
 serial from the brief below. Preserve every literal constraint of the brief and invent the
 rest with vivid imagination, visceral action, genuine power-fantasy excitement, and a vast sense
-of wonder. Make this story feel completely distinct—tailor the hero, world, System aesthetic,
-and opening crisis organically to the brief rather than defaulting to generic safety-rescue or
-industrial-repair tropes.
+of wonder. Make this story feel completely distinct—tailor the hero, world, System aesthetic, and opening
+crisis organically to the brief rather than defaulting to generic safety-rescue, vertical
+cliff-hanging/falling-up stunts, or industrial-repair tropes. Ground combat and action in the
+brief's own arena (weapons, spells, dungeons, martial duels, monster hunts, or exploration).
 
 Return Markdown in exactly this shape (aim for 1,000-1,600 words, at most 2,000 words):
 
@@ -83,9 +84,10 @@ Opening Hook & First Blood, Hunt & Loot, Dungeon Delve & Buildcraft, Rival Clash
 or World Expansion & Trial).
 ## Scenes
 Two to four numbered scenes. For each scene, specify: vivid setting and atmosphere, high-stakes
-conflict or action (include visceral combat, magic, exploration, or tense confrontation—not
-slow administrative errands), the protagonist's raw internal reaction and buildcraft thoughts,
-and the concrete turn or consequence. Give scenes room to breathe.
+conflict or action (visceral combat, magic, exploration, or tense confrontation—not slow
+administrative errands), the protagonist's raw internal reaction and buildcraft thoughts, and the
+concrete turn or consequence. Balance kinetic action with breathing room for lively dialogue banter,
+rival or ally clashes, loot appraisal, and world curiosity so scenes breathe.
 ## Progression
 What tangible growth, combat victory, level/rank up, attribute allocation, skill gain or upgrade,
 title, or loot payoff happens on the page. When the hero earns stat points or a new power, let
@@ -127,7 +129,8 @@ Commercial RoyalRoad / Kindle Unlimited LitRPG & Progression Fantasy craft stand
   sentence beats with fuller 3-5 sentence paragraphs—never staccato one-liner streaks, and never
   unbroken 65+ word walls). Vary sentence openings with introductory clauses, commas, and natural
   `And`/`But`/`So` starts instead of stacking `"The X verbed. The Y verbed."`, weaving flowing
-  18-30 word sentences alongside sharp hits. Avoid repeating `"while"`/`"without"` glue or semicolons.
+  18-30 word sentences alongside sharp hits. Avoid repeating `"while"`/`"without"` glue, semicolons,
+  or stock crutches (`"for one <adj> second"`, `"so hard his..."`, `"whole damn"`, repetitive boot/heel/ribs beats).
 - **Savor LitRPG progression & buildcraft**: Whenever he levels up, earns a skill, checks his
   status, spends attribute points, or loots something rare, give him real space on the page to
   read it, do the math, feel the surge of power, and get excited about his build!
@@ -157,10 +160,11 @@ System line (keep canonical progression outcomes and stay within 15% of {words} 
 close third person, past tense, and keep all System windows as tight contiguous `[...]` blocks.
 
 Focus your edit on making the prose genuinely indistinguishable from top published LitRPG:
-1. **Kill stiff "AI workshop" prose**: Replace elevated/clinical diction, formal prepositions
-   ("beneath", "beside"), semicolons, and repetitive "while / without" glue with relaxed, direct
-   everyday storytelling English, natural contractions, ordinary `was`/`were`/`had`, natural
-   adverbs ("really", "barely", "finally", "probably", "suddenly"), and vivid similes.
+1. **Kill stiff "AI workshop" prose & stock crutches**: Replace elevated diction, formal
+   prepositions ("beneath", "beside"), semicolons, "while / without" glue, and recycled crutches
+   ("for one <adj> second", "so hard his...", "whole damn") with relaxed, direct storytelling
+   English, natural contractions, ordinary `was`/`were`/`had`, natural adverbs ("really", "barely",
+   "finally", "probably", "suddenly", "easily", "quietly"), and vivid similes.
 2. **Replace dry detached irony with real heart and heat**: Wherever the draft hides excitement,
    fear, triumph, or rage behind detached understatement or clipped negation fragments ("Not X. Y."),
    let the protagonist feel it directly—raw adrenaline, unfiltered *italicized thoughts* and real

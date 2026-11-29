@@ -68,3 +68,5 @@ class SheetTests(unittest.TestCase):
         self.assertEqual([(k, o, n) for k, _, o, n, _ in ev2], [("rise", "Spark", "Fang")])
         self.assertEqual(sheet.start("**Start** (at awakening):\n[Rank: Ash]\n[Level: 1]\n\nNext:\n[Rank: Gold]\n"),
                          {"Rank": "Ash", "Level": "1"})
+        fenced = "Start:\n```text\n[Rank: Chalk]\n[Level: 1]\n```\n\n```text\n[Inscription Captured: Heel]\n[Skill Rank: Chalk]\n```\n"
+        self.assertEqual(sheet.start(fenced), {"Rank": "Chalk", "Level": "1"})
