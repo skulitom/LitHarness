@@ -48,9 +48,10 @@ Start: three to eight lines, each [Label: value], where a value is a whole numbe
 the Ladder, or a pool n/m (include core stats like Rank/Grade, Level, Health, Mana/Stamina,
 key Attributes, or Unspent Points).
 ## World, Scale & Mystery
-Both the immediate opening hunting ground/zone and the vast magical world beyond: lethal beasts,
-dungeons or rifts, power factions, treasures and loot economy, and an overarching mystery that
-gives the story grand scale.
+Both the immediate opening hunting ground/zone and the vast magical world beyond: vivid fantasy/magical
+atmosphere, aura or energy texture (avoid defaulting every setting to brass hardware, rails, or scrap),
+lethal beasts, dungeons or rifts, power factions, treasures and loot economy, and an overarching mystery
+that gives the story grand scale.
 ## Cast
 Three to five vivid characters with sharply contrasting personalities, speech rhythms, and fresh
 setting-rooted names (avoid recycled names/titles like Venn, Sedge, Pike, Preceptor, or
@@ -104,8 +105,10 @@ on the sheet may you write: Rise: Discovery | scene k | what new rule is unlocke
 Characters appearing on the page (2-5 with distinct energies and scene-specific behavior; don't
 paste bible voice taglines verbatim).
 ## Ending
-A gripping RoyalRoad chapter-end hook: what changed, what new power or treasure they hold, and
-the escalation or mystery that pulls the reader straight into the next chapter.
+A gripping, varied RoyalRoad chapter-end hook: what changed, what new power or treasure they hold,
+and the escalation that pulls the reader straight into the next chapter (vary hook types across
+chapters—shocking System/title twist, rare loot reveal, rival arrival, sweeping world mystery, or
+sudden ambush—instead of repeating something knocking or tapping behind a door).
 
 In chapter 1, hook fast with vivid voice and world immersion, bring the System and real danger
 onto the page, and deliver an exhilarating first taste of power and progression. State under
@@ -116,13 +119,14 @@ DRAFT = """Write chapter {n} of this serial from the brief, bible, status sheet,
 plan below. Aim for {words} words (within 15%). Write in close third person, past tense.
 
 Commercial RoyalRoad / Kindle Unlimited LitRPG & Progression Fantasy craft standard:
-- **Rich, conversational storytelling voice**: Write like a #1 RoyalRoad / Kindle Unlimited
-  author telling an addictive story—NOT stiff MFA prose, and NOT stripped-down monosyllabic
-  minimalism. Use expressive fantasy/LitRPG sensory, magical, and tactical vocabulary alongside
-  ordinary `was`/`were`/`had`, natural storytelling adverbs ("suddenly", "slowly", "finally",
-  "actually", "apparently", "completely", "immediately", "carefully", "probably", "barely"),
-  casual thinking words ("maybe", "sure", "honestly", "at least"), questioning thoughts, organic
-  contractions, and vivid similes. Prefer "under"/"next to" over "beneath"/"beside".
+- **Rich, conversational storytelling voice & magical wonder**: Write like a #1 RoyalRoad / Kindle
+  Unlimited author—NOT stiff MFA prose, and NOT cramped monosyllabic limb/hardware choreography
+  (avoid repeating `rail`, `brass`, `shelf`, `heel`, `thumb`, `ribs`, `gap`, `strip`, `seam`,
+  `sideways`, `hauled`). Zoom out to magic, mana/aura sensation, mind and body surges, character
+  eyes and voices, and the wider world alongside ordinary `was`/`were`/`had`, natural storytelling
+  adverbs ("suddenly", "slowly", "finally", "actually", "apparently", "completely", "immediately",
+  "carefully", "barely"), casual thinking words ("maybe", "sure", "honestly", "at least"),
+  questioning thoughts, contractions, and vivid similes.
 - **Real emotional heat & kinetic action**: Let moments hit with genuine energy—adrenaline,
   panic, anger, greed for great loot, dark humor, wonder, and fierce pride—without muting feeling
   behind detached understatement. Make combat and magic visceral, and let characters shout, swear,
@@ -163,23 +167,22 @@ System line (keep canonical progression outcomes and stay within 15% of {words} 
 close third person, past tense, and keep all System windows as tight contiguous `[...]` blocks.
 
 Focus your edit on making the prose genuinely indistinguishable from top published LitRPG:
-1. **Enrich stripped/terse prose & kill crutches**: Replace formal prepositions ("beneath",
-   "beside") and stock crutches ("for one <adj> second", "so hard his...", "whole damn")—AND
-   enrich overly stripped, monosyllabic action beats—with warm, expressive commercial LitRPG
-   storytelling: vivid sensory/magical diction, ordinary `was`/`were`/`had`, natural contractions,
-   storytelling adverbs ("suddenly", "slowly", "finally", "actually", "apparently", "completely",
-   "immediately", "carefully", "easily"), and grounded similes.
+1. **Enrich stripped/terse prose & zoom out from micro-props**: Replace stiff prepositions
+   ("beneath", "beside"), stock crutches ("for one <adj> second", "so hard his...", "whole damn"),
+   and cramped hardware/limb props (`rail`/`brass`/`shelf`/`heel`/`thumb`/`ribs`/`gap`/`strip`/
+   `sideways`) with warm, expressive LitRPG storytelling: magic/aura/world sensory diction,
+   character eyes and voices, ordinary `was`/`were`/`had`, contractions, storytelling adverbs
+   ("suddenly", "slowly", "finally", "actually", "completely", "carefully"), and grounded similes.
 2. **Replace dry detached irony with real heart and heat**: Wherever the draft hides excitement,
    fear, triumph, or rage behind detached understatement or clipped negation fragments ("Not X. Y."),
    let the protagonist feel it directly—raw adrenaline, unfiltered *italicized thoughts* and real
    questions, real humor, greed for loot, and genuine awe at magic and power!
-3. **Flowing multi-clause rhythm & strict dialogue paragraphing**: Keep lively phrasing intact—
-   break up short `"The X ..."` / `"Then ..."` chains with flowing 20-35 word multi-clause
-   sentences using participial openers, appositives, natural commas, em-dashes (`—`), occasional
-   `...` in dialogue/thought, and `but`/`though`/`as`/`while` clauses alongside punchy hits.
-   Preserve balanced paragraph breaks when `para_med` is already 25-40w, ground bare dialogue,
-   replace verbatim bible voice similes, and ALWAYS put every new speaker on their own paragraph.
-   Address every single item in PROSE DIAGNOSTICS below.
+3. **Flowing multi-clause rhythm & strict dialogue paragraphing**: Break up short `"The X ..."` /
+   `"Then ..."` chains with flowing 20-35 word multi-clause sentences using participial openers,
+   appositives, natural commas, em-dashes (`—`), occasional `...` in dialogue/thought, and
+   `but`/`though`/`as`/`while` clauses alongside punchy hits. Preserve balanced breaks when
+   `para_med` is 25-40w, ground bare dialogue, replace verbatim bible voice similes, keep every
+   new speaker on their own paragraph, and address every item in PROSE DIAGNOSTICS below.
 4. **Savor buildcraft & verify continuity**: Make sure skill gains, level-ups, stat choices,
    and combat beats feel visceral and rewarding, and confirm every item, injury, and stat matches
    STATUS SHEET and STATE.

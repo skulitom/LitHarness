@@ -38,6 +38,8 @@ _CONTR = re.compile(r"\b\w+['’](?:t|s|re|ve|ll|d|m)\b", re.I)
 _SPATIAL_TIC = re.compile(r"\b(?:beneath|beside)\b", re.I)
 _GLUE_TIC = re.compile(r"\b(?:while|without)\b", re.I)
 _LY_WORD = re.compile(r"\b[a-z]{3,}ly\b", re.I)
+_PROP_TIC = re.compile(
+    r"\b(?:rail|rails|brass|shelf|shelves|heel|heels|thumb|thumbs|ribs|gap|strip|seam|sideways|hauled)\b", re.I)
 _CRUTCH = re.compile(
     r"\b(?:for one \w+ (?:second|instant|heartbeat|moment)|"
     r"so (?:hard|fast|badly|tight|loud) (?:his|her|he|she|it|the)\b|"
@@ -161,6 +163,7 @@ def shape(text: str) -> dict:
         "spatial_1k": 1000.0 * len(_SPATIAL_TIC.findall(prose)) / total_w,
         "glue_1k": 1000.0 * len(_GLUE_TIC.findall(prose)) / total_w,
         "ly_1k": 1000.0 * len(_LY_WORD.findall(prose)) / total_w,
+        "prop_1k": 1000.0 * len(_PROP_TIC.findall(prose)) / total_w,
         "crutches": [m.group() for m in _CRUTCH.finditer(prose)],
         "start_article": sum(w in _ARTICLES for w in starts) / (len(starts) or 1),
         "word_len": float(mean(len(w) for w in WORD.findall(prose))) if WORD.findall(prose) else 0.0,
@@ -226,6 +229,10 @@ def diagnose(text: str) -> list[str]:
     if s["quest_1k"] < 1.2 and n_words >= 1000:
         notes.append(f"Almost no questioning thought or dialogue ({s['quest_1k']:.1f} '?'/1k vs genre ~6.4/1k). "
                      "Let the protagonist wonder, doubt, and puzzle out threats or build choices in real questions.")
+    if s["prop_1k"] > 3.5 and n_words >= 600:
+        notes.append(f"Overusing cramped physical/hardware props ({s['prop_1k']:.1f}/1k vs genre ~0.0-0.5/1k: "
+                     "rail/brass/shelf/heel/thumb/ribs/gap/strip/seam/sideways/hauled). Zoom out to magic, mana/aura "
+                     "sensation, body and mind surges, character eyes/voices, and the wider world.")
     if len(s["crutches"]) >= 3:
         sample = ", ".join(repr(x) for x in s["crutches"][:4])
         notes.append(f"Repeated stock action crutches ({len(s['crutches'])} hits: {sample}). "

@@ -27,7 +27,10 @@ NOTICE_KEYS = frozenset({
     "streetroute", "escortdesignationrequired", "streetpassage", "currentskillretained",
     "skillsafterinstallation",
 })
-NOTICE_SUFFIX = ("cost", "required", "remaining", "remainingthiscontest", "awarded", "gained", "available")
+NOTICE_SUFFIX = (
+    "cost", "required", "remaining", "remainingthiscontest", "awarded", "gained", "available",
+    "anchored", "cleared", "claimed", "completed", "resolved",
+)
 CAP = 24
 
 

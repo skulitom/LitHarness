@@ -54,7 +54,7 @@ class SheetTests(unittest.TestCase):
         page = (
             "[Skill Seed: Skim]\n[Rank: Iron]\n[Cost: 4]\n\n"
             "[Required rank: Gold]\n[Level Gained: 2]\n[XP Gained: 250]\n[Promotion Available: Gold]\n"
-            "[Mana Required: 7]\n[Link Cost: 8]\n[Hunt Berth Awarded: Iron]\n\n"
+            "[Mana Required: 7]\n[Link Cost: 8]\n[Hunt Berth Awarded: Iron]\n[Claim Line Anchored: 6]\n\n"
             "[Skill Taken: Ballast]\n[Skill Rank: 1]\n[Grade: Mark]\n[Mana Cost: 4]\n"
             "[Level Up: 2]\n[Level: 2]\n[Mana: 16/24]\n\n"
             "[Enemy Sigil Copied: Wake Fang]\n[Mana: 18/24]\n[Skill: Wake Fang]\n[Rank: Iron]\n\n"

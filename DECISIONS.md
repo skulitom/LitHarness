@@ -79,3 +79,13 @@ sentence) and calibrated `tells.diagnose()` thresholds against real RR3 bestsell
 `transport.py` to surface provider JSON/stderr failures and raise non-retryable `ValueError` on
 usage-limit/quota/auth errors, fixed annotated rank-jump checks in `sheet.replay()`, and pruned
 stale `manifest["files"]` entries in `serial.redraw()`.
+
+## 2026-11-29 shatter-prop-attractor-and-event-notices
+Cross-genre n-gram forensics across 30 Wave 3-8 chapters (7 genres) vs 71 real Top-50 RR3 chapters
+exposed a `gpt-6.2-sol` cramped hardware/limb attractor (`rail`, `brass`, `shelf`, `heel`, `thumb`,
+`ribs`, `gap`, `strip`, `seam`, `sideways`, `hauled`: median 7.73/1k, p10 4.77/1k vs RR3 median 0.00/1k,
+max 1.37/1k) paired with 7-20x under-use of `magic`, `aura`, `world`, `mind`, `body`, `eyes`, and `voice`,
+plus repetitive door-knock cliffhangers. Added `prop_1k` (>3.5/1k, 0/71 RR3 false positives) in `tells.py`,
+updated `PITCH`/`PLAN`/`DRAFT`/`POLISH` to zoom out into magical/world sensory wonder and varied chapter
+hooks, and added past-participle event suffixes (`anchored`/`cleared`/`claimed`/`completed`/`resolved`)
+to `sheet.NOTICE_SUFFIX` (7/7 genres / 30/30 chapters spotless on replay).

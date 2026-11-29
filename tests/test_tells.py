@@ -85,6 +85,8 @@ class TellsTests(unittest.TestCase):
         self.assertIn("commas/1k", adiag)
         mono = "\n\n".join(["He ran up to it and got out on top. A man hit a dog in a mud pit." * 12] * 4)
         self.assertIn("monosyllabic", "\n".join(tells.diagnose(mono)))
+        props = "\n\n".join(["He hauled sideways along the brass rail, bruising his ribs, thumb, and heel across the shelf seam." * 12] * 4)
+        self.assertIn("hardware props", "\n".join(tells.diagnose(props)))
         crutch = ("For one sick second he froze. The blow hit so hard his ribs cracked. "
                   "The whole damn room shook. For one stupid heartbeat he stared.")
         self.assertIn("crutches", "\n".join(tells.diagnose(crutch)))
