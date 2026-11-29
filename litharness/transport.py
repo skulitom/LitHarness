@@ -26,6 +26,8 @@ DISABLED = """shell_tool multi_agent multi_agent_v2 apps plugins hooks memories 
 BUNDLED = ("node_modules/@openai/codex/node_modules/@openai/codex-win32-x64/vendor/"
            "x86_64-pc-windows-msvc/bin/codex.exe")
 RECONNECT = re.compile(r"Reconnecting\.\.\. [1-9][0-9]*/[1-9][0-9]* \(.+\)", re.S)
+UNRETRYABLE = re.compile(
+    r"usage limit|quota|not logged in|unauthorized|invalid api key|billing|credit balance", re.I)
 FALLBACK = "Falling back from WebSockets to HTTPS transport."
 SETTINGS = '{"claudeMdExcludes":["**/CLAUDE.md","**/CLAUDE.local.md"],"autoMemoryEnabled":false}'
 CLI: dict[str, tuple[Path, str]] = {}  # agent -> (native binary, or the api's key file; version), set by preflight()
@@ -280,6 +282,26 @@ AGENTS = {
 }
 
 
+def _failure(stdout: bytes, stderr: bytes) -> str:
+    """Best single-line provider error from JSONL events, Claude JSON, or stderr."""
+    for raw in reversed(stdout.decode("utf-8", "replace").splitlines()):
+        if not raw.strip().startswith("{"):
+            continue
+        try:
+            event = json.loads(raw)
+        except ValueError:
+            continue
+        if not isinstance(event, dict):
+            continue
+        err = event.get("error")
+        msg = (err.get("message") if isinstance(err, dict) else None) if event.get("type") == "turn.failed" else (
+            event.get("message") if event.get("type") == "error" else event.get("result") if event.get("is_error") else None)
+        if isinstance(msg, str) and msg.strip():
+            return " ".join(msg.split())[:240]
+    err_txt = " ".join(stderr.decode("utf-8", "replace").split())
+    return err_txt[:240]
+
+
 def send(prompt: str, directory: Path, *, system: str, agent: str, runner=subprocess.run,
          cwd: Path | None = None, timeout: int = 900) -> tuple[str, dict]:
     """One call by the agent named, into a new directory. Only the canary passes cwd; everyone else
@@ -313,7 +335,11 @@ def send(prompt: str, directory: Path, *, system: str, agent: str, runner=subpro
             files.write(directory / "stderr.txt", result.stderr)
             receipt["returncode"] = result.returncode
             if result.returncode:
-                raise Fault(f"Provider exited {result.returncode}; see {directory}")
+                detail = _failure(result.stdout, result.stderr)
+                msg = f"Provider exited {result.returncode}: {detail} (see {directory})" if detail else f"Provider exited {result.returncode}; see {directory}"
+                if detail and UNRETRYABLE.search(detail):
+                    raise ValueError(msg)
+                raise Fault(msg)
             receipt["usage"] = AGENTS[name].read(result.stdout.decode("utf-8", "replace"), final_path, model)
             receipt.update(status="completed", output_sha256=files.digest(final_path))
             return files.read(final_path), receipt

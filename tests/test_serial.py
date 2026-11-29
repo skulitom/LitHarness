@@ -213,6 +213,7 @@ class SerialTests(unittest.TestCase):
         self.run_next(fake, 2, polish=False)
         aside = serial.redraw("slot", 2)
         self.assertTrue((aside / "ch02" / "chapter.md").is_file())
+        self.assertFalse(any(k.startswith("ch02/") for k in files.load(self.root / "manifest.json")["files"]))
         self.assertEqual(serial.done(self.root), 1)
         self.run_next(fake, polish=False)
         self.assertEqual(fake.asked[-2:], ["plan", "draft"])

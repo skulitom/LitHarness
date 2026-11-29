@@ -48,11 +48,15 @@ def ladder(bible: str) -> list[str]:
     return [name.strip(" .*`") for name in names if name.strip(" .*`")]
 
 
+def _token(raw: str) -> str:
+    cleaned = re.sub(r"(?<=\d),(?=\d{3}\b)", "", raw.strip().strip("*`"))
+    return re.split(r"\s*(?:,\s|[—–(;]|\s-\s)", cleaned, maxsplit=1)[0].strip()
+
+
 def value(raw: str, ranks: list[str]) -> tuple[int, int | None] | None:
     """(number, pool size or None for a plain value), or None when it is not a value. An annotation after
     the value ('3, Holdfast, Gill', '3 (two active)') is the System's gloss, not part of the value."""
-    raw = re.sub(r"(?<=\d),(?=\d{3}\b)", "", raw.strip().strip("*`"))
-    raw = re.split(r"\s*(?:,\s|[—–(;]|\s-\s)", raw, maxsplit=1)[0].strip()
+    raw = _token(raw)
     pool = POOL.match(raw)
     if pool:
         return int(pool[1]), int(pool[2])
@@ -156,7 +160,7 @@ def replay(sheet: dict[str, str], text: str, ranks: list[str]) -> tuple[dict[str
         name = names.setdefault(key(label), label)
         before = order(current[name], ranks) if name in current else None
         # Ignore isolated enemy-appraisal rank flashes jumping >2 Ladder tiers (e.g. Spark -> Apex).
-        if ranks and key(raw) in {key(r) for r in ranks} and before is not None and abs(now - before) > 2:
+        if ranks and key(_token(raw)) in {key(r) for r in ranks} and before is not None and abs(now - before) > 2:
             continue
         if name not in current:
             events.append(("new", name, None, raw, offset))

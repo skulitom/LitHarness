@@ -155,6 +155,10 @@ class SendTests(unittest.TestCase):
                 call(Path(tmp) / "a", fake(code=3))
             with self.assertRaises(FileExistsError):
                 call(Path(tmp) / "a", fake())
+            quota = json.dumps({"type": "turn.failed", "error": {"message": "You've hit your usage limit. Try again later."}})
+            with self.assertRaisesRegex(ValueError, "usage limit") as caught:
+                call(Path(tmp) / "q", fake(code=1, stdout=quota))
+            self.assertNotIsInstance(caught.exception, transport.Fault)
 
     def test_refuses_a_working_directory_inside_git(self):
         with tempfile.TemporaryDirectory() as tmp:

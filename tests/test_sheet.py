@@ -65,9 +65,9 @@ class SheetTests(unittest.TestCase):
         after, events = sheet.replay(before, page, RANKS)
         self.assertEqual(after, {"Rank": "Silver", "Level": "2", "Mana": "18/24"})
         self.assertEqual([(kind, label) for kind, label, *_ in events], [("rise", "Level")])
-        # Isolated enemy-appraisal rank flashes jumping >2 Ladder tiers are ignored.
+        # Isolated enemy-appraisal rank flashes jumping >2 Ladder tiers are ignored (even with glosses).
         big_ranks = ["Spark", "Fang", "Horn", "Mantle", "Apex"]
-        after2, ev2 = sheet.replay({"Rank": "Spark"}, "[Rank: Apex]\n\n[Rank: Fang]\n", big_ranks)
+        after2, ev2 = sheet.replay({"Rank": "Spark"}, "[Rank: Apex (Enemy)]\n\n[Rank: Fang]\n", big_ranks)
         self.assertEqual(after2["Rank"], "Fang")
         self.assertEqual([(k, o, n) for k, _, o, n, _ in ev2], [("rise", "Spark", "Fang")])
         self.assertEqual(sheet.start("**Start** (at awakening):\n[Rank: Ash]\n[Level: 1]\n\nNext:\n[Rank: Gold]\n"),

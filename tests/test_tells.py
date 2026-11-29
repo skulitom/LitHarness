@@ -45,6 +45,10 @@ class TellsTests(unittest.TestCase):
         self.assertEqual(tells.narration('He shouted "Stop!" and ran.'), "He shouted and ran.")
         self.assertEqual(tells.sentences("One. Two words.\n\nThree here!"), ["One.", "Two words.", "Three here!"])
         self.assertEqual(tells.sentences('He waited. "Run." Mr. Vance froze.'), ['He waited.', '"Run."', 'Mr. Vance froze.'])
+        self.assertEqual(tells.sentences('"Well... maybe we should go." He paused... and smiled.'),
+                         ['"Well... maybe we should go."', 'He paused... and smiled.'])
+        self.assertEqual(tells.sentences('"Hold on..." she muttered. "Wait..." He stopped.'),
+                         ['"Hold on..." she muttered.', '"Wait..."', 'He stopped.'])
 
     def test_shape_and_diagnose_catch_choppy_micro_paragraphs(self):
         choppy = "\n\n".join(["He stopped.", "Cold steel.", "He listened.", "Nothing.", "He moved."])
@@ -78,6 +82,9 @@ class TellsTests(unittest.TestCase):
         self.assertIn("The/A/An", adiag)
         self.assertIn("'-ly' adverbs", adiag)
         self.assertIn("questioning", adiag)
+        self.assertIn("commas/1k", adiag)
+        mono = "\n\n".join(["He ran up to it and got out on top. A man hit a dog in a mud pit." * 12] * 4)
+        self.assertIn("monosyllabic", "\n".join(tells.diagnose(mono)))
         crutch = ("For one sick second he froze. The blow hit so hard his ribs cracked. "
                   "The whole damn room shook. For one stupid heartbeat he stared.")
         self.assertIn("crutches", "\n".join(tells.diagnose(crutch)))

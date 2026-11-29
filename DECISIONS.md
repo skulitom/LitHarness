@@ -67,3 +67,15 @@ rises still land. Verified across 8 subgenres (`slot-v3` 6ch, `dungeon-v3` 8ch, 
 reflective clauses, card-scoped skill-rank rises, and suffix-generalized `sheet.is_notice()`. All
 v3+ serials beat Top-30 RoyalRoad's real Prose-33 median (0.89 / 0.69), down to `healer-v3`
 0.71 / 0.59, `regressor-v3` 0.76 / 0.58, `dungeon-v3` 0.78 / 0.62, and `cyber-v3` 0.79 / 0.69.
+
+## 2026-11-29 rr3-richness-calibration-and-transport
+Apples-to-apples ML audit against 71 real 3rd-person Top-50 RoyalRoad chapters (plus Primal Hunter,
+Defiance of the Fall, and Randidly Ghosthound) showed Wave 3-8 `gpt-6.2-sol` prose had drifted
+overly minimalist (`word_len 4.12` vs `4.49`, `comma 37.6/1k` vs `57.4/1k`, `ly_1k 7.3` vs `15.5`)
+with narrow cross-book voice diversity. Updated `PITCH`/`DRAFT`/`POLISH` for distinct brief-tailored
+registers, richer sensory/tactical diction, layered multi-clause 20-35w sentences, and natural
+commas/em-dashes/ellipses; fixed `tells._SENTENCE` ellipsis splitting (`...` + lowercase stays one
+sentence) and calibrated `tells.diagnose()` thresholds against real RR3 bestsellers. Hardened
+`transport.py` to surface provider JSON/stderr failures and raise non-retryable `ValueError` on
+usage-limit/quota/auth errors, fixed annotated rank-jump checks in `sheet.replay()`, and pruned
+stale `manifest["files"]` entries in `serial.redraw()`.
