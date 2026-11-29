@@ -18,22 +18,26 @@ ITEM_CARD = re.compile(
 CARD_EXIT = re.compile(r"^\s*(?:status|character|sheet)\b", re.I)
 HERO_PROGRESS = re.compile(r"^\s*(?:level(?:\s+(?:up|gained))?|unspent\s+points?)\s*:", re.I)
 NOTICE_KEYS = frozenset({
-    "requiredrank", "reward", "cost", "manacost", "staminacost", "essencecost", "healthcost",
-    "manarequired", "staminarequired", "candidatesremaining", "invocationsremaining",
-    "invocationsremainingthiscontest", "reach", "duration", "cooldown", "range", "type", "skillrank", "grade", "tier", "rarity",
-    "effect", "description", "note", "warning", "notice", "error", "invalidanchor", "target",
-    "targets", "targetgrade", "targetrank", "monstergrade", "slotcapacity", "levelgained",
-    "levelup", "xpgained", "experience", "xp", "requirement", "requirements", "condition",
-    "source", "harvest", "contribution", "prey", "preygrade", "preyovercome", "titlebenefit",
-    "disputeresolved", "skilltaken", "promotionavailable", "promotion", "rankup", "claimavailable",
-    "temporaryclaim", "skillimpression", "skillimpressionavailable", "humanallocation", "streetroute",
-    "escortdesignationrequired", "streetpassage", "currentskillretained", "skillsafterinstallation",
+    "requiredrank", "reward", "reach", "duration", "cooldown", "range", "type", "skillrank",
+    "grade", "tier", "rarity", "effect", "description", "note", "warning", "notice", "error",
+    "invalidanchor", "target", "targets", "targetgrade", "targetrank", "monstergrade", "slotcapacity",
+    "levelup", "experience", "xp", "requirement", "requirements", "condition", "source", "harvest",
+    "contribution", "prey", "preygrade", "preyovercome", "titlebenefit", "disputeresolved",
+    "skilltaken", "promotion", "rankup", "temporaryclaim", "skillimpression", "humanallocation",
+    "streetroute", "escortdesignationrequired", "streetpassage", "currentskillretained",
+    "skillsafterinstallation",
 })
+NOTICE_SUFFIX = ("cost", "required", "remaining", "remainingthiscontest", "awarded", "gained", "available")
 CAP = 24
 
 
 def key(label: str) -> str:
     return re.sub(r"[^a-z0-9]", "", label.lower())
+
+
+def is_notice(label: str) -> bool:
+    k = key(label)
+    return k in NOTICE_KEYS or k.endswith(NOTICE_SUFFIX)
 
 
 def ladder(bible: str) -> list[str]:
@@ -94,13 +98,12 @@ def fields(text: str) -> list[tuple[str, str, int]]:
                 card = "skill"
             elif CARD_EXIT.match(inner) or (card == "item" and HERO_PROGRESS.match(inner)):
                 card = ""
-                if (field := FIELD.match(inner)) and key(field[1]) not in NOTICE_KEYS:
+                if (field := FIELD.match(inner)) and not is_notice(field[1]):
                     out.append((field[1], field[2], offset))
             elif field := FIELD.match(inner):
-                k = key(field[1])
-                if card == "skill" and k != "rank" and k not in NOTICE_KEYS:
+                if card == "skill" and key(field[1]) != "rank" and not is_notice(field[1]):
                     card = ""
-                if not card and k not in NOTICE_KEYS:
+                if not card and not is_notice(field[1]):
                     out.append((field[1], field[2], offset))
         offset += len(line)
     return out

@@ -215,7 +215,11 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
     if not (root / here / "chapter.md").is_file():
         if polish:
             notes = tells.diagnose(draft_body)
-            diag = "\n".join(f"- {line}" for line in notes) if notes else "- Rhythm and voice metrics are inside Top-15 RoyalRoad ranges; focus on natural flow, vivid voice, dialogue spark, and literal continuity."
+            summary = (f"- Current draft rhythm: para_med {draft_shape['para_median']:.0f}w (target 26-38w), "
+                       f"para>=50w {draft_shape['para_ge50_share']:.0%} (target 20-35%), "
+                       f"sent_med {draft_shape['median']:.0f}w (target 10-13w), ly {draft_shape['ly_1k']:.1f}/1k.")
+            diag = "\n".join([summary] + ([f"- {line}" for line in notes] if notes else [
+                "- All rhythm and voice metrics are inside Top-15 RoyalRoad ranges; preserve paragraph breaks and focus on vivid voice, dialogue spark, and continuity."]))
             parts = [("voice", "ch00/bible.md#voice", checks.voice_reference(bible)),
                      ("sheet", f"{last}/sheet.txt", before_text),
                      ("state", f"{here}/state.md", text(root, f"{here}/state.md")),

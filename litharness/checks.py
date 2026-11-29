@@ -130,7 +130,7 @@ def rise(chapter: str, n: int, before: dict, ranks: list[str], rise_plan=None) -
                       for lbl, raw, _ in sheet.fields(chapter) if "slot" in lbl.lower() or "skill" in lbl.lower()]
             if any(c >= wanted for c in listed):
                 hit = True
-        if hit is None and sheet.key(rise_plan[0]) in sheet.NOTICE_KEYS:
+        if hit is None and sheet.is_notice(rise_plan[0]):
             # Card-scoped rises (e.g. [Skill Rank: Copper]) stay off sheet.txt but still satisfy a planned Rise.
             hit = next((m[1] for m in sheet.STATUS.finditer(chapter) if (f := sheet.FIELD.match(m[1].strip()))
                         and sheet.key(f[1]) == sheet.key(rise_plan[0]) and sheet.order(f[2], ranks) == wanted), None)

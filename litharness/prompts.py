@@ -51,9 +51,10 @@ Both the immediate opening hunting ground/zone and the vast magical world beyond
 dungeons or rifts, power factions, treasures and loot economy, and an overarching mystery that
 gives the story grand scale.
 ## Cast
-Three to five vivid characters with sharply contrasting personalities and speech rhythms
-(boisterous, fiercely proud, sly, warm, ruthless, or funny—avoid cloning the same clipped dry
-voice across everyone): name, role, ambition, speech style, and dynamic with the protagonist.
+Three to five vivid characters with sharply contrasting personalities, speech rhythms, and fresh
+setting-rooted names (avoid recycled names/titles like Venn, Sedge, Pike, Preceptor, or
+Name-of-Number, and avoid cloning the same dry voice): name, role, ambition, speech style, and
+dynamic with the protagonist.
 ## Opening Arc
 A 6-chapter roadmap (Chapters 1 to 6), two or three sentences per chapter, delivering real
 early combat or magical action, tangible level/stat/skill upgrades, loot and buildcraft payoff,
@@ -173,11 +174,11 @@ Focus your edit on making the prose genuinely indistinguishable from top publish
    questions, real humor, greed for loot, and genuine awe at magic and power!
 3. **Smooth rhythm & strict dialogue paragraphing**: Keep lively phrasing intact—break up
    repetitive `"The X ..."` / `"Then ..."` action chains with flowing 18-32 word sentences using
-   commas and natural `but`/`though`/`as`/`while` clauses alongside punchy hits. Aim for varied
-   20-80 word paragraphs (mix brisk beats with rich 55-85w immersion paragraphs; split only 90+ word
-   walls AND merge choppy one-liner streaks), ground bare dialogue with brief beats, replace any
-   verbatim-echoed bible voice similes with fresh phrasing, and ALWAYS keep every new speaker on
-   their own paragraph. Address every single item in PROSE DIAGNOSTICS below.
+   commas and natural `but`/`though`/`as`/`while` clauses alongside punchy hits. Preserve
+   well-paced paragraph breaks when `para_med` is already 25-40w (only merge choppy one-liner
+   streaks or split 85+ word walls when flagged in PROSE DIAGNOSTICS), ground bare dialogue with
+   brief beats, replace any verbatim-echoed bible voice similes, and ALWAYS keep every new speaker
+   on their own paragraph. Address every single item in PROSE DIAGNOSTICS below.
 4. **Savor buildcraft & verify continuity**: Make sure skill gains, level-ups, stat choices,
    and combat beats feel visceral and rewarding, and confirm every item, injury, and stat matches
    STATUS SHEET and STATE.
