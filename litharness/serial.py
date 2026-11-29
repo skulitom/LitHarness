@@ -218,7 +218,8 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
             summary = (f"- Current draft rhythm: para_med {draft_shape['para_median']:.0f}w (target 26-38w), "
                        f"para>=50w {draft_shape['para_ge50_share']:.0%} (target 20-35%), "
                        f"sent_med {draft_shape['median']:.0f}w (target 11-14w), comma {draft_shape['comma_1k']:.0f}/1k (target ~55), "
-                       f"ly {draft_shape['ly_1k']:.1f}/1k (target ~15-18), word_len {draft_shape['word_len']:.2f} (target ~4.45).")
+                       f"ly {draft_shape['ly_1k']:.1f}/1k (target ~15-18), word_len {draft_shape['word_len']:.2f} (target ~4.45), "
+                       f"props {draft_shape['prop_1k']:.1f}/1k (target <2).")
             diag = "\n".join([summary] + ([f"- {line}" for line in notes] if notes else [
                 "- All rhythm and voice metrics are inside Top-15 RoyalRoad ranges; preserve paragraph breaks and focus on vivid voice, dialogue spark, and continuity."]))
             parts = [("voice", "ch00/bible.md#voice", checks.voice_reference(bible)),
