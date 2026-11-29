@@ -29,6 +29,7 @@ class TellsTests(unittest.TestCase):
         for family, sentence in NAMED.items():
             self.assertIn(sentence, tells.locate(sentence)[family], family)
         self.assertIn("paradox", families("Not a knock, a kick."))
+        self.assertEqual(families("He wanted those boots more than he had ever wanted gold."), set())
         self.assertEqual(families(PLAIN), set())
         self.assertEqual(tells.over(PLAIN), [])
 
@@ -65,3 +66,15 @@ class TellsTests(unittest.TestCase):
         self.assertIn("semicolons", "\n".join(tells.diagnose(semi)))
         dense = "\n\n".join([(PLAIN + " " + PLAIN)] * 4)
         self.assertIn("too dense", "\n".join(tells.diagnose(dense)))
+        merged = '"Wait," he said. "No way," she answered.'
+        self.assertEqual(tells.shape(merged)["multi_speaker"], 1)
+        self.assertIn("multiple dialogue speakers", "\n".join(tells.diagnose(merged)))
+        stiff = "\n\n".join(["He crouched beneath the iron arch beside the rail while waiting without blinking." * 12] * 4)
+        diag = "\n".join(tells.diagnose(stiff))
+        self.assertIn("beneath", diag)
+        self.assertIn("while", diag)
+        art = "\n\n".join(["The wolf leaped. A stone cracked. The blade flashed. An arrow flew." * 14] * 6)
+        adiag = "\n".join(tells.diagnose(art))
+        self.assertIn("The/A/An", adiag)
+        self.assertIn("'-ly' adverbs", adiag)
+        self.assertIn("questioning", adiag)

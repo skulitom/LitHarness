@@ -7,14 +7,22 @@ import re
 STATUS = re.compile(r"^[ \t>]*\[([^\[\]\n]+)\][ \t\r]*$", re.M)
 FIELD = re.compile(r"^\s*([^:\[\]]+?)\s*:\s*(\S.*?)\s*$")
 POOL = re.compile(r"^(\d+)\s*/\s*(\d+)$")
-CARD_START = re.compile(
-    r"^\s*(?:skill\s+(?:acquired|seed|unlocked|upgraded|card)|item|weapon|armor|armour|equipment|"
-    r"quest|objective|title\s+(?:earned|acquired|unlocked)|reward|monster|enemy|creature|dungeon|"
-    r"catalyst|consumable)\b", re.I)
+ENTITY_CARD = re.compile(r"^\s*(?:monster|enemy|creature|beast|boss|target|prey|dungeon)\b", re.I)
+ITEM_CARD = re.compile(
+    r"^\s*(?:skill\s+(?:acquired|seed|unlocked|upgraded|card|taken|gained|learned|claimed)|"
+    r"core\s+fusion|enchantment|spell[\s-]engine|artifact|relic|item|weapon|armor|armour|equipment|"
+    r"quest|objective|title\s+(?:earned|acquired|unlocked)|reward|catalyst|consumable)\b", re.I)
+CARD_EXIT = re.compile(r"^\s*(?:status|character|sheet)\b", re.I)
+HERO_PROGRESS = re.compile(r"^\s*(?:level(?:\s+(?:up|gained))?|unspent\s+points?)\s*:", re.I)
 NOTICE_KEYS = frozenset({
-    "requiredrank", "reward", "cost", "reach", "duration", "cooldown", "range", "type", "skillrank",
-    "grade", "tier", "rarity", "effect", "description", "note", "warning", "notice", "error",
-    "invalidanchor", "target", "targets", "slotcapacity", "humanallocation", "streetroute",
+    "requiredrank", "reward", "cost", "manacost", "staminacost", "essencecost", "healthcost",
+    "reach", "duration", "cooldown", "range", "type", "skillrank", "grade", "tier", "rarity",
+    "effect", "description", "note", "warning", "notice", "error", "invalidanchor", "target",
+    "targets", "targetgrade", "targetrank", "monstergrade", "slotcapacity", "levelgained",
+    "levelup", "xpgained", "experience", "xp", "requirement", "requirements", "condition",
+    "source", "harvest", "contribution", "prey", "preygrade", "preyovercome", "titlebenefit",
+    "disputeresolved", "skilltaken", "promotionavailable", "promotion", "rankup", "claimavailable",
+    "temporaryclaim", "skillimpression", "skillimpressionavailable", "humanallocation", "streetroute",
     "escortdesignationrequired", "streetpassage", "currentskillretained", "skillsafterinstallation",
 })
 CAP = 24
@@ -65,20 +73,22 @@ def rises(old_raw: str, new_raw: str, ranks: list[str]) -> bool | None:
 
 
 def fields(text: str) -> list[tuple[str, str, int]]:
-    """(label, raw value, offset) for hero status lines shaped Label: value, skipping Skill/Item cards."""
-    out, in_card, offset = [], False, 0
+    """(label, raw value, offset) for hero status lines shaped Label: value, skipping Skill/Item/Enemy cards."""
+    out, card, offset = [], "", 0
     for line in text.splitlines(keepends=True):
         m = STATUS.match(line.rstrip("\r\n"))
         if not m:
             if line.strip():
-                in_card = False
+                card = ""
         else:
             inner = m[1].strip()
-            if CARD_START.match(inner):
-                in_card = True
-            elif re.match(r"^(?:status|character|sheet)\b", inner, re.I):
-                in_card = False
-            elif not in_card and (field := FIELD.match(inner)):
+            if ENTITY_CARD.match(inner):
+                card = "entity"
+            elif ITEM_CARD.match(inner):
+                card = "item"
+            elif CARD_EXIT.match(inner) or (card == "item" and HERO_PROGRESS.match(inner)):
+                card = ""
+            if not card and (field := FIELD.match(inner)):
                 if key(field[1]) not in NOTICE_KEYS:
                     out.append((field[1], field[2], offset))
         offset += len(line)
@@ -87,7 +97,7 @@ def fields(text: str) -> list[tuple[str, str, int]]:
 
 def start(bible: str) -> dict[str, str]:
     """The bible's `Start:` fields, which become the chapter-0 sheet (stops at the first prose/heading line after it)."""
-    found = re.search(r"^[\s>*-]*\**Start\**\s*:(.*)$", bible, re.M | re.I)
+    found = re.search(r"^[\s>*-]*\**Start\**(?:\s*\([^)\n]*\))?\s*:(.*)$", bible, re.M | re.I)
     if not found:
         return {}
     out, seen = {}, False
@@ -125,6 +135,9 @@ def replay(sheet: dict[str, str], text: str, ranks: list[str]) -> tuple[dict[str
             continue
         name = names.setdefault(key(label), label)
         before = order(current[name], ranks) if name in current else None
+        # Ignore isolated enemy-appraisal rank flashes jumping >2 Ladder tiers (e.g. Spark -> Apex).
+        if ranks and key(raw) in {key(r) for r in ranks} and before is not None and abs(now - before) > 2:
+            continue
         if name not in current:
             events.append(("new", name, None, raw, offset))
         elif now != before:

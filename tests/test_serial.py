@@ -29,8 +29,8 @@ def plan_for(prompt):
 
 
 def draft_for(prompt, extra=""):
-    n = int(re.search(r"(?:Write|polishing) chapter (\d+)", prompt)[1])
-    words = int(re.search(r"(?:Aim for|of) (\d+) words", prompt)[1])
+    n = int(re.search(r"(?:Write|polishing)\s+chapter (\d+)", prompt)[1])
+    words = int(re.search(r"(?:Aim for|of)\s+(\d+) words", prompt)[1])
     return "\n\n".join([PROSE] * 3 + [f"[Installed Skills: {2 * n}]"] + [PROSE] * max(words // 50, 20) + ([extra] if extra else []))
 
 
@@ -44,7 +44,7 @@ class Fake:
     def __call__(self, argv, input=None, **kwargs):
         prompt = input.decode()
         stage = next(s for s, head in (
-            ("pitch", "Develop"), ("plan", "Plan"), ("draft", "Write"), ("polish", "You are a senior"))
+            ("pitch", "Develop"), ("plan", "Plan"), ("draft", "Write"), ("polish", "You are a"))
             if prompt.startswith(head))
         self.asked.append(stage)
         answer = self.replies[stage]

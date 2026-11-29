@@ -15,7 +15,7 @@ PATTERNS: dict[str, re.Pattern[str]] = {
         r"|\b(?:was|were)\s+not\s+(?:a|an|the)\s+\w+[^.;:\n]{0,30}[.,;—]\s*(?:it|he|she|they)\s+(?:was|were)\b"
         r"|\bwasn['’]t\s+(?:a|an|the)\s+\w+[^.;:\n]{0,30}[.,;—]\s*(?:it|he|she|they)\s+was\b", re.I),
     "paradox": re.compile(
-        r"\b(\w{4,})\b[^.;:]{0,40}\b(?:without|not|than)\b[^.;:]{0,25}\b\1\b|\bnot (?:a|an|the) "
+        r"\b(\w{4,})\b[^.;:]{0,40}\b(?:without|not)\b[^.;:]{0,25}\b\1\b|\bnot (?:a|an|the) "
         r"\w+(?:['’]s)?[,;] (?:a|an|the|that['’]s|it['’]s|just|but) \w+", re.I),
     "the_way": re.compile(
         r"\bthe way (?:he|she|they|you|i|we|it|a|an|the|somebody|people|everybody|nobody)\b", re.I),
@@ -34,6 +34,13 @@ _INTERIOR = re.compile(
     r"\b(?:thought|wondered|reali[sz]ed|knew|felt|remembered|wanted|hoped|feared|decided|figured|guessed|"
     r"supposed|imagined|considered|worried|suspected|believed|understood|mentally|internally)\b", re.I)
 _CONTR = re.compile(r"\b\w+['’](?:t|s|re|ve|ll|d|m)\b", re.I)
+_SPATIAL_TIC = re.compile(r"\b(?:beneath|beside)\b", re.I)
+_GLUE_TIC = re.compile(r"\b(?:while|without)\b", re.I)
+_LY_WORD = re.compile(r"\b[a-z]{3,}ly\b", re.I)
+_ARTICLES = frozenset({"the", "a", "an"})
+_SPEAKER_SWITCH = re.compile(
+    r'["“][^"“”\n]{2,}["”][^"“”\n]{1,90}\b(?:asked|said|replied|called|whispered|muttered|snapped|yelled|shouted|added|answered)\b'
+    r'[^"“”\n]{0,90}["“][^"“”\n]{2,}["”][^"“”\n]{1,90}\b(?:asked|said|replied|called|whispered|muttered|snapped|yelled|shouted|added|answered)\b', re.I)
 
 
 def words(text: str) -> int:
@@ -127,6 +134,7 @@ def shape(text: str) -> dict:
         else:
             streak = 0
     dlg_w = sum(words(m.group()) for p in paras for m in _SPEECH.finditer(p))
+    starts = [s.split()[0].lower().strip('"\'“”‘’*(') for s in s_list if s.split()]
     return {
         "long": locate(text)["long"],
         "median": float(median(s_lens)) if s_lens else 0.0,
@@ -144,30 +152,55 @@ def shape(text: str) -> dict:
         "excl_1k": 1000.0 * prose.count("!") / total_w,
         "quest_1k": 1000.0 * prose.count("?") / total_w,
         "semi_1k": 1000.0 * prose.count(";") / total_w,
+        "spatial_1k": 1000.0 * len(_SPATIAL_TIC.findall(prose)) / total_w,
+        "glue_1k": 1000.0 * len(_GLUE_TIC.findall(prose)) / total_w,
+        "ly_1k": 1000.0 * len(_LY_WORD.findall(prose)) / total_w,
+        "start_article": sum(w in _ARTICLES for w in starts) / (len(starts) or 1),
+        "word_len": float(mean(len(w) for w in WORD.findall(prose))) if WORD.findall(prose) else 0.0,
+        "multi_speaker": sum(bool(_SPEAKER_SWITCH.search(p)) for p in paras),
     }
 
 
 def diagnose(text: str) -> list[str]:
-    """Actionable craft diagnostics for the polish pass, grounded in Top 15 RoyalRoad medians."""
+    """Actionable craft diagnostics for the polish pass, grounded in Top-30 RoyalRoad benchmarks."""
     s, located, notes = shape(text), locate(text), []
     if s["para_median"] < 20 or s["para_ge50_share"] < 0.14 or s["para_le12_share"] > 0.42:
         notes.append(f"Paragraphs are too fragmented (median {s['para_median']:.0f}w, {s['para_le12_share']:.0%} <=12w, "
-                     f"{s['para_ge50_share']:.0%} >=50w vs top-genre ~26w median and ~30% <=12w). "
-                     "Merge short narration beats into 35-85w paragraphs and add brief action beats to bare dialogue "
-                     "while keeping every new speaker on their own paragraph.")
-    elif s["para_median"] > 48 or s["para_ge50_share"] > 0.55:
+                     f"{s['para_ge50_share']:.0%} >=50w vs top-genre ~26-34w median). "
+                     "Merge short narration beats into varied 20-60w paragraphs and add brief action beats to bare "
+                     "dialogue while keeping every new speaker on their own paragraph.")
+    elif s["para_median"] > 46 or s["para_ge50_share"] > 0.48:
         notes.append(f"Paragraphs are too dense (median {s['para_median']:.0f}w, {s['para_ge50_share']:.0%} >=50w "
-                     "vs top-genre ~26w median). Break up long walls of text and keep each dialogue speaker on a new paragraph.")
+                     "vs top-genre ~26-34w median). Split 60+ word blocks into brisker 20-55w paragraphs (mixing "
+                     "quick 1-2 sentence beats with 3-5 sentence paragraphs) and keep every speaker on a new paragraph.")
+    if s["multi_speaker"] > 0:
+        notes.append(f"Found {s['multi_speaker']} paragraph(s) with multiple dialogue speakers combined. "
+                     "Split so every speaker change starts a new paragraph.")
     if s["short_para_streak"] >= 4:
         notes.append(f"Found a streak of {s['short_para_streak']} consecutive short non-dialogue paragraphs. "
                      "Eliminate staccato one-liner chains except for rare dramatic punch.")
     if s["median"] < 9.5 or s["short_share"] > 0.34 or s["long_sent_share"] < 0.12:
         notes.append(f"Sentence cadence is overly clipped (median {s['median']:.0f} words, "
                      f"{s['short_share']:.0%} <=5 words, {s['long_sent_share']:.0%} >=20 words). "
-                     "Weave more flowing 18-32 word sentences for smooth, natural narrative momentum.")
+                     "Weave more flowing 18-30 word sentences with natural commas for smooth narrative momentum.")
+    if s["start_article"] > 0.165 and words(text) >= 600:
+        notes.append(f"Too many sentences start with 'The/A/An' ({s['start_article']:.0%} vs genre ~10%). "
+                     "Vary openings with introductory clauses, commas, character actions, and natural 'And'/'But'/'So' starts.")
     if s["semi_1k"] > 1.8 and words(text) >= 400:
         notes.append(f"Too many semicolons ({s['semi_1k']:.1f}/1k vs genre ~0.8/1k). Replace semicolon-spliced "
                      "aphorisms with relaxed, natural flowing sentences using commas or conjunctions.")
+    if s["spatial_1k"] > 2.5 and words(text) >= 400:
+        notes.append(f"Overusing stiff spatial prepositions 'beneath'/'beside' ({s['spatial_1k']:.1f}/1k vs genre ~0.2/1k). "
+                     "Swap most occurrences for plain everyday words like 'under', 'next to', or 'by'.")
+    if s["glue_1k"] > 4.2 and words(text) >= 400:
+        notes.append(f"Repetitive 'while'/'without' clause glue ({s['glue_1k']:.1f}/1k vs genre ~1.9/1k). "
+                     "Vary sentence structure directly instead of chaining clauses with 'while' and 'without'.")
+    if s["ly_1k"] < 8.5 and words(text) >= 600:
+        notes.append(f"Voice reads overly stripped/terse ({s['ly_1k']:.1f} '-ly' adverbs/1k vs genre ~18/1k). "
+                     "Let natural everyday adverbs ('really', 'barely', 'actually', 'finally', 'probably', 'suddenly') flow naturally.")
+    if s["word_len"] > 4.68 and words(text) >= 600:
+        notes.append(f"Diction reads slightly elevated/clinical (mean word length {s['word_len']:.2f} vs genre ~4.37). "
+                     "Use simpler, punchier everyday words and direct conversational phrasing.")
     if s["inter_1k"] < 3.5:
         notes.append(f"Low interiority density ({s['inter_1k']:.1f}/1k vs genre ~4.7/1k). "
                      "Deepen the protagonist's internal thoughts, emotional reactions, and buildcraft reasoning.")
@@ -177,6 +210,9 @@ def diagnose(text: str) -> list[str]:
     if s["excl_1k"] < 0.4 and words(text) >= 1000:
         notes.append("Emotional peaks feel overly dry/restrained (zero exclamations). Let characters genuinely "
                      "shout, swear, gasp, or celebrate when danger or triumph hits.")
+    if s["quest_1k"] < 1.2 and words(text) >= 1000:
+        notes.append(f"Almost no questioning thought or dialogue ({s['quest_1k']:.1f} '?'/1k vs genre ~6.4/1k). "
+                     "Let the protagonist wonder, doubt, and puzzle out threats or build choices in real questions.")
     for fam in over(text):
         sample = located[fam][0][:120] if located[fam] else ""
         notes.append(f"AI-tic '{fam}' above ceiling ({len(located[fam])} hits, e.g. {sample!r}). Rewrite naturally.")

@@ -56,13 +56,17 @@ def resolve(spec: str) -> tuple[str, str, str]:
 
 
 def native_binary(name: str = "codex", explicit: str | None = None) -> Path:
-    candidate = explicit or os.environ.get(f"LITHARNESS_{name.upper()}") or shutil.which(name)
+    fallback = Path.home() / "AppData" / "Local" / "Programs" / "OpenAI" / "Codex" / "bin" / "codex.exe"
+    candidate = explicit or os.environ.get(f"LITHARNESS_{name.upper()}") or shutil.which(name) or (
+        str(fallback) if name == "codex" and os.name == "nt" and fallback.is_file() else None)
     if not candidate:
         raise ValueError(f"The {name} CLI is missing; set LITHARNESS_{name.upper()} to its native executable.")
     path = Path(candidate).resolve()
     if path.suffix.lower() in {".cmd", ".bat", ".ps1"} or (os.name == "nt" and not path.suffix):
         # A Windows launcher is never executed: npm's sits above Codex's native package, Claude's beside its exe.
         native = path.parent / BUNDLED if name == "codex" else Path(shutil.which(f"{name}.exe") or path)
+        if not explicit and name == "codex" and not native.is_file() and fallback.is_file():
+            native = fallback
         if explicit or native == path or not native.is_file():
             raise ValueError(f"Pass a native {name} executable, not a shell wrapper.")
         path = native
@@ -267,7 +271,7 @@ def post(argv: list[str], *, input: bytes, timeout: int, **_) -> subprocess.Comp
 
 
 AGENTS = {
-    "codex": Agent("gpt-6-astra", "medium", ("CODEX_HOME", ".codex", ("AGENTS.md", "AGENTS.override.md")),
+    "codex": Agent("gpt-6.2-sol", "medium", ("CODEX_HOME", ".codex", ("AGENTS.md", "AGENTS.override.md")),
                    ["-c", 'forced_login_method="chatgpt"', "-c", 'model_provider="openai"', "login", "status"],
                    rb"Logged in using ChatGPT", codex_argv, codex_read),
     "claude": Agent("claude-opus-5-5", "medium", ("CLAUDE_CONFIG_DIR", ".claude", ("CLAUDE.md",)), ["auth", "status"],

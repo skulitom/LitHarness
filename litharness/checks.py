@@ -259,7 +259,9 @@ def report(chapter: str, *, raw: str = "", target: int = 2400, n: int = 1, plan:
         f"sent_med {s['median']:.0f}w (11), sent<=5w {s['short_share']:.0%} (25%), sent>=20w {s['long_sent_share']:.0%} (19%)")
     out.append(
         f"- voice (vs Top-15 RR med): dialogue {s['dlg_share']:.0%} (16%), interiority {s['inter_1k']:.1f}/1k (4.7), "
-        f"contractions {s['contr_1k']:.1f}/1k (24), exclaim {s['excl_1k']:.1f}/1k (1.8), quest {s['quest_1k']:.1f}/1k (6.4)")
+        f"contractions {s['contr_1k']:.1f}/1k (24), exclaim {s['excl_1k']:.1f}/1k (1.8), quest {s['quest_1k']:.1f}/1k (6.4), "
+        f"ly {s['ly_1k']:.1f}/1k (18), start_art {s['start_article']:.0%} (10%), word_len {s['word_len']:.2f} (4.37), "
+        f"beneath/beside {s['spatial_1k']:.1f}/1k (0.2), while/without {s['glue_1k']:.1f}/1k (1.9)")
     if draft_shape:
         out.append(
             f"- polish-delta: para_med {draft_shape['para_median']:.0f}->{s['para_median']:.0f}, "

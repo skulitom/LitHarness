@@ -48,5 +48,17 @@ stdlib TF-IDF cosine similarity so chapters 3+ never crash offline.
 
 ## 2026-11-28 lean-stdlib-guards
 Runtime remains pure stdlib Python (only `transport.py` imports `subprocess`), capped at <=2,200
-total physical lines (currently ~1,760, any file <=400), prompts <=2,000 words, tests <= runtime
-lines and serial under 15s, with zero third-party prose tracked in git (`tests/test_guards.py`).
+total physical lines (any file <=400), prompts <=2,000 words, tests <= runtime lines and serial
+under 15s, with zero third-party prose tracked in git (`tests/test_guards.py`).
+
+## 2026-11-29 v3-voice-anti-attractor-and-cards
+Lexical and 34-feature forensics against Top-30 RoyalRoad exposed a `gpt-6.1-sol` safety-gantry /
+`beneath`/`beside` clone attractor and card-line leaks into `sheet.txt`. Switched Codex default to
+`gpt-6.2-sol` (with Windows native fallback in `transport.py`); sharpened `PITCH`/`DRAFT`/`POLISH`
+for bold protagonists, plainspoken storytelling, questioning thought, varied sentence openings and
+20-60w paragraphs, anti-attractor naming, and no verbatim bible voice-simile echoes. Added `tells`
+diagnostics (`start_article`, `ly_1k`, `quest_1k`, `spatial_1k`, `glue_1k`, `word_len`,
+`multi_speaker`) and split `sheet.fields()` into `ENTITY_CARD` vs `ITEM_CARD` plus Ladder-jump
+guards so enemy appraisals and Skill/Item cards never corrupt hero stats while post-card `[Level:]`
+rises still land. Verified across 4 subgenres (`slot-v3` 6ch, `isekai-v3`, `cultivation-v3`,
+`hunter-62sol`): Prose-33 Mean |z| 0.64-0.71 vs Top-30 RR median 0.69 (old `slot`: 1.37).
