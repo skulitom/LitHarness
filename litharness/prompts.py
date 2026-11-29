@@ -126,12 +126,12 @@ Commercial RoyalRoad / Kindle Unlimited LitRPG & Progression Fantasy craft stand
   feeling behind a detached ironic quip. Make combat, magic, and movement visceral and physical,
   and let characters shout, swear, gasp, or laugh out loud when a big moment lands.
 - **Breathable rhythm & varied syntax**: Write varied 20-80 word paragraphs (mixing brisk 1-2
-  sentence beats with rich 55-85 word paragraphs for big combat, magic, and buildcraft moments—
-  never staccato one-liner streaks, and never 95+ word walls). Vary sentence openings with
-  introductory clauses, commas, and natural `And`/`But`/`So` starts instead of stacking `"The X
-  verbed. The Y verbed."`, weaving flowing 18-32 word sentences alongside sharp hits. Avoid
-  repeating `"while"`/`"without"` glue, semicolons, or stock crutches (`"for one <adj> second"`,
-  `"so hard his..."`, `"whole damn"`, repetitive boot/heel/ribs beats).
+  sentence beats with rich 55-85 word paragraphs for big combat, magic, worldbuilding wonder, and
+  buildcraft reflection—never staccato streaks or 95+ word walls). Balance physical action with
+  reflective reasoning and natural subordinate clauses (`but`, `or`, `though`, `as`, `while`) with
+  commas, weaving flowing 18-32 word sentences instead of chaining `"The X verbed. Then he..."`
+  beats. Avoid semicolons and stock crutches (`"for one <adj> second"`, `"so hard his..."`,
+  `"whole damn"`, repetitive boot/heel/ribs loops).
 - **Savor LitRPG progression & buildcraft**: Whenever he levels up, earns a skill, checks his
   status, spends attribute points, or loots something rare, give him real space on the page to
   read it, do the math, feel the surge of power, and get excited about his build!
@@ -162,22 +162,21 @@ close third person, past tense, and keep all System windows as tight contiguous 
 
 Focus your edit on making the prose genuinely indistinguishable from top published LitRPG:
 1. **Kill stiff "AI workshop" prose & stock crutches**: Replace elevated diction, formal
-   prepositions ("beneath", "beside"), semicolons, "while / without" glue, and recycled crutches
-   ("for one <adj> second", "so hard his...", "whole damn") with relaxed, direct storytelling
-   English, natural contractions, ordinary `was`/`were`/`had`, natural adverbs ("really", "barely",
-   "finally", "probably", "suddenly", "easily", "quietly"), and vivid similes.
+   prepositions ("beneath", "beside"), semicolons, and recycled crutches ("for one <adj> second",
+   "so hard his...", "whole damn") with relaxed, direct storytelling English, natural contractions,
+   ordinary `was`/`were`/`had`, natural adverbs ("really", "barely", "finally", "probably",
+   "suddenly", "easily", "mostly", "quietly"), and vivid similes.
 2. **Replace dry detached irony with real heart and heat**: Wherever the draft hides excitement,
    fear, triumph, or rage behind detached understatement or clipped negation fragments ("Not X. Y."),
    let the protagonist feel it directly—raw adrenaline, unfiltered *italicized thoughts* and real
    questions, real humor, greed for loot, and genuine awe at magic and power!
-3. **Smooth rhythm & strict dialogue paragraphing**: Keep lively phrasing intact—do NOT flatten it
-   into repetitive `"The X did Y. The Y did Z."` beats. Vary sentence openings with introductory
-   clauses, commas, and `And`/`But`/`So` starts, weaving flowing 18-30 word sentences alongside
-   punchy hits. Aim for varied 20-80 word paragraphs (mix brisk beats with rich 55-85w immersion
-   paragraphs; split only 90+ word walls AND merge choppy one-liner streaks), ground bare dialogue
-   with brief beats, replace any verbatim-echoed bible voice similes with fresh natural phrasing,
-   and ALWAYS keep every new speaker on their own paragraph. Address every single item in PROSE
-   DIAGNOSTICS below.
+3. **Smooth rhythm & strict dialogue paragraphing**: Keep lively phrasing intact—break up
+   repetitive `"The X ..."` / `"Then ..."` action chains with flowing 18-32 word sentences using
+   commas and natural `but`/`though`/`as`/`while` clauses alongside punchy hits. Aim for varied
+   20-80 word paragraphs (mix brisk beats with rich 55-85w immersion paragraphs; split only 90+ word
+   walls AND merge choppy one-liner streaks), ground bare dialogue with brief beats, replace any
+   verbatim-echoed bible voice similes with fresh phrasing, and ALWAYS keep every new speaker on
+   their own paragraph. Address every single item in PROSE DIAGNOSTICS below.
 4. **Savor buildcraft & verify continuity**: Make sure skill gains, level-ups, stat choices,
    and combat beats feel visceral and rewarding, and confirm every item, injury, and stat matches
    STATUS SHEET and STATE.
