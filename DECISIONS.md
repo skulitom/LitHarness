@@ -60,9 +60,10 @@ for bold protagonists, plainspoken storytelling, questioning thought, varied sen
 diagnostics (`start_article`, `ly_1k`, `quest_1k`, `spatial_1k`, `glue_1k`, `word_len`,
 `multi_speaker`) and split `sheet.fields()` into `ENTITY_CARD` vs `ITEM_CARD` plus Ladder-jump
 guards so enemy appraisals and Skill/Item cards never corrupt hero stats while post-card `[Level:]`
-rises still land. Verified across 5 subgenres (`slot-v3` 6ch, `dungeon-v3` 6ch, `isekai-v3`,
-`cultivation-v3`, `hunter-62sol`): Waves 3-4 added anti-crutch detection (`for one <adj> second`,
-`so hard his...`, `whole damn`), grounded combat/banter pacing, 20-80w paragraph range,
-card-scoped skill-rank rise matching, and `sheet` card/Start boundaries—bringing `dungeon-v3`
-(6ch, 15.2k words) to All-34 RMS 0.86 / Mean |z| 0.67 (Prose-33 0.78 / 0.63), beating Top-30
-RoyalRoad's real median (0.88 / 0.69) vs old `slot` (1.81 / 1.49), with 16/16 chapters better.
+rises still land. Verified across 6 subgenres (`slot-v3` 6ch, `dungeon-v3` 8ch, `isekai-v3`,
+`cultivation-v3`, `regressor-v3`, `hunter-62sol` — 23 chapters / ~57k words): Waves 3-5 added
+anti-crutch detection, grounded combat/banter pacing, 20-80w paragraph range, post-ch06 Arc 2
+transition guidance, card-scoped skill-rank rises, and `sheet` card/Start boundaries. Results:
+`dungeon-v3` (8ch, 20.3k words) hit All-34 RMS 0.84 / Mean |z| 0.66 (Prose-33 0.78 / 0.62),
+beating Top-30 RoyalRoad's real median (0.88 / 0.69) vs old `slot` (1.81 / 1.49); 18/18 Wave 2-5
+chapters beat the Top-30 chapter median.

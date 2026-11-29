@@ -79,9 +79,9 @@ The story so far in at most 250 words.
 === PLAN ===
 Title: an engaging RoyalRoad chapter title
 ## Arc Beat
-Where chapter {n} sits in the Opening Arc (or current arc) and its pacing mode (for example:
-Opening Hook & First Blood, Hunt & Loot, Dungeon Delve & Buildcraft, Rival Clash & Breakthrough,
-or World Expansion & Trial).
+Where chapter {n} sits in the Opening Arc (or, past chapter 6, the next escalating arc built from
+STATE, Open threads, and World, Scale & Mystery) and its pacing mode (for example: Opening Hook &
+First Blood, Hunt & Loot, Dungeon Delve & Buildcraft, Rival Clash & Breakthrough, or World Expansion).
 ## Scenes
 Two to four numbered scenes. For each scene, specify: vivid setting and atmosphere, high-stakes
 conflict or action (visceral combat, magic, exploration, or tense confrontation—not slow
