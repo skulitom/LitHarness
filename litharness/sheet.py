@@ -12,14 +12,15 @@ ENTITY_CARD = re.compile(
 SKILL_INLINE = re.compile(r"^\s*skill\s*:", re.I)
 ITEM_CARD = re.compile(
     r"^\s*(?:skill\s+(?:acquired|seed|unlocked|upgraded|card|taken|gained|learned|claimed)|"
-    r"core\s+fusion|enchantment|spell[\s-]engine|destiny[\s-]card|card|artifact|relic|item|weapon|"
-    r"armor|armour|equipment|quest|objective|title\s+(?:earned|acquired|unlocked)|reward|catalyst|"
-    r"consumable)\b", re.I)
+    r"core\s+fusion|enchantment|spell[\s-]engine|destiny[\s-]card|destiny\s+invoked|card|"
+    r"(?:recognized\s+|binding\s+)?contest|artifact|relic|item|weapon|armor|armour|equipment|"
+    r"quest|objective|title\s+(?:earned|acquired|unlocked)|reward|catalyst|consumable)\b", re.I)
 CARD_EXIT = re.compile(r"^\s*(?:status|character|sheet)\b", re.I)
 HERO_PROGRESS = re.compile(r"^\s*(?:level(?:\s+(?:up|gained))?|unspent\s+points?)\s*:", re.I)
 NOTICE_KEYS = frozenset({
     "requiredrank", "reward", "cost", "manacost", "staminacost", "essencecost", "healthcost",
-    "reach", "duration", "cooldown", "range", "type", "skillrank", "grade", "tier", "rarity",
+    "manarequired", "staminarequired", "candidatesremaining", "invocationsremaining",
+    "invocationsremainingthiscontest", "reach", "duration", "cooldown", "range", "type", "skillrank", "grade", "tier", "rarity",
     "effect", "description", "note", "warning", "notice", "error", "invalidanchor", "target",
     "targets", "targetgrade", "targetrank", "monstergrade", "slotcapacity", "levelgained",
     "levelup", "xpgained", "experience", "xp", "requirement", "requirements", "condition",

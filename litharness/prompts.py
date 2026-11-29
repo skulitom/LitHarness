@@ -20,19 +20,19 @@ Return Markdown in exactly this shape (aim for 1,000-1,600 words, at most 2,000 
 # The Serial's Title
 ## Blurb
 A punchy RoyalRoad synopsis in one or two short paragraphs that hooks a reader immediately:
-the protagonist, the inciting rupture or awakening, his game-breaking progression edge, and the
+the protagonist, the inciting rupture or awakening, their game-breaking progression edge, and the
 thrilling climb ahead.
 ## Protagonist & Voice
 Name, age, background, personality, flaws, and fire (choose a fresh, setting-grounded name—avoid
 defaulting to recycled names like Ivo, Kael, or Tomas). Build a bold, memorable protagonist readers
 love riding shotgun with—someone with real ambition, curiosity, stubbornness, grit, or dark
 humor who actually wants to grow stronger and push limits (not a timid helper apologizing for
-standing out). Describe his Narrative Voice in close third person: plainspoken, direct, lively,
-and emotionally unfiltered—with genuine excitement, frustration, awe, and humor. State both his
-immediate survival goal and his big progression ambition.
+standing out). Describe their Narrative Voice in close third person: plainspoken, direct, lively,
+and emotionally unfiltered—with genuine excitement, frustration, awe, and humor. State both their
+immediate survival goal and big progression ambition.
 ## The Hook & Progression Engine
-What makes his unique cheat, bloodline, class, or System path exhilarating to watch scale. Show
-what it does in chapter one, what wild combat or magical synergies it unlocks as he climbs, and
+What makes their unique cheat, bloodline, class, or System path exhilarating to watch scale. Show
+what it does in chapter one, what wild combat or magical synergies it unlocks as they climb, and
 what deadly enemies, rival powers, scarce catalysts, or high-risk trials keep every power-up
 earned and thrilling.
 ## System & Mechanics
@@ -91,7 +91,7 @@ rival or ally clashes, loot appraisal, and world curiosity so scenes breathe.
 ## Progression
 What tangible growth, combat victory, level/rank up, attribute allocation, skill gain or upgrade,
 title, or loot payoff happens on the page. When the hero earns stat points or a new power, let
-him actively allocate, test, or exploit it on-page rather than endlessly deferring it!
+them actively allocate, test, or exploit it on-page rather than endlessly deferring it!
 Include one line in this form:
 Rise: Label: old -> new | scene k | the on-page action that earns it
 (Prefer an existing label from STATUS SHEET—such as Level: 1 -> 2, Unspent Points: 0 -> 3,
@@ -132,13 +132,14 @@ Commercial RoyalRoad / Kindle Unlimited LitRPG & Progression Fantasy craft stand
   commas, weaving flowing 18-32 word sentences instead of chaining `"The X verbed. Then he..."`
   beats. Avoid semicolons and stock crutches (`"for one <adj> second"`, `"so hard his..."`,
   `"whole damn"`, repetitive boot/heel/ribs loops).
-- **Savor LitRPG progression & buildcraft**: Whenever he levels up, earns a skill, checks his
-  status, spends attribute points, or loots something rare, give him real space on the page to
-  read it, do the math, feel the surge of power, and get excited about his build!
-- **Living dialogue**: Ground dialogue with expressions, gestures, and reactions, and ALWAYS
-  start a new paragraph whenever a different character speaks—never put two different speakers'
-  quotes in the same paragraph. Show each character's distinct voice through their actual words
-  and rhythm rather than copying bible or plan voice similes verbatim into narration.
+- **Savor LitRPG progression & buildcraft**: Whenever the hero levels up, earns a skill, checks
+  their status, spends attribute points, or loots something rare, give them real space on the page
+  to read it, do the math, feel the surge of power, and get excited about their build!
+- **Living dialogue**: Ground dialogue with expressions, gestures, and reactions (natural pauses or
+  trailing `...` welcome in speech and startled thoughts), and ALWAYS start a new paragraph whenever
+  a different character speaks—never put two different speakers' quotes in the same paragraph. Show
+  each character's distinct voice through their actual words and rhythm rather than copying bible or
+  plan voice similes verbatim into narration.
 - **Crisp contiguous System blocks**: Put each System notification, skill card, or status line
   on its own line in square brackets as a tight contiguous block (no blank lines inside a window;
   blank lines only before and after). Print only changed lines or fresh cards after an initial

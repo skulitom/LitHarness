@@ -53,11 +53,12 @@ class SheetTests(unittest.TestCase):
         before = {"Rank": "Silver", "Level": "1", "Mana": "20/24"}
         page = (
             "[Skill Seed: Skim]\n[Rank: Iron]\n[Cost: 4]\n\n"
-            "[Required rank: Gold]\n[Level Gained: 2]\n[XP Gained: 250]\n[Promotion Available: Gold]\n\n"
+            "[Required rank: Gold]\n[Level Gained: 2]\n[XP Gained: 250]\n[Promotion Available: Gold]\n[Mana Required: 7]\n\n"
             "[Skill Taken: Ballast]\n[Skill Rank: 1]\n[Grade: Mark]\n[Mana Cost: 4]\n"
             "[Level Up: 2]\n[Level: 2]\n[Mana: 16/24]\n\n"
             "[Enemy Sigil Copied: Wake Fang]\n[Mana: 18/24]\n[Skill: Wake Fang]\n[Rank: Iron]\n\n"
             "[Item: Sea Chart]\n[Charted Depth: Gold]\n\n"
+            "[Recognized Contest: Heat One]\n[Candidates Remaining: 1]\n[Level: 2]\n\n"
             "[Monster: Ash Wyvern]\n[Rank: Gold]\n[Level: 99]\n[Health: 999/999]\n"
         )
         after, events = sheet.replay(before, page, RANKS)
