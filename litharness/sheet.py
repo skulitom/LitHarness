@@ -7,7 +7,9 @@ import re
 STATUS = re.compile(r"^[ \t>]*\[([^\[\]\n]+)\][ \t\r]*$", re.M)
 FIELD = re.compile(r"^\s*([^:\[\]]+?)\s*:\s*(\S.*?)\s*$")
 POOL = re.compile(r"^(\d+)\s*/\s*(\d+)$")
-ENTITY_CARD = re.compile(r"^\s*(?:monster|enemy|creature|beast|boss|target|prey|dungeon)\b", re.I)
+ENTITY_CARD = re.compile(
+    r"^\s*(?:monster|enemy(?!\s+(?:sigil|skill|spell|ability))|creature|beast|boss|target|prey|dungeon)\b", re.I)
+SKILL_INLINE = re.compile(r"^\s*skill\s*:", re.I)
 ITEM_CARD = re.compile(
     r"^\s*(?:skill\s+(?:acquired|seed|unlocked|upgraded|card|taken|gained|learned|claimed)|"
     r"core\s+fusion|enchantment|spell[\s-]engine|artifact|relic|item|weapon|armor|armour|equipment|"
@@ -86,10 +88,17 @@ def fields(text: str) -> list[tuple[str, str, int]]:
                 card = "entity"
             elif ITEM_CARD.match(inner):
                 card = "item"
+            elif SKILL_INLINE.match(inner):
+                card = "skill"
             elif CARD_EXIT.match(inner) or (card == "item" and HERO_PROGRESS.match(inner)):
                 card = ""
-            if not card and (field := FIELD.match(inner)):
-                if key(field[1]) not in NOTICE_KEYS:
+                if (field := FIELD.match(inner)) and key(field[1]) not in NOTICE_KEYS:
+                    out.append((field[1], field[2], offset))
+            elif field := FIELD.match(inner):
+                k = key(field[1])
+                if card == "skill" and k != "rank" and k not in NOTICE_KEYS:
+                    card = ""
+                if not card and k not in NOTICE_KEYS:
                     out.append((field[1], field[2], offset))
         offset += len(line)
     return out

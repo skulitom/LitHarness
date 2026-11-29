@@ -116,6 +116,10 @@ class DocumentTests(unittest.TestCase):
         bond_plan = PLAN.replace("Installed Skills: 0 -> 2", "Active Bonds: 0/1 -> 1/1")
         self.assertEqual(checks.hard("plan", bond_plan, n=1, ranks=["Iron", "Bronze", "Silver"]), [])
         self.assertEqual(checks.rise(LITE + "\n\n[Active Bonds: 1/1]\n", 1, {"Active Bonds": "0/1"}, [], checks.planned(bond_plan)), [])
+        # Card-scoped skill rank rises (e.g. [Skill Rank: Bronze]) satisfy a planned Rise without polluting sheet.txt.
+        sr_plan = PLAN.replace("Installed Skills: 0 -> 2", "Skill Rank: Iron -> Bronze")
+        ranks = ["Iron", "Bronze", "Silver"]
+        self.assertEqual(checks.rise(LITE + "\n\n[Skill: Hinge Cut]\n[Skill Rank: Bronze]\n", 2, {}, ranks, checks.planned(sr_plan)), [])
 
     def test_fields_allow_zero_and_up_to_24_labels(self):
         ranks = ["Iron", "Bronze", "Silver", "Gold"]

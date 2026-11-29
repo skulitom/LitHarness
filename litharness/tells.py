@@ -172,12 +172,12 @@ def diagnose(text: str) -> list[str]:
     if s["para_median"] < 20 or s["para_ge50_share"] < 0.14 or s["para_le12_share"] > 0.42:
         notes.append(f"Paragraphs are too fragmented (median {s['para_median']:.0f}w, {s['para_le12_share']:.0%} <=12w, "
                      f"{s['para_ge50_share']:.0%} >=50w vs top-genre ~26-34w median). "
-                     "Merge short narration beats into varied 20-60w paragraphs and add brief action beats to bare "
+                     "Merge short narration beats into varied 20-80w paragraphs and add brief action beats to bare "
                      "dialogue while keeping every new speaker on their own paragraph.")
-    elif s["para_median"] > 46 or s["para_ge50_share"] > 0.48:
+    elif s["para_median"] > 48 or s["para_ge50_share"] > 0.52:
         notes.append(f"Paragraphs are too dense (median {s['para_median']:.0f}w, {s['para_ge50_share']:.0%} >=50w "
-                     "vs top-genre ~26-34w median). Split 60+ word blocks into brisker 20-55w paragraphs (mixing "
-                     "quick 1-2 sentence beats with 3-5 sentence paragraphs) and keep every speaker on a new paragraph.")
+                     "vs top-genre ~26-34w median). Split unbroken 90+ word walls into varied 20-80w paragraphs "
+                     "and keep every speaker on a new paragraph.")
     if s["multi_speaker"] > 0:
         notes.append(f"Found {s['multi_speaker']} paragraph(s) with multiple dialogue speakers combined. "
                      "Split so every speaker change starts a new paragraph.")

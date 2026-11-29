@@ -56,10 +56,12 @@ class SheetTests(unittest.TestCase):
             "[Required rank: Gold]\n[Level Gained: 2]\n[XP Gained: 250]\n[Promotion Available: Gold]\n\n"
             "[Skill Taken: Ballast]\n[Skill Rank: 1]\n[Grade: Mark]\n[Mana Cost: 4]\n"
             "[Level Up: 2]\n[Level: 2]\n[Mana: 16/24]\n\n"
+            "[Enemy Sigil Copied: Wake Fang]\n[Mana: 18/24]\n[Skill: Wake Fang]\n[Rank: Iron]\n\n"
+            "[Item: Sea Chart]\n[Charted Depth: Gold]\n\n"
             "[Monster: Ash Wyvern]\n[Rank: Gold]\n[Level: 99]\n[Health: 999/999]\n"
         )
         after, events = sheet.replay(before, page, RANKS)
-        self.assertEqual(after, {"Rank": "Silver", "Level": "2", "Mana": "16/24"})
+        self.assertEqual(after, {"Rank": "Silver", "Level": "2", "Mana": "18/24"})
         self.assertEqual([(kind, label) for kind, label, *_ in events], [("rise", "Level")])
         # Isolated enemy-appraisal rank flashes jumping >2 Ladder tiers are ignored.
         big_ranks = ["Spark", "Fang", "Horn", "Mantle", "Apex"]

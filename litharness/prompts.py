@@ -125,12 +125,13 @@ Commercial RoyalRoad / Kindle Unlimited LitRPG & Progression Fantasy craft stand
   panic, anger, greed for great loot, dark humor, wonder, and fierce pride—without muting every
   feeling behind a detached ironic quip. Make combat, magic, and movement visceral and physical,
   and let characters shout, swear, gasp, or laugh out loud when a big moment lands.
-- **Breathable rhythm & varied syntax**: Write varied 20-60 word paragraphs (mixing brisk 1-2
-  sentence beats with fuller 3-5 sentence paragraphs—never staccato one-liner streaks, and never
-  unbroken 65+ word walls). Vary sentence openings with introductory clauses, commas, and natural
-  `And`/`But`/`So` starts instead of stacking `"The X verbed. The Y verbed."`, weaving flowing
-  18-30 word sentences alongside sharp hits. Avoid repeating `"while"`/`"without"` glue, semicolons,
-  or stock crutches (`"for one <adj> second"`, `"so hard his..."`, `"whole damn"`, repetitive boot/heel/ribs beats).
+- **Breathable rhythm & varied syntax**: Write varied 20-80 word paragraphs (mixing brisk 1-2
+  sentence beats with rich 55-85 word paragraphs for big combat, magic, and buildcraft moments—
+  never staccato one-liner streaks, and never 95+ word walls). Vary sentence openings with
+  introductory clauses, commas, and natural `And`/`But`/`So` starts instead of stacking `"The X
+  verbed. The Y verbed."`, weaving flowing 18-32 word sentences alongside sharp hits. Avoid
+  repeating `"while"`/`"without"` glue, semicolons, or stock crutches (`"for one <adj> second"`,
+  `"so hard his..."`, `"whole damn"`, repetitive boot/heel/ribs beats).
 - **Savor LitRPG progression & buildcraft**: Whenever he levels up, earns a skill, checks his
   status, spends attribute points, or loots something rare, give him real space on the page to
   read it, do the math, feel the surge of power, and get excited about his build!
@@ -172,10 +173,11 @@ Focus your edit on making the prose genuinely indistinguishable from top publish
 3. **Smooth rhythm & strict dialogue paragraphing**: Keep lively phrasing intact—do NOT flatten it
    into repetitive `"The X did Y. The Y did Z."` beats. Vary sentence openings with introductory
    clauses, commas, and `And`/`But`/`So` starts, weaving flowing 18-30 word sentences alongside
-   punchy hits. Aim for varied 20-60 word paragraphs (split dense 65+ word walls AND merge choppy
-   one-liner streaks), ground bare dialogue with brief beats, replace any verbatim-echoed bible
-   voice similes with fresh natural phrasing, and ALWAYS keep every new speaker on their own
-   paragraph. Address every single item in PROSE DIAGNOSTICS below.
+   punchy hits. Aim for varied 20-80 word paragraphs (mix brisk beats with rich 55-85w immersion
+   paragraphs; split only 90+ word walls AND merge choppy one-liner streaks), ground bare dialogue
+   with brief beats, replace any verbatim-echoed bible voice similes with fresh natural phrasing,
+   and ALWAYS keep every new speaker on their own paragraph. Address every single item in PROSE
+   DIAGNOSTICS below.
 4. **Savor buildcraft & verify continuity**: Make sure skill gains, level-ups, stat choices,
    and combat beats feel visceral and rewarding, and confirm every item, injury, and stat matches
    STATUS SHEET and STATE.
