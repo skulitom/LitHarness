@@ -2,79 +2,70 @@
 
 # LitHarness
 
-LitHarness writes LitRPG serial chapters from a short brief. A **pitch** call writes a bible you glance
-at before any chapter money is spent; each ~1,500-word chapter then costs two calls (plan, then
-draft), plus one located rewrite when the tells counter says so. Code owns the numbers: the hero opens
-his status as `[Label: value]` lines, and code reads them back into the sheet. Everything is plain files;
-nothing to install beyond Python 3.11+ (standard library only), an agent CLI signed in with its
-subscription (Codex, Claude Code, or both) and, from chapter 3 on, Ollama with `embeddinggemma-2:270m`.
+LitHarness writes commercial-grade LitRPG, Isekai, and Progression Fantasy serial chapters from a
+short brief. A **pitch** call creates a full series bible (blurb, protagonist & close-third voice,
+hook & progression engine, System & starting sheet, world/scale/mystery, cast, and a 6-chapter
+Opening Arc). Each ~2,400-word RoyalRoad chapter then runs three receipted calls: **plan**
+(arc-aware scenes, continuity state, and progression cadence), **draft** (flowing web-serial prose),
+and **polish** (line & developmental edit guided by Top-15 RoyalRoad rhythm/voice diagnostics and
+continuity state). Code owns the character sheet: `[Label: value]` status lines printed on the page
+update `sheet.txt` while Skill/Item cards are parsed separately so they never corrupt hero stats.
 
-The previous implementation is kept, unchanged, at the tag `legacy/incumbent-2026-09-27` and the branch `legacy/main`;
-the design is frozen in [PLAN.md](experiments/2026-09-27-rebuild-plan/PLAN.md), and [LEARNINGS.md](LEARNINGS.md) says why it is this small.
+Everything is plain files and Python 3.11+ standard library only—no database, queue, or external
+dependencies beyond a signed-in agent CLI (Codex or Claude Code). From chapter 3 on, long-context
+recall uses local Ollama `embeddinggemma-2:270m` when available and automatically falls back to
+stdlib TF-IDF cosine similarity offline.
+
+The legacy incumbent lives at tag `legacy/incumbent-2026-09-27` and branch `legacy/main`; design
+history is in [LEARNINGS.md](LEARNINGS.md) and [DECISIONS.md](DECISIONS.md).
 
 ## Verbs (`python -m litharness VERB`)
 
 | Verb | Does | Calls |
 |---|---|---|
-| `new SLUG --brief FILE [--words 1500] [--DANGER-API-USE]` (500-1700) | creates the serial, draws the pitch, stops for your glance | 1 (up to 3) |
-| `next SLUG [-n K] [--DANGER-API-USE]` (K up to 10) | plan, draft, checks, sheet, tells rewrite, report per chapter | 2-3 each |
-| `agent [codex\|claude]` | shows, or switches, the one agent that writes for the whole project | 0 |
-| `status [SLUG]` | chapters, words, failing checks with quotes, tokens, hand edits, locks, the agent | 0 |
-| `redraw SLUG --from N` | moves chapter N and later to `attempts/<utc>/` (0: the pitch too) | 0 |
-| `check FILE [--stage pitch\|plan\|chapter] [--serial SLUG]` | every deterministic check on any text | 0 |
-| `canary [AGENT]` | live isolation canary; pins that agent's CLI version (default: the project's agent) | 1 small |
+| `new SLUG --brief FILE [--words 2400] [--DANGER-API-USE]` (1000-4000) | creates the serial and draws the series bible + start sheet | 1 (up to 3) |
+| `next SLUG [-n K] [--no-polish] [--DANGER-API-USE]` (K up to 10) | plan, draft, polish, checks, sheet replay, report per chapter | 3 each (2 with `--no-polish`) |
+| `agent [codex\|claude]` | shows, or switches, the project's writing agent | 0 |
+| `status [SLUG]` | chapters, words, failing checks, tokens, hand edits, locks, agent | 0 |
+| `redraw SLUG --from N` | moves chapter N and later to `attempts/<utc>/` (0: pitch too) | 0 |
+| `check FILE [--stage pitch\|plan\|chapter] [--serial SLUG]` | every deterministic check and craft profile on any text | 0 |
+| `canary [AGENT]` | live isolation canary; pins that agent's CLI version | 1 small |
 
-Resuming means re-running the same command: finished calls are adopted from their receipts and never bought
-twice. Exit codes: 0 done, 1 needs you (a failed stage with its quotes, a held lock, the canary), 2 fault.
+Resuming means re-running the same command: finished calls are adopted from their SHA-256 receipts
+and never bought twice. Exit codes: 0 done, 1 needs attention, 2 fault.
 
 ```powershell
-python -m litharness agent claude                 # or codex; holds until the next switch
-python -m litharness canary                       # once per agent, and after every upgrade of its CLI
-python -m litharness new slot --brief briefs/slot.txt
-python -m litharness next slot -n 3               # after you have read ch00/bible.md
-python -m litharness status slot
+python -m litharness agent codex                  # subscription CLI; holds until switched
+python -m litharness canary                       # once per agent, and after every CLI upgrade
+python -m litharness new slot-v2 --brief briefs/slot.txt
+python -m litharness next slot-v2 -n 3
+python -m litharness status slot-v2
 ```
 
-**One agent writes for the whole project**, Codex or Claude Code, and `agent` switches it between any two
-commands; a full model id and an effort can ride along (`agent claude:claude-opus-5-5:high`). The choice lives in
-`$LITHARNESS_HOME/agent`, every receipt names the agent that made its call, and a switched agent is a
-changed input, so it opens draws 4-6. **`--DANGER-API-USE`** sends one `new`, `next` or `draws.py run` to the
-Messages API by the `api` agent (`claude-haiku-5-5`), billed per token to `$LITHARNESS_HOME/anthropic-api-key`;
-`agent` never selects it, and it needs no canary.
+**One agent writes for the project**, Codex or Claude Code, switched via `agent` (optionally with
+`:model:effort`, e.g. `agent codex:gpt-6.1-sol:medium`). **`--DANGER-API-USE`** routes one command
+to the Anthropic Messages API (`claude-haiku-5-5`), billed to `$LITHARNESS_HOME/anthropic-api-key`.
 
-A stage that fails a hard check (`money`, `leak`, `person`, `rise`, `fields`, `pitch-shape`, `plan-shape`,
-`length`) is redrawn unchanged, at most 3 draws per input set. A money word that our own request carried stops
-at once with its file and line. Editing the brief, bible, state or plan opens draws 4-6; never hand-edit chapters.
+Hard checks (`leak`, `person`, `rise`, `fields`, `pitch-shape`, `plan-shape`, `length`) redraw at
+most 3 times per input set. After any chapter without a numeric/rank sheet rise, the next chapter's
+plan requires a concrete tracked sheet progression (Level, Rank, Attribute Points, pool max, or
+skill count) so LitRPG momentum never stalls.
 
 ## Data
 
 Serials live in `$LITHARNESS_HOME/serials/<slug>/` (default `~/LitHarness-data`), outside every git
-tree: `serial.json`, `brief.md`, `manifest.json`, `ch00/` (the pitch) and `chNN/` with `state.md`,
-`plan.md`, `final.md` (the raw draft), `chapter.md`, `sheet.txt` and `report.md`. Every call keeps its
-request, system prompt, events, stderr, answer and receipt under `chNN/calls/`. Nothing is deleted.
-From chapter 3 the plan also sees EARLIER: passages of chapters before the previous one, ranked by EmbeddingGemma 2
-against the last state and kept in `chNN/recall.md`; each chapter's vectors are in `chNN/vectors.json`.
+tree: `serial.json`, `brief.md`, `manifest.json`, `ch00/` (`bible.md`, `sheet.txt`) and `chNN/`
+(`state.md`, `plan.md`, `final.md`, `draft.md`, `chapter.md`, `sheet.txt`, `report.md`, plus
+`recall.md` from ch03). Every call keeps its prompt, system prompt, events, stderr, output, and
+receipt under `chNN/calls/`. Nothing is deleted.
 
-Back up the generated books to OneDrive with:
+## Genre Census & Pitch Draws
 
-```powershell
-Compress-Archive -Path "$HOME\LitHarness-data\serials" -DestinationPath "$env:OneDrive\LitHarness-backups\serials-$(Get-Date -Format yyyy-MM-dd).zip"
-```
-
-Chapters posted to Royal Road carry its AI-Generated tag.
-
-## Genre census
-
-`python bench.py baseline SLUG` places every chapter of a serial among 182 RoyalRoad LitRPG titles at the same
-chapter number, by code alone, with no model call; the report in `serials/SLUG/baseline/` describes and never
-decides. Corpus and protocol: [experiments/2026-09-28-genre-baseline](experiments/2026-09-28-genre-baseline/PROTOCOL.md).
-
-## Pitch draws
-
-`python draws.py run --agent codex` draws fresh pitches for 11 past briefs and reports how often a draw passes
-its hard checks, which check fails and what a draw costs: one call a row, graded by code, describing and never
-deciding. `python draws.py approve` is yours to run first. Protocol: [experiments/2026-10-02-pitch-draws](experiments/2026-10-02-pitch-draws/PROTOCOL.md).
+- `python bench.py baseline SLUG` benchmarks every chapter against 182 RoyalRoad LitRPG titles
+  (1,000+ followers) at the same chapter number, with zero model calls.
+- `python draws.py approve` / `python draws.py run --agent codex` evaluates pitch pass rates across
+  approved briefs.
 
 ## Tests
 
-`python -m unittest -q`: serial, stdlib only, a few seconds, and no test spawns a model CLI.
+`python -m unittest -q`: serial, stdlib-only, fast (~6-8s), no test spawns a model CLI.

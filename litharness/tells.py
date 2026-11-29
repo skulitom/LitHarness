@@ -1,36 +1,39 @@
-"""Narration-only AI-tell counter, ported from the incumbent's domain/tells.py: sentence shapes the operator's
-reads named, held to the highest rate per 1,000 words a shelf opening reaches. It has no ear: a rewrite can read
-worse and carry no family ("like a bar of soap goes"). Speech, italics and System lines are never counted."""
+"""Prose craft diagnostics and AI-tell counter benchmarked against top RoyalRoad LitRPG prose.
+Speech, italics and System lines are masked for narrator-only tells; rhythm metrics read prose paragraphs."""
 from __future__ import annotations
 
-import re
 from collections import Counter
-from statistics import median
+import re
+from statistics import mean, median
 
 WORD = re.compile(r"\b\w+(?:['’\-]\w+)*\b")
-LONG_WORDS, SHORT_WORDS, CHAIN_ANDS = 35, 4, 3  # the shelf's longest sentences ran 35, 30 and 33 words
-# The shelf's ceilings per 1,000 words; sentences over 35 words are located as "long" beside them, never a family.
-CEILINGS: dict[str, float] = {"absence": 2.6, "paradox": 0.0, "the_way": 0.6, "echo": 1.0, "chained_and": 0.5}
-# Narration only: an absence or an opening "not"; a word turned back on itself; the way somebody always does it.
+LONG_WORDS, SHORT_WORDS, CHAIN_ANDS = 40, 5, 3
+CEILINGS: dict[str, float] = {"antithesis": 1.0, "paradox": 0.4, "the_way": 0.8, "echo": 1.2, "chained_and": 0.8}
 PATTERNS: dict[str, re.Pattern[str]] = {
-    "absence": re.compile(r"\b(?:nobody|no one|no-one|nothing|never)\b|^(?:not|no)\s+\w", re.I),
+    "antithesis": re.compile(
+        r"^(?:not|no)\s+(?:a|an|the|one|just)\s+\w[^.!?\n]{0,45}[.!?\n]\s*(?:a|an|the|just|only|it|he|she|they)\b"
+        r"|\b(?:was|were)\s+not\s+(?:a|an|the)\s+\w+[^.;:\n]{0,30}[.,;—]\s*(?:it|he|she|they)\s+(?:was|were)\b"
+        r"|\bwasn['’]t\s+(?:a|an|the)\s+\w+[^.;:\n]{0,30}[.,;—]\s*(?:it|he|she|they)\s+was\b", re.I),
     "paradox": re.compile(
         r"\b(\w{4,})\b[^.;:]{0,40}\b(?:without|not|than)\b[^.;:]{0,25}\b\1\b|\bnot (?:a|an|the) "
         r"\w+(?:['’]s)?[,;] (?:a|an|the|that['’]s|it['’]s|just|but) \w+", re.I),
     "the_way": re.compile(
         r"\bthe way (?:he|she|they|you|i|we|it|a|an|the|somebody|people|everybody|nobody)\b", re.I),
 }
-#: Echo: two different content words (4+ letters, not these) each said twice in one sentence.
 _TOKEN = re.compile(r"[A-Za-z][A-Za-z'’]*")
 _STOP = frozenset(
     "that this with from they them their there then than were when what have been into over your "
     "will would could about which where while after before because".split())
-_SENTENCE = re.compile(r"\S.*?(?:[.!?](?=\s)|\Z)", re.S)  # split after . ! ? and whitespace
+_SENTENCE = re.compile(
+    r"\S.*?(?:(?<!\bMr)(?<!\bMrs)(?<!\bMs)(?<!\bDr)(?<!\bSt)[.!?][\"”’')\]]*(?=\s)|\Z)", re.S)
 _PARAGRAPH = re.compile(r"\n[ \t]*\n")
-_MACHINE = re.compile(r"[ \t]*\[(?:.*\][ \t]*$|[A-Z]+\])")  # a [Label: value] or [TAG] line
-# Speech is double quotes (a single one is often an apostrophe); an open mark runs to its end.
-_SPEECH = re.compile(r'["“”][^"“”]*(?:["“”]|$)')
-_ITALIC = re.compile(r"\*{1,2}[^*\n]+?\*{1,2}|(?<!\w)_[^_\n]+?_(?!\w)")
+_MACHINE = re.compile(r"[ \t>]*\[(?:.*\][ \t]*$|[A-Z]+\])")
+_SPEECH = re.compile(r'["“][^"“”\n]*(?:["”]|$)')
+_ITALIC = re.compile(r"\*{1,3}[^*\n]+?\*{1,3}|(?<!\w)_[^_\n]+?_(?!\w)")
+_INTERIOR = re.compile(
+    r"\b(?:thought|wondered|reali[sz]ed|knew|felt|remembered|wanted|hoped|feared|decided|figured|guessed|"
+    r"supposed|imagined|considered|worried|suspected|believed|understood|mentally|internally)\b", re.I)
+_CONTR = re.compile(r"\b\w+['’](?:t|s|re|ve|ll|d|m)\b", re.I)
 
 
 def words(text: str) -> int:
@@ -38,29 +41,31 @@ def words(text: str) -> int:
 
 
 def _paragraphs(text: str) -> list[str]:
-    """Non-empty paragraphs, System lines cut: brackets, or 12+ letters over 80% capitals."""
+    """Non-empty prose paragraphs, System lines and scene breaks excluded."""
     def machine(line: str) -> bool:
-        caps = [c.isupper() for c in line if c.isalpha()]
-        return len(caps) >= 12 and sum(caps) > 0.8 * len(caps) or bool(_MACHINE.match(line))
+        s = line.strip()
+        if not s or s == "***":
+            return True
+        caps = [c.isupper() for c in s if c.isalpha()]
+        return (len(caps) >= 12 and sum(caps) > 0.8 * len(caps)) or bool(_MACHINE.match(line))
 
     page = "\n".join("" if machine(line) else line for line in text.splitlines())
     return [part.strip() for part in _PARAGRAPH.split(page) if part.strip()]
 
 
 def sentences(text: str) -> list[str]:
-    """Sentences in reading order: paragraphs on blank lines, then after . ! or ? and a space."""
+    """Sentences in reading order: paragraphs on blank lines, then after . ! or ? and whitespace."""
     return [m.group() for p in _paragraphs(text) for m in _SENTENCE.finditer(p) if words(m.group())]
 
 
 def _cut(match: re.Match[str]) -> str:
-    """A cut span that ended a sentence leaves a paragraph break; one inside a sentence, a space."""
-    rest = match.string[match.end() :].lstrip()
+    rest = match.string[match.end():].lstrip()
     ended = match.group().rstrip("\"“”*_ ")[-1:] in (".", "!", "?")
     return "\n\n" if ended and (not rest or rest[0].isupper()) else " "
 
 
 def narration(text: str) -> str:
-    """The text without speech, italics or System lines; a cut sentence end stays a boundary."""
+    """Text without speech, italics or System lines; a cut sentence end stays a boundary."""
     kept: list[str] = []
     for paragraph in _paragraphs(text):
         cut = _ITALIC.sub(_cut, _SPEECH.sub(_cut, paragraph))
@@ -68,19 +73,22 @@ def narration(text: str) -> str:
     return "\n\n".join(kept)
 
 
-def _hide(match: re.Match[str]) -> str: return "\0" * len(match.group())
+def _hide(match: re.Match[str]) -> str:
+    return "\0" * len(match.group())
 
 
 def locate(text: str) -> dict[str, list[str]]:
-    """Family -> sentences carrying it, verbatim, in order. Word families read narration only;
-    echo, chained and, long read the whole sentence, if at most half is speech or italics."""
+    """Family -> located sentences/paragraphs carrying it, verbatim, in order."""
     found: dict[str, list[str]] = {family: [] for family in (*CEILINGS, "long")}
     for paragraph in _paragraphs(text):
         masked = _ITALIC.sub(_hide, _SPEECH.sub(_hide, paragraph))
+        plain_para = " ".join(masked.replace("\0", " ").split())
+        if PATTERNS["antithesis"].search(plain_para):
+            found["antithesis"].append(paragraph)
         for match in _SENTENCE.finditer(paragraph):
             (a, b), sentence = match.span(), match.group()
             told = " ".join(masked[a:b].replace("\0", " ").split())
-            hits = [family for family, pattern in PATTERNS.items() if pattern.search(told)]
+            hits = [f for f in ("paradox", "the_way") if PATTERNS[f].search(told)]
             if masked[a:b].count("\0") * 2 <= b - a:
                 tokens = [token.lower() for token in _TOKEN.findall(sentence)]
                 content = Counter(t for t in tokens if len(t) >= 4 and t not in _STOP)
@@ -94,19 +102,82 @@ def locate(text: str) -> dict[str, list[str]]:
 
 
 def rates(text: str) -> dict[str, float]:
-    """Located sentences per 1,000 words outside System lines, speech kept: the shelf's measure."""
     total, found = max(words(" ".join(_paragraphs(text))), 1), locate(text)
     return {family: 1000.0 * len(found[family]) / total for family in CEILINGS}
 
 
 def over(text: str) -> list[str]:
-    """The families whose rate on this page runs past the shelf's ceiling."""
     return [family for family, rate in rates(text).items() if rate > CEILINGS[family]]
 
 
 def shape(text: str) -> dict:
-    """The long sentences as located; the median length and the share under four words over
-    every sentence outside System lines, speech kept, as the shelf's census read them."""
-    lengths = [words(sentence) for sentence in sentences(text)]
-    return {"long": locate(text)["long"], "median": float(median(lengths)) if lengths else 0.0,
-            "short_share": sum(n < SHORT_WORDS for n in lengths) / (len(lengths) or 1)}
+    """Prose rhythm and craft profile compared against Top 15 RoyalRoad LitRPG benchmarks."""
+    paras = _paragraphs(text)
+    prose = " ".join(paras)
+    total_w = max(words(prose), 1)
+    p_lens = [words(p) for p in paras]
+    s_list = sentences(text)
+    s_lens = [words(s) for s in s_list]
+    # Longest run of non-dialogue short (<=14 words) paragraphs: detects staccato micro-paragraphing
+    streak = best_streak = 0
+    for p, n in zip(paras, p_lens):
+        if n <= 14 and not p.lstrip().startswith(('"', "“")):
+            streak += 1
+            best_streak = max(best_streak, streak)
+        else:
+            streak = 0
+    dlg_w = sum(words(m.group()) for p in paras for m in _SPEECH.finditer(p))
+    return {
+        "long": locate(text)["long"],
+        "median": float(median(s_lens)) if s_lens else 0.0,
+        "sent_mean": float(mean(s_lens)) if s_lens else 0.0,
+        "short_share": sum(n <= SHORT_WORDS for n in s_lens) / (len(s_lens) or 1),
+        "long_sent_share": sum(n >= 20 for n in s_lens) / (len(s_lens) or 1),
+        "para_median": float(median(p_lens)) if p_lens else 0.0,
+        "para_mean": float(mean(p_lens)) if p_lens else 0.0,
+        "para_ge50_share": sum(n >= 50 for n in p_lens) / (len(p_lens) or 1),
+        "para_le12_share": sum(n <= 12 for n in p_lens) / (len(p_lens) or 1),
+        "short_para_streak": best_streak,
+        "dlg_share": dlg_w / total_w,
+        "inter_1k": 1000.0 * len(_INTERIOR.findall(prose)) / total_w,
+        "contr_1k": 1000.0 * len(_CONTR.findall(prose)) / total_w,
+        "excl_1k": 1000.0 * prose.count("!") / total_w,
+        "quest_1k": 1000.0 * prose.count("?") / total_w,
+        "semi_1k": 1000.0 * prose.count(";") / total_w,
+    }
+
+
+def diagnose(text: str) -> list[str]:
+    """Actionable craft diagnostics for the polish pass, grounded in Top 15 RoyalRoad medians."""
+    s, located, notes = shape(text), locate(text), []
+    if s["para_median"] < 20 or s["para_ge50_share"] < 0.14 or s["para_le12_share"] > 0.42:
+        notes.append(f"Paragraphs are too fragmented (median {s['para_median']:.0f}w, {s['para_le12_share']:.0%} <=12w, "
+                     f"{s['para_ge50_share']:.0%} >=50w vs top-genre ~26w median and ~30% <=12w). "
+                     "Merge short narration beats into 35-85w paragraphs and add brief action beats to bare dialogue "
+                     "while keeping every new speaker on their own paragraph.")
+    elif s["para_median"] > 48 or s["para_ge50_share"] > 0.55:
+        notes.append(f"Paragraphs are too dense (median {s['para_median']:.0f}w, {s['para_ge50_share']:.0%} >=50w "
+                     "vs top-genre ~26w median). Break up long walls of text and keep each dialogue speaker on a new paragraph.")
+    if s["short_para_streak"] >= 4:
+        notes.append(f"Found a streak of {s['short_para_streak']} consecutive short non-dialogue paragraphs. "
+                     "Eliminate staccato one-liner chains except for rare dramatic punch.")
+    if s["median"] < 9.5 or s["short_share"] > 0.34 or s["long_sent_share"] < 0.12:
+        notes.append(f"Sentence cadence is overly clipped (median {s['median']:.0f} words, "
+                     f"{s['short_share']:.0%} <=5 words, {s['long_sent_share']:.0%} >=20 words). "
+                     "Weave more flowing 18-32 word sentences for smooth, natural narrative momentum.")
+    if s["semi_1k"] > 1.8 and words(text) >= 400:
+        notes.append(f"Too many semicolons ({s['semi_1k']:.1f}/1k vs genre ~0.8/1k). Replace semicolon-spliced "
+                     "aphorisms with relaxed, natural flowing sentences using commas or conjunctions.")
+    if s["inter_1k"] < 3.5:
+        notes.append(f"Low interiority density ({s['inter_1k']:.1f}/1k vs genre ~4.7/1k). "
+                     "Deepen the protagonist's internal thoughts, emotional reactions, and buildcraft reasoning.")
+    if s["contr_1k"] < 14.0 and words(text) >= 400:
+        notes.append(f"Narration feels slightly stiff/formal ({s['contr_1k']:.1f} contractions/1k vs genre ~24/1k). "
+                     "Use natural close-third contractions and conversational rhythm.")
+    if s["excl_1k"] < 0.4 and words(text) >= 1000:
+        notes.append("Emotional peaks feel overly dry/restrained (zero exclamations). Let characters genuinely "
+                     "shout, swear, gasp, or celebrate when danger or triumph hits.")
+    for fam in over(text):
+        sample = located[fam][0][:120] if located[fam] else ""
+        notes.append(f"AI-tic '{fam}' above ceiling ({len(located[fam])} hits, e.g. {sample!r}). Rewrite naturally.")
+    return notes

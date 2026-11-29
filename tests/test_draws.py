@@ -64,12 +64,12 @@ class DrawsTests(unittest.TestCase):
     def test_wrong_answers_are_graded_by_family_and_two_variants_are_compared_brief_by_brief(self):
         draws.main(["approve"])
         draws.main(["run"], Fake(pitch="I do not know."))
-        draws.main(["run", "--variant", "v1", "--reps", "1"], Fake(pitch=BIBLE.replace("reading water", "reading water, paying rent")))
+        draws.main(["run", "--variant", "v1", "--reps", "1"], Fake(pitch=BIBLE.replace("# One Slot, Endless Sky", "# Chapter 1: One Slot")))
         draws.main(["run", "--variant", "v2", "--reps", "1"], Fake())
-        null, money = self.rows()[0], self.rows("v1")[0]
+        null, leaked = self.rows()[0], self.rows("v1")[0]
         self.assertEqual((null["grade"], null["money_hits"]), ({"pass": 0, "money_clean": 1, "shape_ok": 0, "leak_clean": 1}, 0))
-        self.assertEqual((money["grade"], money["money_hits"]), ({"pass": 0, "money_clean": 0, "shape_ok": 1, "leak_clean": 1}, 1))
-        self.assertIn("money: 'rent'", money["explanation"]["pass"])
+        self.assertEqual((leaked["grade"], leaked["money_hits"]), ({"pass": 0, "money_clean": 1, "shape_ok": 1, "leak_clean": 0}, 0))
+        self.assertIn("leak: Chapter 1", leaked["explanation"]["pass"])
         summary = files.read(self.flow / "summary.md")
         self.assertIn("| v1 | 2 | +0 points | too few briefs | too few briefs |", summary)
         self.assertIn("| v2 | 2 | +100 points | too few briefs | too few briefs |", summary)

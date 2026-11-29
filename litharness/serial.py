@@ -6,11 +6,11 @@ import re
 
 from . import checks, files, prompts, recall, sheet, tells, transport
 
-DRAWS, RETRIES, MAX_REQUEST, MAX_CHAPTERS, BRIEF_WORDS, OVER_TOKENS = 3, 2, 32_000, 10, 150, 30_000
+DRAWS, RETRIES, MAX_REQUEST, MAX_CHAPTERS, BRIEF_WORDS, OVER_TOKENS = 3, 2, 80_000, 10, 300, 80_000
 
 
 class Stop(Exception):
-    """Needs a person (exit 1): drawn out, located in our request, or refused before spending."""
+    """Needs a person (exit 1): drawn out, or refused before spending."""
 
 
 def folder(slug: str) -> Path:
@@ -36,12 +36,11 @@ def keep(root: Path, name: str, body: str) -> None:
 
 
 def done(root: Path) -> int:
-    return next(n for n in range(100) if not (root / f"ch{n + 1:02d}" / "report.md").is_file())
+    return next(n for n in range(1000) if not (root / f"ch{n + 1:02d}" / "report.md").is_file())
 
 
 def writer(switch: str | None = None) -> str:
-    """The one agent that writes for the whole project, as agent:model:effort, kept in $LITHARNESS_HOME/agent.
-    A switch ('claude', 'codex:gpt-6-astra:high') holds from the next command on, for every serial."""
+    """The one agent that writes for the whole project, as agent:model:effort, kept in $LITHARNESS_HOME/agent."""
     record = files.home() / "agent"
     if switch and transport.resolve(switch)[0] == "api":
         raise ValueError("The api agent is never the project's: --DANGER-API-USE names it for one command")
@@ -101,30 +100,16 @@ def ask(calls: Path, name: str, prompt: str, call, agent: str) -> tuple[str, str
     raise transport.Fault(f"{name}: the call and {RETRIES} retries failed: {fault}")
 
 
-def locate(word: str, stage: str, parts: list[tuple[str, str, str]]) -> str | None:
-    """Where our own request carries the money word the model returned (any listed form of it,
-    so 'rents' in the brief locates 'rent' and 'owes' locates 'owed'), as file:line, or None."""
-    def root(form: str) -> str:
-        return "owe" if form in {"owe", "owes", "owed", "owing"} else form[:4]
-    for _, source, body in parts:
-        for number, line in enumerate(body.splitlines(), 1):
-            if any(root(sent) == root(word) for sent, _ in checks.money(line, stage)):
-                return f"{source}:{number}"
-    return None
-
-
 def checked(check, output: str) -> list[str]:
     try:
         return check(output)
-    except Exception as error:  # a check that breaks on an answer is recorded as a failed draw
+    except Exception as error:
         return [f"check: {type(error).__name__}: {error}"]
 
 
 def stage(root: Path, n: int, name: str, template: str, parts: list[tuple[str, str, str]], check,
           call, agent: str) -> str:
-    """Draw until the output passes its hard checks: at most DRAWS per input set, numbered on. The agent
-    belongs to the input set, so switching it opens a new window like any other changed input; a draw
-    stored before agents were recorded was Codex's."""
+    """Draw until the output passes its hard checks: at most DRAWS per input set, numbered on."""
     rendered = template.format(n=n, words=files.load(root / "serial.json")["words"])
     prompt = rendered + "".join(f"\n{prompts.PARTS[label]}:\n{body.strip()}\n" for label, _, body in parts)
     if len(prompt) > MAX_REQUEST:
@@ -137,38 +122,31 @@ def stage(root: Path, n: int, name: str, template: str, parts: list[tuple[str, s
     calls, window = root / f"ch{n:02d}" / "calls", len(entry["draws"]) - len(same) + DRAWS
     stored = [d for d in same if (calls / d["dir"] / "final.md").is_file()]
     for draw in [d for d in stored[::-1] if not d["fails"]] + [d for d in stored if d["fails"]]:
-        # A stored answer that passes the checks as they are now is adopted; a fixed check never buys it again.
         if not draw["fails"] or not checked(check, files.read(calls / draw["dir"] / "final.md")):
             if draw["fails"]:
                 draw.update(fails=[], located=None, rechecked=files.utc())
                 files.save(root / "manifest.json", record)
             return files.read(calls / draw["dir"] / "final.md")
-    while len(same) < DRAWS and not (same and same[-1]["located"]):
+    while len(same) < DRAWS:
         k = len(entry["draws"]) + 1
         print(f"ch{n:02d} {name}: draw {k} of {window}", flush=True)
         output, directory = ask(calls, f"{name}-d{k}", prompt, call, agent)
         fails = checked(check, output)
-        words = [fail.split("'")[1] for fail in fails if fail.startswith("money: ")]
-        places = [f"'{w}' in {place}" for w in words if (place := locate(
-            w, "pitch" if name == "pitch" else "chapter", [("", f"prompts.{name.upper()}", rendered), *parts]))]
         same.append({"k": k, "of": window, "dir": directory, "agent": agent, "inputs": key, "sent": sent, "fails": fails,
-                     "output": files.sha(output.encode()), "located": places[0] if places else None})
+                     "output": files.sha(output.encode()), "located": None})
         entry["draws"].append(same[-1])
         files.save(root / "manifest.json", record)
         if not fails:
             return output
     last = same[-1]
-    where = f"located in our request: {last['located']}" if last["located"] else f"{len(same)} draws failed"
-    raise Stop(f"ch{n:02d} {name}: {where}\n  " + "\n  ".join(last["fails"]))
+    raise Stop(f"ch{n:02d} {name}: {len(same)} draws failed\n  " + "\n  ".join(last["fails"]))
 
 
 def new(slug: str, brief_file: Path, words: int, agent: str, call=transport.send) -> Path:
-    """Create the serial and draw its pitch (bible and start sheet) for the operator's glance."""
+    """Create the serial and draw its pitch (bible and start sheet)."""
     root, brief = folder(slug), files.read(brief_file)
-    if not brief.strip() or tells.words(brief) > BRIEF_WORDS or not 500 <= words <= 1700:
-        # A draft request carries the bible, state, plan and a previous chapter of up to 1.8x the target:
-        # above 1,700 words it can pass MAX_REQUEST after chapter 1 is already paid for.
-        raise ValueError(f"A brief is 1-{BRIEF_WORDS} words and a chapter 500-1700 words")
+    if not brief.strip() or tells.words(brief) > BRIEF_WORDS or not 1000 <= words <= 4000:
+        raise ValueError(f"A brief is 1-{BRIEF_WORDS} words and a chapter 1000-4000 words")
     if not (root / "serial.json").is_file():
         root.mkdir(parents=True, exist_ok=True)
         keep(root, "brief.md", brief)
@@ -178,80 +156,85 @@ def new(slug: str, brief_file: Path, words: int, agent: str, call=transport.send
     if not (root / "ch00" / "bible.md").is_file():
         bible = stage(root, 0, "pitch", prompts.PITCH, [("brief", "brief.md", text(root, "brief.md"))],
                       lambda out: checks.hard("pitch", out, brief=brief), call, agent)
-        keep(root, "ch00/sheet.txt", sheet.render(sheet.start(checks.section(bible, "System") or "")))
+        sys_sec = checks.section(bible, ("System & Mechanics", "System")) or ""
+        keep(root, "ch00/sheet.txt", sheet.render(sheet.start(sys_sec)))
         keep(root, "ch00/bible.md", bible)
     return root / "ch00" / "bible.md"
 
 
-def chapter(root: Path, n: int, call, agent: str) -> Path:
-    """Plan, draft, normalize, check, located rewrite, sheet and report for chapter n."""
+def _prev_had_rise(root: Path, n: int, ranks: list[str]) -> bool:
+    if n <= 1:
+        return False
+    prev_before = sheet.read(text(root, f"ch{n - 2:02d}/sheet.txt"))
+    prev_events = sheet.replay(prev_before, text(root, f"ch{n - 1:02d}/chapter.md"), ranks)[1]
+    return any(e[0] in {"rise", "new"} for e in prev_events)
+
+
+def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
+    """Plan, draft, polish, check, sheet replay, and report for chapter n."""
     here, last, target = f"ch{n:02d}", f"ch{n - 1:02d}", files.load(root / "serial.json")["words"]
     bible, before_text = text(root, "ch00/bible.md"), text(root, f"{last}/sheet.txt")
-    ranks, before = sheet.ladder(checks.section(bible, "System") or ""), sheet.read(before_text)
+    sys_sec = checks.section(bible, ("System & Mechanics", "System")) or ""
+    ranks, before = sheet.ladder(sys_sec), sheet.read(before_text)
+    need_rise = n > 1 and not _prev_had_rise(root, n, ranks)
     base = [("brief", "brief.md", text(root, "brief.md")), ("bible", "ch00/bible.md", bible),
             ("sheet", f"{last}/sheet.txt", before_text)]
     previous = [("previous", f"{last}/chapter.md", text(root, f"{last}/chapter.md"))] * (n > 1)
     if not (root / here / "plan.md").is_file():
         state = [("state", f"{last}/state.md", text(root, f"{last}/state.md"))] * (n > 1)
-        if n > 2 and not (root / here / "recall.md").is_file():  # chosen once, so a resumed plan adopts its draws
-            room = MAX_REQUEST - len(prompts.PLAN) - sum(len(body) + 30 for _, _, body in base + state + previous) - 100
-            query = state[0][2] + "\n" + previous[0][2][-recall.PASSAGE:]  # what is open, and where the story stopped
+        if n > 2 and not (root / here / "recall.md").is_file():
+            room = MAX_REQUEST - len(prompts.PLAN) - sum(len(body) + 30 for _, _, body in base + state + previous) - 200
+            query = state[0][2] + "\n" + previous[0][2][-recall.PASSAGE:]
             keep(root, f"{here}/recall.md", recall.recall(root, n, query, room))
         earlier = [("recall", f"{here}/recall.md", text(root, f"{here}/recall.md"))]
-        output = stage(root, n, "plan", prompts.PLAN, base + state + [p for p in earlier if p[2].strip()] + previous,
-                       lambda out: checks.hard("plan", out, n=n, ranks=ranks, before=before), call, agent)
+        momentum = [("diagnostics", "progression-cadence",
+                     "The previous chapter had no numeric sheet progression. This chapter MUST earn a tangible "
+                     "numeric or rank Rise on the status sheet (such as a Level up, stat/attribute gain, pool "
+                     "expansion, Rank advance, or tracked skill count increase) with a satisfying on-page payoff.")] * need_rise
+        output = stage(root, n, "plan", prompts.PLAN,
+                       base + state + [p for p in earlier if p[2].strip()] + previous + momentum,
+                       lambda out: checks.hard("plan", out, n=n, ranks=ranks, before=before, need_numeric_rise=need_rise),
+                       call, agent)
         keep(root, f"{here}/state.md", checks.split(output)[0])
         keep(root, f"{here}/plan.md", checks.split(output)[1])
     plan = text(root, f"{here}/plan.md")
     rise_plan = checks.planned(plan)
+    check_ch = lambda out: checks.hard(  # noqa: E731
+        "chapter", checks.normalize(out)[0], raw=out, target=target, n=n, before=before, ranks=ranks, rise_plan=rise_plan)
+    if not (root / here / "draft.md").is_file():
+        if (root / here / "chapter.md").is_file() and (root / here / "final.md").is_file():
+            keep(root, f"{here}/draft.md", checks.normalize(text(root, f"{here}/final.md"))[0])
+        else:
+            parts = base + [("state", f"{here}/state.md", text(root, f"{here}/state.md")),
+                            ("plan", f"{here}/plan.md", plan)] + previous
+            raw = stage(root, n, "draft", prompts.DRAFT, parts, check_ch, call, agent)
+            files.write(root / here / "final.md", raw)
+            keep(root, f"{here}/draft.md", checks.normalize(raw)[0])
+    draft_body = text(root, f"{here}/draft.md")
+    draft_shape = tells.shape(draft_body)
     if not (root / here / "chapter.md").is_file():
-        parts = base + [("state", f"{here}/state.md", text(root, f"{here}/state.md")),
-                        ("plan", f"{here}/plan.md", plan)] + previous
-        raw = stage(root, n, "draft", prompts.DRAFT, parts, lambda out: checks.hard(
-            "chapter", checks.normalize(out)[0], raw=out, target=target, n=n, before=before, ranks=ranks,
-            rise_plan=rise_plan), call, agent)
-        files.write(root / here / "final.md", raw)
-        keep(root, f"{here}/chapter.md", checks.normalize(raw)[0])
-    fixes = rewrite(root, n, call, agent)
+        if polish:
+            notes = tells.diagnose(draft_body)
+            diag = "\n".join(f"- {line}" for line in notes) if notes else "- Rhythm and voice metrics are inside Top-15 RoyalRoad ranges; focus on natural flow, vivid voice, dialogue spark, and literal continuity."
+            parts = [("voice", "ch00/bible.md#voice", checks.voice_reference(bible)),
+                     ("sheet", f"{last}/sheet.txt", before_text),
+                     ("state", f"{here}/state.md", text(root, f"{here}/state.md")),
+                     ("plan", f"{here}/plan.md", plan),
+                     ("diagnostics", f"{here}/diagnostics", diag),
+                     ("draft", f"{here}/draft.md", draft_body)]
+            polished = stage(root, n, "polish", prompts.POLISH, parts, check_ch, call, agent)
+            keep(root, f"{here}/chapter.md", checks.normalize(polished)[0])
+        else:
+            keep(root, f"{here}/chapter.md", draft_body)
     body, raw = text(root, f"{here}/chapter.md"), text(root, f"{here}/final.md")
     keep(root, f"{here}/sheet.txt", sheet.render(sheet.replay(before, body, ranks)[0]))
     files.write(root / here / "report.md", f"# {checks.title(plan, 'plan')}\n\n" + checks.report(
         body, raw=raw, target=target, n=n, plan=plan, bible=bible, before=before, ranks=ranks,
-        fixes=fixes, usage=usage(root, n), normalized=checks.normalize(raw)[1]))
+        usage=usage(root, n), normalized=checks.normalize(raw)[1], draft_shape=draft_shape if polish else None))
     return root / here / "report.md"
 
 
-def rewrite(root: Path, n: int, call, agent: str) -> list[tuple[str, str]]:
-    """When 2 or more tell families run over their ceilings, one call says the located sentences
-    again (only sentences that occur once, so a rewrite lands where it was located). A rewrite is kept,
-    normalized, only if it clears the counter and the money, leak and person checks. The pairs are
-    recorded first and applied to the normalized draft, so a resumed run re-applies, never re-asks."""
-    record, name = manifest(root), f"ch{n:02d}/rewrite"
-    base = checks.normalize(text(root, f"ch{n:02d}/final.md"))[0]
-    if name not in record["stages"]:
-        located, over, told, fixes = tells.locate(base), tells.over(base), tells.sentences(base), []
-        wanted = [s for s in dict.fromkeys(s for f in over for s in located[f]) if base.count(s) == 1] * (len(over) > 1)
-        lines = [prompts.REWRITE_LINE.format(i=i, ask=" ".join(prompts.ASKS[f] for f in tells.CEILINGS if s in located[f]),
-                                             before=told[told.index(s) - 1] if told.index(s) > 0 else "-", sentence=s)
-                 for i, s in enumerate(wanted, 1)]
-        request = prompts.REWRITE + "\n".join(lines) + "\n"
-        asked = wanted and len(request) <= MAX_REQUEST
-        answer = ask(root / f"ch{n:02d}" / "calls", "rewrite-d1", request, call, agent)[0] if asked else ""
-        for number, new in re.findall(r"^[ \t]*(\d+)\.[ \t]+(.+?)[ \t]*$", answer, re.M):
-            old, new = wanted[int(number) - 1] if 0 < int(number) <= len(wanted) else "", checks.normalize(new)[0].strip()
-            if (old and not any(tells.locate(new)[f] for f in tells.CEILINGS)
-                    and not (checks.money(new, "chapter") or checks.leak(new) or checks.person(new))):
-                fixes.append((old, new))
-        record["stages"][name] = {"draws": [], "fixes": fixes, "skipped": bool(wanted) and not asked}
-        files.save(root / "manifest.json", record)
-    fixes = [tuple(fix) for fix in record["stages"][name]["fixes"]]
-    for old, new in fixes:
-        base = base.replace(old, new, 1)
-    keep(root, f"ch{n:02d}/chapter.md", base)
-    return fixes
-
-
-def next_chapters(slug: str, count: int, agent: str, call=transport.send):
+def next_chapters(slug: str, count: int, agent: str, call=transport.send, polish: bool = True):
     """Yields each chapter's report as it is finished, so a later stop never hides earlier chapters."""
     root = folder(slug)
     if not (root / "ch00" / "bible.md").is_file():
@@ -259,7 +242,7 @@ def next_chapters(slug: str, count: int, agent: str, call=transport.send):
     if not 1 <= count <= MAX_CHAPTERS:
         raise ValueError(f"-n is 1 to {MAX_CHAPTERS}")
     for _ in range(count):
-        yield chapter(root, done(root) + 1, call, agent)
+        yield chapter(root, done(root) + 1, call, agent, polish=polish)
 
 
 def redraw(slug: str, start: int) -> Path:
@@ -272,7 +255,7 @@ def redraw(slug: str, start: int) -> Path:
     aside = next(p for i in range(1000) if not (p := root / "attempts" / (stamp + f"-{i}" * bool(i))).exists())
     aside.mkdir(parents=True)
     files.save(aside / "manifest.json", record)
-    for path in reversed(moving):  # last first, so a failure part way leaves an unbroken prefix of chapters
+    for path in reversed(moving):
         path.rename(aside / path.name)
         record["stages"] = {k: v for k, v in record["stages"].items() if not k.startswith(path.name + "/")}
         files.save(root / "manifest.json", record)
@@ -290,8 +273,7 @@ def status(slug: str | None = None) -> str:
                    f"{rows['input_tokens'] + rows['output_tokens']} tokens")
         for name, entry in record["stages"].items():
             if entry["draws"] and all(draw["fails"] for draw in entry["draws"]):
-                out += [f"  {name}: draw {len(entry['draws'])} failed" + (f", located in our request: "
-                        f"{entry['draws'][-1]['located']}" if entry["draws"][-1]["located"] else "")]
+                out += [f"  {name}: draw {len(entry['draws'])} failed"]
                 out += [f"    {fail}" for fail in entry["draws"][-1]["fails"]]
         out += [f"  hand-edited: {name}" for name, sha in record["files"].items()
                 if (root / name).is_file() and files.digest(root / name) != sha]

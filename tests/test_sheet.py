@@ -31,6 +31,8 @@ class SheetTests(unittest.TestCase):
         self.assertEqual(sheet.start(SYSTEM), {"Rank": "Iron", "Slots": "1/1", "Grip": "3"})
         self.assertEqual(sheet.start("Start: [Rank: Iron] [Slots: 1/1]\nPeople: two"),
                          {"Rank": "Iron", "Slots": "1/1"})
+        with_cards = "Start:\n\n[Rank: Iron]\n[Level: 1]\n\nAttributes are Might and Will.\n\n[Skill: Fusion]\n[Cost: 20 Mana]\n"
+        self.assertEqual(sheet.start(with_cards), {"Rank": "Iron", "Level": "1"})
         self.assertEqual(sheet.read(sheet.render(sheet.start(SYSTEM))), sheet.start(SYSTEM))
 
     def test_only_whole_bracket_lines_are_status_lines(self):
@@ -46,3 +48,14 @@ class SheetTests(unittest.TestCase):
         self.assertEqual([(kind, label) for kind, label, *_ in events],
                          [("rise", "Rank"), ("rise", "Slots"), ("fall", "Grip"), ("new", "Breath")])
         self.assertEqual(events[0][2:4], ("Iron", "Bronze"))
+
+    def test_skill_cards_and_notice_labels_never_corrupt_hero_sheet(self):
+        before = {"Rank": "Silver", "Level": "1", "Mana": "20/24"}
+        page = (
+            "[Skill Seed: Skim]\n[Rank: Iron]\n[Cost: 4]\n\n"
+            "[Required rank: Gold]\n\n"
+            "[Status]\n[Level: 2]\n[Mana: 16/24]\n"
+        )
+        after, events = sheet.replay(before, page, RANKS)
+        self.assertEqual(after, {"Rank": "Silver", "Level": "2", "Mana": "16/24"})
+        self.assertEqual([(kind, label) for kind, label, *_ in events], [("rise", "Level")])

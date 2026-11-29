@@ -50,9 +50,16 @@ class RecallTests(unittest.TestCase):
         files.write(self.root / "ch02" / "chapter.md", "A river again, and the dragon over it.")
         with patch.object(recall, "MODEL", "another:1m"):
             found = recall.recall(self.root, 4, "the dragon came back to the valley", 6000)
-        self.assertEqual(len(self.seen), asked + 1 + 3 + 1 + 1)  # ch01's 3 passages, ch02's one, the query
+        ch1_n = len(recall.passages(files.read(self.root / "ch01" / "chapter.md")))
+        self.assertEqual(len(self.seen), asked + 1 + ch1_n + 1 + 1)  # ch01's passages, ch02's one, the query
         self.assertTrue(found.endswith("A river again, and the dragon over it."))
         self.assertEqual(files.load(self.root / "ch01" / "vectors.json")["model"], "another:1m")
+
+    def test_lexical_tfidf_fallback_when_ollama_is_unavailable(self):
+        with patch.object(recall, "embed", side_effect=ValueError("Ollama offline")):
+            found = recall.recall(self.root, 4, "the dragon came back to the valley", 2000)
+        self.assertIn("dragon", found)
+        self.assertNotIn("river", found)
 
 
 class EmbedTests(unittest.TestCase):

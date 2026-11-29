@@ -1,17 +1,22 @@
-"""The tell counter, on synthetic sentences only."""
+"""The craft diagnostics and tell counter, on synthetic sentences only."""
 import unittest
 
 from litharness import tells
 
 NAMED = {
-    "absence": "He fixed radios in the back room for a crowd that never came.",
+    "antithesis": "Not a real knock. A sharp warning tap against the iron door.",
     "paradox": "He was leaving without leaving, one foot on the step.",
     "the_way": "Marco checked the lock twice, the way he always checked it.",
     "echo": "Marco checked the lock and counted, then checked the hinge and counted.",
     "chained_and": "She fed the cat and locked the door and killed the lights and slept.",
-    "long": "He walked " + "very " * 33 + "far.",
+    "long": "He walked " + "very " * 38 + "far.",
 }
-PLAIN = "The bus was late. Mira read the timetable twice. Rain drummed on the shelter roof."
+PLAIN = (
+    "Elias leaned over the iron rail and watched the storm clouds pile up beyond the ridge, "
+    "wondering if the wind sensors would hold until morning. He thought about calling Jamie "
+    "before the squall hit, then decided against it because his brother would only joke about "
+    "the weather, promise he was fine, and hang up before Elias could say another word."
+)
 
 
 def families(text):
@@ -28,10 +33,9 @@ class TellsTests(unittest.TestCase):
         self.assertEqual(tells.over(PLAIN), [])
 
     def test_speech_italics_and_system_lines_are_not_the_narrator(self):
-        self.assertEqual(families('"Nobody knows the code," Tam said.'), set())
-        self.assertEqual(families("“Nothing works.” He shrugged."), set())
-        self.assertEqual(families("Nobody knew the code. Tam typed it anyway."), {"absence"})
-        page = "[Level: 2]\n[Strength: 7]\n\n*Nobody saw that.* He pocketed the key.\n\nNO CLASS ASSIGNED. NOTHING ISSUED."
+        self.assertEqual(families('"Not a trick. A gift," Tam said.'), set())
+        self.assertEqual(families("He thought *not a door, a trap* and moved on."), set())
+        page = "[Level: 2]\n[Strength: 7]\n\n*The way he always did it.* He pocketed the key.\n\nSYSTEM INITIALIZING NOW."
         self.assertEqual(families(page), set())
         self.assertEqual(tells.narration(page), "He pocketed the key.")
 
@@ -39,20 +43,25 @@ class TellsTests(unittest.TestCase):
         self.assertEqual(tells.narration('He said, "Go now." Then he left.'), "He said,\n\nThen he left.")
         self.assertEqual(tells.narration('He shouted "Stop!" and ran.'), "He shouted and ran.")
         self.assertEqual(tells.sentences("One. Two words.\n\nThree here!"), ["One.", "Two words.", "Three here!"])
+        self.assertEqual(tells.sentences('He waited. "Run." Mr. Vance froze.'), ['He waited.', '"Run."', 'Mr. Vance froze.'])
 
-    def test_rates_use_the_shelf_divisor_and_long_is_no_family(self):
-        page = '"Hold still," Ana said.\n\n' + NAMED["absence"] + " " + PLAIN + " " + NAMED["long"]
-        self.assertAlmostEqual(tells.rates(page)["absence"], 1000.0 / tells.words(page))
-        self.assertEqual(tells.over(page), ["absence"])
-        self.assertNotIn("long", tells.rates(page))
+    def test_shape_and_diagnose_catch_choppy_micro_paragraphs(self):
+        choppy = "\n\n".join(["He stopped.", "Cold steel.", "He listened.", "Nothing.", "He moved."])
+        s = tells.shape(choppy)
+        self.assertEqual(s["short_para_streak"], 5)
+        self.assertLess(s["para_median"], 5.0)
+        notes = "\n".join(tells.diagnose(choppy))
+        self.assertIn("fragmented", notes)
+        self.assertIn("streak", notes)
+        self.assertIn("clipped", notes)
+        self.assertEqual(tells.shape("")["median"], 0.0)
 
-    def test_shape(self):
-        report = tells.shape("Go. He ran for the door. " + NAMED["long"])
-        self.assertEqual((report["long"], report["median"]), ([NAMED["long"]], 5.0))
-        self.assertAlmostEqual(report["short_share"], 1 / 3)
-        self.assertEqual(tells.shape(""), {"long": [], "median": 0.0, "short_share": 0.0})
-
-    def test_the_counter_has_no_ear_for_a_simile_said_without_its_words(self):
-        blind = "The phone slid out of his hand like a bar of soap goes."
-        self.assertEqual(families(blind), set())
-        self.assertEqual(families(blind.replace("like", "the way")), {"the_way"})
+    def test_flowing_litrpg_paragraph_passes_rhythm_diagnostics(self):
+        mid = "He checked his harness buckle and squinted toward the storm wall, trying to decide whether the rigging would hold another gust."
+        dlg = '"Hold tight," Mara called from the lower step, gripping the iron rail.'
+        flowing = "\n\n".join([PLAIN, mid, dlg, mid, PLAIN, dlg])
+        self.assertEqual(tells.diagnose(flowing), [])
+        semi = "\n\n".join([PLAIN.replace(" and ", "; ", 2)] * 8)
+        self.assertIn("semicolons", "\n".join(tells.diagnose(semi)))
+        dense = "\n\n".join([(PLAIN + " " + PLAIN)] * 4)
+        self.assertIn("too dense", "\n".join(tells.diagnose(dense)))

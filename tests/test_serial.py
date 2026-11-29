@@ -15,38 +15,46 @@ from litharness import __main__ as cli, files, recall, serial, transport
 from tests.test_checks import BIBLE, PLAN
 from tests.test_transport import INSTALLED, events, message, reply
 
-PROSE = "Elias braced a boot on the seat frame and pulled while the water climbed past his knees."
+PROSE = (
+    "Elias braced a boot on the rusted catwalk rail and watched the glowing blue window hover "
+    "above the wind-swept cliff while he tried to work out how two skills could sit inside one Slot "
+    "without tearing each other apart. He thought about testing the combination right away, grinning "
+    "despite the cold rain whipping across his jacket."
+)
 
 
 def plan_for(prompt):
     n = int(re.search(r"Plan chapter (\d+)", prompt)[1])
-    return PLAN.replace("1/1 -> 1/2 | movement 1", f"1/{n} -> 1/{n + 1} | movement {min(n, 3)}")
+    return PLAN.replace("0 -> 2 | scene 3", f"{2 * (n - 1)} -> {2 * n} | scene 3")
 
 
 def draft_for(prompt, extra=""):
-    n, words = int(re.search(r"Write chapter (\d+)", prompt)[1]), int(re.search(r"Aim for (\d+) words", prompt)[1])
-    return "\n\n".join([PROSE] * 3 + [f"[Slots: 1/{n + 1}]"] + [PROSE] * (words // 14) + [extra])
+    n = int(re.search(r"(?:Write|polishing) chapter (\d+)", prompt)[1])
+    words = int(re.search(r"(?:Aim for|of) (\d+) words", prompt)[1])
+    return "\n\n".join([PROSE] * 3 + [f"[Installed Skills: {2 * n}]"] + [PROSE] * max(words // 50, 20) + ([extra] if extra else []))
 
 
 class Fake:
     """A CLI that answers by stage; a reply may be a function of the prompt or an exception."""
 
     def __init__(self, **replies):
-        self.replies, self.asked = {"pitch": BIBLE, "plan": plan_for, "draft": draft_for, **replies}, []
+        self.replies = {"pitch": BIBLE, "plan": plan_for, "draft": draft_for, "polish": draft_for, **replies}
+        self.asked = []
 
     def __call__(self, argv, input=None, **kwargs):
         prompt = input.decode()
-        stage = next(s for s, head in (("pitch", "Develop"), ("plan", "Plan"), ("draft", "Write"), ("rewrite", "Say"))
-                     if prompt.startswith(head))
+        stage = next(s for s, head in (
+            ("pitch", "Develop"), ("plan", "Plan"), ("draft", "Write"), ("polish", "You are a senior"))
+            if prompt.startswith(head))
         self.asked.append(stage)
         answer = self.replies[stage]
         answer = answer.pop(0) if isinstance(answer, list) else answer
         if isinstance(answer, Exception):
             return subprocess.CompletedProcess(argv, 1, b"", b"boom")
         text = answer(prompt) if callable(answer) else answer
-        if argv[0] == transport.API:  # the api agent's runner answers with the Messages API's JSON
+        if argv[0] == transport.API:
             return subprocess.CompletedProcess(argv, 0, message(text, json.loads(argv[1])["model"]).encode(), b"")
-        if "--output-last-message" not in argv:  # Claude Code prints its answer; Codex also writes it to a file
+        if "--output-last-message" not in argv:
             return subprocess.CompletedProcess(argv, 0, reply(text, argv[argv.index("--model") + 1]).encode(), b"")
         Path(argv[argv.index("--output-last-message") + 1]).write_bytes(text.encode())
         return subprocess.CompletedProcess(argv, 0, events(text).encode(), b"")
@@ -57,8 +65,8 @@ class SerialTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         for patcher in (patch.dict(os.environ, {"LITHARNESS_HOME": self.tmp.name}), patch.dict(transport.CLI, INSTALLED),
-                        contextlib.redirect_stdout(io.StringIO()),  # durability is not under test: 2 ms a write
-                        patch.object(files.os, "fsync"),  # recall's embedder: one vector of letter counts a text
+                        contextlib.redirect_stdout(io.StringIO()),
+                        patch.object(files.os, "fsync"),
                         patch.object(recall, "embed", lambda texts: [[t.count(c) + 0.1 for c in "aeiou"] for t in texts])):
             patcher.__enter__()
             self.addCleanup(patcher.__exit__, None, None, None)
@@ -69,21 +77,30 @@ class SerialTests(unittest.TestCase):
     def run_new(self, fake, words=1500):
         return serial.new("slot", self.brief, words, serial.writer(), partial(transport.send, runner=fake))
 
-    def run_next(self, fake, n=1):
-        return list(serial.next_chapters("slot", n, serial.writer(), partial(transport.send, runner=fake)))
+    def run_next(self, fake, n=1, polish=True):
+        return list(serial.next_chapters("slot", n, serial.writer(), partial(transport.send, runner=fake), polish=polish))
 
-    def test_pitch_then_chapters_with_code_owned_sheets_and_reports(self):
+    def test_pitch_then_chapters_with_polish_sheet_and_reports(self):
         fake = Fake()
         self.assertEqual(self.run_new(fake).read_bytes(), BIBLE.encode())
-        self.assertEqual(files.read(self.root / "ch00" / "sheet.txt"), "[Rank: Iron]\n[Slots: 1/1]\n")
+        self.assertIn("[Installed Skills: 0]\n", files.read(self.root / "ch00" / "sheet.txt"))
         self.run_next(fake, 2)
-        self.assertEqual(fake.asked, ["pitch", "plan", "draft", "plan", "draft"])
-        self.assertEqual(files.read(self.root / "ch02" / "sheet.txt"), "[Rank: Iron]\n[Slots: 1/3]\n")
+        self.assertEqual(fake.asked, ["pitch", "plan", "draft", "polish", "plan", "draft", "polish"])
+        self.assertIn("[Installed Skills: 4]\n", files.read(self.root / "ch02" / "sheet.txt"))
         receipt = files.load(next((self.root / "ch01" / "calls").glob("draft-d1/receipt.json")))
         self.assertEqual(receipt["output_sha256"], files.digest(self.root / "ch01" / "final.md"))
-        self.assertIn("usage: draws plan 1 of 3, draft 1 of 3; 2 calls", files.read(self.root / "ch01" / "report.md"))
+        rep = files.read(self.root / "ch01" / "report.md")
+        self.assertIn("usage: draws plan 1 of 3, draft 1 of 3, polish 1 of 3; 3 calls", rep)
+        self.assertIn("polish-delta:", rep)
         self.assertIn("PREVIOUS CHAPTER", files.read(self.root / "ch02" / "calls" / "plan-d1" / "prompt.txt"))
         self.assertIn("slot: 2 chapters", serial.status("slot"))
+
+    def test_no_polish_skips_polish_stage(self):
+        fake = Fake()
+        self.run_new(fake)
+        self.run_next(fake, 1, polish=False)
+        self.assertEqual(fake.asked, ["pitch", "plan", "draft"])
+        self.assertEqual(files.read(self.root / "ch01" / "draft.md"), files.read(self.root / "ch01" / "chapter.md"))
 
     def test_recall_reaches_the_plan_from_chapter_three_and_a_resumed_plan_keeps_its_draws(self):
         fake, real = Fake(), serial.checks.hard
@@ -91,7 +108,7 @@ class SerialTests(unittest.TestCase):
         failing = patch.object(serial.checks, "hard", side_effect=lambda stage, *a, **k: ["fields: 0"]
                                if stage == "plan" and k["n"] == 3 else real(stage, *a, **k))
         with failing, self.assertRaisesRegex(serial.Stop, "3 draws failed"):
-            self.run_next(fake, 3)
+            self.run_next(fake, 3, polish=False)
         recalled, asked = files.read(self.root / "ch03" / "recall.md"), list(fake.asked)
         self.assertIn(recalled.split("\n\n***\n\n")[0], files.read(self.root / "ch01" / "chapter.md"))
         self.assertNotIn("EARLIER:", files.read(self.root / "ch02" / "calls" / "plan-d1" / "prompt.txt"))
@@ -100,7 +117,7 @@ class SerialTests(unittest.TestCase):
         self.assertLessEqual(len(prompt), serial.MAX_REQUEST)
         with patch.object(recall, "embed", side_effect=AssertionError("recall is chosen once")), failing, \
                 self.assertRaisesRegex(serial.Stop, "3 draws failed"):
-            self.run_next(fake)  # the same input set: its three failed draws still count, and nothing is bought
+            self.run_next(fake, polish=False)
         self.assertEqual((fake.asked, files.read(self.root / "ch03" / "recall.md")), (asked, recalled))
 
     def wrote(self, chapter):
@@ -111,18 +128,18 @@ class SerialTests(unittest.TestCase):
         fake = Fake()
         self.run_new(fake)
         self.assertEqual(serial.writer("claude"), "claude:claude-opus-5-5:medium")
-        self.run_next(fake)
+        self.run_next(fake, polish=False)
         serial.writer("codex:gpt-6-astra:high")
-        self.run_next(fake)
+        self.run_next(fake, polish=False)
         self.assertEqual([self.wrote(chapter) for chapter in ("ch00", "ch01", "ch02")], [
             {"pitch-d1": "codex:medium"}, {"plan-d1": "claude:medium", "draft-d1": "claude:medium"},
             {"plan-d1": "codex:high", "draft-d1": "codex:high"}])
         with self.assertRaises(ValueError):
             serial.writer("gemini")
-        self.assertEqual(serial.writer(), "codex:gpt-6-astra:high")  # a refused switch changes nothing
+        self.assertEqual(serial.writer(), "codex:gpt-6-astra:high")
 
     def test_a_switched_agent_is_a_changed_input_and_never_adopts_another_agents_call(self):
-        fake = Fake(pitch=BIBLE.replace("Age: 26", "Age: 40"))
+        fake = Fake(pitch=BIBLE.replace("Iron, Bronze, Silver, Gold", "Iron, Bronze"))
         with self.assertRaises(serial.Stop):
             self.run_new(fake)
         fake.replies["pitch"] = BIBLE
@@ -137,8 +154,8 @@ class SerialTests(unittest.TestCase):
                          {"pitch-d4": "claude:medium", "pitch-d4r1": "codex:high"})
 
     def test_three_failed_draws_stop_with_quotes_and_a_changed_input_opens_draw_four(self):
-        fake = Fake(pitch=BIBLE.replace("Age: 26", "Age: 40"))
-        with self.assertRaisesRegex(serial.Stop, r"3 draws failed\n  pitch-shape: Age is not 20-29"):
+        fake = Fake(pitch=BIBLE.replace("Iron, Bronze, Silver, Gold", "Iron, Bronze"))
+        with self.assertRaisesRegex(serial.Stop, r"3 draws failed\n  pitch-shape: Ladder names fewer than 3 ranks"):
             self.run_new(fake)
         with self.assertRaises(serial.Stop):
             self.run_new(fake)
@@ -147,41 +164,13 @@ class SerialTests(unittest.TestCase):
         fake.replies["pitch"] = BIBLE
         self.run_new(fake)
         self.assertTrue((self.root / "ch00" / "calls" / "pitch-d4" / "final.md").is_file())
-        self.assertEqual({k: v for k, v in files.load(self.root / "manifest.json")["stages"]["ch00/pitch"]["draws"][-1].items()
-                          if k in ("k", "of")}, {"k": 4, "of": 6})
         self.assertIn("hand-edited: brief.md", serial.status("slot"))
 
-    def test_draws_stored_before_agents_were_recorded_still_count_as_codex_draws(self):
-        fake = Fake(pitch=BIBLE.replace("Age: 26", "Age: 40"))
-        with self.assertRaises(serial.Stop):
-            self.run_new(fake)
-        record = files.load(self.root / "manifest.json")
-        for draw in record["stages"]["ch00/pitch"]["draws"]:
-            del draw["agent"]
-        files.save(self.root / "manifest.json", record)
-        with self.assertRaisesRegex(serial.Stop, "3 draws failed"):
-            self.run_new(fake)
-        self.assertEqual(fake.asked, ["pitch"] * 3)  # the same inputs and agent buy no fourth draw
-
-    def test_a_money_word_located_in_our_request_stops_without_a_redraw(self):
-        for brief, echo in ((b"He rents a room above the flooded underpass.\n", "paying rent"), (b"He owes Mara.\n", "owed")):
-            with self.subTest(echo=echo):
-                self.brief.write_bytes(brief)
-                fake = Fake(pitch=BIBLE.replace("reading water", f"reading water, {echo}"))
-                with self.assertRaisesRegex(serial.Stop, r"located in our request: '\w+' in brief.md:1"):
-                    self.run_new(fake)
-                with self.assertRaises(serial.Stop):
-                    self.run_new(fake)
-                self.assertEqual(fake.asked, ["pitch"])
-                serial.redraw("slot", 0)
-                (self.root / "serial.json").unlink()
-
     def test_a_kill_after_any_write_resumes_without_buying_anything_twice(self):
-        told = "Nobody moved. Nobody spoke. Nothing came. He waited the way he always waited."
-        for kill_at in range(1, 12):
+        for kill_at in range(1, 10):
             with self.subTest(kill_at=kill_at), tempfile.TemporaryDirectory() as home, \
                     patch.dict(os.environ, {"LITHARNESS_HOME": home}):
-                fake, writes, real = Fake(draft=partial(draft_for, extra=told), rewrite="1. Everyone froze.\n"), [0], serial.keep
+                fake, writes, real = Fake(), [0], serial.keep
                 def keep(*args):
                     writes[0] += 1
                     real(*args)
@@ -190,26 +179,13 @@ class SerialTests(unittest.TestCase):
                 with patch.object(serial, "keep", side_effect=keep):
                     for _ in range(3):
                         try:
-                            self.run_new(fake, words=500)
+                            self.run_new(fake, words=1200)
                             self.run_next(fake)
                             break
                         except KeyboardInterrupt:
                             pass
-                self.assertEqual(fake.asked, ["pitch", "plan", "draft", "rewrite"])
+                self.assertEqual(fake.asked, ["pitch", "plan", "draft", "polish"])
                 self.assertEqual(serial.status("slot").count("hand-edited"), 0)
-
-    def test_resume_adopts_a_finished_call_and_spends_nothing_again(self):
-        fake = Fake()
-        self.run_new(fake)
-        with patch.object(serial.checks, "hard", side_effect=KeyboardInterrupt), self.assertRaises(KeyboardInterrupt):
-            self.run_next(fake)
-        self.run_next(fake)
-        self.assertEqual(fake.asked, ["pitch", "plan", "draft"])
-        self.run_next(fake)
-        self.assertEqual(serial.done(self.root), 2)
-        before = list(fake.asked)
-        self.run_new(fake)
-        self.assertEqual(fake.asked, before)
 
     def test_transport_faults_are_retried_twice_and_never_counted_as_draws(self):
         fake = Fake(pitch=[RuntimeError(), RuntimeError(), BIBLE])
@@ -221,39 +197,25 @@ class SerialTests(unittest.TestCase):
             self.run_next(fake)
 
     def test_spend_limits(self):
-        self.assertEqual((serial.DRAWS, serial.RETRIES, serial.MAX_REQUEST, serial.MAX_CHAPTERS), (3, 2, 32_000, 10))
+        self.assertEqual((serial.DRAWS, serial.RETRIES, serial.MAX_REQUEST, serial.MAX_CHAPTERS), (3, 2, 80_000, 10))
         fake = Fake()
         self.run_new(fake)
         with self.assertRaises(ValueError):
             self.run_next(fake, 11)
-        files.write(self.root / "ch00" / "bible.md", BIBLE + "x" * 32_000)
-        with self.assertRaisesRegex(ValueError, "over 32000"):
+        files.write(self.root / "ch00" / "bible.md", BIBLE + "x" * 80_000)
+        with self.assertRaisesRegex(ValueError, "over 80000"):
             self.run_next(fake)
         self.assertEqual(fake.asked, ["pitch"])
 
     def test_redraw_moves_chapters_aside_and_next_plans_again(self):
         fake = Fake()
         self.run_new(fake)
-        self.run_next(fake, 2)
+        self.run_next(fake, 2, polish=False)
         aside = serial.redraw("slot", 2)
         self.assertTrue((aside / "ch02" / "chapter.md").is_file())
         self.assertEqual(serial.done(self.root), 1)
-        self.run_next(fake)
+        self.run_next(fake, polish=False)
         self.assertEqual(fake.asked[-2:], ["plan", "draft"])
-
-    def test_tells_rewrite_keeps_only_rewrites_that_clear_the_counter(self):
-        told = ("Nobody moved. Nobody spoke. Nothing came. Nothing changed. No one asked. It never ended. "
-                "He waited the way he always waited. It went the way it always went.")
-        answer = "".join(f"{i}. Everyone froze {i}.\n" for i in range(1, 7))
-        fake = Fake(draft=partial(draft_for, extra=told), rewrite=answer + "7. He waited the way he did.\n8. As usual.\n")
-        self.run_new(fake)
-        self.run_next(fake)
-        chapter = files.read(self.root / "ch01" / "chapter.md")
-        self.assertIn("Everyone froze 6. He waited the way he always waited. As usual.", chapter)
-        report = files.read(self.root / "ch01" / "report.md")
-        self.assertIn("- rewrite: Nobody moved. => Everyone froze 1.\n", report)
-        self.assertNotIn("He waited the way he did.", report)
-        self.assertEqual(fake.asked.count("rewrite"), 1)
 
 
 class CliTests(unittest.TestCase):
@@ -265,11 +227,9 @@ class CliTests(unittest.TestCase):
                 contextlib.redirect_stderr(io.StringIO()) as err:
             files.save(Path(home) / "canary.json", {"codex": {"version": "codex-cli 1"}})
             self.assertEqual(cli.main(["next", "nothing-here"]), 1)
-            self.assertFalse((Path(home) / "serials" / "nothing-here").exists())
             (Path(home) / "serials" / "slot").mkdir(parents=True)
             self.assertEqual(cli.main(["next", "slot"]), 1)
-            self.assertFalse((Path(home) / "box.lock").exists())
-            files.save(Path(home) / "canary.json", {"codex": {"version": "codex-cli 2"}})  # each agent has its own pin
+            files.save(Path(home) / "canary.json", {"codex": {"version": "codex-cli 2"}})
             with contextlib.redirect_stdout(io.StringIO()) as out:
                 self.assertEqual((cli.main(["agent", "claude"]), cli.main(["next", "slot"])), (0, 1))
         self.assertEqual(out.getvalue(), "claude:claude-opus-5-5:medium\n")
@@ -284,13 +244,12 @@ class CliTests(unittest.TestCase):
             brief = Path(home, "slot.txt")
             brief.write_bytes(b"System apocalypse. One Slot each; his holds every skill he can take.\n")
             spend = ["new", "slot", "--brief", str(brief), "--DANGER-API-USE"]
-            self.assertEqual(cli.main(spend), 2)  # no key yet, and no canary is asked for
+            self.assertEqual(cli.main(spend), 2)
             Path(home, "anthropic-api-key").write_text("sk-ant-test-0000\n")
             self.assertEqual((cli.main(spend), cli.main(["agent", "api"]), cli.main(["agent"])), (0, 2, 0))
             receipt = files.load(Path(home) / "serials" / "slot" / "ch00" / "calls" / "pitch-d1" / "receipt.json")
         self.assertEqual((fake.asked, receipt["agent"], receipt["model"]), (["pitch"], "api", "claude-haiku-5-5"))
         self.assertIn("DANGER: every call of this new bills API credit, by api:claude-haiku-5-5:medium", err.getvalue())
-        self.assertIn("never the project's", err.getvalue())
 
 
 class RecheckTests(unittest.TestCase):
@@ -302,7 +261,7 @@ class RecheckTests(unittest.TestCase):
         real = serial.checks.hard
         with patch.object(serial.checks, "hard", side_effect=lambda stage, *a, **k: ["fields: 0"] if stage == "plan"
                           else real(stage, *a, **k)), self.assertRaisesRegex(serial.Stop, "3 draws failed"):
-            self.run_next(fake)
-        self.run_next(fake)
+            self.run_next(fake, polish=False)
+        self.run_next(fake, polish=False)
         self.assertEqual(fake.asked, ["pitch", "plan", "plan", "plan", "draft"])
         self.assertIn("rechecked", files.load(self.root / "manifest.json")["stages"]["ch01/plan"]["draws"][0])

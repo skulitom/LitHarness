@@ -15,16 +15,17 @@ def check(path: Path, stage: str, slug: str | None) -> tuple[list[str], str]:
     inside = [p.name for p in path.resolve().parents if root and p.parent == root.resolve()]
     n = int(inside[0][2:]) if inside and re.fullmatch(r"ch\d\d", inside[0]) else 0 if stage == "plan" and not root else 1
     bible = serial.text(root, "ch00/bible.md") if root else ""
-    ranks, before = sheet.ladder(checks.section(bible, "System") or ""), sheet.read(
+    sys_sec = checks.section(bible, ("System & Mechanics", "System")) or ""
+    ranks, before = sheet.ladder(sys_sec), sheet.read(
         serial.text(root, f"ch{n - 1:02d}/sheet.txt") if root and n else "")
-    if stage == "plan" and "=== PLAN ===" not in raw:  # a stored plan.md: its state is the file beside it
+    if stage == "plan" and "=== PLAN ===" not in raw:
         state = files.read(path.parent / "state.md") if (path.parent / "state.md").is_file() else ""
         raw = f"=== STATE ===\n{state}\n=== PLAN ===\n{raw}"
     if stage != "chapter":
         return checks.hard(stage, raw, n=n, ranks=ranks, before=before), ""
     body, counts = checks.normalize(raw)
     plan = serial.text(root, f"ch{n:02d}/plan.md") if root else ""
-    context = {"target": files.load(root / "serial.json")["words"] if root else 1500, "n": n, "ranks": ranks,
+    context = {"target": files.load(root / "serial.json")["words"] if root else 2400, "n": n, "ranks": ranks,
                "before": before}
     fails = checks.hard("chapter", body, raw=raw, rise_plan=checks.planned(plan), **context)
     return fails, checks.report(body, raw=raw, plan=plan, bible=bible, normalized=counts, **context)
@@ -51,8 +52,9 @@ def spend(args: argparse.Namespace) -> int:
         files.lock(root / "lock", f"{args.verb} {args.slug}")
         try:
             if args.verb == "new":
-                print(f"pitch ready for your glance: {serial.new(args.slug, args.brief, args.words, agent)}")
-            for report in serial.next_chapters(args.slug, args.n, agent) if args.verb == "next" else []:
+                print(f"pitch ready: {serial.new(args.slug, args.brief, args.words, agent)}")
+            polish = not getattr(args, "no_polish", False)
+            for report in serial.next_chapters(args.slug, args.n, agent, polish=polish) if args.verb == "next" else []:
                 print(f"chapter ready: {report.parent / 'chapter.md'} (report: {report.name})")
         finally:
             files.unlock(root / "lock")
@@ -64,13 +66,14 @@ def spend(args: argparse.Namespace) -> int:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="litharness", description=__doc__)
     verbs = parser.add_subparsers(dest="verb", required=True)
-    new = verbs.add_parser("new", help="create a serial and draw its pitch for your glance")
+    new = verbs.add_parser("new", help="create a serial and draw its pitch")
     new.add_argument("slug")
     new.add_argument("--brief", type=Path, required=True)
-    new.add_argument("--words", type=int, default=1500)
-    after = verbs.add_parser("next", help="plan, draft, check and report the next chapters")
+    new.add_argument("--words", type=int, default=2400)
+    after = verbs.add_parser("next", help="plan, draft, polish, check and report the next chapters")
     after.add_argument("slug")
     after.add_argument("-n", type=int, default=1)
+    after.add_argument("--no-polish", action="store_true", help="skip the editorial polish pass")
     for verb in (new, after):
         verb.add_argument("--DANGER-API-USE", dest="danger", action="store_true",
                           help="this command's calls go to the Messages API by the api agent and bill its key")

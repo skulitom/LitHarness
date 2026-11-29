@@ -1,14 +1,23 @@
-"""The status sheet: `[Label: value]` lines he prints on the page, read back by code. Nothing is
+"""The status sheet: `[Label: value]` lines printed on the page, read back by code. Nothing is
 extracted from prose. A value is a whole number, a Ladder name (its 1-based rank) or a pool n/m."""
 from __future__ import annotations
 
 import re
 
-STATUS = re.compile(r"^[ \t]*\[([^\[\]\n]+)\][ \t\r]*$", re.M)
+STATUS = re.compile(r"^[ \t>]*\[([^\[\]\n]+)\][ \t\r]*$", re.M)
 FIELD = re.compile(r"^\s*([^:\[\]]+?)\s*:\s*(\S.*?)\s*$")
 POOL = re.compile(r"^(\d+)\s*/\s*(\d+)$")
-GENERIC = {"hp", "mp", "gold", "xp"}
-CAP = 12
+CARD_START = re.compile(
+    r"^\s*(?:skill\s+(?:acquired|seed|unlocked|upgraded|card)|item|weapon|armor|armour|equipment|"
+    r"quest|objective|title\s+(?:earned|acquired|unlocked)|reward|monster|enemy|creature|dungeon|"
+    r"catalyst|consumable)\b", re.I)
+NOTICE_KEYS = frozenset({
+    "requiredrank", "reward", "cost", "reach", "duration", "cooldown", "range", "type", "skillrank",
+    "grade", "tier", "rarity", "effect", "description", "note", "warning", "notice", "error",
+    "invalidanchor", "target", "targets", "slotcapacity", "humanallocation", "streetroute",
+    "escortdesignationrequired", "streetpassage", "currentskillretained", "skillsafterinstallation",
+})
+CAP = 24
 
 
 def key(label: str) -> str:
@@ -38,22 +47,64 @@ def value(raw: str, ranks: list[str]) -> tuple[int, int | None] | None:
 
 
 def order(raw: str, ranks: list[str]) -> int | None:
-    """What a rise compares: pools by their size, everything else by its number."""
+    """What a sheet replay compares: pools by their size, everything else by its number."""
     parsed = value(raw, ranks)
     return None if parsed is None else parsed[0] if parsed[1] is None else parsed[1]
 
 
+def rises(old_raw: str, new_raw: str, ranks: list[str]) -> bool | None:
+    """Whether new_raw rises over old_raw (pools rise on larger max, or higher count at equal max)."""
+    old, new = value(old_raw, ranks), value(new_raw, ranks)
+    if new is None:
+        return None
+    if old is None:
+        return new[0] > 0 or (new[1] is not None and new[1] > 0)
+    if old[1] is not None and new[1] is not None:
+        return new[1] > old[1] or (new[1] == old[1] and new[0] > old[0])
+    return (new[1] or new[0]) > (old[1] or old[0])
+
+
 def fields(text: str) -> list[tuple[str, str, int]]:
-    """(label, raw value, offset) for every status line shaped Label: value, in page order."""
-    return [(field[1], field[2], line.start()) for line in STATUS.finditer(text) if (field := FIELD.match(line[1]))]
+    """(label, raw value, offset) for hero status lines shaped Label: value, skipping Skill/Item cards."""
+    out, in_card, offset = [], False, 0
+    for line in text.splitlines(keepends=True):
+        m = STATUS.match(line.rstrip("\r\n"))
+        if not m:
+            if line.strip():
+                in_card = False
+        else:
+            inner = m[1].strip()
+            if CARD_START.match(inner):
+                in_card = True
+            elif re.match(r"^(?:status|character|sheet)\b", inner, re.I):
+                in_card = False
+            elif not in_card and (field := FIELD.match(inner)):
+                if key(field[1]) not in NOTICE_KEYS:
+                    out.append((field[1], field[2], offset))
+        offset += len(line)
+    return out
 
 
 def start(bible: str) -> dict[str, str]:
-    """The bible's `Start:` fields, which become the chapter-0 sheet."""
-    block = re.search(r"^[\s>*-]*\**Start\**\s*:(.*?)(?=^\s*#|^[ \t>*-]*[A-Za-z][\w ]*:|\Z)",
-                      bible, re.M | re.S | re.I)
-    pairs = [FIELD.match(inner) for inner in re.findall(r"\[([^\[\]\n]+)\]", block[1] if block else "")]
-    return {pair[1]: pair[2] for pair in pairs if pair}
+    """The bible's `Start:` fields, which become the chapter-0 sheet (stops at the first prose/heading line after it)."""
+    found = re.search(r"^[\s>*-]*\**Start\**\s*:(.*)$", bible, re.M | re.I)
+    if not found:
+        return {}
+    out, seen = {}, False
+    for line in [found[1]] + bible[found.end():].splitlines():
+        s = line.strip()
+        if not s:
+            continue
+        brackets = re.findall(r"\[([^\[\]\n]+)\]", s)
+        if not brackets:
+            if seen or re.match(r"^(?:#|[A-Za-z][\w ]*:)", s):
+                break
+            continue
+        for inner in brackets:
+            if pair := FIELD.match(inner):
+                out[pair[1]] = pair[2]
+                seen = True
+    return out
 
 
 def read(text: str) -> dict[str, str]:
