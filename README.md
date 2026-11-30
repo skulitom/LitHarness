@@ -56,7 +56,7 @@ skill count) so LitRPG momentum never stalls.
 Serials live in `$LITHARNESS_HOME/serials/<slug>/` (default `~/LitHarness-data`), outside every git
 tree: `serial.json`, `brief.md`, `manifest.json`, `ch00/` (`bible.md`, `sheet.txt`) and `chNN/`
 (`state.md`, `plan.md`, `final.md`, `draft.md`, `chapter.md`, `sheet.txt`, `report.md`, plus
-`recall.md` from ch03). Every call keeps its prompt, system prompt, events, stderr, output, and
+`recall.md` from ch03 and rolling 6-chapter `arc.md` roadmaps from ch07/ch13/...). Every call keeps its prompt, system prompt, events, stderr, output, and
 receipt under `chNN/calls/`. Nothing is deleted.
 
 ## Genre Census & Pitch Draws

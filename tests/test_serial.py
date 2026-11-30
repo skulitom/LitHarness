@@ -238,6 +238,14 @@ class SerialTests(unittest.TestCase):
         self.assertTrue((self.root / "ch07" / "arc.md").is_file())
         self.assertIn("ACTIVE ARC:", files.read(self.root / "ch08" / "calls" / "plan-d1" / "prompt.txt"))
         self.assertIn("ACTIVE ARC:", files.read(self.root / "ch08" / "calls" / "draft-d1" / "prompt.txt"))
+        for k in range(9, 13):
+            for f in ("state.md", "plan.md", "chapter.md", "sheet.txt", "report.md"):
+                files.write(self.root / f"ch{k:02d}" / f, files.read(self.root / "ch08" / f))
+        self.run_next(fake, 1, polish=False)
+        p13 = files.read(self.root / "ch13" / "calls" / "plan-d1" / "prompt.txt")
+        self.assertIn("ACTIVE ARC:", p13)
+        self.assertIn("opens a new 6-chapter arc (Chapters 13-18)", p13)
+        self.assertTrue((self.root / "ch13" / "arc.md").is_file())
 
 
 class CliTests(unittest.TestCase):

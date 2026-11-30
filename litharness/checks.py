@@ -205,7 +205,8 @@ def plan_shape(output: str, n: int, ranks: list[str], before: dict | None = None
     fails += [f"state is {tells.words(state)} words, over 1200"] * (tells.words(state) > 1200)
     fails += [f"plan is {tells.words(plan)} words, over 1200"] * (tells.words(plan) > 1200)
     fails += ["Open has more than 10 lines"] * (items(section(state, "Open")) > 10)
-    fails += ["So far runs past 300 words"] * (tells.words(section(state, "So far") or "") > 300)
+    sofar_cap = 300 if n <= 12 else 450
+    fails += [f"So far runs past {sofar_cap} words"] * (tells.words(section(state, "So far") or "") > sofar_cap)
     fails += [f"Scenes has {len(scenes)} numbered scenes, expected 2-5"] * (not 2 <= len(scenes) <= 5)
     if rise_plan:
         grew = sheet.rises(rise_plan[1], rise_plan[2], ranks)

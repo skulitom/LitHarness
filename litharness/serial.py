@@ -187,14 +187,16 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
     need_rise = n > 1 and not _prev_had_rise(root, n, ranks)
     arc_s = ((n - 1) // 6) * 6 + 1
     arc_file = f"ch{arc_s:02d}/arc.md"
+    prev_arc = f"ch{arc_s - 6:02d}/arc.md"
     active_arc = [("arc", arc_file, text(root, arc_file))] if n > 6 and text(root, arc_file).strip() else []
+    plan_arc = active_arc or ([("arc", prev_arc, text(root, prev_arc))] if n > 12 and n == arc_s and text(root, prev_arc).strip() else [])
     base = [("brief", "brief.md", text(root, "brief.md")), ("bible", "ch00/bible.md", bible),
             ("sheet", f"{last}/sheet.txt", before_text)]
     previous = [("previous", f"{last}/chapter.md", text(root, f"{last}/chapter.md"))] * (n > 1)
     if not (root / here / "plan.md").is_file():
         state = [("state", f"{last}/state.md", text(root, f"{last}/state.md"))] * (n > 1)
         if n > 2 and not (root / here / "recall.md").is_file():
-            room = MAX_REQUEST - len(prompts.PLAN) - sum(len(body) + 30 for _, _, body in base + active_arc + state + previous) - 500
+            room = MAX_REQUEST - len(prompts.PLAN) - sum(len(body) + 30 for _, _, body in base + plan_arc + state + previous) - 500
             query = state[0][2] + "\n" + previous[0][2][-recall.PASSAGE:]
             keep(root, f"{here}/recall.md", recall.recall(root, n, query, room))
         earlier = [("recall", f"{here}/recall.md", text(root, f"{here}/recall.md"))]
@@ -205,10 +207,10 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
         arc_prompt = [("diagnostics", "arc-roadmap",
                        f"Chapter {n} opens a new 6-chapter arc (Chapters {n}-{n + 5}). Inside `## Arc Beat`, first "
                        f"write a 6-chapter arc roadmap (`Chapter {n}: ...` through `Chapter {n + 5}: ...`, 1-2 sentences each) "
-                       f"escalating from STATE, Open threads, and World, Scale & Mystery toward an arc climax in chapter {n + 5}, "
-                       f"then state chapter {n}'s pacing mode.")] * (n > 6 and n == arc_s)
+                       f"escalating past the prior arc from STATE, Open threads, and World, Scale & Mystery toward an arc climax "
+                       f"in chapter {n + 5}, then state chapter {n}'s pacing mode.")] * (n > 6 and n == arc_s)
         output = stage(root, n, "plan", prompts.PLAN,
-                       base + active_arc + state + [p for p in earlier if p[2].strip()] + previous + momentum + arc_prompt,
+                       base + plan_arc + state + [p for p in earlier if p[2].strip()] + previous + momentum + arc_prompt,
                        lambda out: checks.hard("plan", out, n=n, ranks=ranks, before=before, need_numeric_rise=need_rise),
                        call, agent)
         state_out, plan_out = checks.split(output)

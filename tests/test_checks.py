@@ -155,6 +155,9 @@ class DocumentTests(unittest.TestCase):
         self.assertTrue(checks.hard("plan", disc, n=2, ranks=ranks, need_numeric_rise=True))
         for old, new in (("Title: One Slot Too Many", ""), ("Rise: Installed Skills: 0 -> 2", "Rise: Installed Skills: 2 -> 1")):
             self.assertTrue(checks.plan_shape(PLAN.replace(old, new), 1, ranks), new)
+        long_sf = PLAN.replace("floating islands.", "floating islands. " + "word " * 340)
+        self.assertTrue(checks.plan_shape(long_sf, 12, ranks))
+        self.assertEqual(checks.plan_shape(long_sf, 13, ranks), [])
 
     def test_leak_and_person(self):
         for leaked in ("**Title:** Hold Breath", "CHAPTER THREE: HOLD BREATH", "## Chapter Eleven", "Arc Beat",

@@ -90,11 +90,10 @@ Added Antigravity CLI (`agy`, default `gemini-4-neon`, effort `medium`) in `tran
 isolation (`useG1Credits=false`), zero-tool verification, `input_tokens + cache_read_tokens` accounting,
 Windows `_tempdir()` cleanup (`mkdtemp` + `shutil.rmtree`), and `canary agy` pinning.
 
-## 2026-11-30 agy-calibration-and-sheet-deltas
-Verified across all 8 briefs (50+ chapters, full 6-8ch arcs `hunter-agy`, `slot-hyd`, `dungeon-hyd`,
-`regressor-agy`, `isekai-v4`, `hunter-v4`) on `agy` (`gemini-4-neon`, `gemini-4-hydrogen`) and
-`codex:gpt-6.2-sol`. Added arrow (`16 -> 18`), `+N` delta, and greedy `[Level Up! ... -> Level N]`
-parsing, `KILL_BANNER`/`Title Unlocked`/`Reward` exits, `Durability` + change/milestone notice
-suffixes, `**bold**` stripping, 2.5x cap, 18-word `hype_1k` (`25 -> 0.0-1.1`), `but_1k`, `ing_1k > 9.5`
-(cutting `, -ing` tails `16 -> 2.8` & lifting `was`), RR3 `p10`/`p90` calibration, and cliché cleanup.
-All-time Prose-33 record: `cultivation-hyd ch01` `RMS=0.58, |z|=0.46` (RR3 med `1.45 / 0.96`).
+## 2026-11-30 agy-calibration-and-multi-arc-planning
+Verified across all 8 briefs (60+ chapters, including 12ch two-arc `dungeon-hyd` and 6-8ch arcs on
+`agy` `gemini-4-neon`/`gemini-4-hydrogen` and `codex:gpt-6.2-sol`). Added arrow/`+N`/greedy Level Up
+parsing, `KILL_BANNER`/`Title Unlocked`/`Reward` exits, notice suffixes, `**bold**` stripping, 2.5x
+cap, LLM meta-leak/restart guard, pre-polish sheet-regression checks, rolling 6-chapter `arc.md`
+roadmaps (ch07/ch13/...) + `draft` recall injection, `hype_1k`/`but_1k`/`ing_1k`/`hyph_1k` diagnostics
+calibrated to Top-50 RR3 `p10`/`p90`. Best Prose-33: `cultivation-hyd ch01` `0.58 / 0.46` (RR3 `1.45`).
