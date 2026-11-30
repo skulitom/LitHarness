@@ -37,8 +37,8 @@ what deadly enemies, rival powers, scarce catalysts, or high-risk trials keep ev
 earned and thrilling.
 ## System & Mechanics
 Give the System a brief-native name and iconic visual/tonal identity tailored to this world (for
-example, clear ice-blue windows, obsidian rune-script, jade tablet inscriptions, or crimson hunt
-logs—avoid defaulting to "Ledger" or bells unless the brief asks for them). Include clean notifications, skill cards, rarities or grades, titles, and stats
+example, clear ice-blue windows, carved jade slips, ink-wash scrolls, or etched slate-glass—avoid
+defaulting to "Ledger" or bells unless the brief asks for them). Include clean notifications, skill cards, rarities or grades, titles, and stats
 that make "numbers go up" genuinely rewarding. Show example System blocks as contiguous `[...]`
 lines (no `>` blockquotes), using `[Skill Rank: ...]` or `[Grade: ...]` inside skill/item cards
 so `[Rank: ...]` stays reserved for the hero's sheet.

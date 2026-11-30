@@ -207,10 +207,10 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None) -> l
         notes.append(f"Sentence cadence is overly clipped (median {s['median']:.0f} words, "
                      f"{s['short_share']:.0%} <=5 words, {s['long_sent_share']:.0%} >=20 words vs 3rd-person genre ~18%+). "
                      "Weave flowing 20-35 word multi-clause sentences with participial openers, appositives, and natural commas.")
-    elif (s["median"] > 15.0 or s["long_sent_share"] > 0.36) and n_words >= 600:
+    elif (s["median"] > 15.0 or s["long_sent_share"] > 0.32) and n_words >= 600:
         notes.append(f"Sentences run overly long/ornate (median {s['median']:.0f}w, {s['long_sent_share']:.0%} >=20w "
                      "vs 3rd-person genre ~11-13w median, ~18-28% >=20w). Trim stacked modifiers and weave in punchier 6-14 word beats.")
-    if s["comma_1k"] < 44.0 and n_words >= 600:
+    if s["comma_1k"] < 46.5 and n_words >= 600:
         notes.append(f"Low comma/clause flow ({s['comma_1k']:.1f} commas/1k vs 3rd-person genre ~58/1k). "
                      "Let sentences breathe with participial phrases ('Stepping back, ...'), asides, em-dashes, and layered clauses.")
     if s["start_article"] > 0.17 and n_words >= 600:
@@ -225,18 +225,19 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None) -> l
     if s["glue_1k"] > 4.2 and n_words >= 400:
         notes.append(f"Repetitive 'while'/'without' clause glue ({s['glue_1k']:.1f}/1k vs genre ~1.9/1k). "
                      "Vary sentence structure directly instead of chaining clauses with 'while' and 'without'.")
-    if s["ly_1k"] < 10.5 and n_words >= 600:
+    if s["ly_1k"] < 11.5 and n_words >= 600:
         notes.append(f"Voice reads overly stripped/terse ({s['ly_1k']:.1f} '-ly' adverbs/1k vs 3rd-person genre ~16-18/1k). "
                      "Weave natural storytelling adverbs ('suddenly', 'slowly', 'finally', 'actually', 'apparently', 'completely', 'immediately', 'carefully', 'easily').")
-    if s["word_len"] < 4.24 and n_words >= 600:
+    if s["word_len"] < 4.30 and n_words >= 600:
         notes.append(f"Diction reads overly stripped/monosyllabic (mean word length {s['word_len']:.2f} vs 3rd-person genre ~4.50). "
                      "Enrich narration with expressive fantasy/LitRPG sensory, tactical, and atmospheric vocabulary instead of bare one-syllable action verbs.")
-    elif s["word_len"] > 4.74 and n_words >= 600:
+    elif s["word_len"] > 4.72 and n_words >= 600:
         notes.append(f"Diction reads slightly clinical/academic (mean word length {s['word_len']:.2f} vs 3rd-person genre ~4.50). "
                      "Trim stacked hyphenated adjectives and heavy jargon; use plain, everyday storytelling words.")
-    if s["inter_1k"] < 2.8:
+    if s["inter_1k"] < 3.2:
         notes.append(f"Low interiority density ({s['inter_1k']:.1f}/1k vs genre ~5.0/1k). "
-                     "Deepen the protagonist's internal thoughts, emotional reactions, and buildcraft reasoning.")
+                     "Deepen close-third thought, emotion, and buildcraft using plain verbs (thought, knew, felt, wondered, "
+                     "realized, figured, wanted — e.g. 'He knew the blade wouldn't hold, and wondered if he had enough mana left').")
     if s["contr_1k"] < 8.5 and n_words >= 400:
         notes.append(f"Narration feels slightly stiff/formal ({s['contr_1k']:.1f} contractions/1k vs genre ~17/1k). "
                      "Use natural close-third contractions (didn't, wasn't, couldn't, wouldn't, it's, he'd, she'd) in narration and thought.")
@@ -246,8 +247,8 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None) -> l
     elif s["excl_1k"] > 7.0 and n_words >= 600:
         notes.append(f"Too many exclamation marks ({s['excl_1k']:.1f}/1k vs genre ~1.4/1k). "
                      "Save '!' for true shouts and peak moments; end normal intense beats with periods.")
-    if s["quest_1k"] < 1.2 and n_words >= 1000:
-        notes.append(f"Almost no questioning thought or dialogue ({s['quest_1k']:.1f} '?'/1k vs genre ~6.4/1k). "
+    if s["quest_1k"] < 2.0 and n_words >= 1000:
+        notes.append(f"Low questioning thought or dialogue ({s['quest_1k']:.1f} '?'/1k vs genre ~6.0/1k). "
                      "Let the protagonist wonder, doubt, and puzzle out threats or build choices in real questions.")
     if s["prop_1k"] > 3.5 and n_words >= 600:
         notes.append(f"Overusing cramped physical/hardware props ({s['prop_1k']:.1f}/1k vs genre ~0.0-0.5/1k: "
@@ -260,7 +261,7 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None) -> l
     if s["dash_1k"] > 4.5 and n_words >= 600:
         notes.append(f"Overusing em-dashes ({s['dash_1k']:.1f}/1k vs 3rd-person genre ~0.4-3/1k). "
                      "Replace most mid-sentence em-dashes with natural commas, periods, or conjunctions.")
-    if s["was_1k"] < 16.0 and n_words >= 600:
+    if s["was_1k"] < 17.0 and n_words >= 600:
         notes.append(f"Too few ordinary 'was'/'were'/'had' verbs ({s['was_1k']:.1f}/1k vs genre ~26/1k). "
                      "Rewrite at least 15-20 participial '-ing' or hyper-active sentences into plain 'was'/'were'/'had' "
                      "narration (e.g. 'Smoke rolled across the floor, burning his lungs' -> 'The floor was thick with smoke that had already started burning his lungs').")
