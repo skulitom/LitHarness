@@ -205,8 +205,8 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
         if (root / here / "chapter.md").is_file() and (root / here / "final.md").is_file():
             keep(root, f"{here}/draft.md", checks.normalize(text(root, f"{here}/final.md"))[0])
         else:
-            parts = base + [("state", f"{here}/state.md", text(root, f"{here}/state.md")),
-                            ("plan", f"{here}/plan.md", plan)] + previous
+            parts = base + previous + [("state", f"{here}/state.md", text(root, f"{here}/state.md")),
+                                       ("plan", f"{here}/plan.md", plan)]
             raw = stage(root, n, "draft", prompts.DRAFT, parts, check_ch, call, agent)
             files.write(root / here / "final.md", raw)
             keep(root, f"{here}/draft.md", checks.normalize(raw)[0])

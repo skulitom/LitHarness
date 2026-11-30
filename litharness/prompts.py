@@ -23,14 +23,13 @@ A punchy RoyalRoad synopsis in one or two short paragraphs that hooks a reader i
 the protagonist, the inciting rupture or awakening, their game-breaking progression edge, and the
 thrilling climb ahead.
 ## Protagonist & Voice
-Name, age, background, personality, flaws, and fire (choose a fresh, setting-grounded name—avoid
-defaulting to recycled names like Ivo, Kael, or Tomas). Build a bold, memorable protagonist readers
-love riding shotgun with—someone with real ambition, curiosity, stubbornness, grit, or dark
-humor who actually wants to grow stronger and push limits (not a timid helper apologizing for
-standing out). Describe their Narrative Voice in close third person—tailor the register distinctively to this
-brief (for example: relaxed witty & analytical, atmospheric & visceral, cheeky high-banter, or
-brooding & tactical) rather than defaulting to the same minimalist voice every time. State both
-their immediate survival goal and big progression ambition.
+Name, age, background, personality, flaws, and fire (fresh setting-rooted name—avoid Ivo, Kael,
+Tomas, Dax/Daxen, Bram, Cassian, Lyra, or Vance). Build a bold protagonist readers love riding
+shotgun with—real ambition, curiosity, grit, or dark humor who wants to grow stronger (not a timid
+helper apologizing for standing out). Describe their close-third Narrative Voice tailored to this
+brief (e.g. witty & analytical, atmospheric & visceral, high-banter, or brooding & tactical) rather
+than defaulting to one minimalist register. State their immediate survival goal and big progression
+ambition.
 ## The Hook & Progression Engine
 What makes their unique cheat, bloodline, class, or System path exhilarating to watch scale. Show
 what it does in chapter one, what wild combat or magical synergies it unlocks as they climb, and
@@ -54,9 +53,9 @@ lethal beasts, dungeons or rifts, power factions, treasures and loot economy, an
 that gives the story grand scale.
 ## Cast
 Three to five vivid characters with sharply contrasting personalities, speech rhythms, and fresh
-setting-rooted names (avoid recycled names/titles like Venn, Sedge, Pike, Preceptor, or
-Name-of-Number, and avoid cloning the same dry voice): name, role, ambition, speech style, and
-dynamic with the protagonist.
+setting-rooted names (avoid recycled names/titles like Venn, Sedge, Pike, Bram, Cassian, Lyra,
+Vance, Vaelen, Preceptor, or Name-of-Number, and avoid cloning the same dry voice): name, role,
+ambition, speech style, and dynamic with the protagonist.
 ## Opening Arc
 A 6-chapter roadmap (Chapters 1 to 6), two or three sentences per chapter, delivering real
 early combat or magical action, tangible level/stat/skill upgrades, loot and buildcraft payoff,
@@ -86,11 +85,11 @@ Where chapter {n} sits in the Opening Arc (or, past chapter 6, the next escalati
 STATE, Open threads, and World, Scale & Mystery) and its pacing mode (for example: Opening Hook &
 First Blood, Hunt & Loot, Dungeon Delve & Buildcraft, Rival Clash & Breakthrough, or World Expansion).
 ## Scenes
-Two to three focused numbered scenes (four only if brief). For each scene, specify: vivid setting
-and atmosphere, high-stakes conflict or action (visceral combat, magic, exploration, or tense
-confrontation—not administrative errands), the protagonist's internal reaction and buildcraft
-thoughts, and the concrete turn. Balance kinetic action with lively banter, loot appraisal, and
-world curiosity.
+Two to three focused numbered scenes sized to fit ~{words} words total (don't cram 4+ long
+set-pieces into one chapter). For each scene, specify: vivid setting and atmosphere, high-stakes
+conflict or action (visceral combat, magic, exploration, or tense confrontation—not administrative
+errands), the protagonist's internal reaction and buildcraft thoughts, and the concrete turn.
+Balance kinetic action with lively banter, loot appraisal, and world curiosity.
 ## Progression
 What tangible growth, combat victory, level/rank up, attribute allocation, skill gain or upgrade,
 title, or loot payoff happens on the page. When the hero earns stat points or a new power, let
@@ -116,8 +115,8 @@ onto the page, and deliver an exhilarating first taste of power. State under 700
 """
 
 DRAFT = """Write chapter {n} of this serial from the brief, bible, status sheet, state, and
-plan below. Aim for {words} words (HARD CAP: stay within 15% of {words} words, ~700-900 words per
-scene—keep scenes tight, never past 3,400 words). Write in close third person, past tense.
+plan below. Aim for {words} words (~800-1,000 words per scene; stay focused and never exceed 1.6x
+{words} words). Write in close third person, past tense.
 
 Commercial RoyalRoad / Kindle Unlimited LitRPG & Progression Fantasy craft standard:
 - **Rich, conversational storytelling voice & magical wonder**: Write like a #1 RoyalRoad / Kindle
