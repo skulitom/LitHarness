@@ -61,7 +61,7 @@ class SheetTests(unittest.TestCase):
         page = (
             "[Skill Seed: Skim]\n[Rank: Iron]\n[Cost: 4]\n\n"
             "[Required rank: Gold]\n[Level Gained: 2]\n[XP Gained: 250]\n[Promotion Available: Gold]\n"
-            "[Mana Required: 7]\n[Link Cost: 8]\n[Hunt Berth Awarded: Iron]\n[Claim Line Anchored: 6]\n[Durability: 94/100]\n[Fracture Load Reduced: 24/100]\n[Health Recovery: 39]\n[Cauldron Expansion Complete: 125]\n\n"
+            "[Mana Required: 7]\n[Link Cost: 8]\n[Hunt Berth Awarded: Iron]\n[Claim Line Anchored: 6]\n[Durability: 94/100]\n[Fracture Load Reduced: 24/100]\n[Health Recovery: 39]\n[Cauldron Expansion Complete: 125]\n[Furnace Heat Stabilized: 45/120]\n[Rank Breakthrough: Gold]\n\n"
             "[Skill Taken: Ballast]\n[Skill Rank: 1]\n[Grade: Mark]\n[Mana Cost: 4]\n"
             "[Level Up: 2]\n[Level: 2]\n[Mana: 16/24]\n\n"
             "[Enemy Sigil Copied: Wake Fang]\n[Mana: 18/24]\n[Skill: Wake Fang]\n[Rank: Iron]\n\n"
@@ -69,13 +69,14 @@ class SheetTests(unittest.TestCase):
             "[Recognized Contest: Heat One]\n[Candidates Remaining: 1]\n[Level: 2]\n\n"
             "[PREY SLAIN: Steppe Drake — Level 6]\n[Experience Gained: +400 XP]\n[Unspent Points: 3]\n\n"
             "[Enemy Slain: Jade Viper]\n[Target Grade: Bronze — Peak]\n[Level Up! Initiate Level 2 -> Level 3]\n[Mind Threshold Reached: 20 — Schematic Unlocked!]\n[LONG-RANGE APEX SIGNATURES LOCKED ONTO YOUR TRAIL: 3]\n\n"
+            "[Target Slain: Centipede]\n[Level Up: 3 -> 4]\n[Mana: 22/24]\n\n"
             "[Title Unlocked: Fate-Thief (+2 Resolve)]\n[Rank: Iron]\n[Resolve: 19]\n\n"
             "[Reward: +1 Arcana]\n[Rank: Iron]\n[Arcana: 21]\n\n"
             "[Target: Ash Wyvern]\n[Rank: Gold]\n[Level: 99]\n[Health: 999/999]\n"
         )
         after, events = sheet.replay(before, page, RANKS)
-        self.assertEqual(after, {"Rank": "Silver", "Level": "3", "Mana": "18/24", "Unspent Points": "3", "Resolve": "19", "Arcana": "21"})
-        self.assertEqual([(kind, label) for kind, label, *_ in events], [("rise", "Level"), ("new", "Unspent Points"), ("rise", "Level"), ("new", "Resolve"), ("new", "Arcana")])
+        self.assertEqual(after, {"Rank": "Silver", "Level": "4", "Mana": "22/24", "Unspent Points": "3", "Resolve": "19", "Arcana": "21"})
+        self.assertEqual([(kind, label) for kind, label, *_ in events], [("rise", "Level"), ("new", "Unspent Points"), ("rise", "Level"), ("rise", "Level"), ("new", "Resolve"), ("new", "Arcana")])
         # Isolated enemy-appraisal rank flashes jumping >2 Ladder tiers are ignored (even with glosses).
         big_ranks = ["Spark", "Fang", "Horn", "Mantle", "Apex"]
         after2, ev2 = sheet.replay({"Rank": "Spark"}, "[Rank: Apex (Enemy)]\n\n[Rank: Fang]\n", big_ranks)

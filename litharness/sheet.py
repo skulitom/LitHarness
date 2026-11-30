@@ -20,7 +20,7 @@ ITEM_CARD = re.compile(
     r"quest|objective|catalyst|consumable)\b", re.I)
 CARD_EXIT = re.compile(r"^\s*(?:status|character|sheet)\b", re.I)
 HERO_PROGRESS = re.compile(r"^\s*(?:level(?:\s+(?:up|gained))?|unspent\s+points?)\s*:", re.I)
-LEVEL_BANNER = re.compile(r"^\s*level\s+up\b.*(?:\blevel\s+|(?:->|→|=>)\s*)(\d+)\b", re.I)
+LEVEL_BANNER = re.compile(r"^\s*level\s+up\b.*(?:\blevel\s+|(?:->|→|=>|:)\s*)(\d+)\b", re.I)
 NOTICE_KEYS = frozenset({
     "requiredrank", "reward", "reach", "duration", "cooldown", "range", "type", "skillrank",
     "grade", "tier", "rarity", "durability", "effect", "description", "note", "warning", "notice", "error",
@@ -35,7 +35,7 @@ NOTICE_SUFFIX = (
     "cost", "required", "remaining", "remainingthiscontest", "awarded", "gained", "available",
     "anchored", "cleared", "claimed", "complete", "completed", "resolved", "reached", "unlocked",
     "triggered", "activated", "detected", "breached", "reduced", "increased", "restored",
-    "decreased", "updated", "recovery",
+    "decreased", "updated", "recovery", "stabilized", "breakthrough",
 )
 CAP = 24
 
@@ -111,13 +111,13 @@ def fields(text: str) -> list[tuple[str, str, int]]:
                 card = "item"
             elif SKILL_INLINE.match(inner):
                 card = "skill"
+            elif card != "entity" and (lvl := LEVEL_BANNER.match(inner)):
+                card = ""
+                out.append(("Level", lvl[1], offset))
             elif CARD_EXIT.match(inner) or (card == "item" and HERO_PROGRESS.match(inner)):
                 card = ""
                 if (field := FIELD.match(inner)) and not is_notice(field[1]):
                     out.append((field[1], field[2], offset))
-            elif card != "entity" and (lvl := LEVEL_BANNER.match(inner)):
-                card = ""
-                out.append(("Level", lvl[1], offset))
             elif field := FIELD.match(inner):
                 if card == "skill" and key(field[1]) != "rank" and not is_notice(field[1]):
                     card = ""
