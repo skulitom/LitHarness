@@ -131,7 +131,8 @@ def shape(text: str) -> dict:
     """Prose rhythm and craft profile compared against Top 15 RoyalRoad LitRPG benchmarks."""
     paras = _paragraphs(text)
     prose = " ".join(paras)
-    total_w = max(words(prose), 1)
+    ws = WORD.findall(prose)
+    total_w = max(len(ws), 1)
     p_lens = [words(p) for p in paras]
     s_list = sentences(text)
     s_lens = [words(s) for s in s_list]
@@ -146,7 +147,7 @@ def shape(text: str) -> dict:
     dlg_w = sum(words(m.group()) for p in paras for m in _SPEECH.finditer(p))
     starts = [s.split()[0].lower().strip('"\'“”‘’*(') for s in s_list if s.split()]
     return {
-        "long": locate(text)["long"],
+        "long": [s for s, n in zip(s_list, s_lens) if n > LONG_WORDS],
         "median": float(median(s_lens)) if s_lens else 0.0,
         "sent_mean": float(mean(s_lens)) if s_lens else 0.0,
         "short_share": sum(n <= SHORT_WORDS for n in s_lens) / (len(s_lens) or 1),
@@ -172,7 +173,7 @@ def shape(text: str) -> dict:
         "simile_1k": 1000.0 * len(_SIMILE.findall(prose)) / total_w,
         "crutches": [m.group() for m in _CRUTCH.finditer(prose)],
         "start_article": sum(w in _ARTICLES for w in starts) / (len(starts) or 1),
-        "word_len": float(mean(len(w) for w in WORD.findall(prose))) if WORD.findall(prose) else 0.0,
+        "word_len": float(mean(len(w) for w in ws)) if ws else 0.0,
         "multi_speaker": sum(bool(_SPEAKER_SWITCH.search(p)) for p in paras),
     }
 
@@ -255,7 +256,9 @@ def diagnose(text: str) -> list[str]:
         sample = ", ".join(repr(x) for x in s["crutches"][:4])
         notes.append(f"Repeated stock action crutches ({len(s['crutches'])} hits: {sample}). "
                      "Rewrite with fresh, varied physical phrasing instead of 'for one <adj> second' or 'so hard his...'.")
-    for fam in over(text):
-        sample = located[fam][0][:120] if located[fam] else ""
-        notes.append(f"AI-tic '{fam}' above ceiling ({len(located[fam])} hits, e.g. {sample!r}). Rewrite naturally.")
+    prose_w = max(words(" ".join(_paragraphs(text))), 1)
+    for fam, ceil in CEILINGS.items():
+        if 1000.0 * len(located[fam]) / prose_w > ceil:
+            sample = located[fam][0][:120] if located[fam] else ""
+            notes.append(f"AI-tic '{fam}' above ceiling ({len(located[fam])} hits, e.g. {sample!r}). Rewrite naturally.")
     return notes

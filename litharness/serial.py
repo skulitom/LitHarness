@@ -214,8 +214,11 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
     draft_shape = tells.shape(draft_body)
     if not (root / here / "chapter.md").is_file():
         if polish:
-            notes = tells.diagnose(draft_body)
-            summary = (f"- Current draft rhythm: para_med {draft_shape['para_median']:.0f}w (target 26-38w), "
+            notes, dw = tells.diagnose(draft_body), tells.words(draft_body)
+            if dw > round(1.30 * target):
+                notes.insert(0, f"Draft is long ({dw}w vs {target}w target; hard cap {int(1.90 * target)}w): "
+                                f"tighten wordy description and redundant beats by 15-25% while keeping every plot event and System line.")
+            summary = (f"- Current draft rhythm ({dw}w vs {target}w target): para_med {draft_shape['para_median']:.0f}w (target 26-38w), "
                        f"para>=50w {draft_shape['para_ge50_share']:.0%} (target 20-35%), "
                        f"sent_med {draft_shape['median']:.0f}w (target 11-14w), comma {draft_shape['comma_1k']:.0f}/1k (target ~55), "
                        f"ly {draft_shape['ly_1k']:.1f}/1k (target ~15-18), word_len {draft_shape['word_len']:.2f} (target ~4.45), "

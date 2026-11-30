@@ -257,7 +257,9 @@ def report(chapter: str, *, raw: str = "", target: int = 2400, n: int = 1, plan:
     before, ranks, count = before or {}, list(ranks), tells.words(chapter)
     low, high = round(0.80 * target), round(1.30 * target)
     out = [f"- len-band: {count} words" + ("" if low <= count <= high else f", outside {low}-{high}")]
-    s, rates, located = tells.shape(chapter), tells.rates(chapter), tells.locate(chapter)
+    s, located = tells.shape(chapter), tells.locate(chapter)
+    prose_w = max(tells.words(" ".join(tells._paragraphs(chapter))), 1)
+    rates = {f: 1000.0 * len(located[f]) / prose_w for f in tells.CEILINGS}
     out.append(
         f"- rhythm (vs Top-15 RR med): para_med {s['para_median']:.0f}w (26), para>=50w {s['para_ge50_share']:.0%} (24%), "
         f"para<=12w {s['para_le12_share']:.0%} (30%), streak {s['short_para_streak']}; "
@@ -278,7 +280,7 @@ def report(chapter: str, *, raw: str = "", target: int = 2400, n: int = 1, plan:
             f"was {draft_shape['was_1k']:.1f}->{s['was_1k']:.1f}, "
             f"props {draft_shape['prop_1k']:.1f}->{s['prop_1k']:.1f}")
     out.append("- tells: " + ", ".join(f"{f} {r:.1f}/{tells.CEILINGS[f]}" for f, r in rates.items()))
-    out += [f"  - {f}: {q[:140]}" for f in [*tells.over(chapter), "long"] for q in located[f][:3]]
+    out += [f"  - {f}: {q[:140]}" for f in [*[k for k, r in rates.items() if r > tells.CEILINGS[k]], "long"] for q in located[f][:3]]
     for note in tells.diagnose(chapter):
         out.append(f"- craft-note: {note}")
     found = hits(ADMIN, chapter)
