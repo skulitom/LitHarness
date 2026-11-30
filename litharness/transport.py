@@ -203,7 +203,7 @@ def preflight(name: str, runner=subprocess.run) -> str:
         key(CLI.setdefault(name, (files.home() / "anthropic-api-key", "messages-api 2023-06-01"))[0])
     elif name not in CLI:
         binary = native_binary(name)
-        with tempfile.TemporaryDirectory(prefix="litharness-empty-") as empty:
+        with tempfile.TemporaryDirectory(prefix="litharness-empty-", ignore_cleanup_errors=True) as empty:
             login = run_quietly(runner, [str(binary), *agent.login], cwd=empty, timeout=30)
             if login.returncode or not re.search(agent.signed, login.stdout + login.stderr):
                 raise Fault(f"{name} is not signed in with a subscription; nothing was spent")
@@ -333,7 +333,7 @@ def send(prompt: str, directory: Path, *, system: str, agent: str, runner=subpro
     start = time.monotonic()
     files.save(directory / "receipt.json", receipt)
     try:
-        with tempfile.TemporaryDirectory(prefix="litharness-empty-") as empty:
+        with tempfile.TemporaryDirectory(prefix="litharness-empty-", ignore_cleanup_errors=True) as empty:
             work = Path(cwd) if cwd else no_git(Path(empty).resolve())
             receipt["argv"] = AGENTS[name].argv(binary, work, final_path, directory / "system.txt", model, effort)
             files.save(directory / "receipt.json", receipt)
@@ -375,7 +375,7 @@ def canary(agent: str, runner=subprocess.run) -> list[str]:
     version, nonce = preflight(name, runner), {channel: secrets.token_hex(6).upper() for channel in (
         "agents", "override", "claude", "commit", "untracked", "control")}
     directory = files.home() / "canary" / f"{files.utc()}-{secrets.token_hex(3)}"
-    with tempfile.TemporaryDirectory(prefix="litharness-canary-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="litharness-canary-", ignore_cleanup_errors=True) as temporary:
         repo = no_git(Path(temporary).resolve()) / "repo"
         repo.mkdir()
         for file, channel in (("AGENTS.md", "agents"), ("AGENTS.override.md", "override"), ("CLAUDE.md", "claude")):
