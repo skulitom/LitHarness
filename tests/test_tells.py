@@ -106,3 +106,6 @@ class TellsTests(unittest.TestCase):
         self.assertIn("crutches", "\n".join(tells.diagnose(crutch)))
         ing_heavy = "\n\n".join(["He leaped forward, slashing wide, kicking mud, leaving smoke behind. " * 16] * 4)
         self.assertIn("', -ing'", "\n".join(tells.diagnose(ing_heavy)))
+        hyph_heavy = "\n\n".join(["The soot-darkened frost-spear cut the ash-choked forge-tents by twenty-four paces. " * 16] * 4)
+        self.assertIn("hyphenated compounds", "\n".join(tells.diagnose(hyph_heavy)))
+        self.assertEqual(tells.shape("Twenty-four self-taught men stood on the pre-dawn hill.")["hyph_1k"], 0.0)

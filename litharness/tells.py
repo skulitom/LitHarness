@@ -50,6 +50,8 @@ _BUT = re.compile(r"\bbut\b", re.I)
 _ING_TAIL = re.compile(
     r",\s+(?!(?:nothing|something|everything|anything|morning|evening|ceiling|building|warning|"
     r"opening|clearing|landing|training|footing|lightning|ring|king|wing|thing|spring|string)\b)[a-z]{3,}ing\b", re.I)
+_HYPH = re.compile(r"\b[a-z]{3,}-[a-z]{2,}(?:-[a-z]{2,})*\b", re.I)
+_HYPH_OK = frozenset("twenty thirty forty fifty sixty seventy eighty ninety self non pre re co ex mid anti sub un".split())
 _SIMILE = re.compile(r"(?<!would )(?<!could )(?<!should )(?<!to )\b(?:like|as if|as though)\b", re.I)
 _CRUTCH = re.compile(
     r"\b(?:for one \w+ (?:second|instant|heartbeat|moment)|"
@@ -154,6 +156,8 @@ def shape(text: str) -> dict:
             streak = 0
     dlg_w = sum(words(m.group()) for p in paras for m in _SPEECH.finditer(p))
     starts = [s.split()[0].lower().strip('"\'“”‘’*(') for s in s_list if s.split()]
+    ing_hits = [m.group().strip() for m in _ING_TAIL.finditer(prose)]
+    hyph_hits = [w for w in _HYPH.findall(prose) if w.split("-", 1)[0].lower() not in _HYPH_OK]
     return {
         "long": [s for s, n in zip(s_list, s_lens) if n > LONG_WORDS],
         "median": float(median(s_lens)) if s_lens else 0.0,
@@ -180,8 +184,10 @@ def shape(text: str) -> dict:
         "dash_1k": 1000.0 * len(_DASH.findall(prose)) / total_w,
         "was_1k": 1000.0 * len(_WAS.findall(prose)) / total_w,
         "but_1k": 1000.0 * len(_BUT.findall(prose)) / total_w,
-        "ing_hits": [m.group().strip() for m in _ING_TAIL.finditer(prose)],
-        "ing_1k": 1000.0 * len(_ING_TAIL.findall(prose)) / total_w,
+        "ing_hits": ing_hits,
+        "ing_1k": 1000.0 * len(ing_hits) / total_w,
+        "hyph_hits": hyph_hits,
+        "hyph_1k": 1000.0 * len(hyph_hits) / total_w,
         "simile_1k": 1000.0 * len(_SIMILE.findall(prose)) / total_w,
         "crutches": [m.group() for m in _CRUTCH.finditer(prose)],
         "start_article": sum(w in _ARTICLES for w in starts) / (len(starts) or 1),
@@ -278,6 +284,11 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None) -> l
         notes.append(f"Overusing trailing ', -ing' participial clauses ({s['ing_1k']:.1f}/1k vs genre ~5.9/1k; e.g. {sample}). "
                      "Cut half of these ', <verb>ing' tails and rewrite them into plain finite clauses using 'was'/'were'/'had', 'and', or 'but' "
                      "(e.g. 'Heat washed over him, blistering paint and leaving soot' -> 'Heat washed over him and blistered the paint, and soot was already coating the wall').")
+    if s["hyph_1k"] > 8.0 and n_words >= 600:
+        sample = ", ".join(dict.fromkeys(s["hyph_hits"][:8]))
+        notes.append(f"Overusing hyphenated compounds ({s['hyph_1k']:.1f}/1k vs genre ~2.9/1k; e.g. {sample}). "
+                     "Unpack most ordinary two-word nouns and modifiers without hyphens ('forge-tents' -> 'forge tents', "
+                     "'frost-spear' -> 'frost spear', 'soot-darkened stone' -> 'stone that was dark with soot').")
     if s["simile_1k"] > 4.8 and n_words >= 600:
         notes.append(f"Overusing 'like ...' / 'as if' similes ({s['simile_1k']:.1f}/1k vs genre ~3.0/1k). "
                      "Cut half the 'like ...' comparisons and state concrete sensory details directly.")

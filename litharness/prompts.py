@@ -36,9 +36,9 @@ what it does in chapter one, what wild combat or magical synergies it unlocks as
 what deadly enemies, rival powers, scarce catalysts, or high-risk trials keep every power-up
 earned and thrilling.
 ## System & Mechanics
-Give the System a brief-native name and iconic visual/tonal identity tailored to this world (for
-example, clear ice-blue windows, carved jade slips, ink-wash scrolls, or etched slate-glass—avoid
-defaulting to "Ledger" or bells unless the brief asks for them). Include clean notifications, skill cards, rarities or grades, titles, and stats
+Give the System a brief-native name and visual/tonal identity (e.g. ice-blue windows, jade slips,
+ink scrolls, or slate-glass; skip "Ledger" or bells unless asked, and don't hyphenate plain two-word
+nouns). Include notifications, skill cards, rarities or grades, titles, and stats
 that make "numbers go up" genuinely rewarding. Show example System blocks as contiguous `[...]`
 lines (no `>` blockquotes), using `[Skill Rank: ...]` or `[Grade: ...]` inside skill/item cards
 so `[Rank: ...]` stays reserved for the hero's sheet.
