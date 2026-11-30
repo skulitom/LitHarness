@@ -269,7 +269,7 @@ def report(chapter: str, *, raw: str = "", target: int = 2400, n: int = 1, plan:
         f"contractions {s['contr_1k']:.1f}/1k (24), exclaim {s['excl_1k']:.1f}/1k (1.8), quest {s['quest_1k']:.1f}/1k (6.0), "
         f"comma {s['comma_1k']:.0f}/1k (58), ly {s['ly_1k']:.1f}/1k (18), start_art {s['start_article']:.0%} (10%), "
         f"word_len {s['word_len']:.2f} (4.50), dash {s['dash_1k']:.1f}/1k (0.6), was {s['was_1k']:.1f}/1k (26), "
-        f"props {s['prop_1k']:.1f}/1k (0.2), beneath/beside {s['spatial_1k']:.1f}/1k (0.2), while/without {s['glue_1k']:.1f}/1k (1.9)")
+        f"props {s['prop_1k']:.1f}/1k (0.2), hype {s['hype_1k']:.1f}/1k (0.4), beneath/beside {s['spatial_1k']:.1f}/1k (0.2), while/without {s['glue_1k']:.1f}/1k (1.9)")
     if draft_shape:
         out.append(
             f"- polish-delta: para_med {draft_shape['para_median']:.0f}->{s['para_median']:.0f}, "
@@ -278,7 +278,8 @@ def report(chapter: str, *, raw: str = "", target: int = 2400, n: int = 1, plan:
             f"word_len {draft_shape['word_len']:.2f}->{s['word_len']:.2f}, "
             f"dash {draft_shape['dash_1k']:.1f}->{s['dash_1k']:.1f}, "
             f"was {draft_shape['was_1k']:.1f}->{s['was_1k']:.1f}, "
-            f"props {draft_shape['prop_1k']:.1f}->{s['prop_1k']:.1f}")
+            f"props {draft_shape['prop_1k']:.1f}->{s['prop_1k']:.1f}, "
+            f"hype {draft_shape['hype_1k']:.1f}->{s['hype_1k']:.1f}")
     out.append("- tells: " + ", ".join(f"{f} {r:.1f}/{tells.CEILINGS[f]}" for f, r in rates.items()))
     out += [f"  - {f}: {q[:140]}" for f in [*[k for k, r in rates.items() if r > tells.CEILINGS[k]], "long"] for q in located[f][:3]]
     for note in tells.diagnose(chapter):

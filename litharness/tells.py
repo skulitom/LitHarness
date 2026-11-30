@@ -40,6 +40,8 @@ _GLUE_TIC = re.compile(r"\b(?:while|without)\b", re.I)
 _LY_WORD = re.compile(r"\b[a-z]{3,}ly\b", re.I)
 _PROP_TIC = re.compile(
     r"\b(?:rail|rails|brass|shelf|shelves|heel|heels|thumb|thumbs|ribs|gap|strip|seam|sideways|hauled)\b", re.I)
+_HYPE_TIC = re.compile(
+    r"\b(?:straight|jagged|blinding|crisp|humming|cleanly|snapped|roaring|sharp|razor)\b", re.I)
 _DASH = re.compile(r"—|--")
 _WAS = re.compile(r"\b(?:was|were|had)\b", re.I)
 _SIMILE = re.compile(r"\b(?:like (?:a|an|the|some)|as if|as though)\b", re.I)
@@ -168,6 +170,7 @@ def shape(text: str) -> dict:
         "glue_1k": 1000.0 * len(_GLUE_TIC.findall(prose)) / total_w,
         "ly_1k": 1000.0 * len(_LY_WORD.findall(prose)) / total_w,
         "prop_1k": 1000.0 * len(_PROP_TIC.findall(prose)) / total_w,
+        "hype_1k": 1000.0 * len(_HYPE_TIC.findall(prose)) / total_w,
         "dash_1k": 1000.0 * len(_DASH.findall(prose)) / total_w,
         "was_1k": 1000.0 * len(_WAS.findall(prose)) / total_w,
         "simile_1k": 1000.0 * len(_SIMILE.findall(prose)) / total_w,
@@ -246,10 +249,14 @@ def diagnose(text: str) -> list[str]:
         notes.append(f"Overusing cramped physical/hardware props ({s['prop_1k']:.1f}/1k vs genre ~0.0-0.5/1k: "
                      "rail/brass/shelf/heel/thumb/ribs/gap/strip/seam/sideways/hauled). Zoom out to magic, mana/aura "
                      "sensation, body and mind surges, character eyes/voices, and the wider world.")
+    if s["hype_1k"] > 4.5 and n_words >= 600:
+        notes.append(f"Overusing stock dramatic modifiers ({s['hype_1k']:.1f}/1k vs genre ~0.4/1k: "
+                     "straight/jagged/blinding/crisp/humming/cleanly/snapped/roaring/sharp/razor). "
+                     "Replace most with plain, varied everyday verbs and descriptions.")
     if s["dash_1k"] > 5.5 and n_words >= 600:
         notes.append(f"Overusing em-dashes ({s['dash_1k']:.1f}/1k vs 3rd-person genre ~0.6-3/1k). "
                      "Replace most mid-sentence em-dashes with natural commas, periods, or conjunctions.")
-    if s["was_1k"] < 13.0 and n_words >= 600:
+    if s["was_1k"] < 16.0 and n_words >= 600:
         notes.append(f"Too few ordinary 'was'/'were'/'had' verbs ({s['was_1k']:.1f}/1k vs genre ~26/1k). "
                      "Relax hyper-active participial phrasing with plain, natural past-tense 'was'/'were'/'had' narration.")
     if s["simile_1k"] > 3.5 and n_words >= 600:

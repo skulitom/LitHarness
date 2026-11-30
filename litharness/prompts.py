@@ -38,7 +38,7 @@ what deadly enemies, rival powers, scarce catalysts, or high-risk trials keep ev
 earned and thrilling.
 ## System & Mechanics
 Give the System a brief-native name and iconic visual/tonal identity tailored to this world (for
-example, crisp ice-blue windows, obsidian rune-script, jade tablet inscriptions, or crimson hunt
+example, clear ice-blue windows, obsidian rune-script, jade tablet inscriptions, or crimson hunt
 logs—avoid defaulting to "Ledger" or bells unless the brief asks for them). Include clean notifications, skill cards, rarities or grades, titles, and stats
 that make "numbers go up" genuinely rewarding. Show example System blocks as contiguous `[...]`
 lines (no `>` blockquotes), using `[Skill Rank: ...]` or `[Grade: ...]` inside skill/item cards
@@ -117,16 +117,17 @@ onto the page, and deliver an exhilarating first taste of power. State under 700
 
 DRAFT = """Write chapter {n} of this serial from the brief, bible, status sheet, state, and
 plan below. Aim for {words} words (HARD CAP: stay within 15% of {words} words, ~700-900 words per
-scene—keep scenes crisp and never sprawl past 3,400 words). Write in close third person, past tense.
+scene—keep scenes tight, never past 3,400 words). Write in close third person, past tense.
 
 Commercial RoyalRoad / Kindle Unlimited LitRPG & Progression Fantasy craft standard:
 - **Rich, conversational storytelling voice & magical wonder**: Write like a #1 RoyalRoad / Kindle
-  Unlimited author—NOT stiff MFA prose, and NOT cramped monosyllabic limb/hardware choreography
-  (avoid repeating rail/brass/shelf/heel/thumb/ribs/gap/strip/seam/sideways/hauled). Zoom out to
-  magic, mana/aura sensation, mind and body surges, eyes and voices, and the wider world alongside
-  plenty of plain `was`/`were`/`had`, natural storytelling adverbs ("suddenly", "slowly", "finally",
-  "actually", "apparently", "completely", "immediately", "carefully"), casual thinking words
-  ("maybe", "sure", "honestly", "at least"), questioning thoughts, contractions, and sparing similes.
+  Unlimited author—NOT stiff MFA prose, cramped hardware props (`rail`/`brass`/`shelf`/`heel`/`thumb`/
+  `ribs`/`gap`/`strip`/`seam`/`sideways`/`hauled`), or stock dramatic modifiers (`straight`/`jagged`/
+  `blinding`/`crisp`/`humming`/`cleanly`/`snapped`/`roaring`/`sharp`/`razor`). Zoom out to magic,
+  mana/aura, body/mind surges, eyes/voices, and the wider world using plenty of plain `was`/`were`/`had`,
+  everyday words ("just", "really", "well", "though", "still", "maybe", "honestly"), natural adverbs
+  ("suddenly", "slowly", "finally", "actually", "completely", "carefully"), questions, contractions,
+  and sparing similes.
 - **Real emotional heat & kinetic action**: Let moments hit with genuine energy—adrenaline, panic,
   anger, loot greed, dark humor, wonder, and fierce pride—without detached understatement. Let
   characters shout, swear, gasp, or laugh out loud when big moments land.
@@ -144,14 +145,14 @@ Commercial RoyalRoad / Kindle Unlimited LitRPG & Progression Fantasy craft stand
   a different character speaks—never put two different speakers' quotes in the same paragraph. Show
   each character's distinct voice through their actual words and rhythm rather than copying bible or
   plan voice similes verbatim into narration.
-- **Crisp contiguous System blocks**: Put each System notification, skill card, or status line
+- **Clean contiguous System blocks**: Put each System notification, skill card, or status line
   on its own line in square brackets as a tight contiguous block (no blank lines inside a window;
   blank lines only before and after). Print only changed lines or fresh cards after an initial
   sheet. Use exact STATUS SHEET labels for hero stats `[Label: value]`, `[Skill Rank: ...]` or
   `[Grade: ...]` inside skill/item cards, and `[Target Grade: ...]` when inspecting enemies so
   `[Rank: ...]` stays reserved for the protagonist's own status.
 - **Continuity & hook**: Establish objects, injuries, and terrain before using them, follow the
-  plan organically without reciting it, and end on a sharp page-turner hook.
+  plan organically without reciting it, and end on a strong page-turner hook.
 
 Return ONLY the chapter text: no chapter title or Markdown headings, `***` for scene breaks,
 and no outline, analysis, afterword, or word-count claim.
@@ -166,23 +167,22 @@ System line (keep canonical progression outcomes and stay within 15% of {words} 
 close third person, past tense, and keep all System windows as tight contiguous `[...]` blocks.
 
 Focus your edit on making the prose genuinely indistinguishable from top published LitRPG:
-1. **Enrich stripped/terse prose & zoom out from micro-props**: Replace stiff prepositions
-   ("beneath", "beside"), stock crutches ("for one <adj> second", "so hard his...", "whole damn"),
-   and cramped hardware/limb props (`rail`/`brass`/`shelf`/`heel`/`thumb`/`ribs`/`gap`/`strip`/
-   `sideways`) with warm, expressive LitRPG storytelling: magic/aura/world sensory diction,
-   character eyes and voices, ordinary `was`/`were`/`had`, contractions, storytelling adverbs
-   ("suddenly", "slowly", "finally", "actually", "completely", "carefully"), and grounded similes.
+1. **Enrich voice & cut prop/modifier crutches**: Replace stiff prepositions ("beneath", "beside"),
+   action crutches ("for one <adj> second", "so hard his...", "whole damn"), cramped props
+   (`rail`/`brass`/`shelf`/`heel`/`thumb`/`ribs`/`sideways`), and stock dramatic modifiers
+   (`straight`/`jagged`/`blinding`/`crisp`/`humming`/`cleanly`/`snapped`/`roaring`/`sharp`/`razor`)
+   with warm, plainspoken LitRPG storytelling: magic/aura/world detail, eyes and voices, plain
+   `was`/`were`/`had`, contractions, everyday words ("just", "really", "though", "still"), and
+   natural adverbs ("suddenly", "slowly", "finally", "actually", "completely", "carefully").
 2. **Replace detached irony & AI tells with direct heat**: Rewrite `"Not X. Y."`, `"wasn't just
-   X—it was Y"`, and `"didn't merely X—it Y"` constructions. Trim over-adjectived purple chains,
-   excess em-dashes (`>4/1k`), and excess similes, and restore plain `was`/`were`/`had` when
-   diagnostics flag them. Let the hero feel adrenaline, *italicized thoughts*, questions, humor,
-   loot greed, and awe directly!
-3. **Flowing multi-clause rhythm & strict dialogue paragraphing**: Break up short `"The X ..."` /
-   `"Then ..."` chains with flowing 20-35 word multi-clause sentences using participial openers,
-   appositives, natural commas, em-dashes (`—`), occasional `...` in dialogue/thought, and
-   `but`/`though`/`as`/`while` clauses alongside punchy hits. Preserve balanced breaks when
-   `para_med` is 25-40w, ground bare dialogue, replace verbatim bible voice similes, keep every
-   new speaker on their own paragraph, and address every item in PROSE DIAGNOSTICS below.
+   X—it was Y"`, and `"didn't merely X—it Y"` turns. Trim purple chains, excess em-dashes (`>4/1k`),
+   and excess similes; restore `was`/`were`/`had` when flagged. Let the hero feel adrenaline,
+   *italicized thoughts*, questions, humor, loot greed, and awe directly!
+3. **Flowing rhythm & dialogue paragraphing**: Break up `"The X ..."` / `"Then ..."` chains with
+   20-35 word multi-clause sentences (participial openers, appositives, commas, sparing em-dashes,
+   occasional `...`, and `but`/`though`/`as`/`while` clauses) alongside punchy hits. Keep balanced
+   breaks (`para_med` 25-40w), ground bare dialogue, cut verbatim bible voice similes, start a new
+   paragraph for every speaker, and fix every item in PROSE DIAGNOSTICS.
 4. **Savor buildcraft & verify continuity**: Make sure skill gains, level-ups, stat choices,
    and combat beats feel visceral and rewarding, and confirm every item, injury, and stat matches
    STATUS SHEET and STATE.

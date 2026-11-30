@@ -94,6 +94,8 @@ class TellsTests(unittest.TestCase):
         self.assertIn("em-dashes", ddiag)
         self.assertIn("similes", ddiag)
         self.assertIn("'was'/'were'/'had'", ddiag)
+        hype = "\n\n".join(["A jagged blinding razor blade snapped cleanly straight past the roaring humming stone." * 12] * 4)
+        self.assertIn("dramatic modifiers", "\n".join(tells.diagnose(hype)))
         crutch = ("For one sick second he froze. The blow hit so hard his ribs cracked. "
                   "The whole damn room shook. For one stupid heartbeat he stared.")
         self.assertIn("crutches", "\n".join(tells.diagnose(crutch)))
