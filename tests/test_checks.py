@@ -94,10 +94,10 @@ class DocumentTests(unittest.TestCase):
         self.assertNotIn("outside", checks.report(LITE, target=3500).splitlines()[0])
 
     def test_normalize_preserves_em_dashes_and_fixes_breaks(self):
-        raw = "# Stray Title\n\n\"Wait—\" he started with `[Gale]`.\n\n> [Rank: Iron]\n\n[Mana: 20/24]\n\n---\n\n***\n\nShe laughed—loudly.\n"
+        raw = "# Stray Title\n\n\"Wait—\" he started with `[Gale]` and **Arc-Cleaver** (*fast*).\n\n> [Rank: Iron]\n\n[Mana: 20/24]\n\n---\n\n***\n\nShe laughed—loudly.\n"
         clean, counts = checks.normalize(raw)
-        self.assertEqual(clean, '"Wait—" he started with [Gale].\n\n[Rank: Iron]\n[Mana: 20/24]\n\n***\n\nShe laughed—loudly.\n')
-        self.assertEqual((counts["title"], counts["quotes"], counts["ticks"], counts["sys_gaps"], counts["breaks"]), (1, 1, 1, 1, 2))
+        self.assertEqual(clean, '"Wait—" he started with [Gale] and Arc-Cleaver (*fast*).\n\n[Rank: Iron]\n[Mana: 20/24]\n\n***\n\nShe laughed—loudly.\n')
+        self.assertEqual((counts["title"], counts["quotes"], counts["ticks"], counts["bold"], counts["sys_gaps"], counts["breaks"]), (1, 1, 1, 1, 1, 2))
 
     def test_rise_needs_system_in_ch1_and_honors_planned_rise(self):
         self.assertEqual(checks.rise(LITE, 1, {}, []), ["rise: chapter 1 has no System bracket line"])

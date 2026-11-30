@@ -264,9 +264,9 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None) -> l
         notes.append(f"Too few ordinary 'was'/'were'/'had' verbs ({s['was_1k']:.1f}/1k vs genre ~26/1k). "
                      "Rewrite at least 15-20 participial '-ing' or hyper-active sentences into plain 'was'/'were'/'had' "
                      "narration (e.g. 'Smoke rolled across the floor, burning his lungs' -> 'The floor was thick with smoke that had already started burning his lungs').")
-    if s["but_1k"] < 2.2 and n_words >= 600:
-        notes.append(f"Almost never using the everyday conjunction 'but' ({s['but_1k']:.1f}/1k vs genre ~6.6/1k). "
-                     "Restore natural 'but' clauses and 'But ...' sentence starts instead of swapping every contrast to 'though', 'yet', or commas.")
+    if s["but_1k"] < 3.5 and n_words >= 600:
+        notes.append(f"Too rarely using the everyday conjunction 'but' ({s['but_1k']:.1f}/1k vs genre ~6.6/1k). "
+                     "Weave 12-18 natural 'but' clauses and 'But ...' sentence starts instead of swapping every contrast to 'though', 'yet', or commas.")
     if s["simile_1k"] > 4.8 and n_words >= 600:
         notes.append(f"Overusing 'like ...' / 'as if' similes ({s['simile_1k']:.1f}/1k vs genre ~3.0/1k). "
                      "Cut half the 'like ...' comparisons and state concrete sensory details directly.")

@@ -233,6 +233,7 @@ def normalize(raw: str) -> tuple[str, dict]:
     body, counts["title"] = re.subn(r"\A#[ \t]+.*(?:\n|\Z)", "", body)
     body, counts["quotes"] = re.subn(r"^[ \t]*>[ \t]*(\[[^\[\]\n]+\])[ \t]*$", r"\1", body, flags=re.M)
     body, counts["ticks"] = re.subn(r"`([^`\n]+)`", r"\1", body)
+    body, counts["bold"] = re.subn(r"(?<!\*)\*\*([^*\n]+)\*\*(?!\*)", r"\1", body)
     body, counts["sys_gaps"] = re.subn(r"(^[ \t]*\[[^\[\]\n]+\])[ \t]*\n\n+(?=[ \t]*\[)", r"\1\n", body, flags=re.M)
     body, counts["breaks"] = re.subn(r"^[ \t]*(?:[*\-_~=][ \t]*){3,}$", "***", body, flags=re.M)
     body = re.sub(r"\*\*\*(?:\s*\n\s*\*\*\*)+", "***", body).strip()
