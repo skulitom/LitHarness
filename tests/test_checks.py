@@ -157,8 +157,12 @@ class DocumentTests(unittest.TestCase):
             self.assertTrue(checks.plan_shape(PLAN.replace(old, new), 1, ranks), new)
 
     def test_leak_and_person(self):
-        for leaked in ("**Title:** Hold Breath", "CHAPTER THREE: HOLD BREATH", "## Chapter Eleven", "Arc Beat"):
+        for leaked in ("**Title:** Hold Breath", "CHAPTER THREE: HOLD BREATH", "## Chapter Eleven", "Arc Beat",
+                       "Let's restart and write the complete polished chapter cleanly.", "Let's replace ribs with chest."):
             self.assertTrue(checks.leak(leaked), leaked)
+        p1 = "The cold air rolling up from the stairs felt like an open cellar door in dead winter, carrying a sharp chill."
+        p2 = "Next to him, the apprentice choked on his breath and dropped to one knee in the mud, losing his iron sword."
+        self.assertTrue(checks.leak(f"{p1}\n\n{p2}\n\n{p1}\n\n{p2}"))
         self.assertEqual(checks.leak('He joked, "That felt like Chapter One of a bad tutorial."'), [])
         self.assertEqual(checks.person('"I will," he said. *I have to move.*\n[My Rank: 2]\nHe moved.'), [])
         self.assertEqual(checks.person("The ruin was cold. " * 4 + "He took Hold Breath I at Tier I."), [])

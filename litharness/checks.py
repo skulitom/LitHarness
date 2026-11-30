@@ -41,6 +41,10 @@ LEAK = re.compile(
     r"(?:Chapter|CHAPTER|Scene|SCENE)[ \t]+(?:\d+|[IVXL]+\b|(?i:one|two|three|four|five|six|seven|eight|nine|ten|"
     r"eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty))\b.*)$", re.M)
 SCHEMA = re.compile(r"\b(?:Arc Beat|Opening Arc|Protagonist & Voice|Progression Engine|STATUS SHEET)\b")
+META = re.compile(
+    r"\b(?:(?:polished|rewritten|revised|complete)\s+chapter|chapter\s+draft|forbidden\s+words|"
+    r"editorial\s+notes?|prose\s+diagnostics|word[- ]count\s*:|let['’]s\s+(?:restart|replace|rewrite)\b|"
+    r"here\s+is\s+the\s+(?:polished|revised|rewritten|complete)\b)", re.I)
 FIRST = re.compile(r"\b(?:I|[Mm]e|[Mm]y|[Mm]yself|[Ww]e|[Uu]s|[Oo]ur|[Oo]urs|[Oo]urselves)\b")
 RISE = re.compile(r"^[ \t>*_-]*\**Rise\**[ \t]*:\**[ \t]*(.+?)[ \t]*:[ \t]*(.+?)[ \t]*(?:->|→)[ \t]*(.+?)[ \t]*\|"
                   r"[ \t]*(?:scenes?|movements?)[ \t]*(\d+(?:[ \t]*[-–][ \t]*\d+)?)[ \t]*\|[ \t]*(.*?)[ \t]*$", re.M | re.I)
@@ -87,8 +91,16 @@ def title(text: str, stage: str) -> str:
 
 def leak(text: str, whole_title: bool = False, brief: str = "") -> list[str]:
     found = [m.group().strip() for m in LEAK.finditer(text)] + [
-        around(text, m.start(), m.end()) for m in SCHEMA.finditer(text) if m.group().lower() not in brief.lower()]
-    return [f"leak: {quote}" for quote in found]
+        around(text, m.start(), m.end()) for m in SCHEMA.finditer(text) if m.group().lower() not in brief.lower()] + [
+        around(text, m.start(), m.end()) for m in META.finditer(text)]
+    if not whole_title:
+        paras, seen = tells._paragraphs(text), set()
+        for pair in zip(paras, paras[1:]):
+            if pair[0] != pair[1] and len(pair[0]) + len(pair[1]) >= 120 and pair in seen:
+                found.append(f"duplicated passage: {pair[0][:80]}")
+                break
+            seen.add(pair)
+    return [f"leak: {quote}" for quote in dict.fromkeys(found)]
 
 
 def person(raw: str) -> list[str]:
