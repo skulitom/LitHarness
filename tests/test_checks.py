@@ -88,8 +88,8 @@ def with_status(text, early, late):
 
 class DocumentTests(unittest.TestCase):
     def test_length_and_band(self):
-        self.assertTrue(checks.length(LITE, 2000))  # 4065 words > 2.00*2000 (4000)
-        self.assertFalse(checks.length(LITE, 2400))  # 4065 <= 2.00*2400 (4800), within RR epic ceiling
+        self.assertTrue(checks.length(LITE, 1600))  # 4065 words > 2.50*1600 (4000)
+        self.assertFalse(checks.length(LITE, 2400))  # 4065 <= 2.50*2400 (6000), within RR blockbuster ceiling
         self.assertIn("outside 1920-3120", checks.report(LITE, target=2400))
         self.assertNotIn("outside", checks.report(LITE, target=3500).splitlines()[0])
 
