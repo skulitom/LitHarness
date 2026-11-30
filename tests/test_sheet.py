@@ -25,6 +25,10 @@ class SheetTests(unittest.TestCase):
         for raw in ("3, Holdfast, Gill, Joint Lock", "3 — Holdfast", "3 (two active)", "3 - spent"):
             self.assertEqual(sheet.value(raw, RANKS), (3, None), raw)  # serials/slot ch03: a count with its gloss
         self.assertEqual(sheet.value("Bronze (since dawn)", RANKS), (2, None))
+        self.assertEqual(sheet.value("16 -> 18", RANKS), (18, None))
+        self.assertEqual(sheet.value("Iron → Bronze", RANKS), (2, None))
+        self.assertEqual(sheet.value("100/100 -> 120/120", RANKS), (120, 120))
+        self.assertEqual(sheet.replay({"Agility": "16"}, "[Agility: 16 -> 18]\n", RANKS)[0]["Agility"], "18")
         self.assertEqual(sheet.order("0/4", RANKS), 4)
 
     def test_start_lines_become_the_first_sheet(self):

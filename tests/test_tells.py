@@ -29,6 +29,8 @@ class TellsTests(unittest.TestCase):
         for family, sentence in NAMED.items():
             self.assertIn(sentence, tells.locate(sentence)[family], family)
         self.assertIn("paradox", families("Not a knock, a kick."))
+        self.assertIn("antithesis", families("The world didn't just burn—it detonated."))
+        self.assertIn("antithesis", families("It wasn't merely sound—it was thunder."))
         self.assertEqual(families("He wanted those boots more than he had ever wanted gold."), set())
         self.assertEqual(families(PLAIN), set())
         self.assertEqual(tells.over(PLAIN), [])

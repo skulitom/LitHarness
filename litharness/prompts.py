@@ -116,7 +116,8 @@ onto the page, and deliver an exhilarating first taste of power and progression.
 """
 
 DRAFT = """Write chapter {n} of this serial from the brief, bible, status sheet, state, and
-plan below. Aim for {words} words (within 15%). Write in close third person, past tense.
+plan below. Aim for {words} words (within 15%, roughly 600-800 words per scene). Write in close
+third person, past tense.
 
 Commercial RoyalRoad / Kindle Unlimited LitRPG & Progression Fantasy craft standard:
 - **Rich, conversational storytelling voice & magical wonder**: Write like a #1 RoyalRoad / Kindle
@@ -132,11 +133,11 @@ Commercial RoyalRoad / Kindle Unlimited LitRPG & Progression Fantasy craft stand
   behind detached understatement. Make combat and magic visceral, and let characters shout, swear,
   gasp, or laugh out loud when a big moment lands.
 - **Flowing multi-clause rhythm & varied punctuation**: Write varied 20-80 word paragraphs mixing
-  brisk beats with rich 55-85 word immersion paragraphs. Balance physical action with unhurried
-  reflection, worldbuilding awe, and layered 20-35 word multi-clause sentences using participial
-  openers ("Stepping back, ..."), appositives, natural commas, em-dashes (`—`), occasional colons
-  or ellipses (`...`), and `but`/`though`/`as`/`while` clauses—never nonstop short `"The X verbed.
-  Then..."` chains or stock crutches (`"for one <adj> second"`, `"so hard his..."`, `"whole damn"`).
+  brisk beats with rich 55-85 word immersion paragraphs. Balance action with unhurried reflection,
+  worldbuilding awe, and layered 20-35 word sentences using natural commas, em-dashes (`—`),
+  occasional colons/ellipses (`...`), and `but`/`though`/`as`/`while` clauses—never nonstop
+  `"The X verbed"` chains, `"wasn't just X—it was Y"` / `"didn't merely X—it Y"` antithesis, or
+  crutches (`"for one <adj> second"`, `"so hard his..."`, `"whole damn"`).
 - **Savor LitRPG progression & buildcraft**: Whenever the hero levels up, earns a skill, checks
   their status, spends attribute points, or loots something rare, give them real space on the page
   to read it, do the math, feel the surge of power, and get excited about their build!
@@ -173,10 +174,10 @@ Focus your edit on making the prose genuinely indistinguishable from top publish
    `sideways`) with warm, expressive LitRPG storytelling: magic/aura/world sensory diction,
    character eyes and voices, ordinary `was`/`were`/`had`, contractions, storytelling adverbs
    ("suddenly", "slowly", "finally", "actually", "completely", "carefully"), and grounded similes.
-2. **Replace dry detached irony with real heart and heat**: Wherever the draft hides excitement,
-   fear, triumph, or rage behind detached understatement or clipped negation fragments ("Not X. Y."),
-   let the protagonist feel it directly—raw adrenaline, unfiltered *italicized thoughts* and real
-   questions, real humor, greed for loot, and genuine awe at magic and power!
+2. **Replace detached irony & AI antithesis with direct heat**: Rewrite `"Not X. Y."`,
+   `"wasn't just X—it was Y"`, and `"didn't merely X—it Y"` constructions, and trim over-adjectived
+   purple chains when `word_len > 4.74` or `sent_med > 15`. Let the hero feel adrenaline, unfiltered
+   *italicized thoughts*, real questions, humor, loot greed, and awe directly!
 3. **Flowing multi-clause rhythm & strict dialogue paragraphing**: Break up short `"The X ..."` /
    `"Then ..."` chains with flowing 20-35 word multi-clause sentences using participial openers,
    appositives, natural commas, em-dashes (`—`), occasional `...` in dialogue/thought, and

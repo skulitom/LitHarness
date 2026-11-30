@@ -12,8 +12,8 @@ CEILINGS: dict[str, float] = {"antithesis": 1.0, "paradox": 0.4, "the_way": 0.8,
 PATTERNS: dict[str, re.Pattern[str]] = {
     "antithesis": re.compile(
         r"^(?:not|no)\s+(?:a|an|the|one|just)\s+\w[^.!?\n]{0,45}[.!?\n]\s*(?:a|an|the|just|only|it|he|she|they)\b"
-        r"|\b(?:was|were)\s+not\s+(?:a|an|the)\s+\w+[^.;:\n]{0,30}[.,;—]\s*(?:it|he|she|they)\s+(?:was|were)\b"
-        r"|\bwasn['’]t\s+(?:a|an|the)\s+\w+[^.;:\n]{0,30}[.,;—]\s*(?:it|he|she|they)\s+was\b", re.I),
+        r"|\b(?:was|were)\s+not\s+(?:a|an|the|just|merely|only)\s+\w+[^.;:\n]{0,35}[.,;—]\s*(?:it|he|she|they)\s+(?:was|were)\b"
+        r"|\b(?:wasn|weren|didn)['’]t\s+(?:a|an|the|just|merely|only)\s+\w+[^.;:\n]{0,35}[.,;—]\s*(?:it|he|she|they)\b", re.I),
     "paradox": re.compile(
         r"\b(\w{4,})\b[^.;:]{0,40}\b(?:without|not)\b[^.;:]{0,25}\b\1\b|\bnot (?:a|an|the) "
         r"\w+(?:['’]s)?[,;] (?:a|an|the|that['’]s|it['’]s|just|but) \w+", re.I),
@@ -193,6 +193,9 @@ def diagnose(text: str) -> list[str]:
         notes.append(f"Sentence cadence is overly clipped (median {s['median']:.0f} words, "
                      f"{s['short_share']:.0%} <=5 words, {s['long_sent_share']:.0%} >=20 words vs 3rd-person genre ~18%+). "
                      "Weave flowing 20-35 word multi-clause sentences with participial openers, appositives, and natural commas.")
+    elif (s["median"] > 15.0 or s["long_sent_share"] > 0.36) and n_words >= 600:
+        notes.append(f"Sentences run overly long/ornate (median {s['median']:.0f}w, {s['long_sent_share']:.0%} >=20w "
+                     "vs 3rd-person genre ~11-13w median, ~18-28% >=20w). Trim stacked modifiers and weave in punchier 6-14 word beats.")
     if s["comma_1k"] < 44.0 and n_words >= 600:
         notes.append(f"Low comma/clause flow ({s['comma_1k']:.1f} commas/1k vs 3rd-person genre ~58/1k). "
                      "Let sentences breathe with participial phrases ('Stepping back, ...'), asides, em-dashes, and layered clauses.")
