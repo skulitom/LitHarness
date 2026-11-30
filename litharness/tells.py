@@ -181,9 +181,9 @@ def shape(text: str) -> dict:
     }
 
 
-def diagnose(text: str) -> list[str]:
+def diagnose(text: str, s: dict | None = None, located: dict | None = None) -> list[str]:
     """Actionable craft diagnostics for the polish pass, calibrated on Top-50 3rd-person RoyalRoad prose."""
-    s, located, notes, n_words = shape(text), locate(text), [], words(text)
+    s, located, notes, n_words = s or shape(text), located or locate(text), [], words(text)
     if s["para_median"] < 18 or s["para_ge50_share"] < 0.10 or s["para_le12_share"] > 0.48:
         notes.append(f"Paragraphs are too fragmented (median {s['para_median']:.0f}w, {s['para_le12_share']:.0%} <=12w, "
                      f"{s['para_ge50_share']:.0%} >=50w vs top-genre ~26-34w median). "

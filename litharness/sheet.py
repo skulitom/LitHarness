@@ -8,7 +8,8 @@ STATUS = re.compile(r"^[ \t>]*\[([^\[\]\n]+)\][ \t\r]*$", re.M)
 FIELD = re.compile(r"^\s*([^:\[\]]+?)\s*:\s*(\S.*?)\s*$")
 POOL = re.compile(r"^(\d+)\s*/\s*(\d+)$")
 ENTITY_CARD = re.compile(
-    r"^\s*(?:monster|enemy(?!\s+(?:sigil|skill|spell|ability))|creature|beast|boss|target|prey|dungeon)\b", re.I)
+    r"^\s*(?:monster|enemy(?!\s+(?:sigil|skill|spell|ability))|creature|beast|boss|"
+    r"target(?!\s+(?:grade|rank)\b)|prey(?!\s+(?:grade|overcome)\b)|dungeon)\b", re.I)
 KILL_BANNER = re.compile(r"\b(?:slain|killed|defeated|cleared|eliminated|vanquished)\b", re.I)
 SKILL_INLINE = re.compile(r"^\s*skill\s*:", re.I)
 ITEM_CARD = re.compile(

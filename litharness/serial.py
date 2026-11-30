@@ -214,7 +214,7 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
     draft_shape = tells.shape(draft_body)
     if not (root / here / "chapter.md").is_file():
         if polish:
-            notes, dw = tells.diagnose(draft_body), tells.words(draft_body)
+            notes, dw = tells.diagnose(draft_body, draft_shape), tells.words(draft_body)
             if dw > round(1.30 * target):
                 notes.insert(0, f"Draft is long ({dw}w vs {target}w target; hard cap {int(1.90 * target)}w): "
                                 f"tighten wordy description and redundant beats by 15-25% while keeping every plot event and System line.")

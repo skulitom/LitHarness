@@ -282,7 +282,7 @@ def report(chapter: str, *, raw: str = "", target: int = 2400, n: int = 1, plan:
             f"hype {draft_shape['hype_1k']:.1f}->{s['hype_1k']:.1f}")
     out.append("- tells: " + ", ".join(f"{f} {r:.1f}/{tells.CEILINGS[f]}" for f, r in rates.items()))
     out += [f"  - {f}: {q[:140]}" for f in [*[k for k, r in rates.items() if r > tells.CEILINGS[k]], "long"] for q in located[f][:3]]
-    for note in tells.diagnose(chapter):
+    for note in tells.diagnose(chapter, s, located):
         out.append(f"- craft-note: {note}")
     found = hits(ADMIN, chapter)
     if found:

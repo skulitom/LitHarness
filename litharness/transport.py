@@ -255,7 +255,7 @@ def agy_read(stdout: str, final: Path, model: str) -> dict:
     if any(type(v) is not int or v < 0 for v in vals) or not isinstance(answer, str) or not answer.strip():
         raise Fault("Missing answer or invalid token usage")
     files.write(final, answer)
-    return {"input_tokens": vals[0], "cached_input_tokens": vals[1], "output_tokens": vals[2], "reasoning_output_tokens": vals[3]}
+    return {"input_tokens": vals[0] + vals[1], "cached_input_tokens": vals[1], "output_tokens": vals[2], "reasoning_output_tokens": vals[3]}
 
 
 def api_argv(binary: Path, work: Path, final: Path, system: Path, model: str, effort: str) -> list[str]:

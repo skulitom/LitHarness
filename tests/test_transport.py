@@ -170,7 +170,7 @@ class SendTests(unittest.TestCase):
             return subprocess.CompletedProcess(argv, 0, agy_ok.encode(), b"")
         with tempfile.TemporaryDirectory() as tmp, patch.dict(transport.CLI, {"agy": (Path("agy.exe"), "1.5.20")}):
             text, receipt = transport.send("brief\n", Path(tmp) / "a", system="sys", agent="agy", runner=run)
-            self.assertEqual((text, receipt["usage"]["cached_input_tokens"], receipt["usage"]["reasoning_output_tokens"]), ("chapter", 5, 2))
+            self.assertEqual((text, receipt["usage"]["input_tokens"], receipt["usage"]["cached_input_tokens"], receipt["usage"]["reasoning_output_tokens"]), ("chapter", 25, 5, 2))
             self.assertEqual(json.loads(seen["input"].decode())["message"]["content"], "sys\n\nbrief\n")
             self.assertIn("--effort", seen["argv"])
             self.assertNotIn("--effort", transport.agy_argv(Path("agy.exe"), Path(tmp), Path(tmp), Path(tmp), "gemini-4-neon-high", "medium"))
