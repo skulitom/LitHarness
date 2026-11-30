@@ -236,6 +236,9 @@ def diagnose(text: str) -> list[str]:
     if s["excl_1k"] == 0.0 and n_words >= 1200:
         notes.append("Emotional peaks feel overly dry/restrained (zero exclamations). Let characters genuinely "
                      "shout, swear, gasp, or celebrate when danger or triumph hits.")
+    elif s["excl_1k"] > 9.5 and n_words >= 600:
+        notes.append(f"Too many exclamation marks ({s['excl_1k']:.1f}/1k vs genre ~1.8/1k). "
+                     "Save '!' for true shouts and peak moments; end normal intense beats with periods.")
     if s["quest_1k"] < 1.2 and n_words >= 1000:
         notes.append(f"Almost no questioning thought or dialogue ({s['quest_1k']:.1f} '?'/1k vs genre ~6.4/1k). "
                      "Let the protagonist wonder, doubt, and puzzle out threats or build choices in real questions.")
