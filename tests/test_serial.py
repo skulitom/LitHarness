@@ -226,21 +226,26 @@ class SerialTests(unittest.TestCase):
         self.assertIn("Continuity check: STATUS SHEET had [HP: 100/100] but draft drops it to 80/80", polish_prompt)
 
     def test_draft_recall_and_rolling_arc_roadmap_past_ch06(self):
-        fake = Fake()
-        self.run_new(fake)
-        self.run_next(fake, 3, polish=False)
-        self.assertIn("EARLIER:", files.read(self.root / "ch03" / "calls" / "draft-d1" / "prompt.txt"))
+        fake = Fake(plan=lambda p: plan_for(p).replace("Mara Kest", "Mara Kest, Lantern Keeper") if "chapter 3" in p else plan_for(p),
+                    draft=lambda p: draft_for(p, "The Lantern Keeper handed Elias a cracked bronze key.") if "chapter 1" in p else draft_for(p))
+        self.run_new(fake, words=1000)
+        with patch.object(recall, "embed", side_effect=ValueError):
+            self.run_next(fake, 3, polish=False)
+        d3 = files.read(self.root / "ch03" / "calls" / "draft-d1" / "prompt.txt")
+        self.assertIn("EARLIER:", d3)
+        self.assertIn("Lantern Keeper handed Elias a cracked bronze key", d3)
+        stub = {f: ("Short stub.\n" if f == "chapter.md" else files.read(self.root / "ch03" / f)) for f in ("state.md", "plan.md", "chapter.md", "sheet.txt", "report.md")}
         for k in range(4, 7):
-            for f in ("state.md", "plan.md", "chapter.md", "sheet.txt", "report.md"):
-                files.write(self.root / f"ch{k:02d}" / f, files.read(self.root / "ch03" / f))
+            for f, body in stub.items():
+                files.write(self.root / f"ch{k:02d}" / f, body)
         self.run_next(fake, 2, polish=False)
         self.assertIn("opens a new 6-chapter arc (Chapters 7-12)", files.read(self.root / "ch07" / "calls" / "plan-d1" / "prompt.txt"))
         self.assertTrue((self.root / "ch07" / "arc.md").is_file())
         self.assertIn("ACTIVE ARC:", files.read(self.root / "ch08" / "calls" / "plan-d1" / "prompt.txt"))
         self.assertIn("ACTIVE ARC:", files.read(self.root / "ch08" / "calls" / "draft-d1" / "prompt.txt"))
         for k in range(9, 13):
-            for f in ("state.md", "plan.md", "chapter.md", "sheet.txt", "report.md"):
-                files.write(self.root / f"ch{k:02d}" / f, files.read(self.root / "ch08" / f))
+            for f, body in stub.items():
+                files.write(self.root / f"ch{k:02d}" / f, body)
         self.run_next(fake, 1, polish=False)
         p13 = files.read(self.root / "ch13" / "calls" / "plan-d1" / "prompt.txt")
         self.assertIn("ACTIVE ARC:", p13)

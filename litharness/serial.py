@@ -170,14 +170,6 @@ def _prev_had_rise(root: Path, n: int, ranks: list[str]) -> bool:
     return any(e[0] in {"rise", "new"} for e in prev_events)
 
 
-def _trim_recall(body: str, limit: int) -> str:
-    kept, used = [], 0
-    for chunk in (p.strip() for p in body.split("\n\n***\n\n") if p.strip()):
-        if used + len(chunk) + 7 <= limit:
-            kept, used = kept + [chunk], used + len(chunk) + 7
-    return "\n\n***\n\n".join(kept)
-
-
 def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
     """Plan, draft, polish, check, sheet replay, and report for chapter n."""
     here, last, target = f"ch{n:02d}", f"ch{n - 1:02d}", files.load(root / "serial.json")["words"]
@@ -230,8 +222,8 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
         else:
             tail = [("state", f"{here}/state.md", text(root, f"{here}/state.md")), ("plan", f"{here}/plan.md", plan)]
             room = min(3500, MAX_REQUEST - len(prompts.DRAFT) - sum(len(b) + 30 for _, _, b in base + active_arc + previous + tail) - 400)
-            rec = _trim_recall(text(root, f"{here}/recall.md"), room) if n > 2 and room >= 400 else ""
-            parts = base + active_arc + ([("recall", f"{here}/recall.md", rec)] if rec else []) + previous + tail
+            rec = recall.recall(root, n, plan, room) if n > 2 and room >= recall.PASSAGE else ""
+            parts = base + active_arc + ([("recall", f"{here}/plan.md#recall", rec)] if rec else []) + previous + tail
             raw = stage(root, n, "draft", prompts.DRAFT, parts, check_ch, call, agent)
             files.write(root / here / "final.md", raw)
             keep(root, f"{here}/draft.md", checks.normalize(raw)[0])
