@@ -42,8 +42,8 @@ python -m litharness next slot-v2 -n 3
 python -m litharness status slot-v2
 ```
 
-**One agent writes for the project**, Codex or Claude Code, switched via `agent` (optionally with
-`:model:effort`, e.g. `agent codex:gpt-6.2-sol:medium`, Codex's default). **`--DANGER-API-USE`** routes one command
+**One agent writes for the project**, Codex, Antigravity (`agy`), or Claude Code, switched via `agent` (optionally with
+`:model:effort`, e.g. `agent agy:gemini-4-neon:medium` or `agent codex:gpt-6.2-sol:medium`). **`--DANGER-API-USE`** routes one command
 to the Anthropic Messages API (`claude-haiku-5-5`), billed to `$LITHARNESS_HOME/anthropic-api-key`.
 
 Hard checks (`leak`, `person`, `rise`, `fields`, `pitch-shape`, `plan-shape`, `length`) redraw at

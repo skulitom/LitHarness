@@ -13,22 +13,16 @@ Nothing is deleted: `redraw` moves chapters to `attempts/<utc>/`; every call sto
 events, `final.md`, and SHA-256 receipt. Third-party prose never enters the repository.
 
 ## 2026-10-02 model-and-voice
-One subscription agent writes for the project (`agent codex|claude[:model[:effort]]`), defaulting
-to Codex. Close third person, past tense. Calls run through `transport.send` from an empty temp
-directory outside git (`canary` pins each CLI). `--DANGER-API-USE` routes one command to the API.
+One subscription agent writes for the project (`agent codex|agy|claude[:model[:effort]]`). Close
+third person, past tense. Calls run via `transport.send` from an empty temp dir outside git
+(`canary` pins each CLI). `--DANGER-API-USE` routes one command to the Messages API.
 
 ## 2026-11-28 commercial-litrpg-redesign
-Audit against top industry LitRPG/Isekai/Progression Fantasy (Primal Hunter, Defiance of the Fall,
-Path of Ascension, Randidly Ghosthound, Sky Pride, Chaotic Craftsman, Top-30 RoyalRoad) showed the
-old 1,500-word / 701-word-prompt / no-craft-clauses rebuild produced clipped 6-word sentences,
-8-word paragraphs (0% >=50w), grim utility premises, and mangled dialogue em-dashes. Redesign:
-- Expanded Series Bible (<=2,200w) with Blurb, Protagonist & Voice, Hook & Progression Engine,
-  System & Mechanics, World/Scale/Mystery, Cast, and a 6-chapter Opening Arc roadmap.
-- RoyalRoad chapter target raised to 2,400 words default (1,000-4,000 allowed; MAX_REQUEST 80k).
-- 3-stage chapter loop: `plan` (2-5 scenes, arc beat, progression cadence) -> `draft` (plainspoken
-  web-serial craft, breathable 35-85w paragraphs, new speaker = new paragraph, warm contractions,
-  buildcraft payoff) -> `polish` (line/developmental pass fed by Top-15 RR rhythm diagnostics +
-  `state.md` continuity, guarded by hard checks; `--no-polish` optional).
+Audit against top LitRPG/Isekai/Progression Fantasy (Primal Hunter, Defiance of the Fall, Path of
+Ascension, Randidly Ghosthound, Top-30 RoyalRoad) showed the old 1,500w rebuild produced clipped 6w
+sentences, 8w paragraphs, and grim utility premises. Redesign: expanded Series Bible (<=2,200w) with
+6-chapter Opening Arc; 2,400w chapter target (1,000-4,000 allowed; MAX_REQUEST 80k); 3-stage chapter
+loop (`plan` -> `draft` -> `polish` guided by Top-15 RR rhythm/voice diagnostics and `state.md`).
 
 ## 2026-11-28 sheet-card-isolation-and-momentum
 Code still owns `sheet.txt` (up to 24 lines; whole numbers including 0, Ladder ranks, pools `n/m`).
@@ -91,8 +85,15 @@ hooks, and added past-participle event suffixes (`anchored`/`cleared`/`claimed`/
 to `sheet.NOTICE_SUFFIX` (7/7 genres / 30/30 chapters spotless on replay).
 
 ## 2026-11-30 antigravity-agy-backend
-Added Antigravity CLI (`agy`, default `gemini-4-neon`, effort `medium`) as a third subscription
-backend in `transport.py` alongside `codex` and `claude`. Runs via `--input-format stream-json`
-`--output-format stream-json --disable-slash-commands` with strict tool/credit isolation
-(`toolPermission=strict`, `allowNonWorkspaceAccess=false`, `useG1Credits=false`), refuses any
-`step_type=="tool"` event, reads exact token/cache/thinking usage, and pins via `canary agy`.
+Added Antigravity CLI (`agy`, default `gemini-4-neon`, effort `medium`) in `transport.py` via
+`--input-format stream-json --output-format stream-json --disable-slash-commands`, strict tool/credit
+isolation (`useG1Credits=false`), zero-tool verification, `input_tokens + cache_read_tokens` accounting,
+Windows `_tempdir()` cleanup (`mkdtemp` + `shutil.rmtree`), and `canary agy` pinning.
+
+## 2026-11-30 agy-calibration-and-sheet-deltas
+Verified across 5 `agy` subgenres (`hunter-agy`, `cultivation-agy`, `dungeon-agy`, `healer-agy`,
+`cyber-agy`) and `codex:gpt-6.2-sol` (`hunter-v4`). Added arrow (`16 -> 18`) and signed-delta (`+3`)
+sheet parsing, `KILL_BANNER` card exit (`Target Grade:` stays inside kill card), alert-banner filtering,
+`hype_1k` (`14.7 -> 0.0-0.3/1k`), `dash_1k` (`8-11 -> 0.2-1.7/1k`), `excl_1k` (`>9.5`), true
+contractions (excluding noun `'s`), bare-noun similes (`>4.8/1k`), and concrete `was`/`were`/`had`
+coaching. Style-33 LOO separability vs Top-50 RR3 dropped from `d'=4.05` (Wave 3-8) to `d'=1.55`.

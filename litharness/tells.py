@@ -230,7 +230,7 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None) -> l
                      "Enrich narration with expressive fantasy/LitRPG sensory, tactical, and atmospheric vocabulary instead of bare one-syllable action verbs.")
     elif s["word_len"] > 4.74 and n_words >= 600:
         notes.append(f"Diction reads slightly clinical/academic (mean word length {s['word_len']:.2f} vs 3rd-person genre ~4.50). "
-                     "Use warmer, more direct storytelling phrasing.")
+                     "Trim stacked hyphenated adjectives and heavy jargon; use plain, everyday storytelling words.")
     if s["inter_1k"] < 2.8:
         notes.append(f"Low interiority density ({s['inter_1k']:.1f}/1k vs genre ~5.0/1k). "
                      "Deepen the protagonist's internal thoughts, emotional reactions, and buildcraft reasoning.")
@@ -259,7 +259,8 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None) -> l
                      "Replace most mid-sentence em-dashes with natural commas, periods, or conjunctions.")
     if s["was_1k"] < 16.0 and n_words >= 600:
         notes.append(f"Too few ordinary 'was'/'were'/'had' verbs ({s['was_1k']:.1f}/1k vs genre ~26/1k). "
-                     "Relax hyper-active participial '-ing' chains into plain, natural past-tense 'was'/'were'/'had' sentences.")
+                     "Rewrite at least 15-20 participial '-ing' or hyper-active sentences into plain 'was'/'were'/'had' "
+                     "narration (e.g. 'Smoke rolled across the floor, burning his lungs' -> 'The floor was thick with smoke that had already started burning his lungs').")
     if s["simile_1k"] > 4.8 and n_words >= 600:
         notes.append(f"Overusing 'like ...' / 'as if' similes ({s['simile_1k']:.1f}/1k vs genre ~3.0/1k). "
                      "Cut half the 'like ...' comparisons and state concrete sensory details directly.")
