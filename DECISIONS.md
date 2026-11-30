@@ -91,10 +91,10 @@ isolation (`useG1Credits=false`), zero-tool verification, `input_tokens + cache_
 Windows `_tempdir()` cleanup (`mkdtemp` + `shutil.rmtree`), and `canary agy` pinning.
 
 ## 2026-11-30 agy-calibration-and-sheet-deltas
-Verified across all 8 briefs (36 chapters, including full 6-8ch arcs `hunter-agy`, `slot-hyd`,
-`regressor-agy`) on `agy` (`gemini-4-neon`, `gemini-4-hydrogen`) and `codex:gpt-6.2-sol` (`hunter-v4`,
-`isekai-v4`). Added arrow (`16 -> 18`), `+N` delta, and greedy `[Level Up! ... -> Level N]` parsing,
-`KILL_BANNER`/`Title Unlocked` exits, `Durability` + change/milestone notice suffixes, `**bold**`
-stripping, 2.5x chapter ceiling, 18-word `hype_1k` (`25 -> 0.0-1.1`), `but_1k` (`0.2 -> 2.7`),
-`dash_1k` (`p90=4.5`), true contractions, bare-noun similes (`>4.8`), and Gemini name anti-attractor.
-Style-33 LOO `d'` vs Top-50 RR3 dropped from `4.05` (Wave 3-8) to `1.48` (`agy`) and `0.52` (`codex`).
+Verified across all 8 briefs (50+ chapters, full 6-8ch arcs `hunter-agy`, `slot-hyd`, `dungeon-hyd`,
+`regressor-agy`, `isekai-v4`, `hunter-v4`) on `agy` (`gemini-4-neon`, `gemini-4-hydrogen`) and
+`codex:gpt-6.2-sol`. Added arrow (`16 -> 18`), `+N` delta, and greedy `[Level Up! ... -> Level N]`
+parsing, `KILL_BANNER`/`Title Unlocked`/`Reward` exits, `Durability` + change/milestone notice
+suffixes, `**bold**` stripping, 2.5x cap, 18-word `hype_1k` (`25 -> 0.0-1.1`), `but_1k`, `ing_1k > 9.5`
+(cutting `, -ing` tails `16 -> 2.8` & lifting `was`), RR3 `p10`/`p90` calibration, and cliché cleanup.
+All-time Prose-33 record: `cultivation-hyd ch01` `RMS=0.58, |z|=0.46` (RR3 med `1.45 / 0.96`).
