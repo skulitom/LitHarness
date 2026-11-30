@@ -122,11 +122,12 @@ Commercial RoyalRoad / Kindle Unlimited LitRPG & Progression Fantasy craft stand
 - **Rich, conversational storytelling voice & magical wonder**: Write like a #1 RoyalRoad / Kindle
   Unlimited author—NOT stiff MFA prose, cramped hardware props (`rail`/`brass`/`shelf`/`heel`/`thumb`/
   `ribs`/`gap`/`strip`/`seam`/`sideways`/`hauled`), or stock dramatic modifiers (`straight`/`jagged`/
-  `blinding`/`crisp`/`humming`/`cleanly`/`snapped`/`roaring`/`sharp`/`razor`). Zoom out to magic,
-  mana/aura, body/mind surges, eyes/voices, and the wider world using plenty of plain `was`/`were`/`had`,
-  everyday words ("just", "really", "well", "though", "still", "maybe", "honestly"), natural adverbs
-  ("suddenly", "slowly", "finally", "actually", "completely", "carefully"), questions, contractions,
-  and sparing similes.
+  `blinding`/`crisp`/`humming`/`cleanly`/`snapped`/`roaring`/`sharp`/`razor`/`heavy`/`glowing`/`pale`/
+  `cracked`/`pulsing`/`smoking`/`flared`/`violently`). Zoom out to magic, mana/aura, body/mind surges,
+  eyes/voices, and the wider world using plenty of plain `was`/`were`/`had`, natural `but` (don't swap
+  every `but` for `though`/`yet`!), everyday words ("just", "really", "well", "still", "maybe",
+  "honestly", "would", "be"), natural adverbs ("suddenly", "slowly", "finally", "actually",
+  "completely", "carefully"), questions, contractions, and sparing similes.
 - **Real emotional heat & kinetic action**: Let moments hit with genuine energy—adrenaline, panic,
   anger, loot greed, dark humor, wonder, and fierce pride—without detached understatement. Let
   characters shout, swear, gasp, or laugh out loud when big moments land.
@@ -168,23 +169,21 @@ close third person, past tense, and keep all System windows as tight contiguous 
 Focus your edit on making the prose genuinely indistinguishable from top published LitRPG:
 1. **Enrich voice & cut prop/modifier crutches**: Replace stiff prepositions ("beneath", "beside"),
    action crutches ("for one <adj> second", "so hard his...", "whole damn"), cramped props
-   (`rail`/`brass`/`shelf`/`heel`/`thumb`/`ribs`/`sideways`), and stock dramatic modifiers
-   (`straight`/`jagged`/`blinding`/`crisp`/`humming`/`cleanly`/`snapped`/`roaring`/`sharp`/`razor`)
-   with warm, plainspoken LitRPG storytelling: magic/aura/world detail, eyes and voices, plain
-   `was`/`were`/`had`, contractions, everyday words ("just", "really", "though", "still"), and
-   natural adverbs ("suddenly", "slowly", "finally", "actually", "completely", "carefully").
+   (`rail`/`brass`/`shelf`/`heel`/`thumb`/`ribs`/`sideways`), and stock dramatic modifiers flagged in
+   diagnostics (`straight`/`jagged`/`blinding`/`crisp`/`snapped`/`roaring`/`sharp`/`heavy`/`glowing`/
+   `pale`/`cracked`/`pulsing`/`smoking`/`flared`) with plainspoken LitRPG storytelling: magic/aura/world
+   detail, eyes and voices, plain `was`/`were`/`had`, natural `but`, contractions, everyday words
+   ("just", "really", "still"), and adverbs ("suddenly", "slowly", "finally", "actually", "carefully").
 2. **Replace detached irony & AI tells with direct heat**: Rewrite `"Not X. Y."`, `"wasn't just
    X—it was Y"`, and `"didn't merely X—it Y"` turns. Trim purple chains, excess em-dashes (`>4/1k`),
-   and excess similes; restore `was`/`were`/`had` when flagged. Let the hero feel adrenaline,
+   and excess similes; restore `was`/`were`/`had` and `but` when flagged. Let the hero feel adrenaline,
    *italicized thoughts*, questions, humor, loot greed, and awe directly!
 3. **Flowing rhythm & dialogue paragraphing**: Break up `"The X ..."` / `"Then ..."` chains with
-   20-35 word multi-clause sentences (participial openers, appositives, commas, sparing em-dashes,
-   occasional `...`, and `but`/`though`/`as`/`while` clauses) alongside punchy hits. Keep balanced
-   breaks (`para_med` 25-40w), ground bare dialogue, cut verbatim bible voice similes, start a new
-   paragraph for every speaker, and fix every item in PROSE DIAGNOSTICS.
-4. **Savor buildcraft & verify continuity**: Make sure skill gains, level-ups, stat choices,
-   and combat beats feel visceral and rewarding, and confirm every item, injury, and stat matches
-   STATUS SHEET and STATE.
+   20-35w multi-clause sentences (participial openers, appositives, commas, sparing em-dashes, `...`,
+   and `but`/`as`/`while` clauses) plus punchy hits. Keep balanced breaks (`para_med` 25-40w), ground
+   bare dialogue, cut bible voice echoes, start a new paragraph per speaker, and fix every PROSE DIAGNOSTICS item.
+4. **Savor buildcraft & continuity**: Make skill gains, level-ups, stat choices, and combat hits
+   visceral and rewarding; verify items, injuries, and stats match STATUS SHEET and STATE.
 
 Return ONLY the polished chapter text: no title, no headings, `***` for scene breaks, and no
 editorial notes or commentary.

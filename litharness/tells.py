@@ -42,9 +42,11 @@ _LY_WORD = re.compile(r"\b[a-z]{3,}ly\b", re.I)
 _PROP_TIC = re.compile(
     r"\b(?:rail|rails|brass|shelf|shelves|heel|heels|thumb|thumbs|ribs|gap|strip|seam|sideways|hauled)\b", re.I)
 _HYPE_TIC = re.compile(
-    r"\b(?:straight|jagged|blinding|crisp|humming|cleanly|snapped|roaring|sharp|razor)\b", re.I)
+    r"\b(?:straight|jagged|blinding|crisp|humming|cleanly|snapped|roaring|sharp|razor|"
+    r"heavy|glowing|pale|cracked|pulsing|smoking|flared|violently)\b", re.I)
 _DASH = re.compile(r"—|--")
 _WAS = re.compile(r"\b(?:was|were|had)\b", re.I)
+_BUT = re.compile(r"\bbut\b", re.I)
 _SIMILE = re.compile(r"(?<!would )(?<!could )(?<!should )(?<!to )\b(?:like|as if|as though)\b", re.I)
 _CRUTCH = re.compile(
     r"\b(?:for one \w+ (?:second|instant|heartbeat|moment)|"
@@ -174,6 +176,7 @@ def shape(text: str) -> dict:
         "hype_1k": 1000.0 * len(_HYPE_TIC.findall(prose)) / total_w,
         "dash_1k": 1000.0 * len(_DASH.findall(prose)) / total_w,
         "was_1k": 1000.0 * len(_WAS.findall(prose)) / total_w,
+        "but_1k": 1000.0 * len(_BUT.findall(prose)) / total_w,
         "simile_1k": 1000.0 * len(_SIMILE.findall(prose)) / total_w,
         "crutches": [m.group() for m in _CRUTCH.finditer(prose)],
         "start_article": sum(w in _ARTICLES for w in starts) / (len(starts) or 1),
@@ -250,9 +253,9 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None) -> l
         notes.append(f"Overusing cramped physical/hardware props ({s['prop_1k']:.1f}/1k vs genre ~0.0-0.5/1k: "
                      "rail/brass/shelf/heel/thumb/ribs/gap/strip/seam/sideways/hauled). Zoom out to magic, mana/aura "
                      "sensation, body and mind surges, character eyes/voices, and the wider world.")
-    if s["hype_1k"] > 4.5 and n_words >= 600:
-        notes.append(f"Overusing stock dramatic modifiers ({s['hype_1k']:.1f}/1k vs genre ~0.4/1k: "
-                     "straight/jagged/blinding/crisp/humming/cleanly/snapped/roaring/sharp/razor). "
+    if s["hype_1k"] > 5.5 and n_words >= 600:
+        notes.append(f"Overusing stock dramatic modifiers ({s['hype_1k']:.1f}/1k vs genre ~1.2/1k: "
+                     "straight/jagged/blinding/crisp/humming/cleanly/snapped/roaring/sharp/razor/heavy/glowing/pale/cracked/pulsing/smoking/flared/violently). "
                      "Replace most with plain, varied everyday verbs and descriptions.")
     if s["dash_1k"] > 5.5 and n_words >= 600:
         notes.append(f"Overusing em-dashes ({s['dash_1k']:.1f}/1k vs 3rd-person genre ~0.6-3/1k). "
@@ -261,6 +264,9 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None) -> l
         notes.append(f"Too few ordinary 'was'/'were'/'had' verbs ({s['was_1k']:.1f}/1k vs genre ~26/1k). "
                      "Rewrite at least 15-20 participial '-ing' or hyper-active sentences into plain 'was'/'were'/'had' "
                      "narration (e.g. 'Smoke rolled across the floor, burning his lungs' -> 'The floor was thick with smoke that had already started burning his lungs').")
+    if s["but_1k"] < 2.2 and n_words >= 600:
+        notes.append(f"Almost never using the everyday conjunction 'but' ({s['but_1k']:.1f}/1k vs genre ~6.6/1k). "
+                     "Restore natural 'but' clauses and 'But ...' sentence starts instead of swapping every contrast to 'though', 'yet', or commas.")
     if s["simile_1k"] > 4.8 and n_words >= 600:
         notes.append(f"Overusing 'like ...' / 'as if' similes ({s['simile_1k']:.1f}/1k vs genre ~3.0/1k). "
                      "Cut half the 'like ...' comparisons and state concrete sensory details directly.")
