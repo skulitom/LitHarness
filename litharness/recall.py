@@ -96,8 +96,10 @@ def recall(root: Path, n: int, query: str, room: int) -> str:
         pool = [(k, i, text) for k in range(1, n - 1)
                 for i, text in enumerate(passages(files.read(root / f"ch{k:02d}" / "chapter.md")))]
         score = _lexical_scores(pool, lines)
-    chosen, used = [], 0
+    chosen, counts, used, cap = [], Counter(), 0, 2 if n >= 6 else 99
     for k, i, text in sorted(pool, key=lambda p: -score[p[0], p[1]]):
-        if used + len(text) + 7 <= room:
-            chosen, used = chosen + [(k, i, text)], used + len(text) + 7
-    return "\n\n***\n\n".join(text for _, _, text in sorted(chosen))
+        entry = f"(Chapter {k})\n{text}"
+        if counts[k] < cap and used + len(entry) + 7 <= room:
+            chosen, used = chosen + [(k, i, entry)], used + len(entry) + 7
+            counts[k] += 1
+    return "\n\n***\n\n".join(entry for _, _, entry in sorted(chosen))

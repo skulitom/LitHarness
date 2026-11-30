@@ -110,7 +110,9 @@ class SerialTests(unittest.TestCase):
         with failing, self.assertRaisesRegex(serial.Stop, "3 draws failed"):
             self.run_next(fake, 3, polish=False)
         recalled, asked = files.read(self.root / "ch03" / "recall.md"), list(fake.asked)
-        self.assertIn(recalled.split("\n\n***\n\n")[0], files.read(self.root / "ch01" / "chapter.md"))
+        chunk = recalled.split("\n\n***\n\n")[0]
+        self.assertTrue(chunk.startswith("(Chapter 1)\n"))
+        self.assertIn(chunk.split("\n", 1)[1], files.read(self.root / "ch01" / "chapter.md"))
         self.assertNotIn("EARLIER:", files.read(self.root / "ch02" / "calls" / "plan-d1" / "prompt.txt"))
         prompt = files.read(self.root / "ch03" / "calls" / "plan-d1" / "prompt.txt")
         self.assertLess(prompt.index("\nEARLIER:\n"), prompt.index("\nPREVIOUS CHAPTER:\n"))

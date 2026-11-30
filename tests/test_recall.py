@@ -37,10 +37,17 @@ class RecallTests(unittest.TestCase):
         self.assertEqual(recall.recall(self.root, 2, query, 6000), "")
         self.assertEqual(recall.recall(self.root, 4, query, recall.PASSAGE - 1), "")
         found = recall.recall(self.root, 4, query, 2000)  # chapter 3 is the previous one: its dragon stays out
-        self.assertEqual(found, "\n\n***\n\n".join(recall.passages(files.read(self.root / "ch01" / "chapter.md"))))
+        self.assertEqual(found, "\n\n***\n\n".join(f"(Chapter 1)\n{p}" for p in recall.passages(files.read(self.root / "ch01" / "chapter.md"))))
         self.assertEqual(self.seen[-1], "task: search result | query: the dragon came back to the valley")
         self.assertTrue(self.seen[0].startswith("title: none | text: Day 1, dragon 0."))
         self.assertFalse((self.root / "ch03" / "vectors.json").exists())
+        # Past ch06, no single chapter may take more than 2 recalled passages.
+        files.write(self.root / "ch01" / "chapter.md", "\n\n***\n\n".join(f"Dragon peak {i}. " * 15 for i in range(4)))
+        for k in (4, 5):
+            files.write(self.root / f"ch{k:02d}" / "chapter.md", f"Day {k}, dragon ridge. " * 15)
+        diverse = recall.recall(self.root, 6, query, 6000)
+        self.assertEqual(diverse.count("(Chapter 1)"), 2)
+        self.assertIn("(Chapter 4)", diverse)
 
     def test_vectors_are_kept_until_the_chapter_or_the_model_changes(self):
         recall.recall(self.root, 4, "the dragon came back to the valley", 2000)

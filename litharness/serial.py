@@ -228,7 +228,7 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
             files.write(root / here / "final.md", raw)
             keep(root, f"{here}/draft.md", checks.normalize(raw)[0])
     draft_body = text(root, f"{here}/draft.md")
-    draft_shape = tells.shape(draft_body)
+    draft_shape = tells.shape(draft_body) if polish else None
     if not (root / here / "chapter.md").is_file():
         if polish:
             notes, dw = tells.diagnose(draft_body, draft_shape), tells.words(draft_body)
