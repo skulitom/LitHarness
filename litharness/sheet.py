@@ -20,7 +20,7 @@ ITEM_CARD = re.compile(
     r"quest|objective|reward|catalyst|consumable)\b", re.I)
 CARD_EXIT = re.compile(r"^\s*(?:status|character|sheet)\b", re.I)
 HERO_PROGRESS = re.compile(r"^\s*(?:level(?:\s+(?:up|gained))?|unspent\s+points?)\s*:", re.I)
-LEVEL_BANNER = re.compile(r"^\s*level\s+up\b.*?\blevel\s+(\d+)\b", re.I)
+LEVEL_BANNER = re.compile(r"^\s*level\s+up\b.*(?:\blevel\s+|(?:->|→|=>)\s*)(\d+)\b", re.I)
 NOTICE_KEYS = frozenset({
     "requiredrank", "reward", "reach", "duration", "cooldown", "range", "type", "skillrank",
     "grade", "tier", "rarity", "durability", "effect", "description", "note", "warning", "notice", "error",
