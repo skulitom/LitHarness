@@ -79,7 +79,7 @@ At most ten plain lines of unresolved threats, mysteries, rivals, or promises.
 The story so far in at most 250 words.
 
 === PLAN ===
-Title: an engaging RoyalRoad chapter title
+Title: engaging RoyalRoad title (no "Chapter N" prefix)
 ## Arc Beat
 Where chapter {n} sits in the Opening Arc (or, past chapter 6, the next escalating arc built from
 STATE, Open threads, and World, Scale & Mystery) and its pacing mode (for example: Opening Hook &
