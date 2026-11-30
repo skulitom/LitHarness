@@ -89,6 +89,11 @@ class TellsTests(unittest.TestCase):
         self.assertIn("monosyllabic", "\n".join(tells.diagnose(mono)))
         props = "\n\n".join(["He hauled sideways along the brass rail, bruising his ribs, thumb, and heel across the shelf seam." * 12] * 4)
         self.assertIn("hardware props", "\n".join(tells.diagnose(props)))
+        dashy = "\n\n".join(["He lunged—fast like a wolf—striking hard—like a storm crashing—as if thunder broke." * 12] * 4)
+        ddiag = "\n".join(tells.diagnose(dashy))
+        self.assertIn("em-dashes", ddiag)
+        self.assertIn("similes", ddiag)
+        self.assertIn("'was'/'were'/'had'", ddiag)
         crutch = ("For one sick second he froze. The blow hit so hard his ribs cracked. "
                   "The whole damn room shook. For one stupid heartbeat he stared.")
         self.assertIn("crutches", "\n".join(tells.diagnose(crutch)))

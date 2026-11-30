@@ -229,6 +229,7 @@ def normalize(raw: str) -> tuple[str, dict]:
     body, counts = raw.replace("\r\n", "\n").strip(), {}
     body, counts["title"] = re.subn(r"\A#[ \t]+.*(?:\n|\Z)", "", body)
     body, counts["quotes"] = re.subn(r"^[ \t]*>[ \t]*(\[[^\[\]\n]+\])[ \t]*$", r"\1", body, flags=re.M)
+    body, counts["ticks"] = re.subn(r"`([^`\n]+)`", r"\1", body)
     body, counts["sys_gaps"] = re.subn(r"(^[ \t]*\[[^\[\]\n]+\])[ \t]*\n\n+(?=[ \t]*\[)", r"\1\n", body, flags=re.M)
     body, counts["breaks"] = re.subn(r"^[ \t]*(?:[*\-_~=][ \t]*){3,}$", "***", body, flags=re.M)
     body = re.sub(r"\*\*\*(?:\s*\n\s*\*\*\*)+", "***", body).strip()
@@ -265,15 +266,17 @@ def report(chapter: str, *, raw: str = "", target: int = 2400, n: int = 1, plan:
         f"- voice (vs Top-15 RR med): dialogue {s['dlg_share']:.0%} (12%), interiority {s['inter_1k']:.1f}/1k (4.7), "
         f"contractions {s['contr_1k']:.1f}/1k (24), exclaim {s['excl_1k']:.1f}/1k (1.8), quest {s['quest_1k']:.1f}/1k (6.0), "
         f"comma {s['comma_1k']:.0f}/1k (58), ly {s['ly_1k']:.1f}/1k (18), start_art {s['start_article']:.0%} (10%), "
-        f"word_len {s['word_len']:.2f} (4.50), props {s['prop_1k']:.1f}/1k (0.2), beneath/beside {s['spatial_1k']:.1f}/1k (0.2), while/without {s['glue_1k']:.1f}/1k (1.9)")
+        f"word_len {s['word_len']:.2f} (4.50), dash {s['dash_1k']:.1f}/1k (0.6), was {s['was_1k']:.1f}/1k (26), "
+        f"props {s['prop_1k']:.1f}/1k (0.2), beneath/beside {s['spatial_1k']:.1f}/1k (0.2), while/without {s['glue_1k']:.1f}/1k (1.9)")
     if draft_shape:
         out.append(
             f"- polish-delta: para_med {draft_shape['para_median']:.0f}->{s['para_median']:.0f}, "
             f"sent_med {draft_shape['median']:.0f}->{s['median']:.0f}, "
             f"comma {draft_shape['comma_1k']:.0f}->{s['comma_1k']:.0f}, "
             f"word_len {draft_shape['word_len']:.2f}->{s['word_len']:.2f}, "
-            f"props {draft_shape['prop_1k']:.1f}->{s['prop_1k']:.1f}, "
-            f"streak {draft_shape['short_para_streak']}->{s['short_para_streak']}")
+            f"dash {draft_shape['dash_1k']:.1f}->{s['dash_1k']:.1f}, "
+            f"was {draft_shape['was_1k']:.1f}->{s['was_1k']:.1f}, "
+            f"props {draft_shape['prop_1k']:.1f}->{s['prop_1k']:.1f}")
     out.append("- tells: " + ", ".join(f"{f} {r:.1f}/{tells.CEILINGS[f]}" for f, r in rates.items()))
     out += [f"  - {f}: {q[:140]}" for f in [*tells.over(chapter), "long"] for q in located[f][:3]]
     for note in tells.diagnose(chapter):

@@ -86,11 +86,11 @@ Where chapter {n} sits in the Opening Arc (or, past chapter 6, the next escalati
 STATE, Open threads, and World, Scale & Mystery) and its pacing mode (for example: Opening Hook &
 First Blood, Hunt & Loot, Dungeon Delve & Buildcraft, Rival Clash & Breakthrough, or World Expansion).
 ## Scenes
-Two to four numbered scenes. For each scene, specify: vivid setting and atmosphere, high-stakes
-conflict or action (visceral combat, magic, exploration, or tense confrontation—not slow
-administrative errands), the protagonist's raw internal reaction and buildcraft thoughts, and the
-concrete turn or consequence. Balance kinetic action with breathing room for lively dialogue banter,
-rival or ally clashes, loot appraisal, and world curiosity so scenes breathe.
+Two to three focused numbered scenes (four only if brief). For each scene, specify: vivid setting
+and atmosphere, high-stakes conflict or action (visceral combat, magic, exploration, or tense
+confrontation—not administrative errands), the protagonist's internal reaction and buildcraft
+thoughts, and the concrete turn. Balance kinetic action with lively banter, loot appraisal, and
+world curiosity.
 ## Progression
 What tangible growth, combat victory, level/rank up, attribute allocation, skill gain or upgrade,
 title, or loot payoff happens on the page. When the hero earns stat points or a new power, let
@@ -111,33 +111,31 @@ chapters—shocking System/title twist, rare loot reveal, rival arrival, sweepin
 sudden ambush—instead of repeating something knocking or tapping behind a door).
 
 In chapter 1, hook fast with vivid voice and world immersion, bring the System and real danger
-onto the page, and deliver an exhilarating first taste of power and progression. State under
-850 words, plan under 850 words.
+onto the page, and deliver an exhilarating first taste of power. State under 700 words, plan under
+700 words.
 """
 
 DRAFT = """Write chapter {n} of this serial from the brief, bible, status sheet, state, and
-plan below. Aim for {words} words (within 15%, roughly 600-800 words per scene). Write in close
-third person, past tense.
+plan below. Aim for {words} words (HARD CAP: stay within 15% of {words} words, ~700-900 words per
+scene—keep scenes crisp and never sprawl past 3,400 words). Write in close third person, past tense.
 
 Commercial RoyalRoad / Kindle Unlimited LitRPG & Progression Fantasy craft standard:
 - **Rich, conversational storytelling voice & magical wonder**: Write like a #1 RoyalRoad / Kindle
   Unlimited author—NOT stiff MFA prose, and NOT cramped monosyllabic limb/hardware choreography
-  (avoid repeating `rail`, `brass`, `shelf`, `heel`, `thumb`, `ribs`, `gap`, `strip`, `seam`,
-  `sideways`, `hauled`). Zoom out to magic, mana/aura sensation, mind and body surges, character
-  eyes and voices, and the wider world alongside ordinary `was`/`were`/`had`, natural storytelling
-  adverbs ("suddenly", "slowly", "finally", "actually", "apparently", "completely", "immediately",
-  "carefully", "barely"), casual thinking words ("maybe", "sure", "honestly", "at least"),
-  questioning thoughts, contractions, and vivid similes.
-- **Real emotional heat & kinetic action**: Let moments hit with genuine energy—adrenaline,
-  panic, anger, greed for great loot, dark humor, wonder, and fierce pride—without muting feeling
-  behind detached understatement. Make combat and magic visceral, and let characters shout, swear,
-  gasp, or laugh out loud when a big moment lands.
-- **Flowing multi-clause rhythm & varied punctuation**: Write varied 20-80 word paragraphs mixing
-  brisk beats with rich 55-85 word immersion paragraphs. Balance action with unhurried reflection,
-  worldbuilding awe, and layered 20-35 word sentences using natural commas, em-dashes (`—`),
-  occasional colons/ellipses (`...`), and `but`/`though`/`as`/`while` clauses—never nonstop
-  `"The X verbed"` chains, `"wasn't just X—it was Y"` / `"didn't merely X—it Y"` antithesis, or
-  crutches (`"for one <adj> second"`, `"so hard his..."`, `"whole damn"`).
+  (avoid repeating rail/brass/shelf/heel/thumb/ribs/gap/strip/seam/sideways/hauled). Zoom out to
+  magic, mana/aura sensation, mind and body surges, eyes and voices, and the wider world alongside
+  plenty of plain `was`/`were`/`had`, natural storytelling adverbs ("suddenly", "slowly", "finally",
+  "actually", "apparently", "completely", "immediately", "carefully"), casual thinking words
+  ("maybe", "sure", "honestly", "at least"), questioning thoughts, contractions, and sparing similes.
+- **Real emotional heat & kinetic action**: Let moments hit with genuine energy—adrenaline, panic,
+  anger, loot greed, dark humor, wonder, and fierce pride—without detached understatement. Let
+  characters shout, swear, gasp, or laugh out loud when big moments land.
+- **Flowing rhythm & clean punctuation**: Write varied 20-80 word paragraphs mixing brisk beats with
+  rich 55-85 word immersion paragraphs. Balance action with unhurried reflection and layered 20-35
+  word sentences using natural commas, occasional colons/ellipses (`...`), sparing em-dashes (not
+  every paragraph!), and `but`/`though`/`as`/`while` clauses—never nonstop `"The X verbed"` chains,
+  `"wasn't just X—it was Y"` / `"didn't merely X—it Y"` antithesis, or crutches (`"for one <adj>
+  second"`, `"so hard his..."`, `"whole damn"`). Never wrap inline skills or stats in backticks.
 - **Savor LitRPG progression & buildcraft**: Whenever the hero levels up, earns a skill, checks
   their status, spends attribute points, or loots something rare, give them real space on the page
   to read it, do the math, feel the surge of power, and get excited about their build!
@@ -174,10 +172,11 @@ Focus your edit on making the prose genuinely indistinguishable from top publish
    `sideways`) with warm, expressive LitRPG storytelling: magic/aura/world sensory diction,
    character eyes and voices, ordinary `was`/`were`/`had`, contractions, storytelling adverbs
    ("suddenly", "slowly", "finally", "actually", "completely", "carefully"), and grounded similes.
-2. **Replace detached irony & AI antithesis with direct heat**: Rewrite `"Not X. Y."`,
-   `"wasn't just X—it was Y"`, and `"didn't merely X—it Y"` constructions, and trim over-adjectived
-   purple chains when `word_len > 4.74` or `sent_med > 15`. Let the hero feel adrenaline, unfiltered
-   *italicized thoughts*, real questions, humor, loot greed, and awe directly!
+2. **Replace detached irony & AI tells with direct heat**: Rewrite `"Not X. Y."`, `"wasn't just
+   X—it was Y"`, and `"didn't merely X—it Y"` constructions. Trim over-adjectived purple chains,
+   excess em-dashes (`>4/1k`), and excess similes, and restore plain `was`/`were`/`had` when
+   diagnostics flag them. Let the hero feel adrenaline, *italicized thoughts*, questions, humor,
+   loot greed, and awe directly!
 3. **Flowing multi-clause rhythm & strict dialogue paragraphing**: Break up short `"The X ..."` /
    `"Then ..."` chains with flowing 20-35 word multi-clause sentences using participial openers,
    appositives, natural commas, em-dashes (`—`), occasional `...` in dialogue/thought, and

@@ -8,11 +8,11 @@ STATUS = re.compile(r"^[ \t>]*\[([^\[\]\n]+)\][ \t\r]*$", re.M)
 FIELD = re.compile(r"^\s*([^:\[\]]+?)\s*:\s*(\S.*?)\s*$")
 POOL = re.compile(r"^(\d+)\s*/\s*(\d+)$")
 ENTITY_CARD = re.compile(
-    r"^\s*(?:monster|enemy(?!\s+(?:sigil|skill|spell|ability))|creature|beast|boss|target|prey|dungeon)\b", re.I)
+    r"^\s*(?:monster|enemy(?!\s+(?:sigil|skill|spell|ability))|creature|beast|boss|target|prey(?!\s+slain)|dungeon)\b", re.I)
 SKILL_INLINE = re.compile(r"^\s*skill\s*:", re.I)
 ITEM_CARD = re.compile(
     r"^\s*(?:skill\s+(?:acquired|seed|unlocked|upgraded|card|taken|gained|learned|claimed)|"
-    r"core\s+fusion|enchantment|spell[\s-]engine|destiny[\s-]card|destiny\s+invoked|card|"
+    r"prey\s+slain|kill\s+confirmed|core\s+fusion|enchantment|spell[\s-]engine|destiny[\s-]card|destiny\s+invoked|card|"
     r"(?:recognized\s+|binding\s+)?contest|artifact|relic|item|weapon|armor|armour|equipment|"
     r"quest|objective|title\s+(?:earned|acquired|unlocked)|reward|catalyst|consumable)\b", re.I)
 CARD_EXIT = re.compile(r"^\s*(?:status|character|sheet)\b", re.I)
