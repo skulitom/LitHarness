@@ -215,6 +215,10 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
     if not (root / here / "chapter.md").is_file():
         if polish:
             notes, dw = tells.diagnose(draft_body, draft_shape), tells.words(draft_body)
+            for kind, lbl, old, new, _ in sheet.replay(before, draft_body, ranks)[1]:
+                if kind == "fall" and not re.search(r"unspent|point|burden|heat|load|fatigue|stress|corrupt", lbl, re.I):
+                    notes.insert(0, f"Continuity check: STATUS SHEET had [{lbl}: {old}] but draft drops it to {new}. "
+                                    "If unintentional (not an explicit curse/debuff in PLAN), restore the STATUS SHEET value/max.")
             if dw > round(1.30 * target):
                 notes.insert(0, f"Draft is long ({dw}w vs {target}w target; hard cap {int(2.50 * target)}w): "
                                 f"do not expand past {dw}w—tighten wordy description and redundant beats by 15-25% while keeping every plot event and System line.")

@@ -218,6 +218,13 @@ class SerialTests(unittest.TestCase):
         self.run_next(fake, polish=False)
         self.assertEqual(fake.asked[-2:], ["plan", "draft"])
 
+    def test_polish_flags_unexpected_sheet_regression_in_diagnostics(self):
+        fake = Fake(draft=lambda p: draft_for(p, "[HP: 80/80]\n"))
+        self.run_new(fake)
+        self.run_next(fake, polish=True)
+        polish_prompt = files.read(self.root / "ch01" / "calls" / "polish-d1" / "prompt.txt")
+        self.assertIn("Continuity check: STATUS SHEET had [HP: 100/100] but draft drops it to 80/80", polish_prompt)
+
 
 class CliTests(unittest.TestCase):
     def test_spending_verbs_need_the_canary_pin(self):
