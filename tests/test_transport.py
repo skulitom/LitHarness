@@ -173,6 +173,7 @@ class SendTests(unittest.TestCase):
             self.assertEqual((text, receipt["usage"]["input_tokens"], receipt["usage"]["cached_input_tokens"], receipt["usage"]["reasoning_output_tokens"]), ("chapter", 25, 5, 2))
             self.assertEqual(json.loads(seen["input"].decode())["message"]["content"], "sys\n\nbrief\n")
             self.assertIn("--effort", seen["argv"])
+            self.assertIn("AGY_HOME", transport.ENV_KEYS)
             self.assertNotIn("--effort", transport.agy_argv(Path("agy.exe"), Path(tmp), Path(tmp), Path(tmp), "gemini-4-neon-high", "medium"))
             tool_ev = json.dumps({"event": "step_update", "step_update": {"step_type": "tool"}}) + "\n" + agy_ok
             with self.assertRaises(transport.Fault):

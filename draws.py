@@ -1,7 +1,7 @@
 """How often a pitch draw passes its hard checks, by brief and by agent, measured by code alone.
 
     python draws.py approve   yours to run: records the hash of this runner, the cases and the runtime; no call
-    python draws.py run [--variant baseline] [--agent codex|claude[:model[:effort]]] [--reps 4] [--jobs 2]
+    python draws.py run [--variant baseline] [--agent codex|claude|agy[:model[:effort]]] [--reps 4] [--jobs 2]
                         [--timeout-s 300] [--only ID,ID] [--DANGER-API-USE]
               --DANGER-API-USE draws by the api agent (claude-haiku-5-5, or --agent api:MODEL), billed per token
     python draws.py report    recomputes every number from the stored rows and writes summary.md

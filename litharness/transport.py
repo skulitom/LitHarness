@@ -11,7 +11,7 @@ from . import files, prompts
 # The child sees only these variables: no API keys, and none of git's GIT_* location variables.
 ENV_KEYS = set("""PATH PATHEXT SYSTEMROOT WINDIR SYSTEMDRIVE COMSPEC TEMP TMP HOME USERPROFILE APPDATA LOCALAPPDATA
     PROGRAMDATA HOMEDRIVE HOMEPATH USERNAME USERDOMAIN LANG LC_ALL TZ HTTP_PROXY HTTPS_PROXY ALL_PROXY NO_PROXY
-    SSL_CERT_FILE SSL_CERT_DIR NODE_EXTRA_CA_CERTS TERM CODEX_HOME CODEX_CA_CERTIFICATE CLAUDE_CONFIG_DIR""".split())
+    SSL_CERT_FILE SSL_CERT_DIR NODE_EXTRA_CA_CERTS TERM CODEX_HOME CODEX_CA_CERTIFICATE CLAUDE_CONFIG_DIR AGY_HOME""".split())
 DISABLED = """shell_tool multi_agent multi_agent_v2 apps plugins hooks memories code_mode view_image browser_use
     browser_use_external browser_use_full_cdp_access in_app_browser computer_use image_generation sleep_tool goals
     skill_search tool_suggest workspace_dependencies skill_mcp_dependency_install""".split()
