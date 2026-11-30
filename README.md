@@ -12,7 +12,7 @@ continuity state). Code owns the character sheet: `[Label: value]` status lines 
 update `sheet.txt` while Skill/Item cards are parsed separately so they never corrupt hero stats.
 
 Everything is plain files and Python 3.11+ standard library only—no database, queue, or external
-dependencies beyond a signed-in agent CLI (Codex or Claude Code). From chapter 3 on, long-context
+dependencies beyond a signed-in agent CLI (Codex, Antigravity `agy`, or Claude Code). From chapter 3 on, long-context
 recall uses local Ollama `embeddinggemma-2:270m` when available and automatically falls back to
 stdlib TF-IDF cosine similarity offline.
 
@@ -25,7 +25,7 @@ history is in [LEARNINGS.md](LEARNINGS.md) and [DECISIONS.md](DECISIONS.md).
 |---|---|---|
 | `new SLUG --brief FILE [--words 2400] [--DANGER-API-USE]` (1000-4000) | creates the serial and draws the series bible + start sheet | 1 (up to 3) |
 | `next SLUG [-n K] [--no-polish] [--DANGER-API-USE]` (K up to 10) | plan, draft, polish, checks, sheet replay, report per chapter | 3 each (2 with `--no-polish`) |
-| `agent [codex\|claude]` | shows, or switches, the project's writing agent | 0 |
+| `agent [codex\|claude\|agy]` | shows, or switches, the project's writing agent | 0 |
 | `status [SLUG]` | chapters, words, failing checks, tokens, hand edits, locks, agent | 0 |
 | `redraw SLUG --from N` | moves chapter N and later to `attempts/<utc>/` (0: pitch too) | 0 |
 | `check FILE [--stage pitch\|plan\|chapter] [--serial SLUG]` | every deterministic check and craft profile on any text | 0 |

@@ -78,7 +78,7 @@ def main(argv: list[str] | None = None) -> int:
         verb.add_argument("--DANGER-API-USE", dest="danger", action="store_true",
                           help="this command's calls go to the Messages API by the api agent and bill its key")
     agent = verbs.add_parser("agent", help="show, or switch, the one agent that writes for the whole project")
-    agent.add_argument("switch", nargs="?", metavar="codex|claude[:MODEL[:EFFORT]]")
+    agent.add_argument("switch", nargs="?", metavar="codex|claude|agy[:MODEL[:EFFORT]]")
     verbs.add_parser("status", help="read-only: chapters, draws, failing checks, tokens").add_argument("slug", nargs="?")
     redraw = verbs.add_parser("redraw", help="move chapter N and later aside (0: the pitch too)")
     redraw.add_argument("slug")

@@ -89,3 +89,10 @@ plus repetitive door-knock cliffhangers. Added `prop_1k` (>3.5/1k, 0/71 RR3 fals
 updated `PITCH`/`PLAN`/`DRAFT`/`POLISH` to zoom out into magical/world sensory wonder and varied chapter
 hooks, and added past-participle event suffixes (`anchored`/`cleared`/`claimed`/`completed`/`resolved`)
 to `sheet.NOTICE_SUFFIX` (7/7 genres / 30/30 chapters spotless on replay).
+
+## 2026-11-30 antigravity-agy-backend
+Added Antigravity CLI (`agy`, default `gemini-4-neon`, effort `medium`) as a third subscription
+backend in `transport.py` alongside `codex` and `claude`. Runs via `--input-format stream-json`
+`--output-format stream-json --disable-slash-commands` with strict tool/credit isolation
+(`toolPermission=strict`, `allowNonWorkspaceAccess=false`, `useG1Credits=false`), refuses any
+`step_type=="tool"` event, reads exact token/cache/thinking usage, and pins via `canary agy`.

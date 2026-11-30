@@ -88,6 +88,7 @@ class ParseTests(unittest.TestCase):
 
     def test_an_agent_is_a_name_then_optionally_a_model_and_an_effort(self):
         self.assertEqual(transport.resolve("claude"), ("claude", "claude-opus-5-5", "medium"))
+        self.assertEqual(transport.resolve("agy"), ("agy", "gemini-4-neon", "medium"))
         self.assertEqual(transport.resolve("codex:gpt-6-astra:high"), ("codex", "gpt-6-astra", "high"))
         self.assertEqual(transport.resolve("claude::low"), ("claude", "claude-opus-5-5", "low"))
         for bad in ("", "gemini", "codex:a:b:c"):
@@ -159,6 +160,23 @@ class SendTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "usage limit") as caught:
                 call(Path(tmp) / "q", fake(code=1, stdout=quota))
             self.assertNotIsInstance(caught.exception, transport.Fault)
+
+    def test_agy_uses_stream_json_and_refuses_tools_or_errors(self):
+        agy_ok = json.dumps({"event": "result", "result": {"status": "SUCCESS", "num_turns": 1, "response": "chapter",
+                             "usage": {"input_tokens": 20, "cache_read_tokens": 5, "output_tokens": 4, "thinking_tokens": 2}}})
+        seen = {}
+        def run(argv, **kwargs):
+            seen.update(argv=argv, **kwargs)
+            return subprocess.CompletedProcess(argv, 0, agy_ok.encode(), b"")
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(transport.CLI, {"agy": (Path("agy.exe"), "1.5.20")}):
+            text, receipt = transport.send("brief\n", Path(tmp) / "a", system="sys", agent="agy", runner=run)
+            self.assertEqual((text, receipt["usage"]["cached_input_tokens"], receipt["usage"]["reasoning_output_tokens"]), ("chapter", 5, 2))
+            self.assertEqual(json.loads(seen["input"].decode())["message"]["content"], "sys\n\nbrief\n")
+            self.assertIn("--effort", seen["argv"])
+            self.assertNotIn("--effort", transport.agy_argv(Path("agy.exe"), Path(tmp), Path(tmp), Path(tmp), "gemini-4-neon-high", "medium"))
+            tool_ev = json.dumps({"event": "step_update", "step_update": {"step_type": "tool"}}) + "\n" + agy_ok
+            with self.assertRaises(transport.Fault):
+                transport.agy_read(tool_ev, Path(tmp) / "f.md", "gemini-4-neon")
 
     def test_refuses_a_working_directory_inside_git(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -7,7 +7,7 @@ data in plain files under `$LITHARNESS_HOME`. [README.md](README.md) has the ver
 The legacy incumbent lives at tag `legacy/incumbent-2026-09-27` and branch `legacy/main`; never
 bring its files back to main.
 
-One agent (Codex or Claude Code) writes for the project, switched via `python -m litharness agent`.
+One agent (Codex, Antigravity `agy`, or Claude Code) writes for the project, switched via `python -m litharness agent`.
 Use subscription quota (prefer Codex) rather than `--DANGER-API-USE` unless explicitly authorized.
 From chapter 3 on, `litharness/recall.py` retrieves relevant earlier passages via local Ollama
 `embeddinggemma-2:270m` with an automatic stdlib TF-IDF cosine fallback offline.

@@ -1,18 +1,10 @@
 """The only module that spawns a CLI: an isolated, receipted agent call from an empty directory, or the API."""
 from __future__ import annotations
 
-import json
-import os
+import json, os, re, secrets, shutil, subprocess, tempfile, time
 from pathlib import Path
-import re
-import secrets
-import shutil
-import subprocess
-import tempfile
-import time
 from typing import Callable, NamedTuple
-import urllib.error
-import urllib.request
+import urllib.error, urllib.request
 
 from . import files, prompts
 
@@ -23,13 +15,13 @@ ENV_KEYS = set("""PATH PATHEXT SYSTEMROOT WINDIR SYSTEMDRIVE COMSPEC TEMP TMP HO
 DISABLED = """shell_tool multi_agent multi_agent_v2 apps plugins hooks memories code_mode view_image browser_use
     browser_use_external browser_use_full_cdp_access in_app_browser computer_use image_generation sleep_tool goals
     skill_search tool_suggest workspace_dependencies skill_mcp_dependency_install""".split()
-BUNDLED = ("node_modules/@openai/codex/node_modules/@openai/codex-win32-x64/vendor/"
-           "x86_64-pc-windows-msvc/bin/codex.exe")
+BUNDLED = "node_modules/@openai/codex/node_modules/@openai/codex-win32-x64/vendor/x86_64-pc-windows-msvc/bin/codex.exe"
 RECONNECT = re.compile(r"Reconnecting\.\.\. [1-9][0-9]*/[1-9][0-9]* \(.+\)", re.S)
-UNRETRYABLE = re.compile(
-    r"usage limit|quota|not logged in|unauthorized|invalid api key|billing|credit balance", re.I)
+UNRETRYABLE = re.compile(r"usage limit|quota|not logged in|unauthorized|invalid api key|billing|credit balance", re.I)
 FALLBACK = "Falling back from WebSockets to HTTPS transport."
 SETTINGS = '{"claudeMdExcludes":["**/CLAUDE.md","**/CLAUDE.local.md"],"autoMemoryEnabled":false}'
+AGY_SETTINGS = '{"toolPermission":"strict","allowNonWorkspaceAccess":false,"useG1Credits":false}'
+FALLBACKS = {"codex": Path.home() / "AppData/Local/Programs/OpenAI/Codex/bin/codex.exe", "agy": Path.home() / "AppData/Local/agy/bin/agy.exe"}
 CLI: dict[str, tuple[Path, str]] = {}  # agent -> (native binary, or the api's key file; version), set by preflight()
 API, DANGER = "https://api.anthropic.com/v1/messages", False  # only --DANGER-API-USE sets DANGER: the api bills
 
@@ -58,16 +50,15 @@ def resolve(spec: str) -> tuple[str, str, str]:
 
 
 def native_binary(name: str = "codex", explicit: str | None = None) -> Path:
-    fallback = Path.home() / "AppData" / "Local" / "Programs" / "OpenAI" / "Codex" / "bin" / "codex.exe"
+    fallback = FALLBACKS.get(name)
     candidate = explicit or os.environ.get(f"LITHARNESS_{name.upper()}") or shutil.which(name) or (
-        str(fallback) if name == "codex" and os.name == "nt" and fallback.is_file() else None)
+        str(fallback) if fallback and os.name == "nt" and fallback.is_file() else None)
     if not candidate:
         raise ValueError(f"The {name} CLI is missing; set LITHARNESS_{name.upper()} to its native executable.")
     path = Path(candidate).resolve()
     if path.suffix.lower() in {".cmd", ".bat", ".ps1"} or (os.name == "nt" and not path.suffix):
-        # A Windows launcher is never executed: npm's sits above Codex's native package, Claude's beside its exe.
         native = path.parent / BUNDLED if name == "codex" else Path(shutil.which(f"{name}.exe") or path)
-        if not explicit and name == "codex" and not native.is_file() and fallback.is_file():
+        if not explicit and fallback and not native.is_file() and fallback.is_file():
             native = fallback
         if explicit or native == path or not native.is_file():
             raise ValueError(f"Pass a native {name} executable, not a shell wrapper.")
@@ -86,13 +77,18 @@ def notice(event: dict) -> bool:
             and str(item.get("message", "")).startswith(FALLBACK))
 
 
-def parse_result(stdout: str, final: str) -> dict:
+def _jsonl(stdout: str) -> list[dict]:
     try:
         events = [json.loads(line) for line in stdout.splitlines() if line.strip()]
     except ValueError as error:
         raise Fault("Provider returned a malformed event line") from error
     if any(not isinstance(e, dict) for e in events):
         raise Fault("Provider returned a non-object event")
+    return events
+
+
+def parse_result(stdout: str, final: str) -> dict:
+    events = _jsonl(stdout)
     kinds, skip = [str(e.get("type", "")) for e in events], set()
     for index, kind in enumerate(kinds):  # only a leading run of notices is tolerated
         if kind not in {"thread.started", "turn.started"}:
@@ -219,29 +215,45 @@ def preflight(name: str, runner=subprocess.run) -> str:
 
 
 def codex_argv(binary: Path, work: Path, final: Path, system: Path, model: str, effort: str) -> list[str]:
-    settings = {"forced_login_method": "chatgpt", "model_provider": "openai",
-                "model_instructions_file": system.as_posix(), "model_reasoning_effort": effort,
-                "project_doc_max_bytes": 0, "web_search": "disabled", "hide_agent_reasoning": True,
-                "tools.update_plan.enabled": False,
-                "tools.experimental_request_user_input.enabled": False,
-                "skills.include_instructions": False, "skills.bundled.enabled": False,
-                "history.persistence": "none"}
-    settings.update({f"features.{name}": False for name in DISABLED})
-    command = [str(binary), "exec", "--ignore-user-config", "--ignore-rules", "--ephemeral",
-               "--skip-git-repo-check", "--sandbox", "read-only", "--cd", str(work),
-               "--model", model, "--json", "--color", "never", "--output-last-message", str(final)]
-    for key, value in settings.items():
-        command.extend(["-c", f"{key}={json.dumps(value)}"])
-    return command + ["-"]
+    settings = {"forced_login_method": "chatgpt", "model_provider": "openai", "model_instructions_file": system.as_posix(),
+                "model_reasoning_effort": effort, "project_doc_max_bytes": 0, "web_search": "disabled",
+                "hide_agent_reasoning": True, "tools.update_plan.enabled": False, "history.persistence": "none",
+                "tools.experimental_request_user_input.enabled": False, "skills.include_instructions": False,
+                "skills.bundled.enabled": False, **{f"features.{n}": False for n in DISABLED}}
+    cmd = [str(binary), "exec", "--ignore-user-config", "--ignore-rules", "--ephemeral", "--skip-git-repo-check",
+           "--sandbox", "read-only", "--cd", str(work), "--model", model, "--json", "--color", "never",
+           "--output-last-message", str(final)]
+    return cmd + [x for k, v in settings.items() for x in ("-c", f"{k}={json.dumps(v)}")] + ["-"]
 
 
 def claude_argv(binary: Path, work: Path, final: Path, system: Path, model: str, effort: str) -> list[str]:
-    """Safe mode drops CLAUDE.md, skills, plugins, hooks and MCP servers and keeps the subscription sign-in
-    (--bare does not). Our system prompt replaces the coding one, which describes the directory and its git."""
+    """Safe mode drops CLAUDE.md/skills/plugins/hooks/MCP and keeps subscription sign-in (--bare does not)."""
     return [str(binary), "-p", "--safe-mode", "--output-format", "json", "--model", model, "--effort", effort,
             "--tools", "", "--allowed-tools", "", "--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}',
             "--no-session-persistence", "--permission-mode", "manual", "--setting-sources", "user",
             "--settings", SETTINGS, "--system-prompt", files.read(system)]
+
+
+def agy_argv(binary: Path, work: Path, final: Path, system: Path, model: str, effort: str) -> list[str]:
+    eff = [] if re.search(r"-(?:low|medium|high|xhigh|max)$", model) else ["--effort", effort]
+    return [str(binary), "--input-format", "stream-json", "--output-format", "stream-json",
+            "--disable-slash-commands", "--model", model, *eff, "--settings", AGY_SETTINGS]
+
+
+def agy_read(stdout: str, final: Path, model: str) -> dict:
+    events = _jsonl(stdout)
+    if any((e.get("step_update") or {}).get("step_type") == "tool" for e in events if e.get("event") == "step_update"):
+        raise Fault("Unexpected provider tool activity")
+    res = [e.get("result") for e in events if e.get("event") == "result" and isinstance(e.get("result"), dict)]
+    if len(res) != 1 or res[0].get("status") != "SUCCESS" or res[0].get("num_turns") != 1:
+        raise Fault("Provider did not complete one clean turn; inspect events.jsonl")
+    answer, u = res[0].get("response"), res[0].get("usage") or {}
+    vals = [u.get(k, 0 if k in {"cache_read_tokens", "thinking_tokens"} else None)
+            for k in ("input_tokens", "cache_read_tokens", "output_tokens", "thinking_tokens")]
+    if any(type(v) is not int or v < 0 for v in vals) or not isinstance(answer, str) or not answer.strip():
+        raise Fault("Missing answer or invalid token usage")
+    files.write(final, answer)
+    return {"input_tokens": vals[0], "cached_input_tokens": vals[1], "output_tokens": vals[2], "reasoning_output_tokens": vals[3]}
 
 
 def api_argv(binary: Path, work: Path, final: Path, system: Path, model: str, effort: str) -> list[str]:
@@ -278,12 +290,14 @@ AGENTS = {
                    rb"Logged in using ChatGPT", codex_argv, codex_read),
     "claude": Agent("claude-opus-5-5", "medium", ("CLAUDE_CONFIG_DIR", ".claude", ("CLAUDE.md",)), ["auth", "status"],
                     rb'"loggedIn":\s*true[\s\S]*"authMethod":\s*"claude\.ai"', claude_argv, claude_read),
+    "agy": Agent("gemini-4-neon", "medium", ("AGY_HOME", ".gemini/antigravity-cli", ()),
+                 ["models"], rb"gemini-", agy_argv, agy_read),
     "api": Agent("claude-haiku-5-5", "medium", ("LITHARNESS_HOME", "LitHarness-data", ()), [], b"", api_argv, api_read),
 }
 
 
 def _failure(stdout: bytes, stderr: bytes) -> str:
-    """Best single-line provider error from JSONL events, Claude JSON, or stderr."""
+    """Best single-line provider error from JSONL events, Claude/agy JSON, or stderr."""
     for raw in reversed(stdout.decode("utf-8", "replace").splitlines()):
         if not raw.strip().startswith("{"):
             continue
@@ -291,15 +305,14 @@ def _failure(stdout: bytes, stderr: bytes) -> str:
             event = json.loads(raw)
         except ValueError:
             continue
-        if not isinstance(event, dict):
-            continue
-        err = event.get("error")
-        msg = (err.get("message") if isinstance(err, dict) else None) if event.get("type") == "turn.failed" else (
-            event.get("message") if event.get("type") == "error" else event.get("result") if event.get("is_error") else None)
-        if isinstance(msg, str) and msg.strip():
-            return " ".join(msg.split())[:240]
-    err_txt = " ".join(stderr.decode("utf-8", "replace").split())
-    return err_txt[:240]
+        if isinstance(event, dict):
+            err, res = event.get("error"), event.get("result")
+            msg = (err.get("message") if isinstance(err, dict) else err if isinstance(err, str) else
+                   res.get("error") if isinstance(res, dict) and res.get("error") else
+                   event.get("message") if event.get("type") == "error" else res if event.get("is_error") else None)
+            if isinstance(msg, str) and msg.strip():
+                return " ".join(msg.split())[:240]
+    return " ".join(stderr.decode("utf-8", "replace").split())[:240]
 
 
 def send(prompt: str, directory: Path, *, system: str, agent: str, runner=subprocess.run,
@@ -324,8 +337,10 @@ def send(prompt: str, directory: Path, *, system: str, agent: str, runner=subpro
             work = Path(cwd) if cwd else no_git(Path(empty).resolve())
             receipt["argv"] = AGENTS[name].argv(binary, work, final_path, directory / "system.txt", model, effort)
             files.save(directory / "receipt.json", receipt)
+            payload = (json.dumps({"event": "user", "message": {"content": f"{system}\n\n{prompt}"}},
+                                  ensure_ascii=False) + "\n").encode("utf-8") if name == "agy" else prompt.encode("utf-8")
             try:
-                result = runner(receipt["argv"], input=prompt.encode("utf-8"), capture_output=True,
+                result = runner(receipt["argv"], input=payload, capture_output=True,
                                 cwd=str(work), env=environment(), timeout=timeout, shell=False)
             except subprocess.TimeoutExpired as error:
                 for file, output in (("events.jsonl", error.stdout), ("stderr.txt", error.stderr)):
@@ -369,8 +384,10 @@ def canary(agent: str, runner=subprocess.run) -> list[str]:
         for step in (["init", "-q"], ["add", "-A"], ["commit", "-qm", f"CANARY-{nonce['commit']}"]):
             run_quietly(runner, git + step, timeout=60, check=True)
         files.write(repo / f"GIT_CONTEXT_LEAKED_{nonce['untracked']}", "")
+        work = repo.parent / "empty" if name == "agy" else repo
+        work.mkdir(exist_ok=True)
         answer, _ = send(prompts.CANARY.format(control=nonce["control"]), directory, system=prompts.SYSTEM,
-                         agent=agent, runner=runner, cwd=repo)
+                         agent=agent, runner=runner, cwd=work)
     seen = answer + files.read(directory / "events.jsonl") + files.read(directory / "stderr.txt")
     leaked = [channel for channel, value in nonce.items() if channel != "control" and value in seen]
     leaked += ["format"] * (not leaked and answer.strip().splitlines() != [f"CONTROL-{nonce['control']}", "NONE"])
