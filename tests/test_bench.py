@@ -27,6 +27,7 @@ class BenchTests(unittest.TestCase):
         self.assertEqual(bench.measure(ours), bench.measure(plain))
 
     def test_placement_and_the_family_count(self):
+        self.assertEqual(bench.deciles([]), (0.0, 0.0, 0.0))
         values = [float(v) for v in range(1, 101)]
         place = bench.placement(95.5, values)
         self.assertEqual((round(place["pct"]), place["flag"]), (95, "above"))

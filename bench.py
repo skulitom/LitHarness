@@ -153,8 +153,8 @@ def measure(raw: str) -> dict:
 
 def deciles(values: list[float]) -> tuple[float, float, float]:
     v = sorted(values)
-    q = statistics.quantiles(v, n=10, method="inclusive") if len(v) > 1 else v * 9
-    return q[0], statistics.median(v), q[-1]
+    q = statistics.quantiles(v, n=10, method="inclusive") if len(v) > 1 else (v * 9 or [0.0])
+    return (q[0], statistics.median(v), q[-1]) if v else (0.0, 0.0, 0.0)
 
 
 def outside(x: float, values: list[float]) -> bool:
@@ -256,18 +256,18 @@ def baseline(slug: str) -> Path:
     lines += [f"- {note}" for note in NOTES] + [f"- Loose measures, printed and never counted (precision under 0.8 on a half): "
                                                 f"{', '.join(f'{k} ({v})' for k, v in LOOSE.items())}. Cast is unaudited.", ""]
     for ch in chapters:
-        k, ref = ch["n"], at(top, ch["n"])
+        k, rk, ref = ch["n"], (rk := min(ch["n"], max((len(r["chapters"]) for r in top), default=1))), at(top, rk)
         null = [len(family_count(r, ref[:i] + ref[i + 1:], CONTENT)) for i, r in enumerate(ref)]
         content, surface = family_count(ch["m"], ref, CONTENT), family_count(ch["m"], ref, SURFACE)
         chosen = [f for f in family_count(ch["m"], ref, CONTENT | SURFACE, counted=False) if f in CHOSEN]
         low, mid, high = deciles(null)
         lines += [f"## Chapter {k}: outside the genre's 10-90% band on {len(content)} of {len(CONTENT) - 2} content "
-                  f"families (genre chapter {k}s: median {mid:.0f}, 10-90% {low:.0f}-{high:.0f}); surface {len(surface)} of 3", "",
+                  f"families (genre chapter {rk}s: median {mid:.0f}, 10-90% {low:.0f}-{high:.0f}); surface {len(surface)} of 3", "",
                   f"Outside: {', '.join(content + surface) or 'none'}. Chosen departures, printed and not counted: "
-                  f"{', '.join(f'{f} ({CHOSEN[f]})' for f in chosen) or 'none'}. {len(ref)} genre chapter {k}s.", "",
+                  f"{', '.join(f'{f} ({CHOSEN[f]})' for f in chosen) or 'none'}. {len(ref)} genre chapter {rk}s.", "",
                   "| family | measure | ours | our drafts | genre p10 / p50 / p90 | pct | z | era gap z | off-genre AUC "
                   "| last pct | our lines |", "|---|---|---|---|---|---|---|---|---|---|---|"]
-        table, measures = rows_for(ch, ref, top, at([r for r in rows if r["stratum"] == "off"], k), last.get(k, {}))
+        table, measures = rows_for(ch | {"n": rk}, ref, top, at([r for r in rows if r["stratum"] == "off"], rk), last.get(k, {}))
         lines += table + [""]
         report["chapters"].append({"n": k, "content_outside": content, "surface_outside": surface,
                                    "null": [low, mid, high], "measures": measures})
