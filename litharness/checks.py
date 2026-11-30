@@ -273,7 +273,7 @@ def report(chapter: str, *, raw: str = "", target: int = 2400, n: int = 1, plan:
         f"contractions {s['contr_1k']:.1f}/1k (17), exclaim {s['excl_1k']:.1f}/1k (1.8), quest {s['quest_1k']:.1f}/1k (6.0), "
         f"comma {s['comma_1k']:.0f}/1k (58), ly {s['ly_1k']:.1f}/1k (18), start_art {s['start_article']:.0%} (10%), "
         f"word_len {s['word_len']:.2f} (4.50), dash {s['dash_1k']:.1f}/1k (0.6), was {s['was_1k']:.1f}/1k (26), "
-        f"but {s['but_1k']:.1f}/1k (6.6), simile {s['simile_1k']:.1f}/1k (3.0), props {s['prop_1k']:.1f}/1k (0.2), hype {s['hype_1k']:.1f}/1k (1.2), beneath/beside {s['spatial_1k']:.1f}/1k (0.2), while/without {s['glue_1k']:.1f}/1k (1.9)")
+        f"but {s['but_1k']:.1f}/1k (6.6), ing {s['ing_1k']:.1f}/1k (5.9), simile {s['simile_1k']:.1f}/1k (3.0), props {s['prop_1k']:.1f}/1k (0.2), hype {s['hype_1k']:.1f}/1k (1.2), beneath/beside {s['spatial_1k']:.1f}/1k (0.2), while/without {s['glue_1k']:.1f}/1k (1.9)")
     if draft_shape:
         out.append(
             f"- polish-delta: para_med {draft_shape['para_median']:.0f}->{s['para_median']:.0f}, "
@@ -283,6 +283,7 @@ def report(chapter: str, *, raw: str = "", target: int = 2400, n: int = 1, plan:
             f"dash {draft_shape['dash_1k']:.1f}->{s['dash_1k']:.1f}, "
             f"was {draft_shape['was_1k']:.1f}->{s['was_1k']:.1f}, "
             f"but {draft_shape['but_1k']:.1f}->{s['but_1k']:.1f}, "
+            f"ing {draft_shape['ing_1k']:.1f}->{s['ing_1k']:.1f}, "
             f"simile {draft_shape['simile_1k']:.1f}->{s['simile_1k']:.1f}, "
             f"contr {draft_shape['contr_1k']:.1f}->{s['contr_1k']:.1f}, "
             f"props {draft_shape['prop_1k']:.1f}->{s['prop_1k']:.1f}, "

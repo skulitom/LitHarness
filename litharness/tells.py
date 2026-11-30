@@ -47,6 +47,9 @@ _HYPE_TIC = re.compile(
 _DASH = re.compile(r"—|--")
 _WAS = re.compile(r"\b(?:was|were|had)\b", re.I)
 _BUT = re.compile(r"\bbut\b", re.I)
+_ING_TAIL = re.compile(
+    r",\s+(?!(?:nothing|something|everything|anything|morning|evening|ceiling|building|warning|"
+    r"opening|clearing|landing|training|footing|lightning|ring|king|wing|thing|spring|string)\b)[a-z]{3,}ing\b", re.I)
 _SIMILE = re.compile(r"(?<!would )(?<!could )(?<!should )(?<!to )\b(?:like|as if|as though)\b", re.I)
 _CRUTCH = re.compile(
     r"\b(?:for one \w+ (?:second|instant|heartbeat|moment)|"
@@ -177,6 +180,8 @@ def shape(text: str) -> dict:
         "dash_1k": 1000.0 * len(_DASH.findall(prose)) / total_w,
         "was_1k": 1000.0 * len(_WAS.findall(prose)) / total_w,
         "but_1k": 1000.0 * len(_BUT.findall(prose)) / total_w,
+        "ing_hits": [m.group().strip() for m in _ING_TAIL.finditer(prose)],
+        "ing_1k": 1000.0 * len(_ING_TAIL.findall(prose)) / total_w,
         "simile_1k": 1000.0 * len(_SIMILE.findall(prose)) / total_w,
         "crutches": [m.group() for m in _CRUTCH.finditer(prose)],
         "start_article": sum(w in _ARTICLES for w in starts) / (len(starts) or 1),
@@ -268,6 +273,11 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None) -> l
     if s["but_1k"] < 3.5 and n_words >= 600:
         notes.append(f"Too rarely using the everyday conjunction 'but' ({s['but_1k']:.1f}/1k vs genre ~6.6/1k). "
                      "Weave 12-18 natural 'but' clauses and 'But ...' sentence starts instead of swapping every contrast to 'though', 'yet', or commas.")
+    if s["ing_1k"] > 9.5 and n_words >= 600:
+        sample = ", ".join(dict.fromkeys(s["ing_hits"][:6]))
+        notes.append(f"Overusing trailing ', -ing' participial clauses ({s['ing_1k']:.1f}/1k vs genre ~5.9/1k; e.g. {sample}). "
+                     "Cut half of these ', <verb>ing' tails and rewrite them into plain finite clauses using 'was'/'were'/'had', 'and', or 'but' "
+                     "(e.g. 'Heat washed over him, blistering paint and leaving soot' -> 'Heat washed over him and blistered the paint, and soot was already coating the wall').")
     if s["simile_1k"] > 4.8 and n_words >= 600:
         notes.append(f"Overusing 'like ...' / 'as if' similes ({s['simile_1k']:.1f}/1k vs genre ~3.0/1k). "
                      "Cut half the 'like ...' comparisons and state concrete sensory details directly.")

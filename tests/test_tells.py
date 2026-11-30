@@ -104,3 +104,5 @@ class TellsTests(unittest.TestCase):
         crutch = ("For one sick second he froze. The blow hit so hard his ribs cracked. "
                   "The whole damn room shook. For one stupid heartbeat he stared.")
         self.assertIn("crutches", "\n".join(tells.diagnose(crutch)))
+        ing_heavy = "\n\n".join(["He leaped forward, slashing wide, kicking mud, leaving smoke behind. " * 16] * 4)
+        self.assertIn("', -ing'", "\n".join(tells.diagnose(ing_heavy)))

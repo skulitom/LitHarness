@@ -178,9 +178,9 @@ Focus your edit on making the prose genuinely indistinguishable from top publish
    X—it was Y"`, and `"didn't merely X—it Y"` turns. Trim purple chains, excess em-dashes (`>4/1k`),
    and excess similes; restore `was`/`were`/`had` and `but` when flagged. Let the hero feel adrenaline,
    *italicized thoughts*, questions, humor, loot greed, and awe directly!
-3. **Flowing rhythm & dialogue paragraphing**: Break up `"The X ..."` / `"Then ..."` chains with
-   20-35w multi-clause sentences (participial openers, appositives, commas, sparing em-dashes, `...`,
-   and `but`/`as`/`while` clauses) plus punchy hits. Keep balanced breaks (`para_med` 25-40w), ground
+3. **Flowing rhythm & dialogue paragraphing**: Break up `"The X ..."` / `"Then ..."` chains and
+   overused trailing `", <verb>ing"` tails with 20-35w multi-clause sentences (relative clauses, commas,
+   sparing em-dashes, `...`, and `but`/`as`/`while` clauses) plus punchy hits. Keep balanced breaks (`para_med` 25-40w), ground
    bare dialogue, cut bible voice echoes, start a new paragraph per speaker, and fix every PROSE DIAGNOSTICS item.
 4. **Savor buildcraft & continuity**: Make skill gains, level-ups, stat choices, and combat hits
    visceral and rewarding; verify items, injuries, and stats match STATUS SHEET and STATE.

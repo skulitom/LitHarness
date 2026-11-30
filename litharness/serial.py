@@ -223,7 +223,8 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
                        f"sent_med {draft_shape['median']:.0f}w (target 11-14w), comma {draft_shape['comma_1k']:.0f}/1k (target ~55), "
                        f"ly {draft_shape['ly_1k']:.1f}/1k (target ~15-18), word_len {draft_shape['word_len']:.2f} (target ~4.45), "
                        f"dash {draft_shape['dash_1k']:.1f}/1k (target <4), was {draft_shape['was_1k']:.1f}/1k (target ~20-30), "
-                       f"but {draft_shape['but_1k']:.1f}/1k (target ~5-7), inter {draft_shape['inter_1k']:.1f}/1k (target ~5), "
+                       f"but {draft_shape['but_1k']:.1f}/1k (target ~5-7), ing {draft_shape['ing_1k']:.1f}/1k (target <9), "
+                       f"inter {draft_shape['inter_1k']:.1f}/1k (target ~5), "
                        f"quest {draft_shape['quest_1k']:.1f}/1k (target ~5), simile {draft_shape['simile_1k']:.1f}/1k (target <4), "
                        f"contr {draft_shape['contr_1k']:.1f}/1k (target ~15), props {draft_shape['prop_1k']:.1f}/1k (target <2), "
                        f"hype {draft_shape['hype_1k']:.1f}/1k (target <4).")
