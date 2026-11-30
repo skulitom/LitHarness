@@ -7,6 +7,7 @@ import re
 STATUS = re.compile(r"^[ \t>]*\[([^\[\]\n]+)\][ \t\r]*$", re.M)
 FIELD = re.compile(r"^\s*([^:\[\]]+?)\s*:\s*(\S.*?)\s*$")
 POOL = re.compile(r"^(\d+)\s*/\s*(\d+)$")
+DELTA = re.compile(r"^\+(\d+)$")
 ENTITY_CARD = re.compile(
     r"^\s*(?:monster|enemy(?!\s+(?:sigil|skill|spell|ability))|creature|beast|boss|"
     r"target(?!\s+(?:grade|rank)\b)|prey(?!\s+(?:grade|overcome)\b)|dungeon)\b", re.I)
@@ -161,6 +162,12 @@ def replay(sheet: dict[str, str], text: str, ranks: list[str]) -> tuple[dict[str
     rise, fall or new; a label printed unparseable stays a System notice and changes nothing."""
     current, events, names = dict(sheet), [], {key(label): label for label in sheet}
     for label, raw, offset in fields(text):
+        if m := DELTA.match(_token(raw)):
+            name = names.setdefault(key(label), label)
+            prev = value(current[name], ranks) if name in current else None
+            if prev is not None and prev[1] is not None:
+                continue
+            raw = str((prev[0] if prev is not None else 0) + int(m[1]))
         now = order(raw, ranks)
         if now is None:
             continue

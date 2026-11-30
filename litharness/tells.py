@@ -34,7 +34,8 @@ _ITALIC = re.compile(r"\*{1,3}[^*\n]+?\*{1,3}|(?<!\w)_[^_\n]+?_(?!\w)")
 _INTERIOR = re.compile(
     r"\b(?:thought|wondered|reali[sz]ed|knew|felt|remembered|wanted|hoped|feared|decided|figured|guessed|"
     r"supposed|imagined|considered|worried|suspected|believed|understood|mentally|internally)\b", re.I)
-_CONTR = re.compile(r"\b\w+['’](?:t|s|re|ve|ll|d|m)\b", re.I)
+_CONTR = re.compile(
+    r"\b(?:\w+n['’]t|\w+['’](?:re|ve|ll|d|m)|(?:it|he|she|that|there|here|what|who|where|how|let)['’]s)\b", re.I)
 _SPATIAL_TIC = re.compile(r"\b(?:beneath|beside)\b", re.I)
 _GLUE_TIC = re.compile(r"\b(?:while|without)\b", re.I)
 _LY_WORD = re.compile(r"\b[a-z]{3,}ly\b", re.I)
@@ -44,7 +45,7 @@ _HYPE_TIC = re.compile(
     r"\b(?:straight|jagged|blinding|crisp|humming|cleanly|snapped|roaring|sharp|razor)\b", re.I)
 _DASH = re.compile(r"—|--")
 _WAS = re.compile(r"\b(?:was|were|had)\b", re.I)
-_SIMILE = re.compile(r"\b(?:like (?:a|an|the|some)|as if|as though)\b", re.I)
+_SIMILE = re.compile(r"(?<!would )(?<!could )(?<!should )(?<!to )\b(?:like|as if|as though)\b", re.I)
 _CRUTCH = re.compile(
     r"\b(?:for one \w+ (?:second|instant|heartbeat|moment)|"
     r"so (?:hard|fast|badly|tight|loud) (?:his|her|he|she|it|the)\b|"
@@ -233,9 +234,9 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None) -> l
     if s["inter_1k"] < 2.8:
         notes.append(f"Low interiority density ({s['inter_1k']:.1f}/1k vs genre ~5.0/1k). "
                      "Deepen the protagonist's internal thoughts, emotional reactions, and buildcraft reasoning.")
-    if s["contr_1k"] < 10.0 and n_words >= 400:
-        notes.append(f"Narration feels slightly stiff/formal ({s['contr_1k']:.1f} contractions/1k vs genre ~23/1k). "
-                     "Use natural close-third contractions and conversational rhythm.")
+    if s["contr_1k"] < 8.5 and n_words >= 400:
+        notes.append(f"Narration feels slightly stiff/formal ({s['contr_1k']:.1f} contractions/1k vs genre ~17/1k). "
+                     "Use natural close-third contractions (didn't, wasn't, couldn't, wouldn't, it's, he'd, she'd) in narration and thought.")
     if s["excl_1k"] == 0.0 and n_words >= 1200:
         notes.append("Emotional peaks feel overly dry/restrained (zero exclamations). Let characters genuinely "
                      "shout, swear, gasp, or celebrate when danger or triumph hits.")
@@ -258,10 +259,10 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None) -> l
                      "Replace most mid-sentence em-dashes with natural commas, periods, or conjunctions.")
     if s["was_1k"] < 16.0 and n_words >= 600:
         notes.append(f"Too few ordinary 'was'/'were'/'had' verbs ({s['was_1k']:.1f}/1k vs genre ~26/1k). "
-                     "Relax hyper-active participial phrasing with plain, natural past-tense 'was'/'were'/'had' narration.")
-    if s["simile_1k"] > 3.5 and n_words >= 600:
-        notes.append(f"Overusing 'like a...' / 'as if' similes ({s['simile_1k']:.1f}/1k vs genre ~1.3/1k). "
-                     "Cut half the figurative comparisons and state concrete sensory details directly.")
+                     "Relax hyper-active participial '-ing' chains into plain, natural past-tense 'was'/'were'/'had' sentences.")
+    if s["simile_1k"] > 4.8 and n_words >= 600:
+        notes.append(f"Overusing 'like ...' / 'as if' similes ({s['simile_1k']:.1f}/1k vs genre ~3.0/1k). "
+                     "Cut half the 'like ...' comparisons and state concrete sensory details directly.")
     if len(s["crutches"]) >= 3:
         sample = ", ".join(repr(x) for x in s["crutches"][:4])
         notes.append(f"Repeated stock action crutches ({len(s['crutches'])} hits: {sample}). "

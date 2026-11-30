@@ -150,10 +150,13 @@ def bad(label: str, raw: str, ranks: list[str], known: bool) -> str | None:
 
 
 def fields(text: str, before: dict, ranks: list[str], rise_plan=None) -> list[str]:
-    """Status fields that break the sheet; allows whole numbers including 0 and up to sheet.CAP labels."""
+    """Status fields that break the sheet; allows whole numbers including 0, +N deltas, and up to sheet.CAP labels."""
     known, fails = {sheet.key(label) for label in before}, []
     for label, raw, _ in sheet.fields(text):
         if rise_plan and sheet.key(label) == sheet.key(rise_plan[0]) and raw.strip() == rise_plan[1].strip():
+            continue
+        if sheet.DELTA.match(sheet._token(raw)):
+            known |= {sheet.key(label)}
             continue
         fails += [f"fields: {problem}"] if (problem := bad(label, raw, ranks, sheet.key(label) in known)) else []
         known |= {sheet.key(label)} if sheet.value(raw, ranks) is not None else set()
@@ -266,10 +269,10 @@ def report(chapter: str, *, raw: str = "", target: int = 2400, n: int = 1, plan:
         f"sent_med {s['median']:.0f}w (11), sent<=5w {s['short_share']:.0%} (25%), sent>=20w {s['long_sent_share']:.0%} (19%)")
     out.append(
         f"- voice (vs Top-15 RR med): dialogue {s['dlg_share']:.0%} (12%), interiority {s['inter_1k']:.1f}/1k (4.7), "
-        f"contractions {s['contr_1k']:.1f}/1k (24), exclaim {s['excl_1k']:.1f}/1k (1.8), quest {s['quest_1k']:.1f}/1k (6.0), "
+        f"contractions {s['contr_1k']:.1f}/1k (17), exclaim {s['excl_1k']:.1f}/1k (1.8), quest {s['quest_1k']:.1f}/1k (6.0), "
         f"comma {s['comma_1k']:.0f}/1k (58), ly {s['ly_1k']:.1f}/1k (18), start_art {s['start_article']:.0%} (10%), "
         f"word_len {s['word_len']:.2f} (4.50), dash {s['dash_1k']:.1f}/1k (0.6), was {s['was_1k']:.1f}/1k (26), "
-        f"props {s['prop_1k']:.1f}/1k (0.2), hype {s['hype_1k']:.1f}/1k (0.4), beneath/beside {s['spatial_1k']:.1f}/1k (0.2), while/without {s['glue_1k']:.1f}/1k (1.9)")
+        f"simile {s['simile_1k']:.1f}/1k (3.0), props {s['prop_1k']:.1f}/1k (0.2), hype {s['hype_1k']:.1f}/1k (0.4), beneath/beside {s['spatial_1k']:.1f}/1k (0.2), while/without {s['glue_1k']:.1f}/1k (1.9)")
     if draft_shape:
         out.append(
             f"- polish-delta: para_med {draft_shape['para_median']:.0f}->{s['para_median']:.0f}, "
@@ -278,6 +281,8 @@ def report(chapter: str, *, raw: str = "", target: int = 2400, n: int = 1, plan:
             f"word_len {draft_shape['word_len']:.2f}->{s['word_len']:.2f}, "
             f"dash {draft_shape['dash_1k']:.1f}->{s['dash_1k']:.1f}, "
             f"was {draft_shape['was_1k']:.1f}->{s['was_1k']:.1f}, "
+            f"simile {draft_shape['simile_1k']:.1f}->{s['simile_1k']:.1f}, "
+            f"contr {draft_shape['contr_1k']:.1f}->{s['contr_1k']:.1f}, "
             f"props {draft_shape['prop_1k']:.1f}->{s['prop_1k']:.1f}, "
             f"hype {draft_shape['hype_1k']:.1f}->{s['hype_1k']:.1f}")
     out.append("- tells: " + ", ".join(f"{f} {r:.1f}/{tells.CEILINGS[f]}" for f, r in rates.items()))

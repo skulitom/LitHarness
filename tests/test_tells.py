@@ -96,6 +96,9 @@ class TellsTests(unittest.TestCase):
         self.assertIn("'was'/'were'/'had'", ddiag)
         hype = "\n\n".join(["A jagged blinding razor blade snapped cleanly straight past the roaring humming stone." * 12] * 4)
         self.assertIn("dramatic modifiers", "\n".join(tells.diagnose(hype)))
+        self.assertEqual(tells.shape("Rina's boar's shield")["contr_1k"], 0.0)
+        self.assertGreater(tells.shape("She didn't think it's fine, we'll see.")["contr_1k"], 0.0)
+        self.assertGreater(tells.shape("Ash fell like copper pennies across moss.")["simile_1k"], 0.0)
         crutch = ("For one sick second he froze. The blow hit so hard his ribs cracked. "
                   "The whole damn room shook. For one stupid heartbeat he stared.")
         self.assertIn("crutches", "\n".join(tells.diagnose(crutch)))
