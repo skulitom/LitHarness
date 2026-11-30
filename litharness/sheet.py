@@ -23,7 +23,7 @@ HERO_PROGRESS = re.compile(r"^\s*(?:level(?:\s+(?:up|gained))?|unspent\s+points?
 LEVEL_BANNER = re.compile(r"^\s*level\s+up\b.*?\blevel\s+(\d+)\b", re.I)
 NOTICE_KEYS = frozenset({
     "requiredrank", "reward", "reach", "duration", "cooldown", "range", "type", "skillrank",
-    "grade", "tier", "rarity", "effect", "description", "note", "warning", "notice", "error",
+    "grade", "tier", "rarity", "durability", "effect", "description", "note", "warning", "notice", "error",
     "invalidanchor", "target", "targets", "targetgrade", "targetrank", "monstergrade", "slotcapacity",
     "levelup", "experience", "xp", "requirement", "requirements", "condition", "source", "harvest",
     "contribution", "prey", "preygrade", "preyovercome", "titlebenefit", "disputeresolved",

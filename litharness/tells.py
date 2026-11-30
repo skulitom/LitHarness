@@ -257,8 +257,8 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None) -> l
         notes.append(f"Overusing stock dramatic modifiers ({s['hype_1k']:.1f}/1k vs genre ~1.2/1k: "
                      "straight/jagged/blinding/crisp/humming/cleanly/snapped/roaring/sharp/razor/heavy/glowing/pale/cracked/pulsing/smoking/flared/violently). "
                      "Replace most with plain, varied everyday verbs and descriptions.")
-    if s["dash_1k"] > 5.5 and n_words >= 600:
-        notes.append(f"Overusing em-dashes ({s['dash_1k']:.1f}/1k vs 3rd-person genre ~0.6-3/1k). "
+    if s["dash_1k"] > 4.5 and n_words >= 600:
+        notes.append(f"Overusing em-dashes ({s['dash_1k']:.1f}/1k vs 3rd-person genre ~0.4-3/1k). "
                      "Replace most mid-sentence em-dashes with natural commas, periods, or conjunctions.")
     if s["was_1k"] < 16.0 and n_words >= 600:
         notes.append(f"Too few ordinary 'was'/'were'/'had' verbs ({s['was_1k']:.1f}/1k vs genre ~26/1k). "

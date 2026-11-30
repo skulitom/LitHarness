@@ -61,11 +61,11 @@ class SheetTests(unittest.TestCase):
         page = (
             "[Skill Seed: Skim]\n[Rank: Iron]\n[Cost: 4]\n\n"
             "[Required rank: Gold]\n[Level Gained: 2]\n[XP Gained: 250]\n[Promotion Available: Gold]\n"
-            "[Mana Required: 7]\n[Link Cost: 8]\n[Hunt Berth Awarded: Iron]\n[Claim Line Anchored: 6]\n\n"
+            "[Mana Required: 7]\n[Link Cost: 8]\n[Hunt Berth Awarded: Iron]\n[Claim Line Anchored: 6]\n[Durability: 94/100]\n\n"
             "[Skill Taken: Ballast]\n[Skill Rank: 1]\n[Grade: Mark]\n[Mana Cost: 4]\n"
             "[Level Up: 2]\n[Level: 2]\n[Mana: 16/24]\n\n"
             "[Enemy Sigil Copied: Wake Fang]\n[Mana: 18/24]\n[Skill: Wake Fang]\n[Rank: Iron]\n\n"
-            "[Item: Sea Chart]\n[Charted Depth: Gold]\n\n"
+            "[Item: Sea Chart]\n[Charted Depth: Gold]\n[Durability: 94/100]\n\n"
             "[Recognized Contest: Heat One]\n[Candidates Remaining: 1]\n[Level: 2]\n\n"
             "[PREY SLAIN: Steppe Drake — Level 6]\n[Experience Gained: +400 XP]\n[Unspent Points: 3]\n\n"
             "[Enemy Slain: Jade Viper]\n[Target Grade: Bronze — Peak]\n[Level Up! You have reached Level 3!]\n[Mind Threshold Reached: 20 — Schematic Unlocked!]\n[LONG-RANGE APEX SIGNATURES LOCKED ONTO YOUR TRAIL: 3]\n\n"
