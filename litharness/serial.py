@@ -170,6 +170,14 @@ def _prev_had_rise(root: Path, n: int, ranks: list[str]) -> bool:
     return any(e[0] in {"rise", "new"} for e in prev_events)
 
 
+def _trim_recall(body: str, limit: int) -> str:
+    kept, used = [], 0
+    for chunk in (p.strip() for p in body.split("\n\n***\n\n") if p.strip()):
+        if used + len(chunk) + 7 <= limit:
+            kept, used = kept + [chunk], used + len(chunk) + 7
+    return "\n\n***\n\n".join(kept)
+
+
 def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
     """Plan, draft, polish, check, sheet replay, and report for chapter n."""
     here, last, target = f"ch{n:02d}", f"ch{n - 1:02d}", files.load(root / "serial.json")["words"]
@@ -177,13 +185,16 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
     sys_sec = checks.section(bible, ("System & Mechanics", "System")) or ""
     ranks, before = sheet.ladder(sys_sec), sheet.read(before_text)
     need_rise = n > 1 and not _prev_had_rise(root, n, ranks)
+    arc_s = ((n - 1) // 6) * 6 + 1
+    arc_file = f"ch{arc_s:02d}/arc.md"
+    active_arc = [("arc", arc_file, text(root, arc_file))] if n > 6 and text(root, arc_file).strip() else []
     base = [("brief", "brief.md", text(root, "brief.md")), ("bible", "ch00/bible.md", bible),
             ("sheet", f"{last}/sheet.txt", before_text)]
     previous = [("previous", f"{last}/chapter.md", text(root, f"{last}/chapter.md"))] * (n > 1)
     if not (root / here / "plan.md").is_file():
         state = [("state", f"{last}/state.md", text(root, f"{last}/state.md"))] * (n > 1)
         if n > 2 and not (root / here / "recall.md").is_file():
-            room = MAX_REQUEST - len(prompts.PLAN) - sum(len(body) + 30 for _, _, body in base + state + previous) - 200
+            room = MAX_REQUEST - len(prompts.PLAN) - sum(len(body) + 30 for _, _, body in base + active_arc + state + previous) - 500
             query = state[0][2] + "\n" + previous[0][2][-recall.PASSAGE:]
             keep(root, f"{here}/recall.md", recall.recall(root, n, query, room))
         earlier = [("recall", f"{here}/recall.md", text(root, f"{here}/recall.md"))]
@@ -191,12 +202,22 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
                      "The previous chapter had no numeric sheet progression. This chapter MUST earn a tangible "
                      "numeric or rank Rise on the status sheet (such as a Level up, stat/attribute gain, pool "
                      "expansion, Rank advance, or tracked skill count increase) with a satisfying on-page payoff.")] * need_rise
+        arc_prompt = [("diagnostics", "arc-roadmap",
+                       f"Chapter {n} opens a new 6-chapter arc (Chapters {n}-{n + 5}). Inside `## Arc Beat`, first "
+                       f"write a 6-chapter arc roadmap (`Chapter {n}: ...` through `Chapter {n + 5}: ...`, 1-2 sentences each) "
+                       f"escalating from STATE, Open threads, and World, Scale & Mystery toward an arc climax in chapter {n + 5}, "
+                       f"then state chapter {n}'s pacing mode.")] * (n > 6 and n == arc_s)
         output = stage(root, n, "plan", prompts.PLAN,
-                       base + state + [p for p in earlier if p[2].strip()] + previous + momentum,
+                       base + active_arc + state + [p for p in earlier if p[2].strip()] + previous + momentum + arc_prompt,
                        lambda out: checks.hard("plan", out, n=n, ranks=ranks, before=before, need_numeric_rise=need_rise),
                        call, agent)
-        keep(root, f"{here}/state.md", checks.split(output)[0])
-        keep(root, f"{here}/plan.md", checks.split(output)[1])
+        state_out, plan_out = checks.split(output)
+        keep(root, f"{here}/state.md", state_out)
+        keep(root, f"{here}/plan.md", plan_out)
+        if n > 6 and n == arc_s and (arc_body := checks.section(plan_out, ("Arc Beat", "Opening"))):
+            keep(root, arc_file, arc_body + "\n")
+    if n > 6 and not active_arc and text(root, arc_file).strip():
+        active_arc = [("arc", arc_file, text(root, arc_file))]
     plan = text(root, f"{here}/plan.md")
     rise_plan = checks.planned(plan)
     check_ch = lambda out: checks.hard(  # noqa: E731
@@ -205,8 +226,10 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
         if (root / here / "chapter.md").is_file() and (root / here / "final.md").is_file():
             keep(root, f"{here}/draft.md", checks.normalize(text(root, f"{here}/final.md"))[0])
         else:
-            parts = base + previous + [("state", f"{here}/state.md", text(root, f"{here}/state.md")),
-                                       ("plan", f"{here}/plan.md", plan)]
+            tail = [("state", f"{here}/state.md", text(root, f"{here}/state.md")), ("plan", f"{here}/plan.md", plan)]
+            room = min(3500, MAX_REQUEST - len(prompts.DRAFT) - sum(len(b) + 30 for _, _, b in base + active_arc + previous + tail) - 400)
+            rec = _trim_recall(text(root, f"{here}/recall.md"), room) if n > 2 and room >= 400 else ""
+            parts = base + active_arc + ([("recall", f"{here}/recall.md", rec)] if rec else []) + previous + tail
             raw = stage(root, n, "draft", prompts.DRAFT, parts, check_ch, call, agent)
             files.write(root / here / "final.md", raw)
             keep(root, f"{here}/draft.md", checks.normalize(raw)[0])

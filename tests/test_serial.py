@@ -225,6 +225,20 @@ class SerialTests(unittest.TestCase):
         polish_prompt = files.read(self.root / "ch01" / "calls" / "polish-d1" / "prompt.txt")
         self.assertIn("Continuity check: STATUS SHEET had [HP: 100/100] but draft drops it to 80/80", polish_prompt)
 
+    def test_draft_recall_and_rolling_arc_roadmap_past_ch06(self):
+        fake = Fake()
+        self.run_new(fake)
+        self.run_next(fake, 3, polish=False)
+        self.assertIn("EARLIER:", files.read(self.root / "ch03" / "calls" / "draft-d1" / "prompt.txt"))
+        for k in range(4, 7):
+            for f in ("state.md", "plan.md", "chapter.md", "sheet.txt", "report.md"):
+                files.write(self.root / f"ch{k:02d}" / f, files.read(self.root / "ch03" / f))
+        self.run_next(fake, 2, polish=False)
+        self.assertIn("opens a new 6-chapter arc (Chapters 7-12)", files.read(self.root / "ch07" / "calls" / "plan-d1" / "prompt.txt"))
+        self.assertTrue((self.root / "ch07" / "arc.md").is_file())
+        self.assertIn("ACTIVE ARC:", files.read(self.root / "ch08" / "calls" / "plan-d1" / "prompt.txt"))
+        self.assertIn("ACTIVE ARC:", files.read(self.root / "ch08" / "calls" / "draft-d1" / "prompt.txt"))
+
 
 class CliTests(unittest.TestCase):
     def test_spending_verbs_need_the_canary_pin(self):

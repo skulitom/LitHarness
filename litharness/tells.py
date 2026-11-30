@@ -144,7 +144,7 @@ def shape(text: str) -> dict:
     ws = WORD.findall(prose)
     total_w = max(len(ws), 1)
     p_lens = [words(p) for p in paras]
-    s_list = sentences(text)
+    s_list = [m.group() for p in paras for m in _SENTENCE.finditer(p) if WORD.search(m.group())]
     s_lens = [words(s) for s in s_list]
     # Longest run of non-dialogue short (<=14 words) paragraphs: detects staccato micro-paragraphing
     streak = best_streak = 0

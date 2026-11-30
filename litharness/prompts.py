@@ -192,6 +192,7 @@ editorial notes or commentary.
 PARTS = {
     "brief": "BRIEF",
     "bible": "BIBLE",
+    "arc": "ACTIVE ARC",
     "voice": "VOICE & SYSTEM REFERENCE",
     "sheet": "STATUS SHEET",
     "state": "STATE",
