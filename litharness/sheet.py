@@ -8,11 +8,12 @@ STATUS = re.compile(r"^[ \t>]*\[([^\[\]\n]+)\][ \t\r]*$", re.M)
 FIELD = re.compile(r"^\s*([^:\[\]]+?)\s*:\s*(\S.*?)\s*$")
 POOL = re.compile(r"^(\d+)\s*/\s*(\d+)$")
 ENTITY_CARD = re.compile(
-    r"^\s*(?:monster|enemy(?!\s+(?:sigil|skill|spell|ability))|creature|beast|boss|target|prey(?!\s+slain)|dungeon)\b", re.I)
+    r"^\s*(?:monster|enemy(?!\s+(?:sigil|skill|spell|ability))|creature|beast|boss|target|prey|dungeon)\b", re.I)
+KILL_BANNER = re.compile(r"\b(?:slain|killed|defeated|cleared|eliminated|vanquished)\b", re.I)
 SKILL_INLINE = re.compile(r"^\s*skill\s*:", re.I)
 ITEM_CARD = re.compile(
     r"^\s*(?:skill\s+(?:acquired|seed|unlocked|upgraded|card|taken|gained|learned|claimed)|"
-    r"prey\s+slain|kill\s+confirmed|core\s+fusion|enchantment|spell[\s-]engine|destiny[\s-]card|destiny\s+invoked|card|"
+    r"kill\s+confirmed|core\s+fusion|enchantment|spell[\s-]engine|destiny[\s-]card|destiny\s+invoked|card|"
     r"(?:recognized\s+|binding\s+)?contest|artifact|relic|item|weapon|armor|armour|equipment|"
     r"quest|objective|title\s+(?:earned|acquired|unlocked)|reward|catalyst|consumable)\b", re.I)
 CARD_EXIT = re.compile(r"^\s*(?:status|character|sheet)\b", re.I)
@@ -40,7 +41,7 @@ def key(label: str) -> str:
 
 def is_notice(label: str) -> bool:
     k = key(label)
-    return k in NOTICE_KEYS or k.endswith(NOTICE_SUFFIX)
+    return k in NOTICE_KEYS or k.endswith(NOTICE_SUFFIX) or len(label) > 32 or len(label.split()) > 4
 
 
 def ladder(bible: str) -> list[str]:
@@ -99,9 +100,9 @@ def fields(text: str) -> list[tuple[str, str, int]]:
                 card = ""
         else:
             inner = m[1].strip()
-            if ENTITY_CARD.match(inner):
+            if ENTITY_CARD.match(inner) and not KILL_BANNER.search(inner):
                 card = "entity"
-            elif ITEM_CARD.match(inner):
+            elif ITEM_CARD.match(inner) or KILL_BANNER.search(inner):
                 card = "item"
             elif SKILL_INLINE.match(inner):
                 card = "skill"
