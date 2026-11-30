@@ -91,9 +91,10 @@ isolation (`useG1Credits=false`), zero-tool verification, `input_tokens + cache_
 Windows `_tempdir()` cleanup (`mkdtemp` + `shutil.rmtree`), and `canary agy` pinning.
 
 ## 2026-11-30 agy-calibration-and-sheet-deltas
-Verified across 7 subgenres on `agy` (`gemini-4-neon`, `gemini-4-hydrogen`) and `codex:gpt-6.2-sol`
-(`hunter-v4`, `isekai-v4`). Added arrow (`16 -> 18`), `+N` delta, and `[Level Up! ... Level N]` sheet
-parsing, `KILL_BANNER` exit, milestone notice suffixes, 2.5x chapter ceiling, `hype_1k` (`14.7 -> 0.0-0.3`),
-`dash_1k` (`8-11 -> 0.0-1.7`), `excl_1k` (`>9.5`), true contractions, bare-noun similes (`>4.8`),
-concrete `was`/`word_len` coaching, and Gemini name anti-attractor. Prose-33 RMS hits `0.62-0.84`
-(`codex`), `0.72-1.08` (`agy:neon`), `0.81` (`agy:hydrogen`, 124s, 2.9k w) vs RR3 median `1.45`.
+Verified across all 8 briefs (36 chapters, including full 6-8ch arcs `hunter-agy`, `slot-hyd`,
+`regressor-agy`) on `agy` (`gemini-4-neon`, `gemini-4-hydrogen`) and `codex:gpt-6.2-sol` (`hunter-v4`,
+`isekai-v4`). Added arrow (`16 -> 18`), `+N` delta, and greedy `[Level Up! ... -> Level N]` parsing,
+`KILL_BANNER`/`Title Unlocked` exits, `Durability` + change/milestone notice suffixes, `**bold**`
+stripping, 2.5x chapter ceiling, 18-word `hype_1k` (`25 -> 0.0-1.1`), `but_1k` (`0.2 -> 2.7`),
+`dash_1k` (`p90=4.5`), true contractions, bare-noun similes (`>4.8`), and Gemini name anti-attractor.
+Style-33 LOO `d'` vs Top-50 RR3 dropped from `4.05` (Wave 3-8) to `1.48` (`agy`) and `0.52` (`codex`).
