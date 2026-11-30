@@ -69,11 +69,12 @@ class SheetTests(unittest.TestCase):
             "[Recognized Contest: Heat One]\n[Candidates Remaining: 1]\n[Level: 2]\n\n"
             "[PREY SLAIN: Steppe Drake — Level 6]\n[Experience Gained: +400 XP]\n[Unspent Points: 3]\n\n"
             "[Enemy Slain: Jade Viper]\n[Target Grade: Bronze — Peak]\n[Level Up! You have reached Level 3!]\n[Mind Threshold Reached: 20 — Schematic Unlocked!]\n[LONG-RANGE APEX SIGNATURES LOCKED ONTO YOUR TRAIL: 3]\n\n"
+            "[Title Unlocked: Fate-Thief (+2 Resolve)]\n[Rank: Iron]\n[Resolve: 19]\n\n"
             "[Target: Ash Wyvern]\n[Rank: Gold]\n[Level: 99]\n[Health: 999/999]\n"
         )
         after, events = sheet.replay(before, page, RANKS)
-        self.assertEqual(after, {"Rank": "Silver", "Level": "3", "Mana": "18/24", "Unspent Points": "3"})
-        self.assertEqual([(kind, label) for kind, label, *_ in events], [("rise", "Level"), ("new", "Unspent Points"), ("rise", "Level")])
+        self.assertEqual(after, {"Rank": "Silver", "Level": "3", "Mana": "18/24", "Unspent Points": "3", "Resolve": "19"})
+        self.assertEqual([(kind, label) for kind, label, *_ in events], [("rise", "Level"), ("new", "Unspent Points"), ("rise", "Level"), ("new", "Resolve")])
         # Isolated enemy-appraisal rank flashes jumping >2 Ladder tiers are ignored (even with glosses).
         big_ranks = ["Spark", "Fang", "Horn", "Mantle", "Apex"]
         after2, ev2 = sheet.replay({"Rank": "Spark"}, "[Rank: Apex (Enemy)]\n\n[Rank: Fang]\n", big_ranks)
