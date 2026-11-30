@@ -33,7 +33,8 @@ NOTICE_KEYS = frozenset({
 })
 NOTICE_SUFFIX = (
     "cost", "required", "remaining", "remainingthiscontest", "awarded", "gained", "available",
-    "anchored", "cleared", "claimed", "completed", "resolved",
+    "anchored", "cleared", "claimed", "completed", "resolved", "reached", "unlocked", "triggered",
+    "activated", "detected", "breached",
 )
 CAP = 24
 

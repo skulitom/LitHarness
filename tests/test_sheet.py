@@ -68,7 +68,7 @@ class SheetTests(unittest.TestCase):
             "[Item: Sea Chart]\n[Charted Depth: Gold]\n\n"
             "[Recognized Contest: Heat One]\n[Candidates Remaining: 1]\n[Level: 2]\n\n"
             "[PREY SLAIN: Steppe Drake — Level 6]\n[Experience Gained: +400 XP]\n[Unspent Points: 3]\n\n"
-            "[Enemy Slain: Jade Viper]\n[Target Grade: Bronze — Peak]\n[Level Up! You have reached Level 3!]\n[LONG-RANGE APEX SIGNATURES LOCKED ONTO YOUR TRAIL: 3]\n\n"
+            "[Enemy Slain: Jade Viper]\n[Target Grade: Bronze — Peak]\n[Level Up! You have reached Level 3!]\n[Mind Threshold Reached: 20 — Schematic Unlocked!]\n[LONG-RANGE APEX SIGNATURES LOCKED ONTO YOUR TRAIL: 3]\n\n"
             "[Target: Ash Wyvern]\n[Rank: Gold]\n[Level: 99]\n[Health: 999/999]\n"
         )
         after, events = sheet.replay(before, page, RANKS)
