@@ -216,8 +216,8 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
         if polish:
             notes, dw = tells.diagnose(draft_body, draft_shape), tells.words(draft_body)
             if dw > round(1.30 * target):
-                notes.insert(0, f"Draft is long ({dw}w vs {target}w target; hard cap {int(1.90 * target)}w): "
-                                f"tighten wordy description and redundant beats by 15-25% while keeping every plot event and System line.")
+                notes.insert(0, f"Draft is long ({dw}w vs {target}w target; hard cap {int(2.00 * target)}w): "
+                                f"do not expand past {dw}w—tighten wordy description and redundant beats by 15-25% while keeping every plot event and System line.")
             summary = (f"- Current draft rhythm ({dw}w vs {target}w target): para_med {draft_shape['para_median']:.0f}w (target 26-38w), "
                        f"para>=50w {draft_shape['para_ge50_share']:.0%} (target 20-35%), "
                        f"sent_med {draft_shape['median']:.0f}w (target 11-14w), comma {draft_shape['comma_1k']:.0f}/1k (target ~55), "

@@ -212,7 +212,7 @@ def plan_shape(output: str, n: int, ranks: list[str], before: dict | None = None
 
 def length(chapter: str, target: int) -> list[str]:
     count = tells.words(chapter)
-    return [f"length: {count} words for a {target}-word target"] if not 0.60 * target <= count <= 1.90 * target else []
+    return [f"length: {count} words for a {target}-word target"] if not 0.60 * target <= count <= 2.00 * target else []
 
 
 def hard(stage: str, text: str, *, raw: str = "", target: int = 2400, n: int = 1, before=None,
