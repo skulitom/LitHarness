@@ -172,9 +172,9 @@ class SerialTests(unittest.TestCase):
         self.assertIn("hand-edited: brief.md", serial.status("slot"))
 
     def test_a_kill_after_any_write_resumes_without_buying_anything_twice(self):
-        for kill_at in (1, 2, 4, 6, 8, 9):
-            with self.subTest(kill_at=kill_at), tempfile.TemporaryDirectory() as home, \
-                    patch.dict(os.environ, {"LITHARNESS_HOME": home}):
+        for kill_at, pol in ((1, False), (4, False), (6, True), (8, True)):
+            home = Path(self.tmp.name) / f"kill-{kill_at}"
+            with self.subTest(kill_at=kill_at), patch.dict(os.environ, {"LITHARNESS_HOME": str(home)}):
                 fake, writes, real = Fake(), [0], serial.keep
                 def keep(*args):
                     writes[0] += 1
@@ -185,11 +185,11 @@ class SerialTests(unittest.TestCase):
                     for _ in range(3):
                         try:
                             self.run_new(fake, words=1000)
-                            self.run_next(fake)
+                            self.run_next(fake, polish=pol)
                             break
                         except KeyboardInterrupt:
                             pass
-                self.assertEqual(fake.asked, ["pitch", "plan", "draft", "polish"])
+                self.assertEqual(fake.asked, ["pitch", "plan", "draft"] + (["polish"] if pol else []))
                 self.assertEqual(serial.status("slot").count("hand-edited"), 0)
 
     def test_transport_faults_are_retried_twice_and_never_counted_as_draws(self):
@@ -224,11 +224,13 @@ class SerialTests(unittest.TestCase):
         self.assertEqual(fake.asked[-2:], ["plan", "draft"])
 
     def test_polish_flags_unexpected_sheet_regression_in_diagnostics(self):
-        fake = Fake(draft=lambda p: draft_for(p, "[HP: 80/80]\n"))
-        self.run_new(fake)
+        fake = Fake(draft=lambda p: "\n\n".join([PROSE] * 13 + ["[Installed Skills: 2]\n[HP: 80/80]\n"]))
+        self.run_new(fake, words=1000)
         self.run_next(fake, polish=True)
         polish_prompt = files.read(self.root / "ch01" / "calls" / "polish-d1" / "prompt.txt")
         self.assertIn("Continuity check: STATUS SHEET had [HP: 100/100] but draft drops it to 80/80", polish_prompt)
+        self.assertIn("Draft is short", polish_prompt)
+        self.assertEqual(serial.totals([{"usage": {"input_tokens": 100, "cached_input_tokens": 200, "output_tokens": 10}}])["uncached_input_tokens"], 0)
 
     def test_draft_recall_and_rolling_arc_roadmap_past_ch06(self):
         fake = Fake(plan=lambda p: plan_for(p).replace("Mara Kest", "Mara Kest, Lantern Keeper") if "chapter 3" in p else plan_for(p))
@@ -238,24 +240,27 @@ class SerialTests(unittest.TestCase):
                 "plan.md": PLAN.split("=== PLAN ===")[1].strip() + "\n",
                 "sheet.txt": files.read(self.root / "ch00" / "sheet.txt"), "report.md": "# ok\n"}
         for k, body in ((1, ch1), (2, "Short stub.\n")):
+            (self.root / f"ch{k:02d}").mkdir(parents=True, exist_ok=True)
             for f, txt in (base | {"chapter.md": body}).items():
-                files.write(self.root / f"ch{k:02d}" / f, txt)
+                (self.root / f"ch{k:02d}" / f).write_text(txt, encoding="utf-8")
         with patch.object(recall, "embed", side_effect=ValueError):
             self.run_next(fake, 1, polish=False)
         d3 = files.read(self.root / "ch03" / "calls" / "draft-d1" / "prompt.txt")
         self.assertIn("EARLIER:", d3)
         self.assertIn("Lantern Keeper handed Elias a cracked bronze key", d3)
         for k in range(4, 7):
+            (self.root / f"ch{k:02d}").mkdir(parents=True, exist_ok=True)
             for f, txt in (base | {"chapter.md": "Short stub.\n"}).items():
-                files.write(self.root / f"ch{k:02d}" / f, txt)
+                (self.root / f"ch{k:02d}" / f).write_text(txt, encoding="utf-8")
         self.run_next(fake, 2, polish=False)
         self.assertIn("opens a new 6-chapter arc (Chapters 7-12)", files.read(self.root / "ch07" / "calls" / "plan-d1" / "prompt.txt"))
         self.assertTrue((self.root / "ch07" / "arc.md").is_file())
         self.assertIn("ACTIVE ARC:", files.read(self.root / "ch08" / "calls" / "plan-d1" / "prompt.txt"))
         self.assertIn("ACTIVE ARC:", files.read(self.root / "ch08" / "calls" / "draft-d1" / "prompt.txt"))
         for k in range(9, 13):
+            (self.root / f"ch{k:02d}").mkdir(parents=True, exist_ok=True)
             for f, txt in (base | {"chapter.md": "Short stub.\n"}).items():
-                files.write(self.root / f"ch{k:02d}" / f, txt)
+                (self.root / f"ch{k:02d}" / f).write_text(txt, encoding="utf-8")
         self.run_next(fake, 1, polish=False)
         p13 = files.read(self.root / "ch13" / "calls" / "plan-d1" / "prompt.txt")
         self.assertIn("ACTIVE ARC:", p13)

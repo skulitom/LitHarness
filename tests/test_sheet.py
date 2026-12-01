@@ -74,6 +74,8 @@ class SheetTests(unittest.TestCase):
             "[Experience Gained: +300 XP | Level Up! Level 4 -> Level 5]\n\n"
             "[Title Unlocked: Fate-Thief (+2 Resolve)]\n[Rank: Iron]\n[Resolve: 19]\n\n"
             "[Reward: +1 Arcana]\n[Rank: Iron]\n[Arcana: 21]\n\n"
+            "[Core: Plated Rift Boar]\n[Grade: Rare]\n[Mana: 99/99]\n\n"
+            "[Ration Pearl: Sealed]\n[Stored Mana: 2]\n\n"
             "[Target: Ash Wyvern]\n[Rank: Gold]\n[Level: 99]\n[Health: 999/999]\n"
         )
         after, events = sheet.replay(before, page, RANKS)

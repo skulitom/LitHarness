@@ -15,7 +15,7 @@ KILL_BANNER = re.compile(r"\b(?:slain|killed|defeated|cleared|eliminated|vanquis
 SKILL_INLINE = re.compile(r"^\s*(?:skill\s*:|title\s+(?:earned|acquired|unlocked)\b|reward\b)", re.I)
 ITEM_CARD = re.compile(
     r"^\s*(?:skill\s+(?:acquired|seed|unlocked|upgraded|card|taken|gained|learned|claimed)|"
-    r"kill\s+confirmed|core\s+fusion|enchantment|spell[\s-]engine|destiny[\s-]card|destiny\s+invoked|card|"
+    r"kill\s+confirmed|core\s+fusion|core(?=\s*:)|enchantment|spell[\s-]engine|destiny[\s-]card|destiny\s+invoked|card|"
     r"(?:recognized\s+|binding\s+)?contest|artifact|relic|item|weapon|armor|armour|equipment|"
     r"quest|objective|catalyst|consumable)\b", re.I)
 CARD_EXIT = re.compile(r"^\s*(?:status|character|sheet)\b", re.I)
@@ -29,7 +29,7 @@ NOTICE_KEYS = frozenset({
     "contribution", "prey", "preygrade", "preyovercome", "titlebenefit", "disputeresolved",
     "skilltaken", "promotion", "rankup", "temporaryclaim", "skillimpression", "humanallocation",
     "streetroute", "escortdesignationrequired", "streetpassage", "currentskillretained",
-    "skillsafterinstallation",
+    "skillsafterinstallation", "storedmana", "storedcharge", "storedenergy",
 })
 NOTICE_SUFFIX = (
     "cost", "required", "remaining", "remainingthiscontest", "awarded", "gained", "available",

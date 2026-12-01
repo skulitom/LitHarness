@@ -120,6 +120,7 @@ class DocumentTests(unittest.TestCase):
         sr_plan = PLAN.replace("Installed Skills: 0 -> 2", "Skill Rank: Iron -> Bronze")
         ranks = ["Iron", "Bronze", "Silver"]
         self.assertEqual(checks.rise(LITE + "\n\n[Skill: Hinge Cut]\n[Skill Rank: Bronze]\n", 2, {}, ranks, checks.planned(sr_plan)), [])
+        self.assertEqual(checks.rise(LITE + "\n\n[Skill: Hinge Cut | Skill Rank: Iron -> Bronze]\n", 2, {}, ranks, checks.planned(sr_plan)), [])
 
     def test_fields_allow_zero_and_up_to_24_labels(self):
         ranks = ["Iron", "Bronze", "Silver", "Gold"]

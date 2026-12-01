@@ -63,7 +63,7 @@ def totals(rows: list[dict]) -> dict:
              for name in ("input_tokens", "cached_input_tokens", "output_tokens")}
     return {"calls": len(rows), "seconds": round(sum(r.get("seconds", 0) for r in rows), 3),
             "unknown_usage_calls": sum(r.get("usage") is None for r in rows), **usage,
-            "uncached_input_tokens": usage["input_tokens"] - usage["cached_input_tokens"]}
+            "uncached_input_tokens": max(0, usage["input_tokens"] - usage["cached_input_tokens"])}
 
 
 def usage(root: Path, n: int) -> str:
@@ -239,6 +239,8 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
             if dw > round(1.30 * target):
                 notes.insert(0, f"Draft is long ({dw}w vs {target}w target; hard cap {int(2.50 * target)}w): "
                                 f"do not expand past {dw}w—tighten wordy description and redundant beats by 15-25% while keeping every plot event and System line.")
+            elif dw < round(0.80 * target):
+                notes.insert(0, f"Draft is short ({dw}w vs {target}w target): deepen sensory detail, character banter, and buildcraft reflection by ~20% to reach {round(0.85 * target)}-{round(1.15 * target)}w.")
             summary = (f"- Current draft rhythm ({dw}w vs {target}w target): para_med {draft_shape['para_median']:.0f}w (target 26-38w), "
                        f"para>=50w {draft_shape['para_ge50_share']:.0%} (target 20-35%), "
                        f"sent_med {draft_shape['median']:.0f}w (target 11-14w), comma {draft_shape['comma_1k']:.0f}/1k (target ~55), "

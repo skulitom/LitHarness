@@ -51,7 +51,7 @@ _CONTRAST = re.compile(r"\b(?:though|yet|while|instead|however|although)\b|—",
 _ING_TAIL = re.compile(
     r",\s+(?!(?:nothing|something|everything|anything|morning|evening|ceiling|building|warning|"
     r"opening|clearing|landing|training|footing|lightning|ring|king|wing|thing|spring|string)\b)[a-z]{3,}ing\b", re.I)
-_HYPH = re.compile(r"\b[a-z]{3,}-[a-z]{2,}(?:-[a-z]{2,})*\b", re.I)
+_HYPH = re.compile(r"\b[a-z]{3,}-[a-z]{2,}(?:-[a-z]{2,})*\b")
 _HYPH_OK = frozenset("twenty thirty forty fifty sixty seventy eighty ninety self non pre re co ex mid anti sub un".split())
 _SIMILE = re.compile(r"(?<!would )(?<!could )(?<!should )(?<!to )\b(?:like|as if|as though)\b", re.I)
 _CRUTCH = re.compile(
@@ -221,13 +221,13 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None) -> l
     if s["median"] < 9.0 or s["short_share"] > 0.36 or s["long_sent_share"] < 0.13:
         notes.append(f"Sentence cadence is overly clipped (median {s['median']:.0f} words, "
                      f"{s['short_share']:.0%} <=5 words, {s['long_sent_share']:.0%} >=20 words vs 3rd-person genre ~18%+). "
-                     "Weave flowing 20-35 word multi-clause sentences with participial openers, appositives, and natural commas.")
+                     "Weave flowing 20-35 word multi-clause sentences with 'when'/'as'/'before' openers, relative clauses, and natural commas.")
     elif (s["median"] > 15.0 or s["long_sent_share"] > 0.32) and n_words >= 600:
         notes.append(f"Sentences run overly long/ornate (median {s['median']:.0f}w, {s['long_sent_share']:.0%} >=20w "
                      "vs 3rd-person genre ~11-13w median, ~18-28% >=20w). Trim stacked modifiers and weave in punchier 6-14 word beats.")
     if s["comma_1k"] < 46.5 and n_words >= 600:
         notes.append(f"Low comma/clause flow ({s['comma_1k']:.1f} commas/1k vs 3rd-person genre ~58/1k). "
-                     "Let sentences breathe with participial phrases ('Stepping back, ...'), asides, em-dashes, and layered clauses.")
+                     "Let sentences breathe with introductory 'when'/'as'/'before' clauses, relative 'who'/'which' clauses, and layered 'and'/'but' beats.")
     if s["start_article"] > 0.17 and n_words >= 600:
         notes.append(f"Too many sentences start with 'The/A/An' ({s['start_article']:.0%} vs genre ~10%). "
                      "Vary openings with introductory clauses, commas, character actions, and natural 'And'/'But'/'So' starts.")
@@ -290,11 +290,11 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None) -> l
         notes.append(f"Overusing trailing ', -ing' participial clauses ({s['ing_1k']:.1f}/1k vs genre ~5.9/1k; e.g. {sample}). "
                      "Cut half of these ', <verb>ing' tails and rewrite them into plain finite clauses using 'was'/'were'/'had', 'and', or 'but' "
                      "(e.g. 'Heat washed over him, blistering paint and leaving soot' -> 'Heat washed over him and blistered the paint, and soot was already coating the wall').")
-    if s["hyph_1k"] > 8.0 and n_words >= 600:
+    if s["hyph_1k"] > 7.0 and n_words >= 600:
         sample = ", ".join(dict.fromkeys(s["hyph_hits"][:8]))
-        notes.append(f"Overusing hyphenated compounds ({s['hyph_1k']:.1f}/1k vs genre ~2.9/1k; e.g. {sample}). "
-                     "Unpack most ordinary two-word nouns and modifiers without hyphens ('forge-tents' -> 'forge tents', "
-                     "'frost-spear' -> 'frost spear', 'soot-darkened stone' -> 'stone that was dark with soot').")
+        notes.append(f"Overusing hyphenated compounds ({s['hyph_1k']:.1f}/1k vs genre ~2.0/1k; e.g. {sample}). "
+                     "Unpack most ordinary lowercase two-word nouns and modifiers without hyphens ('forge-tents' -> 'forge tents', "
+                     "'frost-spear' -> 'frost spear', 'soot-darkened stone' -> 'stone that was dark with soot'); keep proper skill names intact.")
     if s["simile_1k"] > 4.8 and n_words >= 600:
         notes.append(f"Overusing 'like ...' / 'as if' similes ({s['simile_1k']:.1f}/1k vs genre ~3.0/1k). "
                      "Cut half the 'like ...' comparisons and state concrete sensory details directly.")
