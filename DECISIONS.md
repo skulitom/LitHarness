@@ -91,9 +91,9 @@ isolation (`useG1Credits=false`), zero-tool verification, `input_tokens + cache_
 Windows `_tempdir()` cleanup (`mkdtemp` + `shutil.rmtree`), and `canary agy` pinning.
 
 ## 2026-11-30 agy-calibration-and-multi-arc-planning
-Verified across all 8 briefs (80+ chapters: 24ch/73k-word 4-arc `dungeon-hyd` with 54/54 Arc 2-4
-draw-1 stages, 0/72 surface outside, median Prose-33 `0.76/0.56`; 12/12 `0/6 & 0/3` clean sweep on
-Codex `isekai-v4` with 50/50 draw-1 stages; 8ch `cultivation-hyd`; 3/3 `draws.py` pass on `agy`).
-Added arrow/`+N`/Level Up/pipe-split parsing, `KILL_BANNER`/`Title`/`Reward`/`Core:`/stored-mana
-scoping, notice suffixes, `**bold**` strip, 2.5x cap, meta-leak guard, pre-polish regression checks,
-rolling 6ch `arc.md` roadmaps + story-only chronological recall, and RR3-calibrated prose diagnostics.
+Verified across 95+ chapters (24ch/73k-word 4-arc `dungeon-hyd` 0/72 surface, Prose-33 `0.76/0.56`;
+14/14 `0/6 & 0/3` clean sweep on Codex `isekai-v4` across 3 arcs; 12ch `cultivation-hyd` & 12ch Neon
+`regressor-agy` 18/18 Arc 2 draw-1; fresh 6ch Neon `cook-neon` 0/18 surface, Prose-33 `0.77/0.58`;
+3/3 `draws.py` pass on `agy`). Added arrow/`+N`/Level/Rank/pipe/`Attributes Updated` parsing,
+card/stored-mana/pool-gloss scoping, narration-only `META` thinking-leak guard, pre-polish stat-sync
+checks, rolling 6ch `arc.md` + story-only recall, and RR3-calibrated prose/palette diagnostics.
