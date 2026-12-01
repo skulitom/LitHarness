@@ -112,3 +112,5 @@ class SheetTests(unittest.TestCase):
         asc, ev8 = sheet.replay({"Rank": "Iron", "Level": "4"}, "[Experience Gained: +1,800 XP — Level Up! (Level 4 -> Level 5)]\n[Rank Breakthrough Triggered: Six-Element Catalytic Siphon Complete!]\n[RANK ASCENSION: Iron -> Bronze!]\n[Skill Level Up: Spark (Level 1 -> Level 2)]\n", RANKS)
         self.assertEqual(asc, {"Rank": "Bronze", "Level": "5"})
         self.assertEqual([(k, l, n) for k, l, _, n, _ in ev8], [("rise", "Level", "5"), ("rise", "Rank", "Bronze")])
+        cons, ev9 = sheet.replay({"Willpower": "17"}, "[Item Consumed: Anchor Catalyst]\n[Mana Absorbed: 40]\n[Willpower: 19]\n", RANKS)
+        self.assertEqual((cons, [(k, l, n) for k, l, _, n, _ in ev9]), ({"Willpower": "19"}, [("rise", "Willpower", "19")]))
