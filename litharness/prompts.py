@@ -24,7 +24,7 @@ the protagonist, the inciting rupture or awakening, their game-breaking progress
 thrilling climb ahead.
 ## Protagonist & Voice
 Name, age, background, personality, flaws, and fire (fresh setting-rooted name—avoid Ivo, Kael,
-Tomas, Dax/Daxen, Bram, Cassian, Lyra, or Vance). Build a bold protagonist readers love riding
+Tomas, Dax, Bram, Cassian, Lyra, Vance, Rowan, Maren, Dorian, Orin). Build a bold protagonist readers love riding
 shotgun with—real ambition, curiosity, grit, or dark humor who wants to grow stronger (not a timid
 helper apologizing for standing out). Describe their close-third Narrative Voice tailored to this
 brief (e.g. witty & analytical, atmospheric & visceral, high-banter, or brooding & tactical) rather
@@ -48,13 +48,13 @@ the Ladder, or a pool n/m (include core stats like Rank/Grade, Level, Health, Ma
 key Attributes, or Unspent Points).
 ## World, Scale & Mystery
 Both the immediate opening hunting ground/zone and the vast magical world beyond: vivid fantasy/magical
-atmosphere, aura or energy texture (avoid defaulting every setting to brass hardware, rails, basalt, or ozone),
+atmosphere, aura or energy texture (avoid defaulting to brass, rails, basalt, ozone, cinder, ember, furnace, crucible, slag, sunken, or terraced),
 lethal beasts, dungeons or rifts, power factions, treasures and loot economy, and an overarching mystery
 that gives the story grand scale.
 ## Cast
 Three to five vivid characters with sharply contrasting personalities, speech rhythms, and fresh
-setting-rooted names (avoid recycled names/titles like Venn, Sedge, Pike, Bram, Cassian, Lyra,
-Vance, Vaelen, Solis, Preceptor, Inquisitor, Pale Warden, or Name-of-Number, and avoid cloning the same dry voice): name, role,
+setting-rooted names (avoid Venn, Sedge, Pike, Vaelen, Solis, Halstead, Oakhart, Kestrel, Preceptor,
+Inquisitor, Pale Warden, Name-of-Number, or the Protagonist avoid list, and don't clone one dry voice): name, role,
 ambition, speech style, and dynamic with the protagonist.
 ## Opening Arc
 A 6-chapter roadmap (Chapters 1 to 6), two or three sentences per chapter, delivering real
@@ -96,10 +96,9 @@ title, or loot payoff happens on the page. When the hero earns stat points or a 
 them actively allocate, test, or exploit it on-page rather than endlessly deferring it!
 Include one line in this form:
 Rise: Label: old -> new | scene k | the on-page action that earns it
-(Prefer an existing label from STATUS SHEET—such as Level: 1 -> 2, Unspent Points: 0 -> 3,
-Strength: 8 -> 10, Mana: 40/40 -> 55/55, or Rank—and ensure the chapter prints the exact
-`[Label: new]` line. Only on an occasional breather chapter after a chapter that already rose
-on the sheet may you write: Rise: Discovery | scene k | what new rule is unlocked.)
+(Prefer a STATUS SHEET label—e.g. Level: 1 -> 2, Strength: 8 -> 10, Mana: 40/40 -> 55/55, or
+Rank—and print the exact `[Label: new]` line. Only on a breather chapter after a sheet rise may
+you write: Rise: Discovery | scene k | new rule unlocked.)
 ## People
 Characters appearing on the page (2-5 with distinct energies and scene-specific behavior; don't
 paste bible voice taglines verbatim).

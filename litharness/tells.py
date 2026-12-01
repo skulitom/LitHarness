@@ -44,7 +44,7 @@ _PROP_TIC = re.compile(
 _HYPE_TIC = re.compile(
     r"\b(?:straight|jagged|blinding|crisp|humming|cleanly|snapped|roaring|sharp|razor|"
     r"heavy|glowing|pale|cracked|pulsing|smoking|flared|violently|"
-    r"violet|crimson|obsidian|sapphire|cobalt|amber|scarlet|indigo|shrieked|shrieking|sternum|furious|furiously|breathless)\b", re.I)
+    r"violet|crimson|obsidian|sapphire|cobalt|amber|scarlet|indigo|shrieked|shrieking|sternum|furious|furiously|breathless|fierce|scorched)\b", re.I)
 _DASH = re.compile(r"—|--")
 _WAS = re.compile(r"\b(?:was|were|had)\b", re.I)
 _BUT = re.compile(r"\bbut\b", re.I)
@@ -54,8 +54,8 @@ _ING_TAIL = re.compile(
     r"opening|clearing|landing|training|footing|lightning|ring|king|wing|thing|spring|string)\b)[a-z]{3,}ing\b", re.I)
 _HYPH = re.compile(r"\b[a-z]{3,}-[a-z]{2,}(?:-[a-z]{2,})*\b")
 _HYPH_OK = frozenset(
-    "one two three four five six seven eight nine ten twenty thirty forty fifty sixty seventy eighty ninety "
-    "half well high low long short full dead self non pre re co ex mid anti sub un".split())
+    "one two three four five six seven eight nine ten eleven twelve fifteen twenty thirty forty fifty sixty seventy eighty ninety hundred "
+    "half well high low long short full dead self non pre re co ex mid anti sub un single double triple multi bare waist chest knee fist palm point level follow brand".split())
 _SIMILE = re.compile(r"(?<!would )(?<!could )(?<!should )(?<!to )\b(?:like|as if|as though)\b", re.I)
 _CRUTCH = re.compile(
     r"\b(?:for one \w+ (?:second|instant|heartbeat|moment)|"
@@ -227,11 +227,12 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None) -> l
     if s["word_len"] < 4.30 and n_words >= 600:
         add(f"Diction reads overly stripped/monosyllabic (mean word length {s['word_len']:.2f} vs 3rd-person genre ~4.50). Enrich narration with expressive fantasy/LitRPG sensory, tactical, and atmospheric vocabulary instead of bare one-syllable action verbs.")
     elif s["word_len"] > 4.72 and n_words >= 600:
-        add(f"Diction reads slightly clinical/academic (mean word length {s['word_len']:.2f} vs 3rd-person genre ~4.50). Trim stacked hyphenated adjectives and heavy jargon; use plain, everyday storytelling words.")
+        add(f"Diction reads slightly clinical/academic (mean word length {s['word_len']:.2f} vs 3rd-person genre ~4.50). Replace heavy jargon and stacked modifiers with plain, everyday storytelling words.")
     if s["inter_1k"] < 3.2:
         add(f"Low interiority density ({s['inter_1k']:.1f}/1k vs genre ~5.0/1k). Deepen close-third thought, emotion, and buildcraft using plain verbs (thought, knew, felt, wondered, realized, figured, wanted — e.g. 'He knew the blade wouldn't hold, and wondered if he had enough mana left').")
-    if s["contr_1k"] < 10.5 and n_words >= 400:
-        add(f"Narration feels slightly stiff/formal ({s['contr_1k']:.1f} contractions/1k vs genre ~17/1k). Use natural close-third contractions (didn't, wasn't, couldn't, wouldn't, it's, he'd, she'd) in narration and thought.")
+    if s["contr_1k"] < 12.0 and n_words >= 400:
+        need = max(10, round((16.0 - s["contr_1k"]) * n_words / 1000))
+        add(f"Narration feels slightly stiff/formal ({s['contr_1k']:.1f} contractions/1k vs genre ~17/1k). Fold in at least ~{need} natural close-third contractions (didn't, wasn't, couldn't, wouldn't, hadn't, it's, he'd, she'd, that's, there's) in narration and thought.")
     if s["excl_1k"] == 0.0 and n_words >= 1200:
         add("Emotional peaks feel overly dry/restrained (zero exclamations). Let characters genuinely shout, swear, gasp, or celebrate when danger or triumph hits.")
     elif s["excl_1k"] > 5.0 and n_words >= 600:
@@ -258,7 +259,7 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None) -> l
         add(f"Overusing trailing ', -ing' participial clauses ({s['ing_1k']:.1f}/1k vs genre ~5.9/1k; e.g. {sample}). Cut half of these ', <verb>ing' tails into finite clauses using 'As'/'When', 'was'/'were'/'had', or ', but' while keeping comma flow (e.g. 'Heat washed over him, blistering paint and leaving soot' -> 'As heat washed over him, it blistered the paint, and soot was already coating the wall.').")
     if s["hyph_1k"] > 7.0 and n_words >= 600:
         sample = ", ".join(dict.fromkeys(s["hyph_hits"][:8]))
-        add(f"Overusing hyphenated compounds ({s['hyph_1k']:.1f}/1k vs genre ~2.0/1k; e.g. {sample}). Unpack invented noun-noun compounds ('forge-tents' -> 'forge tents', 'frost-spear' -> 'frost spear') down to ~2-4/1k; keep standard compound adjectives ('waist-deep', 'eight-foot', 'white-hot') and proper skill names intact.")
+        add(f"Overusing hyphenated compounds ({s['hyph_1k']:.1f}/1k vs genre ~2.0/1k; e.g. {sample}). Unpack invented noun-noun compounds ('forge-tents' -> 'forge tents', 'frost-spear' -> 'frost spear') down to ~2-4/1k; keep standard compound adjectives ('sixty-foot', 'three-mile', 'multi-core', 'full-scale', 'white-hot') and proper names intact—never strip hyphens into broken pairs like 'sixty foot'.")
     if s["simile_1k"] > 4.8 and n_words >= 600:
         add(f"Overusing 'like ...' / 'as if' similes ({s['simile_1k']:.1f}/1k vs genre ~3.0/1k). Cut half the 'like ...' comparisons and state concrete sensory details directly.")
     if len(s["crutches"]) >= 3:
