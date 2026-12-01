@@ -38,7 +38,8 @@ NOTICE_SUFFIX = (
     "cost", "required", "remaining", "remainingthiscontest", "awarded", "gained", "available",
     "anchored", "cleared", "claimed", "complete", "completed", "resolved", "reached", "unlocked",
     "triggered", "activated", "detected", "breached", "reduced", "increased", "restored",
-    "decreased", "updated", "recovery", "stabilized", "breakthrough", "durability", "surging", "spiking", "rising", "falling", "ascended",
+    "decreased", "updated", "recovery", "stabilized", "breakthrough", "durability", "surging", "spiking",
+    "rising", "falling", "ascended", "expanded", "extended", "upgraded", "evolved",
 )
 CAP = 24
 

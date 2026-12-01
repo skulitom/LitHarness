@@ -164,7 +164,7 @@ def shape(text: str) -> dict:
     ing_hits = [m.group().strip() for m in _ING_TAIL.finditer(prose)]
     hyph_hits = [w for w in _HYPH.findall(prose) if w.split("-", 1)[0].lower() not in _HYPH_OK]
     hype_hits = [w.lower() for w in _HYPE_TIC.findall(prose)]
-    narr_s = [m.group() for p in paras for m in _SENTENCE.finditer(_SPEECH.sub(_cut, p)) if WORD.search(m.group())]
+    narr_s = [m.group() for p in paras for m in _SENTENCE.finditer(_ITALIC.sub(_cut, _SPEECH.sub(_cut, p))) if WORD.search(m.group())]
     plain_s = [s for s in narr_s if 10 <= words(s) <= 28]
     return {
         "long": [s for s, n in zip(s_list, s_lens) if n > LONG_WORDS],
