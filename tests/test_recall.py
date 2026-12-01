@@ -31,6 +31,7 @@ class RecallTests(unittest.TestCase):
         short, long = "a" * 400, "b" * 1200
         self.assertEqual(recall.passages(f"{short}\n\n{short}\n\n{short}"), [f"{short}\n\n{short}", short])
         self.assertEqual(recall.passages(f"{short}\n\n***\n\n{short}\n\n{long}\n\n***"), [short, short, long])
+        self.assertEqual(recall.passages(f"{long}\n\nTiny beat.\n\n***\n\nAlone."), [f"{long}\n\nTiny beat.", "Alone."])
 
     def test_the_closest_passages_before_the_previous_chapter_in_story_order_within_room(self):
         query = "## Open\n- the dragon came back to the valley\n- short"

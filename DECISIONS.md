@@ -86,12 +86,14 @@ stream-json I/O, strict tool/credit isolation (`useG1Credits=false`), `input_tok
 accounting, Windows `_tempdir()` cleanup, and `canary agy` version pinning.
 
 ## 2026-12-01 multi-genre-neon-and-codex-parity
-Verified across 185+ chapters and 5 Neon genres: 18/18 `0/6 & 0/3` 3-arc clean sweep on Codex
-`isekai-v4` (44k words); 18ch/86k-word 3-arc Neon `cook-neon` (`0/54` surface, `ch12` Prose-33
-`0.60/0.44`); 24ch/73k-word 4-arc `dungeon-hyd` (`0/72` surface); `hunter-neon` (19/19 draw-1,
-`0.60/0.40`), `cultivation-neon` (19/19 draw-1, `0.66/0.46`), `dungeon-neon` (all-time Prose-33
-record `ch01 0.49/0.38`, `ch08 0.57/0.48` all 33 features <=1.1 MAD), `cyber-neon` (10/10 draw-1),
-and 5/5 (100%) `draws.py v70`. Hardened `sheet.py` (kill/Effect card exits, bare-name `Target Grade`
-entity rewind, `n/m` pool & `(+N)` gloss normalization), `checks.py` (stale-Rise, 1,500w arc-opener
-cap, 2.80x length ceiling, narration `META` guard), `serial.py` (arc-beat recall), and `tells.py`
-(1,768-chapter RR3 calibration, length-scaled `was`/`but`/`ly`, `_HYPH_OK`, and active `DRAFT` voice).
+Verified across 220+ chapters and all 8/8 brief genres on Neon (62ch / 299k words) plus Codex
+`isekai-v4` (18/18 `0/6 & 0/3` 3-arc clean sweep, 44k words): `cook-neon` 18ch/86k (`0/54` surface,
+`ch12` Prose-33 `0.60/0.44`); `dungeon-hyd` 24ch/73k (`0/72` surface); `hunter-neon` (`19/19` draw-1,
+`0.60/0.40`), `cultivation-neon` (`19/19` draw-1), `dungeon-neon` (Prose-33 record `ch01 0.49/0.38`,
+`ch08 0.57/0.48`), `cyber-neon` (`19/19`), `healer-neon` (`19/19`, 4/6 `0/6 & 0/3`), `isekai-neon`,
+`regressor-neon` (`19/19`, 8/8 sheet labels), and 5/5 `draws.py v70`. Hardened `sheet.py` (kill/Effect
+exits, bare-name entity rewind, direct `sheet.read`, XP/Ascension banners, anchored `ladder`, `n/m` &
+`(+N)` normalization), `checks.py` (stale-Rise, 1,500w arc-opener, 2.80x length, overcharged pools),
+`recall.py`/`serial.py` (arc-beat recall & short trailing-stub merge), `prompts.py` (refreshed name &
+world diversity guards; 0/33 hits on `slot-v84`), and `tells.py` (1,768-ch RR3 calibration, scaled
+`was`/`but`/`ly`/`contr` with contraction preservation, and non-stripping `_HYPH_OK`).

@@ -37,12 +37,21 @@ def embed(texts: list[str]) -> list[list[float]]:
 
 def passages(chapter: str) -> list[str]:
     """Paragraphs joined in order up to PASSAGE characters; a scene break always ends a passage."""
-    out, current = [], ""
+    out, current, same = [], "", False
+    def flush():
+        if current:
+            out.append(f"{out.pop()}\n\n{current}" if same and len(current) < 250 else current)
     for paragraph in (p.strip() for p in re.split(r"\n[ \t]*\n", chapter) if p.strip()):
-        if current and (paragraph == "***" or len(current) + len(paragraph) > PASSAGE):
-            out, current = out + [current], ""
-        current = current if paragraph == "***" else f"{current}\n\n{paragraph}".strip()
-    return out + [current] * bool(current)
+        if paragraph == "***":
+            flush()
+            current, same = "", False
+        elif current and len(current) + len(paragraph) > PASSAGE:
+            out.append(current)
+            current, same = paragraph, True
+        else:
+            current = f"{current}\n\n{paragraph}".strip()
+    flush()
+    return out
 
 
 def _prose(text: str) -> str:
@@ -58,7 +67,7 @@ def _sheet_dump(text: str) -> bool:
 def index(root: Path, k: int) -> list[tuple[str, list[float]]]:
     """Chapter k's passages with their vectors, embedded once per chapter text, model and cut."""
     body, cache = files.read(root / f"ch{k:02d}" / "chapter.md"), root / f"ch{k:02d}" / "vectors.json"
-    stamp = {"model": MODEL, "dims": DIMS, "passage": PASSAGE, "v": 2, "chapter": files.sha(body.encode())}
+    stamp = {"model": MODEL, "dims": DIMS, "passage": PASSAGE, "v": 3, "chapter": files.sha(body.encode())}
     found = files.load(cache) if cache.is_file() else {}
     if {name: found.get(name) for name in stamp} != stamp:
         chunks = passages(body)

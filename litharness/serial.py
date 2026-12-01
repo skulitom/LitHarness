@@ -193,7 +193,7 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
         if n > 2 and not (root / here / "recall.md").is_file():
             room = MAX_REQUEST - len(prompts.PLAN) - sum(len(body) + 30 for _, _, body in base + plan_arc + state + previous) - 500
             arc_src = active_arc[0][2] if active_arc else (checks.section(bible, ("Opening Arc", "Arc")) or "")
-            arc_beat = "\n".join(ln for ln in arc_src.splitlines() if re.search(rf"\bchapter\s+{n}\b", ln, re.I))
+            arc_beat = "\n".join(ln for ln in arc_src.splitlines() if re.search(rf"(?:^\s*[-*]*\s*\**{n}[.):]|\bchapter\s+{n}\b)", ln, re.I))
             query = (arc_beat + "\n" if arc_beat else "") + state[0][2] + "\n" + previous[0][2][-recall.PASSAGE:]
             keep(root, f"{here}/recall.md", recall.recall(root, n, query, room))
         earlier = [("recall", f"{here}/recall.md", text(root, f"{here}/recall.md"))]
