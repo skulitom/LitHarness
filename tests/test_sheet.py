@@ -103,9 +103,9 @@ class SheetTests(unittest.TestCase):
         self.assertEqual([(k, l, n) for k, l, _, n, _ in ev5], [("rise", "Sigil Slots", "2/2")])
         mob, ev6 = sheet.replay({"Level": "1"}, "[Glassback Salamander]\n[Level: 5]\n[Target Grade: Uncommon]\n[Spore Alpha]\n[Level: 6]\n[Estimated Threat Grade: Gold]\n", RANKS)
         self.assertEqual((mob, ev6), ({"Level": "1"}, []))
-        pool_sh, ev7 = sheet.replay({"Health": "84/140", "Neural Sync": "14"}, "[Health: 140 -> 160]\n[Health: 120]\n[Neural Sync: 17 (+3)]\n", RANKS)
-        self.assertEqual(pool_sh, {"Health": "120/160", "Neural Sync": "17"})
-        self.assertEqual([(k, o, n) for k, _, o, n, _ in ev7], [("rise", "84/140", "160/160"), ("rise", "14", "17")])
+        pool_sh, ev7 = sheet.replay({"Health": "84/140", "Mana": "420/420", "Neural Sync": "14"}, "[Health: 140 -> 160]\n[Health: 120]\n[Current Mana: 365/420]\n[Max Mana: 470]\n[Neural Sync: 17 (+3)]\n", RANKS)
+        self.assertEqual(pool_sh, {"Health": "120/160", "Mana": "470/470", "Neural Sync": "17"})
+        self.assertEqual([(k, o, n) for k, _, o, n, _ in ev7], [("rise", "84/140", "160/160"), ("rise", "365/420", "470/470"), ("rise", "14", "17")])
         # Legacy notice lines in sheet.txt never wipe hero stats; XP+Level Up banners and Rank Ascension parse cleanly.
         self.assertEqual(sheet.read("[Rank: Iron]\n[Level: 4]\n[Estimated Threat Grade: Gold]\n[Might: 14]\n"),
                          {"Rank": "Iron", "Level": "4", "Might": "14"})

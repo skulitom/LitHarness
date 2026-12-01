@@ -195,8 +195,11 @@ def replay(sheet: dict[str, str], text: str, ranks: list[str]) -> tuple[dict[str
     rise, fall or new; a label printed unparseable stays a System notice and changes nothing."""
     current, events, names = dict(sheet), [], {key(label): label for label in sheet}
     for label, raw, offset in fields(text):
+        k = key(label)
+        if k not in names and k.startswith(("current", "max")) and (base := k[7 if k.startswith("current") else 3:]) in names:
+            k = base
         if m := DELTA.match(_token(raw)):
-            name = names.setdefault(key(label), label)
+            name = names.setdefault(k, label)
             prev = value(current[name], ranks) if name in current else None
             if prev is not None and prev[1] is not None:
                 continue
@@ -204,7 +207,7 @@ def replay(sheet: dict[str, str], text: str, ranks: list[str]) -> tuple[dict[str
         now = order(raw, ranks)
         if now is None:
             continue
-        name = names.setdefault(key(label), label)
+        name = names.setdefault(k, label)
         before = order(current[name], ranks) if name in current else None
         # Ignore isolated enemy-appraisal rank flashes jumping >2 Ladder tiers (e.g. Spark -> Apex).
         if ranks and key(_token(raw)) in {key(r) for r in ranks} and before is not None and abs(now - before) > 2:
