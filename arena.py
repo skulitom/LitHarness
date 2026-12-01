@@ -78,14 +78,22 @@ def pick_chapters(total: int, explicit: list[int] | None = None) -> list[int]:
 
 def _trim_paragraphs(text: str, limit: int) -> str:
     paras = [p.strip() for p in re.split(r"\n[ \t]*\n", text.strip()) if p.strip()]
-    out, used = [], 0
+    if sum(len(p) + 2 for p in paras) <= limit or len(paras) <= 2:
+        return "\n\n".join(paras)
+    head_lim, tail_lim = int(limit * 0.55), max(200, int(limit * 0.45) - 30)
+    head, tail, hu, tu = [], [], 0, 0
     for p in paras:
-        if out and used + len(p) + 2 > limit:
+        if head and hu + len(p) + 2 > head_lim:
             break
-        out.append(p)
-        used += len(p) + 2
-    body = "\n\n".join(out)
-    return body + ("\n\n[... excerpt continues ...]" if len(out) < len(paras) else "")
+        head.append(p); hu += len(p) + 2
+    for p in reversed(paras[len(head):]):
+        if tail and tu + len(p) + 2 > tail_lim:
+            break
+        tail.append(p); tu += len(p) + 2
+    tail.reverse()
+    if len(head) + len(tail) >= len(paras):
+        return "\n\n".join(paras)
+    return "\n\n".join(head) + "\n\n[... middle excerpted ...]\n\n" + "\n\n".join(tail)
 
 
 def _shuffle_paragraphs(text: str, seed: int) -> str:

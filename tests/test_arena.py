@@ -27,6 +27,11 @@ class ArenaTests(unittest.TestCase):
         self.assertEqual(arena.pick_chapters(24), [1, 12, 24])
         self.assertEqual(arena.parse_verdict("=== REPORT ===\nGood.\n=== VERDICT ===\nWINNER: BETA\n"), "BETA")
         self.assertIsNone(arena.parse_verdict("=== VERDICT ===\nWINNER: ALPHA\nWINNER: BETA\n"))
+        long_ch = "\n\n".join([f"Opening hook paragraph {i} " + "word " * 30 for i in range(12)] + ["Final climax payoff sentence."])
+        trimmed = arena._trim_paragraphs(long_ch, 900)
+        self.assertIn("Opening hook paragraph 0", trimmed)
+        self.assertIn("[... middle excerpted ...]", trimmed)
+        self.assertIn("Final climax payoff sentence.", trimmed)
 
     def test_order_swapped_scoring_and_bradley_terry(self):
         books = ["book-a", "book-b", "book-c__shuffled"]
