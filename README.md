@@ -59,12 +59,15 @@ tree: `serial.json`, `brief.md`, `manifest.json`, `ch00/` (`bible.md`, `sheet.tx
 `recall.md` from ch03 and rolling 6-chapter `arc.md` roadmaps from ch07/ch13/...). Every call keeps its prompt, system prompt, events, stderr, output, and
 receipt under `chNN/calls/`. Nothing is deleted.
 
-## Genre Census & Pitch Draws
+## Genre Census, Pitch Draws & Book Arena
 
 - `python bench.py baseline SLUG` benchmarks every chapter against 182 RoyalRoad LitRPG titles
   (1,000+ followers) at the same chapter number, with zero model calls.
 - `python draws.py approve` / `python draws.py run --agent codex` evaluates pitch pass rates across
   approved briefs.
+- `python arena.py run --name CUP --books A,B,C [--control A] [--judges ...]` runs blinded,
+  order-swapped cross-agent book competitions and writes Bradley-Terry Elo leaderboards with bias
+  and shuffled-control calibration to `$LITHARNESS_HOME/evals/arena/<CUP>/leaderboard.md`.
 
 ## Tests
 

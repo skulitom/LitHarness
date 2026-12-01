@@ -43,9 +43,8 @@ that make "numbers go up" genuinely rewarding. Show example System blocks as con
 lines (no `>` blockquotes), using `[Skill Rank: ...]` or `[Grade: ...]` inside skill/item cards
 so `[Rank: ...]` stays reserved for the hero's sheet.
 Ladder: at least four rank, tier, or grade names, lowest first, separated by commas.
-Start: three to eight lines, each [Label: value], where a value is a whole number, a rank from
-the Ladder, or a pool n/m (include core stats like Rank/Grade, Level, Health, Mana/Stamina,
-key Attributes, or Unspent Points).
+Start: 3-8 lines, each [Label: value] (whole number, Ladder rank, or pool n/m—keep starting numbers
+tight like 5-15 stats and 20-100 pools so every +1-2 gain and resource cost bites in combat).
 ## World, Scale & Mystery
 Both the immediate opening hunting ground/zone and the vast magical world beyond: vivid fantasy/magical
 atmosphere, aura or energy texture (avoid defaulting to aether, spire, prism, brass, rails, basalt, ozone, cinder, ember, furnace, crucible, slag, sunken, or terraced),

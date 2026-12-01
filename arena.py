@@ -281,15 +281,16 @@ def render_report(name: str, books: list[str], rows: list[dict], metrics: dict[s
         f"Books: {len(books)} | Judges: {', '.join(judges)} | Completed swapped pairs: {scored['pairs']} ({len(rows)} calls)",
         "Order-swapped, blinded dossiers; a book wins only when chosen in both orders (splits score 0.5-0.5).", "",
         "## Leaderboard (Track B Arena Elo + Track A Objective Metrics)", "",
-        "| # | Book | Writer Agent | Ch | Words | Arena Elo | W-D-L | " + " | ".join(f"{c} Elo" for c in j_cols)
+        "| # | Book | Writer Agent | Ch | Words (w/ch) | Arena Elo | W-D-L | " + " | ".join(f"{c} Elo" for c in j_cols)
         + " | Sheet | Tells>cap | RR surface 0/3 | RR 0-2 band |",
         "|---|---|---|---:|---:|---:|---|" + "---:|" * len(j_cols) + "---:|---:|---|---|",
     ]
     for idx, b in enumerate(ranked, 1):
         mt, w, d, l = metrics[b], *scored["wdl"][b]
         j_elos = " | ".join(f"{scored['by_judge'][j].get(b, 1500.0):.0f}" for j in judges)
+        wpc = mt["words"] // max(mt["chapters"], 1)
         lines.append(
-            f"| {idx} | {b} | {mt['agent']} | {mt['chapters']} | {mt['words']:,} | **{scored['overall'][b]:.0f}** | "
+            f"| {idx} | {b} | {mt['agent']} | {mt['chapters']} | {mt['words']:,} ({wpc:,}) | **{scored['overall'][b]:.0f}** | "
             f"{w}-{d}-{l} | {j_elos} | {mt['sheet']} | {mt['tells_over']} | {mt['surface']} | {mt['band']} |"
         )
     lines += ["", "## Judge Calibration (Bias & Control Checks)", "",
