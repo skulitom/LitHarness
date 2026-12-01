@@ -11,7 +11,9 @@ DELTA = re.compile(r"^\+(\d+)$")
 ENTITY_CARD = re.compile(
     r"^\s*(?:monster|enemy(?!\s+(?:sigil|skill|spell|ability))|creature|beast|boss|"
     r"target(?!\s+(?:grade|rank)\b)|prey(?!\s+(?:grade|overcome)\b)|dungeon)\b", re.I)
-KILL_BANNER = re.compile(r"\b(?:slain|killed|defeated|cleared|eliminated|vanquished)\b", re.I)
+KILL_BANNER = re.compile(r"\b(?:slain|killed|defeated|cleared|eliminated|vanquished|neutralized|destroyed)\b", re.I)
+STATS_UPDATED = re.compile(r"^\s*(?:attributes?|stats?)\s+updated\s*:\s*(.+)$", re.I)
+STAT_ITEM = re.compile(r"^([A-Za-z][A-Za-z ]{1,24}?)\s*(?::\s*|\s+)(\d+(?:\s*/\s*\d+)?)$")
 SKILL_INLINE = re.compile(r"^\s*(?:skill\s*:|title\s+(?:earned|acquired|unlocked)\b|reward\b)", re.I)
 ITEM_CARD = re.compile(
     r"^\s*(?:skill\s+(?:acquired|seed|unlocked|upgraded|card|taken|gained|learned|claimed)|"
@@ -116,6 +118,11 @@ def fields(text: str) -> list[tuple[str, str, int]]:
                     if card != "entity" and (lvl := LEVEL_BANNER.match(part)):
                         card = ""
                         out.append(("Level", lvl[1], offset))
+                    elif card != "entity" and (upd := STATS_UPDATED.match(part)):
+                        card = ""
+                        for item in re.split(r"\s*[,;]\s*", upd[1]):
+                            if (pair := STAT_ITEM.match(item.strip())) and not is_notice(pair[1]):
+                                out.append((pair[1].strip(), pair[2], offset))
                     elif CARD_EXIT.match(part) or (card == "item" and HERO_PROGRESS.match(part)):
                         card = ""
                         if (field := FIELD.match(part)) and not is_notice(field[1]):

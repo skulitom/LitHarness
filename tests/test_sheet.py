@@ -72,6 +72,7 @@ class SheetTests(unittest.TestCase):
             "[Target Slain: Centipede]\n[Level Up: 3 -> 4]\n[Mana: 22/24]\n\n"
             "[Mana: 16/24 | Fracture Load: 54/100 -> 60/100]\n"
             "[Experience Gained: +300 XP | Level Up! Level 4 -> Level 5]\n\n"
+            "[Target Neutralized: Gou Ren]\n[Level Up! Level: 6]\n[Attributes Updated: Strength 15, Toughness 20]\n\n"
             "[Title Unlocked: Fate-Thief (+2 Resolve)]\n[Rank: Iron]\n[Resolve: 19]\n\n"
             "[Reward: +1 Arcana]\n[Rank: Iron]\n[Arcana: 21]\n\n"
             "[Core: Plated Rift Boar]\n[Grade: Rare]\n[Mana: 99/99]\n\n"
@@ -79,8 +80,8 @@ class SheetTests(unittest.TestCase):
             "[Target: Ash Wyvern]\n[Rank: Gold]\n[Level: 99]\n[Health: 999/999]\n"
         )
         after, events = sheet.replay(before, page, RANKS)
-        self.assertEqual(after, {"Rank": "Silver", "Level": "5", "Mana": "16/24", "Unspent Points": "3", "Fracture Load": "60/100", "Resolve": "19", "Arcana": "21"})
-        self.assertEqual([(kind, label) for kind, label, *_ in events], [("rise", "Level"), ("new", "Unspent Points"), ("rise", "Level"), ("rise", "Level"), ("new", "Fracture Load"), ("rise", "Level"), ("new", "Resolve"), ("new", "Arcana")])
+        self.assertEqual(after, {"Rank": "Silver", "Level": "6", "Mana": "16/24", "Unspent Points": "3", "Fracture Load": "60/100", "Strength": "15", "Toughness": "20", "Resolve": "19", "Arcana": "21"})
+        self.assertEqual([(kind, label) for kind, label, *_ in events], [("rise", "Level"), ("new", "Unspent Points"), ("rise", "Level"), ("rise", "Level"), ("new", "Fracture Load"), ("rise", "Level"), ("rise", "Level"), ("new", "Strength"), ("new", "Toughness"), ("new", "Resolve"), ("new", "Arcana")])
         # Isolated enemy-appraisal rank flashes jumping >2 Ladder tiers are ignored (even with glosses).
         big_ranks = ["Spark", "Fang", "Horn", "Mantle", "Apex"]
         after2, ev2 = sheet.replay({"Rank": "Spark"}, "[Rank: Apex (Enemy)]\n\n[Rank: Fang]\n", big_ranks)

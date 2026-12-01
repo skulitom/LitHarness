@@ -232,10 +232,18 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
     if not (root / here / "chapter.md").is_file():
         if polish:
             notes, dw = tells.diagnose(draft_body, draft_shape), tells.words(draft_body)
-            for kind, lbl, old, new, _ in sheet.replay(before, draft_body, ranks)[1]:
+            replayed = sheet.replay(before, draft_body, ranks)[1]
+            for kind, lbl, old, new, _ in replayed:
                 if kind == "fall" and not re.search(r"unspent|point|burden|heat|load|fatigue|stress|corrupt", lbl, re.I):
                     notes.insert(0, f"Continuity check: STATUS SHEET had [{lbl}: {old}] but draft drops it to {new}. "
                                     "If unintentional (not an explicit curse/debuff in PLAN), restore the STATUS SHEET value/max.")
+            changed = {sheet.key(e[1]) for e in replayed}
+            br_text = "\n".join(m[1] for m in sheet.STATUS.finditer(draft_body))
+            missed = [lbl for lbl, raw in before.items() if sheet.key(lbl) not in changed and "/" not in raw
+                      and re.search(rf"\+\d+\s+{re.escape(lbl)}\b", br_text, re.I)]
+            if missed:
+                notes.insert(0, f"Continuity check: draft grants +N to {', '.join(missed)} inside a summary notice without printing "
+                                f"standalone [{missed[0]}: new] lines—print each changed STATUS SHEET label on its own [Label: value] line.")
             if dw > round(1.30 * target):
                 notes.insert(0, f"Draft is long ({dw}w vs {target}w target; hard cap {int(2.50 * target)}w): "
                                 f"do not expand past {dw}w—tighten wordy description and redundant beats by 15-25% while keeping every plot event and System line.")
