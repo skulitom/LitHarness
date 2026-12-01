@@ -101,7 +101,7 @@ class SheetTests(unittest.TestCase):
         up_stat, ev5 = sheet.replay({"Sigil Slots": "1/1"}, "[Weapon Upgraded: Rapier]\n[Grade: Rare]\n[Effect: Dual channel.]\n[Sigil Slots: 1/1 -> 2/2]\n", RANKS)
         self.assertEqual(up_stat, {"Sigil Slots": "2/2"})
         self.assertEqual([(k, l, n) for k, l, _, n, _ in ev5], [("rise", "Sigil Slots", "2/2")])
-        mob, ev6 = sheet.replay({"Level": "1"}, "[Glassback Salamander]\n[Level: 5]\n[Target Grade: Uncommon]\n[Spore Alpha]\n[Level: 6]\n[Target Grade: Rare]\n", RANKS)
+        mob, ev6 = sheet.replay({"Level": "1"}, "[Glassback Salamander]\n[Level: 5]\n[Target Grade: Uncommon]\n[Spore Alpha]\n[Level: 6]\n[Estimated Threat Grade: Gold]\n", RANKS)
         self.assertEqual((mob, ev6), ({"Level": "1"}, []))
         pool_sh, ev7 = sheet.replay({"Health": "84/140", "Neural Sync": "14"}, "[Health: 140 -> 160]\n[Health: 120]\n[Neural Sync: 17 (+3)]\n", RANKS)
         self.assertEqual(pool_sh, {"Health": "120/160", "Neural Sync": "17"})

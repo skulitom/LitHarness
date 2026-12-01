@@ -40,6 +40,7 @@ NOTICE_SUFFIX = (
     "triggered", "activated", "detected", "breached", "reduced", "increased", "restored",
     "decreased", "updated", "recovery", "stabilized", "breakthrough", "durability", "surging", "spiking",
     "rising", "falling", "ascended", "expanded", "extended", "upgraded", "evolved", "elimination", "eliminations",
+    "threatgrade", "threatrank",
 )
 CAP = 24
 
@@ -134,7 +135,7 @@ def fields(text: str) -> list[tuple[str, str, int]]:
                         if (field := FIELD.match(part)) and not is_notice(field[1]):
                             out.append((field[1], field[2], offset))
                     elif field := FIELD.match(part):
-                        if not block_hero and key(field[1]) in {"targetgrade", "targetrank", "monstergrade", "preygrade"}:
+                        if not block_hero and key(field[1]).endswith(("targetgrade", "targetrank", "monstergrade", "preygrade", "threatgrade", "threatrank")):
                             del out[block_start:]
                             card = "entity"
                         if card == "item" and key(field[1]) in {"effect", "description"}:
