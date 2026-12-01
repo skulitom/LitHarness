@@ -39,7 +39,7 @@ NOTICE_SUFFIX = (
     "anchored", "cleared", "claimed", "complete", "completed", "resolved", "reached", "unlocked",
     "triggered", "activated", "detected", "breached", "reduced", "increased", "restored",
     "decreased", "updated", "recovery", "stabilized", "breakthrough", "durability", "surging", "spiking",
-    "rising", "falling", "ascended", "expanded", "extended", "upgraded", "evolved",
+    "rising", "falling", "ascended", "expanded", "extended", "upgraded", "evolved", "elimination", "eliminations",
 )
 CAP = 24
 

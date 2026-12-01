@@ -95,7 +95,7 @@ class SheetTests(unittest.TestCase):
         bang, ev3 = sheet.replay({"Level": "4", "Fracture Load": "76/100"}, "[Level: 5!]\n[Fracture Load: 76/100 -> 92/100!]\n[Fracture Load Surging: 92/100!]\n", ["Iron", "Bronze"])
         self.assertEqual(bang, {"Level": "5", "Fracture Load": "92/100"})
         self.assertEqual([(k, l, n) for k, l, _, n, _ in ev3], [("rise", "Level", "5")])
-        kill_stat, ev4 = sheet.replay({"Rank": "Iron", "Palate": "47"}, "[Target Slain: Serpent]\n[Rank: Gold]\n[Grade: Prime]\n[Cauldron Heat Cap Expanded: 150]\n[Palate: 50]\n", RANKS)
+        kill_stat, ev4 = sheet.replay({"Rank": "Iron", "Palate": "47"}, "[Target Slain: Serpent]\n[Rank: Gold]\n[Grade: Prime]\n[Cauldron Heat Cap Expanded: 150]\n[COMBAT ELIMINATIONS: 2 — DISABLED]\n[Palate: 50]\n", RANKS)
         self.assertEqual(kill_stat, {"Rank": "Iron", "Palate": "50"})
         self.assertEqual([(k, l, n) for k, l, _, n, _ in ev4], [("rise", "Palate", "50")])
         up_stat, ev5 = sheet.replay({"Sigil Slots": "1/1"}, "[Weapon Upgraded: Rapier]\n[Grade: Rare]\n[Effect: Dual channel.]\n[Sigil Slots: 1/1 -> 2/2]\n", RANKS)
