@@ -1,5 +1,5 @@
 """Tests for tuner.py: contextual REINFORCE policy updates, separate backend learning, and tuning.json hook."""
-import os
+import contextlib, io, os
 from pathlib import Path
 import random
 import tempfile
@@ -93,6 +93,25 @@ class TunerTests(unittest.TestCase):
             added = tuner.promote_cup("hier", "cup-test")
             self.assertEqual((len(added), added[0]["cup_win"], tuner.promote_cup("hier", "cup-test")), (1, 1.0, []))
             self.assertEqual(tuner.replay_policy("hier")["step"], 2)
+            # End-to-end mocked Tier-1 run_polish_step (zero external CLI calls)
+            sb = serial.folder("demo-bk")
+            files.save(sb / "serial.json", {"words": 200})
+            files.write(sb / "ch00" / "bible.md", "# Demo\n## System & Mechanics\nLadder: Iron, Bronze, Silver, Gold\n")
+            files.write(sb / "ch00" / "sheet.txt", "[Rank: Iron]\n[Level: 1]\n")
+            files.write(sb / "ch01" / "state.md", "## Where\nHero\n")
+            files.write(sb / "ch01" / "plan.md", "Title: Rise\n## Progression\nRise: Level: 1 -> 2 | scene 1 | fight\n")
+            ch_txt = " ".join(["He swung the iron spear across the wet stone floor and breathed hard."] * 14) + "\n\n[Level: 2]\n"
+            files.write(sb / "ch01" / "draft.md", ch_txt); files.write(sb / "ch01" / "chapter.md", ch_txt)
+            def fake_call(prompt, directory, **kw):
+                out = (ch_txt if "CHAPTER DRAFT TO POLISH" in prompt else
+                       "ALPHA: crisp.\nBETA: flat.\nDECISIVE: Alpha wins.\nWINNER: ALPHA\n")
+                files.write(directory / "final.md", out)
+                return out, {"status": "completed", "seconds": 0.1, "usage": {"input_tokens": 10, "output_tokens": 10}}
+            with unittest.mock.patch.object(serial, "pinned"), contextlib.redirect_stdout(io.StringIO()):
+                brow = tuner.run_polish_step("hier", "demo-bk", 1, "codex:gpt-6.2-sol:medium",
+                                             judges=["codex:gpt-6.2-sol:medium"], call=fake_call)
+            self.assertEqual((brow["beat"], brow["fails"], brow["win_rate"]), ("opening", [], 0.5))
+            self.assertEqual(tuner.replay_policy("hier")["beat"]["step"], 1)
 
 
 if __name__ == "__main__":

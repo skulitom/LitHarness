@@ -224,7 +224,8 @@ def run_polish_step(name: str, book: str, ch: int, agent: str, judges: list[str]
     parts = [("voice", "ch00/bible.md#voice", checks.voice_reference(bible)), ("sheet", f"{last}/sheet.txt", before_text),
              ("state", f"{here}/state.md", state_txt), ("plan", f"{here}/plan.md", plan), ("diagnostics", "beat-rl", diag), ("draft", f"{here}/draft.md", draft_body)]
     ep_id, pdir = bpol["step"] + 1, root / "beats" / f"b{bpol['step'] + 1:02d}-{book}-{here}"
-    raw, _ = serial.ask(pdir, "polish", serial.assemble(prompts.POLISH.format(n=ch, words=target), parts), call, p_agent)
+    prompt = prompts.POLISH.format(n=ch, words=target) + "".join(f"\n{prompts.PARTS[lbl]}:\n{b.strip()}\n" for lbl, _, b in parts)
+    raw, _ = serial.ask(pdir, "polish", prompt, call, p_agent)
     cand = checks.normalize(raw)[0]
     ranks = sheet.ladder(checks.section(bible, ("System & Mechanics", "System")) or "")
     fails = checks.hard("chapter", cand, raw=raw, target=target, n=ch, before=sheet.read(before_text), ranks=ranks, rise_plan=checks.planned(plan))
