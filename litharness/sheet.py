@@ -115,6 +115,8 @@ def fields(text: str) -> list[tuple[str, str, int]]:
                 card = "item"
             elif SKILL_INLINE.match(inner) or KILL_BANNER.search(inner):
                 card, block_hero = "skill", block_hero or bool(KILL_BANNER.search(inner))
+            elif re.match(r"^\s*#?\d+[.)]\s+", inner):
+                pass
             else:
                 for part in re.split(r"\s*\|\s*", inner):
                     if card != "entity" and (lvl := LEVEL_BANNER.search(part)):
@@ -139,7 +141,7 @@ def fields(text: str) -> list[tuple[str, str, int]]:
                             card = "entity"
                         if card == "item" and key(field[1]) in {"effect", "description"}:
                             card = ""
-                        if card == "skill" and key(field[1]) != "rank" and not is_notice(field[1]):
+                        if card == "skill" and (key(field[1]) != "rank" or re.search(r"->|→|=>", field[2])) and not is_notice(field[1]):
                             card = ""
                         if not card and not is_notice(field[1]):
                             out.append((field[1], field[2], offset))
