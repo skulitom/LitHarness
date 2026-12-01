@@ -49,6 +49,7 @@ RISE = re.compile(r"^[ \t>*_-]*\**Rise\**[ \t]*:\**[ \t]*(.+?)[ \t]*:[ \t]*(.+?)
 DISCOVERY = re.compile(r"^[ \t>*_-]*\**Rise\**[ \t]*:\**[ \t]*Discovery[ \t]*\|[ \t]*(?:scenes?|movements?)[ \t]*"
                        r"(\d+(?:[ \t]*[-–][ \t]*\d+)?)[ \t]*\|[ \t]*(.*?)[ \t]*$", re.M | re.I)
 ROW = re.compile(r"^([ \t]*)((?:[-*]|\**\d+[.)])[ \t]+)?\S", re.M)
+OVERCHARGE = re.compile(r"\b(?:redline|overload\w*|overcharg\w*|overheal\w*|overdriv\w*|overflow\w*|exceed\w*|surging|boosted|temp)\b", re.I)
 
 
 def around(text: str, start: int, end: int) -> str:
@@ -151,14 +152,16 @@ def rise(chapter: str, n: int, before: dict, ranks: list[str], rise_plan=None) -
     return fails
 
 
-def bad(label: str, raw: str, ranks: list[str], known: bool) -> str | None:
+def bad(label: str, raw: str, ranks: list[str], known: bool, allow_over: bool = False) -> str | None:
     parsed = sheet.value(raw, ranks)
     if parsed is None:
         return f"[{label}: {raw}] does not parse" if known else None
     number, size = parsed
     if size is None:
         return None
-    return f"[{label}: {raw}] is not a pool n/m with m >= 1 and n <= m" if size < 1 or number > size else None
+    if size < 1 or (number > size and not (allow_over and OVERCHARGE.search(raw))):
+        return f"[{label}: {raw}] is not a pool n/m with m >= 1 and n <= m"
+    return None
 
 
 def fields(text: str, before: dict, ranks: list[str], rise_plan=None) -> list[str]:
@@ -170,7 +173,7 @@ def fields(text: str, before: dict, ranks: list[str], rise_plan=None) -> list[st
         if sheet.DELTA.match(sheet._token(raw)):
             known |= {sheet.key(label)}
             continue
-        fails += [f"fields: {problem}"] if (problem := bad(label, raw, ranks, sheet.key(label) in known)) else []
+        fails += [f"fields: {problem}"] if (problem := bad(label, raw, ranks, sheet.key(label) in known, allow_over=True)) else []
         known |= {sheet.key(label)} if sheet.value(raw, ranks) is not None else set()
     return fails + [f"fields: {len(known)} labels would pass the {sheet.CAP}-line sheet"] * (len(known) > sheet.CAP)
 

@@ -106,3 +106,9 @@ class SheetTests(unittest.TestCase):
         pool_sh, ev7 = sheet.replay({"Health": "84/140", "Neural Sync": "14"}, "[Health: 140 -> 160]\n[Health: 120]\n[Neural Sync: 17 (+3)]\n", RANKS)
         self.assertEqual(pool_sh, {"Health": "120/160", "Neural Sync": "17"})
         self.assertEqual([(k, o, n) for k, _, o, n, _ in ev7], [("rise", "84/140", "160/160"), ("rise", "14", "17")])
+        # Legacy notice lines in sheet.txt never wipe hero stats; XP+Level Up banners and Rank Ascension parse cleanly.
+        self.assertEqual(sheet.read("[Rank: Iron]\n[Level: 4]\n[Estimated Threat Grade: Gold]\n[Might: 14]\n"),
+                         {"Rank": "Iron", "Level": "4", "Might": "14"})
+        asc, ev8 = sheet.replay({"Rank": "Iron", "Level": "4"}, "[Experience Gained: +1,800 XP — Level Up! (Level 4 -> Level 5)]\n[Rank Breakthrough Triggered: Six-Element Catalytic Siphon Complete!]\n[RANK ASCENSION: Iron -> Bronze!]\n[Skill Level Up: Spark (Level 1 -> Level 2)]\n", RANKS)
+        self.assertEqual(asc, {"Rank": "Bronze", "Level": "5"})
+        self.assertEqual([(k, l, n) for k, l, _, n, _ in ev8], [("rise", "Level", "5"), ("rise", "Rank", "Bronze")])

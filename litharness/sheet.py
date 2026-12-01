@@ -22,8 +22,10 @@ ITEM_CARD = re.compile(
     r"quest|objective|catalyst|consumable)\b", re.I)
 CARD_EXIT = re.compile(r"^\s*(?:status|character|sheet)\b", re.I)
 HERO_PROGRESS = re.compile(r"^\s*(?:level(?:\s+(?:up|gained))?|unspent\s+points?)\s*:", re.I)
-LEVEL_BANNER = re.compile(r"^\s*level\s+up\b.*(?:\blevel\s+|(?:->|→|=>|:)\s*)(\d+)\b", re.I)
-RANK_BANNER = re.compile(r"^\s*rank\s+(?:up|promotion|advancement|breakthrough)\b.*(?:->|→|=>|:)\s*([^\[\]\n]+)$", re.I)
+LEVEL_BANNER = re.compile(r"(?:^\s*|[-—–;]\s*)level\s+up\b.*(?:\blevel\s+|(?:->|→|=>|:)\s*)(\d+)\b", re.I)
+RANK_BANNER = re.compile(
+    r"^\s*rank\s+(?:up|promotion|advancement|breakthrough|ascension)\b"
+    r"(?:.*(?:->|→|=>)\s*([^\[\]\n]+)|[^:\n]*:\s*([A-Za-z][A-Za-z0-9'-]*(?:\s+[A-Za-z0-9'-]+)?[!.]?))$", re.I)
 NOTICE_KEYS = frozenset({
     "requiredrank", "reward", "reach", "duration", "cooldown", "range", "type", "skillrank",
     "grade", "tier", "rarity", "effect", "description", "note", "warning", "notice", "error",
@@ -56,7 +58,7 @@ def is_notice(label: str) -> bool:
 
 def ladder(bible: str) -> list[str]:
     """Rank names, lowest first: the Ladder line up to its first sentence end, parentheticals dropped."""
-    found = re.search(r"\bLadder\**[ \t]*:[ \t]*(.+)$", bible, re.M | re.I)
+    found = re.search(r"^[\s>*-]*\**Ladder\**[ \t]*:[ \t]*(.+)$", bible, re.M | re.I)
     line = re.sub(r"\([^)]*\)", "", found[1]).split(". ")[0] if found else ""
     names = re.split(r"\s*(?:,|;|->|→|>|\|)\s*(?:(?:and|or|then)\s+)?|\s+(?:and|or|then)\s+", line)
     return [name.strip(" .*`") for name in names if name.strip(" .*`")]
@@ -102,11 +104,11 @@ def rises(old_raw: str, new_raw: str, ranks: list[str]) -> bool | None:
 
 def fields(text: str) -> list[tuple[str, str, int]]:
     """(label, raw value, offset) for hero status lines shaped Label: value, skipping Skill/Item/Enemy cards."""
-    out, card, offset, block_start, block_hero = [], "", 0, 0, False
+    out, card, offset, block_start, block_hero, block_bare = [], "", 0, 0, False, False
     for line in text.splitlines(keepends=True):
         m = STATUS.match(line.rstrip("\r\n"))
         if not m:
-            block_start, block_hero = len(out), False
+            block_start, block_hero, block_bare = len(out), False, False
             if line.strip():
                 card = ""
         else:
@@ -119,12 +121,12 @@ def fields(text: str) -> list[tuple[str, str, int]]:
                 card, block_hero = "skill", block_hero or bool(KILL_BANNER.search(inner))
             else:
                 for part in re.split(r"\s*\|\s*", inner):
-                    if card != "entity" and (lvl := LEVEL_BANNER.match(part)):
+                    if card != "entity" and (lvl := LEVEL_BANNER.search(part)):
                         card, block_hero = "", True
                         out.append(("Level", lvl[1], offset))
                     elif card != "entity" and (rnk := RANK_BANNER.match(part)):
                         card, block_hero = "", True
-                        out.append(("Rank", rnk[1].strip(), offset))
+                        out.append(("Rank", (rnk[1] or rnk[2]).strip(), offset))
                     elif card != "entity" and (upd := STATS_UPDATED.match(part)):
                         card, block_hero = "", True
                         for item in re.split(r"\s*[,;]\s*", upd[1]):
@@ -136,7 +138,8 @@ def fields(text: str) -> list[tuple[str, str, int]]:
                             out.append((field[1], field[2], offset))
                     elif field := FIELD.match(part):
                         if not block_hero and key(field[1]).endswith(("targetgrade", "targetrank", "monstergrade", "preygrade", "threatgrade", "threatrank")):
-                            del out[block_start:]
+                            if block_bare:
+                                del out[block_start:]
                             card = "entity"
                         if card == "item" and key(field[1]) in {"effect", "description"}:
                             card = ""
@@ -144,6 +147,8 @@ def fields(text: str) -> list[tuple[str, str, int]]:
                             card = ""
                         if not card and not is_notice(field[1]):
                             out.append((field[1], field[2], offset))
+                    elif not card:
+                        block_bare = True
         offset += len(line)
     return out
 
@@ -177,7 +182,7 @@ def start(bible: str) -> dict[str, str]:
 
 
 def read(text: str) -> dict[str, str]:
-    return {label: raw for label, raw, _ in fields(text)}
+    return {f[1]: f[2] for m in STATUS.finditer(text) if (f := FIELD.match(m[1])) and not is_notice(f[1])}
 
 
 def render(sheet: dict[str, str]) -> str:
