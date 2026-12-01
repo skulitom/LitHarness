@@ -68,9 +68,10 @@ receipt under `chNN/calls/`. Nothing is deleted.
 - `python arena.py run --name CUP --books A,B,C [--control A] [--judges ...]` runs blinded,
   order-swapped cross-agent book competitions and writes Bradley-Terry Elo leaderboards with bias
   and shuffled-control calibration to `$LITHARNESS_HOME/evals/arena/<CUP>/leaderboard.md`.
-- `python tuner.py init --name RUN` / `python tuner.py step --name RUN --brief FILE --anchors A,B`
-  runs a small contextual REINFORCE RL controller that tunes per-backend writer parameters against
-  frozen Arena anchor books under `$LITHARNESS_HOME/evals/tuner/<RUN>/`.
+- `python tuner.py init|polish-step|step|promote|best --name RUN` runs a 3-tier hierarchical
+  contextual REINFORCE RL controller: fast per-chapter/beat polish tuning (`polish-step`),
+  arc-level tuning vs frozen Arena anchors (`step`), and full-book cup promotion feedback (`promote`)
+  under `$LITHARNESS_HOME/evals/tuner/<RUN>/`.
 
 ## Tests
 

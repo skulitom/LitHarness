@@ -179,6 +179,10 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
     """Plan, draft, polish, check, sheet replay, and report for chapter n."""
     here, last, target = f"ch{n:02d}", f"ch{n - 1:02d}", files.load(root / "serial.json")["words"]
     tune = files.load(root / "tuning.json") if (root / "tuning.json").is_file() else {}
+    bt = (tune.get("beats") or {}).get("opening" if n == 1 else ("climax" if n % 6 == 0 else "middle")) or {}
+    if bt:
+        tune = {**tune, **bt, "stage_agents": {**(tune.get("stage_agents") or {}), **(bt.get("stage_agents") or {})},
+                "diag": {**(tune.get("diag") or {}), **(bt.get("diag") or {})}}
     s_agent = lambda k: (tune.get("stage_agents") or {}).get(k, agent)  # noqa: E731
     bible, before_text = text(root, "ch00/bible.md"), text(root, f"{last}/sheet.txt")
     sys_sec = checks.section(bible, ("System & Mechanics", "System")) or ""

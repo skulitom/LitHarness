@@ -62,8 +62,37 @@ class TunerTests(unittest.TestCase):
             self.assertEqual(replayed["step"], 1)
             self.assertEqual(tuner.sample_action(replayed, x, greedy=True)["disc"]["effort_mode"], "med-plan-high-draft")
             md = files.read(tuner.write_summary("demo"))
-            self.assertIn("LitHarness RL Writer Tuner: demo", md)
+            self.assertIn("LitHarness Hierarchical RL Tuner: demo", md)
             self.assertIn("Greedy Learned Policy Per Backend", md)
+
+    def test_hierarchical_beat_rl_and_cup_promotion(self):
+        pol = tuner.init_policy(allow_hybrid=True, lr=0.45, seed=11)
+        rng = random.Random(11)
+        bx_open, ko = tuner.beat_context("agy:gemini-4-neon:medium", "opening", True)
+        bx_mid, km = tuner.beat_context("agy:gemini-4-neon:medium", "middle", True)
+        for _ in range(30):
+            ao = tuner.sample_action(pol["beat"], bx_open, rng=rng, specs=tuner.BEAT_SPECS)
+            tuner.update_policy(pol["beat"], bx_open, ko, ao, 1.0 if ao["disc"]["polish_effort"] == "high" else 0.0, specs=tuner.BEAT_SPECS)
+            am = tuner.sample_action(pol["beat"], bx_mid, rng=rng, specs=tuner.BEAT_SPECS)
+            tuner.update_policy(pol["beat"], bx_mid, km, am, 1.0 if am["disc"]["polish_effort"] == "medium" else 0.0, specs=tuner.BEAT_SPECS)
+        _, tuning = tuner.to_tuning(tuner.sample_action(pol, tuner.context("agy:gemini-4-neon:medium")[0], greedy=True), "agy:gemini-4-neon:medium", policy=pol)
+        self.assertEqual(tuning["beats"]["opening"]["stage_agents"]["polish"], "agy:gemini-4-neon:high")
+        self.assertEqual(tuning["beats"]["middle"]["stage_agents"]["polish"], "agy:gemini-4-neon:medium")
+        with tempfile.TemporaryDirectory() as tmp, unittest.mock.patch.dict(os.environ, {"LITHARNESS_HOME": tmp}):
+            root = tuner.tuner_root("hier")
+            files.save(root / "policy.json", tuner.init_policy(allow_hybrid=True))
+            x, _ = tuner.context("codex:gpt-6.2-sol:medium")
+            act = tuner.sample_action(tuner.init_policy(allow_hybrid=True), x, greedy=True)
+            tuner.append_episode(root / "episodes.jsonl", {
+                "ep": 1, "slug": "tune-hier-e01", "agent": "codex:gpt-6.2-sol:medium", "ctx": "codex", "brief": "b.txt",
+                "anchors": ["a"], "action": act, "target_words": 2400, "win_rate": 0.8,
+                "penalties": {"avg_words": 2400, "retry_rate": 0.0, "tells_rate": 0.0, "bloat_rate": 0.0}, "reward": 0.8})
+            cup_dir = Path(tmp) / "evals" / "arena" / "cup-test"
+            tuner.append_episode(cup_dir / "matches.jsonl", {"a": "tune-hier-e01", "b": "champ", "order": "ab", "judge": "codex:gpt-6.2-sol:medium", "slot_pick": "ALPHA", "winner": "tune-hier-e01"})
+            tuner.append_episode(cup_dir / "matches.jsonl", {"a": "tune-hier-e01", "b": "champ", "order": "ba", "judge": "codex:gpt-6.2-sol:medium", "slot_pick": "BETA", "winner": "tune-hier-e01"})
+            added = tuner.promote_cup("hier", "cup-test")
+            self.assertEqual((len(added), added[0]["cup_win"], tuner.promote_cup("hier", "cup-test")), (1, 1.0, []))
+            self.assertEqual(tuner.replay_policy("hier")["step"], 2)
 
 
 if __name__ == "__main__":
