@@ -32,6 +32,7 @@ class TellsTests(unittest.TestCase):
         self.assertIn("antithesis", families("The world didn't just burn—it detonated."))
         self.assertIn("antithesis", families("It wasn't merely sound—it was thunder."))
         self.assertEqual(families("He wanted those boots more than he had ever wanted gold."), set())
+        self.assertEqual(families("Forty-six Strength, forty-nine Agility, and fifty-nine Willpower stacked fifteen percent over fifteen percent."), set())
         self.assertEqual(families(PLAIN), set())
         self.assertEqual(tells.over(PLAIN), [])
 

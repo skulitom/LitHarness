@@ -23,7 +23,9 @@ PATTERNS: dict[str, re.Pattern[str]] = {
 _TOKEN = re.compile(r"[A-Za-z][A-Za-z'’]*")
 _STOP = frozenset(
     "that this with from they them their there then than were when what have been into over your "
-    "will would could about which where while after before because".split())
+    "will would could about which where while after before because zero four five seven eight nine "
+    "eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty "
+    "fifty sixty seventy eighty ninety hundred thousand percent".split())
 _SENTENCE = re.compile(
     r"\S.*?(?:(?<!\bMr)(?<!\bMrs)(?<!\bMs)(?<!\bDr)(?<!\bSt)"
     r"(?:(?<!\.\.)[.!?]|(?<=\.\.)\.(?=[\"”’')\]*]*\s+[A-Z\"“*]))[\"”’')\]*]*(?=\s)|\Z)", re.S)

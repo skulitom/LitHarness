@@ -86,14 +86,13 @@ stream-json I/O, strict tool/credit isolation (`useG1Credits=false`), `input_tok
 accounting, Windows `_tempdir()` cleanup, and `canary agy` version pinning.
 
 ## 2026-12-01 multi-genre-neon-and-codex-parity
-Verified across 220+ chapters and all 8/8 brief genres on Neon (62ch / 299k words) plus Codex
-`isekai-v4` (18/18 `0/6 & 0/3` 3-arc clean sweep, 44k words): `cook-neon` 18ch/86k (`0/54` surface,
-`ch12` Prose-33 `0.60/0.44`); `dungeon-hyd` 24ch/73k (`0/72` surface); `hunter-neon` (`19/19` draw-1,
-`0.60/0.40`), `cultivation-neon` (`19/19` draw-1), `dungeon-neon` (Prose-33 record `ch01 0.49/0.38`,
-`ch08 0.57/0.48`), `cyber-neon` (`19/19`), `healer-neon` (`19/19`, 4/6 `0/6 & 0/3`), `isekai-neon`,
-`regressor-neon` (`19/19`, 8/8 sheet labels), and 5/5 `draws.py v70`. Hardened `sheet.py` (kill/Effect
-exits, bare-name entity rewind, direct `sheet.read`, XP/Ascension banners, anchored `ladder`, `n/m` &
-`(+N)` normalization), `checks.py` (stale-Rise, 1,500w arc-opener, 2.80x length, overcharged pools),
-`recall.py`/`serial.py` (arc-beat recall & short trailing-stub merge), `prompts.py` (refreshed name &
-world diversity guards; 0/33 hits on `slot-v84`), and `tells.py` (1,768-ch RR3 calibration, scaled
-`was`/`but`/`ly`/`contr` with contraction preservation, and non-stripping `_HYPH_OK`).
+Verified across 260+ chapters and all 9/9 brief genres on Neon (86ch / 408k+ words) plus Codex
+`isekai-v4` (18/18 `0/6 & 0/3`, 44k words) and `cultivation-v86-codex` (10/10 draw-1, 0/9 surface):
+`slot-v84` 18ch/81k 3-arc Neon (`45/45` draw-1 Ch 4-18, 18/18 surface, 12/12 Arc 2-3 in 0-2 band,
+0/33 banned hits, 9/9 sheet labels, 30-feat RMS `1.05` vs RR3 `1.50`); `dungeon-neon` 12ch/59k
+(`27/27` draw-1 Ch 4-12, 12/12 surface, RMS `1.06`, `ch01 0.49/0.38`); `cook-neon` 18ch/86k;
+`dungeon-hyd` 24ch/73k; plus 6ch clean sweeps on `hunter`/`cultivation`/`cyber`/`healer`/`isekai`/
+`regressor-neon`. Hardened `sheet.py` (kill/Effect/consumed exits, bare-name rewind, direct `read`,
+XP/Ascension banners, `locked` suffix, anchored `ladder`, `n/m` & `(+N)`), `checks.py` (stale-Rise,
+overcharged pools, 2.80x cap), `recall.py`/`serial.py` (arc-beat recall, stub merge), `prompts.py`
+(diversity refresh), and `tells.py` (RR3 calibration, `but_ex` fallback, number-stop `echo`, `_HYPH_OK`).
