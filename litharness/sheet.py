@@ -101,10 +101,11 @@ def rises(old_raw: str, new_raw: str, ranks: list[str]) -> bool | None:
 
 def fields(text: str) -> list[tuple[str, str, int]]:
     """(label, raw value, offset) for hero status lines shaped Label: value, skipping Skill/Item/Enemy cards."""
-    out, card, offset = [], "", 0
+    out, card, offset, block_start, block_hero = [], "", 0, 0, False
     for line in text.splitlines(keepends=True):
         m = STATUS.match(line.rstrip("\r\n"))
         if not m:
+            block_start, block_hero = len(out), False
             if line.strip():
                 card = ""
         else:
@@ -114,25 +115,28 @@ def fields(text: str) -> list[tuple[str, str, int]]:
             elif ITEM_CARD.match(inner):
                 card = "item"
             elif SKILL_INLINE.match(inner) or KILL_BANNER.search(inner):
-                card = "skill"
+                card, block_hero = "skill", block_hero or bool(KILL_BANNER.search(inner))
             else:
                 for part in re.split(r"\s*\|\s*", inner):
                     if card != "entity" and (lvl := LEVEL_BANNER.match(part)):
-                        card = ""
+                        card, block_hero = "", True
                         out.append(("Level", lvl[1], offset))
                     elif card != "entity" and (rnk := RANK_BANNER.match(part)):
-                        card = ""
+                        card, block_hero = "", True
                         out.append(("Rank", rnk[1].strip(), offset))
                     elif card != "entity" and (upd := STATS_UPDATED.match(part)):
-                        card = ""
+                        card, block_hero = "", True
                         for item in re.split(r"\s*[,;]\s*", upd[1]):
                             if (pair := STAT_ITEM.match(item.strip())) and not is_notice(pair[1]):
                                 out.append((pair[1].strip(), pair[2], offset))
                     elif CARD_EXIT.match(part) or (card == "item" and HERO_PROGRESS.match(part)):
-                        card = ""
+                        card, block_hero = "", True
                         if (field := FIELD.match(part)) and not is_notice(field[1]):
                             out.append((field[1], field[2], offset))
                     elif field := FIELD.match(part):
+                        if not block_hero and key(field[1]) in {"targetgrade", "targetrank", "monstergrade", "preygrade"}:
+                            del out[block_start:]
+                            card = "entity"
                         if card == "item" and key(field[1]) in {"effect", "description"}:
                             card = ""
                         if card == "skill" and key(field[1]) != "rank" and not is_notice(field[1]):

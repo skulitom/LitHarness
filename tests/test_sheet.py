@@ -101,3 +101,5 @@ class SheetTests(unittest.TestCase):
         up_stat, ev5 = sheet.replay({"Sigil Slots": "1/1"}, "[Weapon Upgraded: Rapier]\n[Grade: Rare]\n[Effect: Dual channel.]\n[Sigil Slots: 1/1 -> 2/2]\n", RANKS)
         self.assertEqual(up_stat, {"Sigil Slots": "2/2"})
         self.assertEqual([(k, l, n) for k, l, _, n, _ in ev5], [("rise", "Sigil Slots", "2/2")])
+        mob, ev6 = sheet.replay({"Level": "1"}, "[Glassback Salamander]\n[Level: 5]\n[Target Grade: Uncommon]\n[Spore Alpha]\n[Level: 6]\n[Target Grade: Rare]\n", RANKS)
+        self.assertEqual((mob, ev6), ({"Level": "1"}, []))
