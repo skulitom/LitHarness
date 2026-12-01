@@ -39,7 +39,7 @@ NOTICE_KEYS = frozenset({
 })
 NOTICE_SUFFIX = (
     "cost", "required", "remaining", "remainingthiscontest", "awarded", "gained", "available",
-    "anchored", "cleared", "claimed", "complete", "completed", "resolved", "reached", "unlocked",
+    "anchored", "cleared", "claimed", "complete", "completed", "resolved", "reached", "locked",
     "triggered", "activated", "detected", "breached", "reduced", "increased", "restored",
     "decreased", "updated", "recovery", "stabilized", "breakthrough", "durability", "surging", "spiking",
     "rising", "falling", "ascended", "expanded", "extended", "upgraded", "evolved", "elimination", "eliminations",
