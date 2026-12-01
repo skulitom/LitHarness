@@ -198,112 +198,75 @@ def shape(text: str) -> dict:
 def diagnose(text: str, s: dict | None = None, located: dict | None = None) -> list[str]:
     """Actionable craft diagnostics for the polish pass, calibrated on Top-50 3rd-person RoyalRoad prose."""
     s, located, notes, n_words = s or shape(text), located or locate(text), [], words(text)
+    add = notes.append
     if s["para_median"] < 18 or s["para_ge50_share"] < 0.10 or s["para_le12_share"] > 0.48:
-        notes.append(f"Paragraphs are too fragmented (median {s['para_median']:.0f}w, {s['para_le12_share']:.0%} <=12w, "
-                     f"{s['para_ge50_share']:.0%} >=50w vs top-genre ~26-34w median). "
-                     "Merge short narration beats into varied 20-80w paragraphs and add brief action beats to bare "
-                     "dialogue while keeping every new speaker on their own paragraph.")
+        add(f"Paragraphs are too fragmented (median {s['para_median']:.0f}w, {s['para_le12_share']:.0%} <=12w, {s['para_ge50_share']:.0%} >=50w vs top-genre ~26-34w median). Merge short narration beats into varied 20-80w paragraphs and add brief action beats to bare dialogue while keeping every new speaker on their own paragraph.")
     elif s["para_median"] > 48 or s["para_ge50_share"] > 0.52:
-        notes.append(f"Paragraphs are too dense (median {s['para_median']:.0f}w, {s['para_ge50_share']:.0%} >=50w "
-                     "vs top-genre ~26-34w median). Split unbroken 90+ word walls into varied 20-80w paragraphs "
-                     "and keep every speaker on a new paragraph.")
+        add(f"Paragraphs are too dense (median {s['para_median']:.0f}w, {s['para_ge50_share']:.0%} >=50w vs top-genre ~26-34w median). Split unbroken 90+ word walls into varied 20-80w paragraphs and keep every speaker on a new paragraph.")
     if s["multi_speaker"] > 0:
-        notes.append(f"Found {s['multi_speaker']} paragraph(s) with multiple dialogue speakers combined. "
-                     "Split so every speaker change starts a new paragraph.")
+        add(f"Found {s['multi_speaker']} paragraph(s) with multiple dialogue speakers combined. Split so every speaker change starts a new paragraph.")
     if s["short_para_streak"] >= 5:
-        notes.append(f"Found a streak of {s['short_para_streak']} consecutive short non-dialogue paragraphs. "
-                     "Eliminate staccato one-liner chains except for rare dramatic punch.")
+        add(f"Found a streak of {s['short_para_streak']} consecutive short non-dialogue paragraphs. Eliminate staccato one-liner chains except for rare dramatic punch.")
     if s["median"] < 9.0 or s["short_share"] > 0.36 or s["long_sent_share"] < 0.13:
-        notes.append(f"Sentence cadence is overly clipped (median {s['median']:.0f} words, "
-                     f"{s['short_share']:.0%} <=5 words, {s['long_sent_share']:.0%} >=20 words vs 3rd-person genre ~18%+). "
-                     "Weave flowing 20-35 word multi-clause sentences with 'when'/'as'/'before' openers, relative clauses, and natural commas.")
+        add(f"Sentence cadence is overly clipped (median {s['median']:.0f} words, {s['short_share']:.0%} <=5 words, {s['long_sent_share']:.0%} >=20 words vs 3rd-person genre ~18%+). Weave flowing 20-35 word multi-clause sentences with 'when'/'as'/'before' openers, relative clauses, and natural commas.")
     elif (s["median"] > 15.0 or s["long_sent_share"] > 0.32) and n_words >= 600:
-        notes.append(f"Sentences run overly long/ornate (median {s['median']:.0f}w, {s['long_sent_share']:.0%} >=20w "
-                     "vs 3rd-person genre ~11-13w median, ~18-28% >=20w). Trim stacked modifiers and weave in punchier 6-14 word beats.")
+        add(f"Sentences run overly long/ornate (median {s['median']:.0f}w, {s['long_sent_share']:.0%} >=20w vs 3rd-person genre ~11-13w median, ~18-28% >=20w). Trim stacked modifiers and weave in punchier 6-14 word beats.")
     if s["comma_1k"] < 46.5 and n_words >= 600:
-        notes.append(f"Low comma/clause flow ({s['comma_1k']:.1f} commas/1k vs 3rd-person genre ~58/1k). "
-                     "Let sentences breathe with introductory 'when'/'as'/'before' clauses, relative 'who'/'which' clauses, and layered 'and'/'but' beats.")
+        add(f"Low comma/clause flow ({s['comma_1k']:.1f} commas/1k vs 3rd-person genre ~58/1k). Let sentences breathe with introductory 'when'/'as'/'before' clauses, relative 'who'/'which' clauses, and layered 'and'/'but' beats.")
     if s["start_article"] > 0.155 and n_words >= 600:
-        notes.append(f"Too many sentences start with 'The/A/An' ({s['start_article']:.0%} vs genre ~10%). "
-                     "Vary openings with introductory 'When'/'As'/'Before' clauses, commas, character actions, and natural 'And'/'But'/'So' starts.")
+        add(f"Too many sentences start with 'The/A/An' ({s['start_article']:.0%} vs genre ~10%). Vary openings with introductory 'When'/'As'/'Before' clauses, commas, character actions, and natural 'And'/'But'/'So' starts.")
     if s["semi_1k"] > 2.8 and n_words >= 400:
-        notes.append(f"Too many semicolons ({s['semi_1k']:.1f}/1k vs genre ~0.8/1k). Replace semicolon-spliced "
-                     "aphorisms with relaxed, natural flowing sentences using commas or conjunctions.")
+        add(f"Too many semicolons ({s['semi_1k']:.1f}/1k vs genre ~0.8/1k). Replace semicolon-spliced aphorisms with relaxed, natural flowing sentences using commas or conjunctions.")
     if s["spatial_1k"] > 2.5 and n_words >= 400:
-        notes.append(f"Overusing stiff spatial prepositions 'beneath'/'beside' ({s['spatial_1k']:.1f}/1k vs genre ~0.2/1k). "
-                     "Swap most occurrences for plain everyday words like 'under', 'next to', or 'by'.")
+        add(f"Overusing stiff spatial prepositions 'beneath'/'beside' ({s['spatial_1k']:.1f}/1k vs genre ~0.2/1k). Swap most occurrences for plain everyday words like 'under', 'next to', or 'by'.")
     if s["glue_1k"] > 4.2 and n_words >= 400:
-        notes.append(f"Repetitive 'while'/'without' clause glue ({s['glue_1k']:.1f}/1k vs genre ~1.9/1k). "
-                     "Vary sentence structure directly instead of chaining clauses with 'while' and 'without'.")
+        add(f"Repetitive 'while'/'without' clause glue ({s['glue_1k']:.1f}/1k vs genre ~1.9/1k). Vary sentence structure directly instead of chaining clauses with 'while' and 'without'.")
     if s["ly_1k"] < 12.5 and n_words >= 600:
         need = max(10, round((16.0 - s["ly_1k"]) * n_words / 1000))
-        notes.append(f"Voice reads overly stripped/terse ({s['ly_1k']:.1f} '-ly' adverbs/1k vs 3rd-person genre ~16-18/1k). "
-                     f"Weave at least ~{need} natural storytelling adverbs ('suddenly', 'slowly', 'finally', 'actually', 'apparently', 'completely', 'immediately', 'carefully', 'easily').")
+        add(f"Voice reads overly stripped/terse ({s['ly_1k']:.1f} '-ly' adverbs/1k vs 3rd-person genre ~16-18/1k). Weave at least ~{need} natural storytelling adverbs ('suddenly', 'slowly', 'finally', 'actually', 'apparently', 'completely', 'immediately', 'carefully', 'easily').")
     if s["word_len"] < 4.30 and n_words >= 600:
-        notes.append(f"Diction reads overly stripped/monosyllabic (mean word length {s['word_len']:.2f} vs 3rd-person genre ~4.50). "
-                     "Enrich narration with expressive fantasy/LitRPG sensory, tactical, and atmospheric vocabulary instead of bare one-syllable action verbs.")
+        add(f"Diction reads overly stripped/monosyllabic (mean word length {s['word_len']:.2f} vs 3rd-person genre ~4.50). Enrich narration with expressive fantasy/LitRPG sensory, tactical, and atmospheric vocabulary instead of bare one-syllable action verbs.")
     elif s["word_len"] > 4.72 and n_words >= 600:
-        notes.append(f"Diction reads slightly clinical/academic (mean word length {s['word_len']:.2f} vs 3rd-person genre ~4.50). "
-                     "Trim stacked hyphenated adjectives and heavy jargon; use plain, everyday storytelling words.")
+        add(f"Diction reads slightly clinical/academic (mean word length {s['word_len']:.2f} vs 3rd-person genre ~4.50). Trim stacked hyphenated adjectives and heavy jargon; use plain, everyday storytelling words.")
     if s["inter_1k"] < 3.2:
-        notes.append(f"Low interiority density ({s['inter_1k']:.1f}/1k vs genre ~5.0/1k). "
-                     "Deepen close-third thought, emotion, and buildcraft using plain verbs (thought, knew, felt, wondered, "
-                     "realized, figured, wanted — e.g. 'He knew the blade wouldn't hold, and wondered if he had enough mana left').")
+        add(f"Low interiority density ({s['inter_1k']:.1f}/1k vs genre ~5.0/1k). Deepen close-third thought, emotion, and buildcraft using plain verbs (thought, knew, felt, wondered, realized, figured, wanted — e.g. 'He knew the blade wouldn't hold, and wondered if he had enough mana left').")
     if s["contr_1k"] < 10.5 and n_words >= 400:
-        notes.append(f"Narration feels slightly stiff/formal ({s['contr_1k']:.1f} contractions/1k vs genre ~17/1k). "
-                     "Use natural close-third contractions (didn't, wasn't, couldn't, wouldn't, it's, he'd, she'd) in narration and thought.")
+        add(f"Narration feels slightly stiff/formal ({s['contr_1k']:.1f} contractions/1k vs genre ~17/1k). Use natural close-third contractions (didn't, wasn't, couldn't, wouldn't, it's, he'd, she'd) in narration and thought.")
     if s["excl_1k"] == 0.0 and n_words >= 1200:
-        notes.append("Emotional peaks feel overly dry/restrained (zero exclamations). Let characters genuinely "
-                     "shout, swear, gasp, or celebrate when danger or triumph hits.")
+        add("Emotional peaks feel overly dry/restrained (zero exclamations). Let characters genuinely shout, swear, gasp, or celebrate when danger or triumph hits.")
     elif s["excl_1k"] > 5.0 and n_words >= 600:
-        notes.append(f"Too many exclamation marks ({s['excl_1k']:.1f}/1k vs genre ~1.4/1k). "
-                     "Save '!' for true shouts and peak moments; end normal intense beats with periods.")
+        add(f"Too many exclamation marks ({s['excl_1k']:.1f}/1k vs genre ~1.4/1k). Save '!' for true shouts and peak moments; end normal intense beats with periods.")
     if s["quest_1k"] < 2.9 and n_words >= 1000:
-        notes.append(f"Low questioning thought or dialogue ({s['quest_1k']:.1f} '?'/1k vs genre ~6.0/1k). "
-                     "Let the protagonist wonder, doubt, and puzzle out threats or build choices in real questions.")
+        add(f"Low questioning thought or dialogue ({s['quest_1k']:.1f} '?'/1k vs genre ~6.0/1k). Let the protagonist wonder, doubt, and puzzle out threats or build choices in real questions.")
     if s["prop_1k"] > 3.5 and n_words >= 600:
-        notes.append(f"Overusing cramped physical/hardware props ({s['prop_1k']:.1f}/1k vs genre ~0.0-0.5/1k: "
-                     "rail/brass/shelf/heel/thumb/ribs/gap/strip/seam/sideways/hauled). Zoom out to magic, mana/aura "
-                     "sensation, body and mind surges, character eyes/voices, and the wider world.")
+        add(f"Overusing cramped physical/hardware props ({s['prop_1k']:.1f}/1k vs genre ~0.0-0.5/1k: rail/brass/shelf/heel/thumb/ribs/gap/strip/seam/sideways/hauled). Zoom out to magic, mana/aura sensation, body and mind surges, character eyes/voices, and the wider world.")
     if s["hype_1k"] > 5.5 and n_words >= 600:
         top = ", ".join(f"{w} x{c}" for w, c in s.get("hype_top", ()))
-        notes.append(f"Overusing stock dramatic modifiers/jewel-tone clichés ({s['hype_1k']:.1f}/1k vs genre ~1.2/1k; {top}). "
-                     "Replace most with plain, varied everyday colors, body words, and verbs (e.g. red/purple/blue/dark stone/chest/wailed).")
+        add(f"Overusing stock dramatic modifiers/jewel-tone clichés ({s['hype_1k']:.1f}/1k vs genre ~1.2/1k; {top}). Replace most with plain, varied everyday colors, body words, and verbs (e.g. red/purple/blue/dark stone/chest/wailed).")
     if s["dash_1k"] > 4.5 and n_words >= 600:
-        notes.append(f"Overusing em-dashes ({s['dash_1k']:.1f}/1k vs 3rd-person genre ~0.4-3/1k). "
-                     "Replace most mid-sentence em-dashes with natural commas, periods, or conjunctions.")
+        add(f"Overusing em-dashes ({s['dash_1k']:.1f}/1k vs 3rd-person genre ~0.4-3/1k). Replace most mid-sentence em-dashes with natural commas, periods, or conjunctions.")
     if s["was_1k"] < 17.0 and n_words >= 600:
         need = max(18, round((21.5 - s["was_1k"]) * n_words / 1000))
         ex = f" (e.g. from this draft: {'; '.join(repr(x) for x in s['was_ex'])})" if s.get("was_ex") else ""
-        notes.append(f"Too few ordinary 'was'/'were'/'had' verbs ({s['was_1k']:.1f}/1k vs genre ~26/1k). "
-                     f"Rewrite at least ~{need} sentences into active past progressive ('was burning', 'were closing in'), "
-                     f"past perfect ('had already', 'had never seen'), or plain state ('the air was thick'){ex}.")
+        add(f"Too few ordinary 'was'/'were'/'had' verbs ({s['was_1k']:.1f}/1k vs genre ~26/1k). Rewrite at least ~{need} sentences into active past progressive ('was burning', 'were closing in'), past perfect ('had already', 'had never seen'), or plain state ('the air was thick'){ex}.")
     if s["but_1k"] < 4.2 and n_words >= 600:
         need = max(12, round((6.2 - s["but_1k"]) * n_words / 1000))
         ex = f" (e.g. from this draft: {'; '.join(repr(x) for x in s['but_ex'])})" if s.get("but_ex") else ""
-        notes.append(f"Too rarely using the everyday conjunction 'but' ({s['but_1k']:.1f}/1k vs genre ~6.6/1k). "
-                     f"Replace 'Still,'/'Instead,'/'Though'/'Yet' and join at least ~{need} contrast pairs with ', but' or 'But ...' "
-                     f"(e.g. 'He swung hard. The shield held.' -> 'He swung hard, but the shield held.'){ex}.")
+        add(f"Too rarely using the everyday conjunction 'but' ({s['but_1k']:.1f}/1k vs genre ~6.6/1k). Replace 'Still,'/'Instead,'/'Though'/'Yet' and join at least ~{need} contrast pairs with ', but' or 'But ...' (e.g. 'He swung hard. The shield held.' -> 'He swung hard, but the shield held.'){ex}.")
     if s["ing_1k"] > 9.5 and n_words >= 600:
         sample = ", ".join(dict.fromkeys(s["ing_hits"][:6]))
-        notes.append(f"Overusing trailing ', -ing' participial clauses ({s['ing_1k']:.1f}/1k vs genre ~5.9/1k; e.g. {sample}). "
-                     "Cut half of these ', <verb>ing' tails into finite clauses using 'As'/'When', 'was'/'were'/'had', or ', but' while keeping comma flow "
-                     "(e.g. 'Heat washed over him, blistering paint and leaving soot' -> 'As heat washed over him, it blistered the paint, and soot was already coating the wall.').")
+        add(f"Overusing trailing ', -ing' participial clauses ({s['ing_1k']:.1f}/1k vs genre ~5.9/1k; e.g. {sample}). Cut half of these ', <verb>ing' tails into finite clauses using 'As'/'When', 'was'/'were'/'had', or ', but' while keeping comma flow (e.g. 'Heat washed over him, blistering paint and leaving soot' -> 'As heat washed over him, it blistered the paint, and soot was already coating the wall.').")
     if s["hyph_1k"] > 7.0 and n_words >= 600:
         sample = ", ".join(dict.fromkeys(s["hyph_hits"][:8]))
-        notes.append(f"Overusing hyphenated compounds ({s['hyph_1k']:.1f}/1k vs genre ~2.0/1k; e.g. {sample}). "
-                     "Unpack invented noun-noun compounds ('forge-tents' -> 'forge tents', 'frost-spear' -> 'frost spear') "
-                     "down to ~2-4/1k; keep standard compound adjectives ('waist-deep', 'eight-foot', 'white-hot') and proper skill names intact.")
+        add(f"Overusing hyphenated compounds ({s['hyph_1k']:.1f}/1k vs genre ~2.0/1k; e.g. {sample}). Unpack invented noun-noun compounds ('forge-tents' -> 'forge tents', 'frost-spear' -> 'frost spear') down to ~2-4/1k; keep standard compound adjectives ('waist-deep', 'eight-foot', 'white-hot') and proper skill names intact.")
     if s["simile_1k"] > 4.8 and n_words >= 600:
-        notes.append(f"Overusing 'like ...' / 'as if' similes ({s['simile_1k']:.1f}/1k vs genre ~3.0/1k). "
-                     "Cut half the 'like ...' comparisons and state concrete sensory details directly.")
+        add(f"Overusing 'like ...' / 'as if' similes ({s['simile_1k']:.1f}/1k vs genre ~3.0/1k). Cut half the 'like ...' comparisons and state concrete sensory details directly.")
     if len(s["crutches"]) >= 3:
         sample = ", ".join(repr(x) for x in s["crutches"][:4])
-        notes.append(f"Repeated stock action crutches ({len(s['crutches'])} hits: {sample}). "
-                     "Rewrite with fresh, varied physical phrasing instead of 'for one <adj> second' or 'so hard his...'.")
+        add(f"Repeated stock action crutches ({len(s['crutches'])} hits: {sample}). Rewrite with fresh, varied physical phrasing instead of 'for one <adj> second' or 'so hard his...'.")
     prose_w = max(words(" ".join(_paragraphs(text))), 1)
     for fam, ceil in CEILINGS.items():
         if 1000.0 * len(located[fam]) / prose_w > ceil:
             sample = located[fam][0][:120] if located[fam] else ""
-            notes.append(f"AI-tic '{fam}' above ceiling ({len(located[fam])} hits, e.g. {sample!r}). Rewrite naturally.")
+            add(f"AI-tic '{fam}' above ceiling ({len(located[fam])} hits, e.g. {sample!r}). Rewrite naturally.")
     return notes
