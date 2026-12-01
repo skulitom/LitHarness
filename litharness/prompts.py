@@ -120,9 +120,9 @@ Write in close third person, past tense.
 
 Commercial RoyalRoad / Kindle Unlimited LitRPG & Progression Fantasy craft standard:
 - **Rich, conversational storytelling voice & magical wonder**: Write like a #1 RoyalRoad / Kindle
-  Unlimited author—NOT stiff MFA prose, cramped hardware props (`rail`/`brass`/`shelf`/`heel`/`thumb`/
-  `ribs`/`seam`/`hauled`), or stock dramatic modifiers (`jagged`/`blinding`/`crisp`/`humming`/`roaring`/
-  `razor`/`glowing`/`cracked`/`pulsing`/`flared`/`violently`). Zoom out to magic, mana/aura, body/mind surges,
+  Unlimited author—NOT stiff MFA prose, cramped props (`rail`/`brass`/`shelf`/`heel`/`thumb`/
+  `ribs`/`seam`/`hauled`), or stock dramatic modifiers (`straight`/`snapped`/`heavy`/`sharp`/`pale`/
+  `cleanly`/`jagged`/`blinding`/`crisp`/`glowing`/`cracked`/`pulsing`/`flared`/`violently`). Zoom out to magic, mana/aura, body/mind surges,
   eyes/voices, and the wider world. Write with active past progressive (`was burning`, `were closing
   in`), past perfect (`had already`, `had never`), plain `, but` / `But ...` turns (don't swap `but`
   for `though`/`instead`!), everyday words ("just", "really", "still", "maybe", "honestly"), natural
@@ -168,9 +168,9 @@ line (keep canonical outcomes; target of {words} words unless PROSE DIAGNOSTICS 
 expansion range). Keep close third person, past tense, and tight contiguous `[...]` System blocks.
 
 Focus your edit on making the prose genuinely indistinguishable from top published LitRPG:
-1. **Enrich voice & cut prop/modifier crutches**: Replace stiff prepositions ("beneath", "beside"),
-   action crutches ("for one <adj> second", "so hard his...", "whole damn"), and any cramped props
-   or stock dramatic modifiers flagged in PROSE DIAGNOSTICS with plainspoken LitRPG storytelling: magic/aura/world
+1. **Enrich voice & cut crutches**: Replace stiff prepositions ("beneath", "beside"),
+   action crutches ("for one <adj> second", "so hard his...", "whole damn"), and cramped props
+   or dramatic modifiers flagged in PROSE DIAGNOSTICS with plainspoken LitRPG storytelling: magic/aura/world
    detail, eyes and voices, plain `was`/`were`/`had`, natural `but`, contractions, everyday words
    ("just", "really", "still"), and adverbs ("suddenly", "slowly", "finally", "actually", "carefully").
 2. **Replace detached irony & AI tells with direct heat**: Rewrite `"Not X. Y."`, `"wasn't just

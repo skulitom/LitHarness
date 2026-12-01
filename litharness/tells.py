@@ -184,7 +184,7 @@ def shape(text: str) -> dict:
         "comma_1k": 1000.0 * prose.count(",") / total_w, "semi_1k": 1000.0 * prose.count(";") / total_w,
         "spatial_1k": 1000.0 * len(_SPATIAL_TIC.findall(prose)) / total_w, "glue_1k": 1000.0 * len(_GLUE_TIC.findall(prose)) / total_w,
         "ly_1k": 1000.0 * len(_LY_WORD.findall(prose)) / total_w, "prop_1k": 1000.0 * len(_PROP_TIC.findall(prose)) / total_w,
-        "hype_1k": 1000.0 * len(hype_hits) / total_w, "hype_top": Counter(hype_hits).most_common(8),
+        "hype_1k": 1000.0 * len(hype_hits) / total_w, "hype_top": Counter(hype_hits).most_common(12),
         "dash_1k": 1000.0 * len(_DASH.findall(prose)) / total_w,
         "was_1k": 1000.0 * len(_WAS.findall(prose)) / total_w, "but_1k": 1000.0 * len(_BUT.findall(prose)) / total_w,
         "was_ex": ([s[:95] for s in plain_s if not _WAS.search(s) and _ING_TAIL.search(s)]
