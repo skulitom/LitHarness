@@ -98,3 +98,6 @@ class SheetTests(unittest.TestCase):
         kill_stat, ev4 = sheet.replay({"Rank": "Iron", "Palate": "47"}, "[Target Slain: Serpent]\n[Rank: Gold]\n[Grade: Prime]\n[Cauldron Heat Cap Expanded: 150]\n[Palate: 50]\n", RANKS)
         self.assertEqual(kill_stat, {"Rank": "Iron", "Palate": "50"})
         self.assertEqual([(k, l, n) for k, l, _, n, _ in ev4], [("rise", "Palate", "50")])
+        up_stat, ev5 = sheet.replay({"Sigil Slots": "1/1"}, "[Weapon Upgraded: Rapier]\n[Grade: Rare]\n[Effect: Dual channel.]\n[Sigil Slots: 1/1 -> 2/2]\n", RANKS)
+        self.assertEqual(up_stat, {"Sigil Slots": "2/2"})
+        self.assertEqual([(k, l, n) for k, l, _, n, _ in ev5], [("rise", "Sigil Slots", "2/2")])

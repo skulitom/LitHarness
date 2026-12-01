@@ -133,6 +133,8 @@ def fields(text: str) -> list[tuple[str, str, int]]:
                         if (field := FIELD.match(part)) and not is_notice(field[1]):
                             out.append((field[1], field[2], offset))
                     elif field := FIELD.match(part):
+                        if card == "item" and key(field[1]) in {"effect", "description"}:
+                            card = ""
                         if card == "skill" and key(field[1]) != "rank" and not is_notice(field[1]):
                             card = ""
                         if not card and not is_notice(field[1]):
