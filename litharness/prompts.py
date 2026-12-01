@@ -84,8 +84,8 @@ Where chapter {n} sits in the Opening Arc (or, past chapter 6, the next escalati
 STATE, Open threads, and World, Scale & Mystery) and its pacing mode (for example: Opening Hook &
 First Blood, Hunt & Loot, Dungeon Delve & Buildcraft, Rival Clash & Breakthrough, or World Expansion).
 ## Scenes
-Two to three focused numbered scenes for ~{words} words total (1 location and 1 main turn per
-scene—don't cram multiple sub-adventures into one chapter). For each scene, specify: vivid setting and atmosphere, high-stakes
+Two focused numbered scenes (3 only for a climax) for ~{words} words total (1 location, 1 main
+turn, and a word budget per scene—no crammed sub-adventures). For each scene, specify: vivid setting and atmosphere, high-stakes
 conflict or action (visceral combat, magic, exploration, or tense confrontation—not administrative
 errands), the protagonist's internal reaction and buildcraft thoughts, and the concrete turn.
 Balance kinetic action with lively banter, loot appraisal, and world curiosity.

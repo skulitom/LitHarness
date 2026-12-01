@@ -250,7 +250,7 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
                 notes.insert(0, f"Continuity check: draft grants +N to {', '.join(missed)} inside a summary notice without printing "
                                 f"standalone [{missed[0]}: new] lines—print each changed STATUS SHEET label on its own [Label: value] line.")
             if dw > round(1.30 * target):
-                lo, hi = max(target, round(dw * 0.78)), max(round(1.15 * target), round(dw * 0.88))
+                lo, hi = max(target, round(dw * 0.68)), max(round(1.15 * target), round(dw * 0.80))
                 notes.insert(0, f"Draft is long ({dw}w vs {target}w target; hard cap {int(2.80 * target)}w): "
                                 f"trim redundant description, recap, and stacked sensory beats down to ~{lo}-{hi}w while keeping every plot event and System line.")
             elif dw < round(0.80 * target):
