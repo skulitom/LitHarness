@@ -334,3 +334,14 @@ class RecheckTests(unittest.TestCase):
         self.run_next(fake, polish=False)
         self.assertEqual(fake.asked, ["pitch", "plan", "plan", "plan", "draft"])
         self.assertIn("rechecked", files.load(self.root / "manifest.json")["stages"]["ch01/plan"]["draws"][0])
+
+    def test_polish_trim_cap_rejects_expanding_a_bloated_draft(self):
+        long_ch = "\n\n".join([PROSE] * 35 + ["[Installed Skills: 2]\n"])
+        trimmed = "\n\n".join([PROSE] * 25 + ["[Installed Skills: 2]\n"])
+        fake = Fake(draft=long_ch, polish=[long_ch + "\n\n" + PROSE, trimmed])
+        self.run_new(fake, words=1000)
+        self.run_next(fake, polish=True)
+        draws = files.load(self.root / "manifest.json")["stages"]["ch01/polish"]["draws"]
+        self.assertEqual(len(draws), 2)
+        self.assertTrue(any("exceeds polish trim cap" in f for f in draws[0]["fails"]))
+        self.assertLess(serial.tells.words(files.read(self.root / "ch01" / "chapter.md")), serial.tells.words(long_ch))
