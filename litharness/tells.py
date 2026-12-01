@@ -49,6 +49,7 @@ _DASH = re.compile(r"—|--")
 _WAS = re.compile(r"\b(?:was|were|had)\b", re.I)
 _BUT = re.compile(r"\bbut\b", re.I)
 _CONTRAST = re.compile(r"(?:\b(?:though|instead|however|although|despite)\b|(?<!better )\byet\b|\bstill,)", re.I)
+_NEG = re.compile(r"\b(?:didn['’]t|wasn['’]t|couldn['’]t|wouldn['’]t|tried|barely|almost|never)\b", re.I)
 _ING_TAIL = re.compile(
     r",\s+(?!(?:nothing|something|everything|anything|morning|evening|ceiling|building|warning|"
     r"opening|clearing|landing|training|footing|lightning|ring|king|wing|thing|spring|string)\b)[a-z]{3,}ing\b", re.I)
@@ -185,7 +186,8 @@ def shape(text: str) -> dict:
         "was_1k": 1000.0 * len(_WAS.findall(prose)) / total_w, "but_1k": 1000.0 * len(_BUT.findall(prose)) / total_w,
         "was_ex": ([s[:95] for s in plain_s if not _WAS.search(s) and _ING_TAIL.search(s)]
                    + [s[:95] for s in plain_s if not _WAS.search(s) and not _ING_TAIL.search(s)])[:3],
-        "but_ex": [s[:95] for s in plain_s if not _BUT.search(s) and _CONTRAST.search(s)][:3],
+        "but_ex": ([s[:95] for s in plain_s if not _BUT.search(s) and _CONTRAST.search(s)]
+                   + [s[:95] for s in plain_s if not _BUT.search(s) and not _CONTRAST.search(s) and _NEG.search(s)])[:3],
         "ing_hits": ing_hits, "ing_1k": 1000.0 * len(ing_hits) / total_w,
         "hyph_hits": hyph_hits, "hyph_1k": 1000.0 * len(hyph_hits) / total_w,
         "simile_1k": 1000.0 * len(_SIMILE.findall(prose)) / total_w, "crutches": [m.group() for m in _CRUTCH.finditer(prose)],

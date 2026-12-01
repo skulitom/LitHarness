@@ -121,6 +121,8 @@ class TellsTests(unittest.TestCase):
         self.assertNotIn("Better yet", tdiag)
         self.assertNotIn("running around the canyon", tdiag)
         self.assertNotIn("splitting the crucible", tdiag)
+        no_marker = "\n\n".join(["He tried to parry the stone club and barely kept his footing on the wet floor. " * 14] * 4)
+        self.assertIn("tried to parry", "\n".join(tells.diagnose(no_marker)))
         self.assertIn("*drank*", tdiag)
         self.assertIn("at least ~", tdiag)
         jewels = "Cobalt sparks and amber glow left him breathless across the hall. " * 20
