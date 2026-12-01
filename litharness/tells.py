@@ -26,7 +26,7 @@ _STOP = frozenset(
     "will would could about which where while after before because".split())
 _SENTENCE = re.compile(
     r"\S.*?(?:(?<!\bMr)(?<!\bMrs)(?<!\bMs)(?<!\bDr)(?<!\bSt)"
-    r"(?:(?<!\.\.)[.!?]|(?<=\.\.)\.(?=[\"”’')\]]*\s+[A-Z\"“]))[\"”’')\]]*(?=\s)|\Z)", re.S)
+    r"(?:(?<!\.\.)[.!?]|(?<=\.\.)\.(?=[\"”’')\]*]*\s+[A-Z\"“*]))[\"”’')\]*]*(?=\s)|\Z)", re.S)
 _PARAGRAPH = re.compile(r"\n[ \t]*\n")
 _MACHINE = re.compile(r"[ \t>]*\[(?:.*\][ \t]*$|[A-Z]+\])")
 _SPEECH = re.compile(r'["“][^"“”\n]*(?:["”]|$)')
@@ -164,8 +164,8 @@ def shape(text: str) -> dict:
     ing_hits = [m.group().strip() for m in _ING_TAIL.finditer(prose)]
     hyph_hits = [w for w in _HYPH.findall(prose) if w.split("-", 1)[0].lower() not in _HYPH_OK]
     hype_hits = [w.lower() for w in _HYPE_TIC.findall(prose)]
-    narr_s = [m.group() for p in paras for m in _SENTENCE.finditer(_ITALIC.sub(_cut, _SPEECH.sub(_cut, p))) if WORD.search(m.group())]
-    plain_s = [s for s in narr_s if 10 <= words(s) <= 28]
+    narr_s = [m.group() for p in paras for m in _SENTENCE.finditer(_SPEECH.sub(_cut, p)) if WORD.search(m.group())]
+    plain_s = [s for s in narr_s if 10 <= words(s) <= 28 and not s.lstrip().startswith("*")]
     return {
         "long": [s for s, n in zip(s_list, s_lens) if n > LONG_WORDS],
         "median": float(median(s_lens)) if s_lens else 0.0, "sent_mean": float(mean(s_lens)) if s_lens else 0.0,
