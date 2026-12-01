@@ -221,9 +221,9 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None) -> l
     if s["comma_1k"] < 46.5 and n_words >= 600:
         notes.append(f"Low comma/clause flow ({s['comma_1k']:.1f} commas/1k vs 3rd-person genre ~58/1k). "
                      "Let sentences breathe with introductory 'when'/'as'/'before' clauses, relative 'who'/'which' clauses, and layered 'and'/'but' beats.")
-    if s["start_article"] > 0.17 and n_words >= 600:
+    if s["start_article"] > 0.155 and n_words >= 600:
         notes.append(f"Too many sentences start with 'The/A/An' ({s['start_article']:.0%} vs genre ~10%). "
-                     "Vary openings with introductory clauses, commas, character actions, and natural 'And'/'But'/'So' starts.")
+                     "Vary openings with introductory 'When'/'As'/'Before' clauses, commas, character actions, and natural 'And'/'But'/'So' starts.")
     if s["semi_1k"] > 2.8 and n_words >= 400:
         notes.append(f"Too many semicolons ({s['semi_1k']:.1f}/1k vs genre ~0.8/1k). Replace semicolon-spliced "
                      "aphorisms with relaxed, natural flowing sentences using commas or conjunctions.")
@@ -247,7 +247,7 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None) -> l
         notes.append(f"Low interiority density ({s['inter_1k']:.1f}/1k vs genre ~5.0/1k). "
                      "Deepen close-third thought, emotion, and buildcraft using plain verbs (thought, knew, felt, wondered, "
                      "realized, figured, wanted — e.g. 'He knew the blade wouldn't hold, and wondered if he had enough mana left').")
-    if s["contr_1k"] < 8.5 and n_words >= 400:
+    if s["contr_1k"] < 10.5 and n_words >= 400:
         notes.append(f"Narration feels slightly stiff/formal ({s['contr_1k']:.1f} contractions/1k vs genre ~17/1k). "
                      "Use natural close-third contractions (didn't, wasn't, couldn't, wouldn't, it's, he'd, she'd) in narration and thought.")
     if s["excl_1k"] == 0.0 and n_words >= 1200:
@@ -256,7 +256,7 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None) -> l
     elif s["excl_1k"] > 5.0 and n_words >= 600:
         notes.append(f"Too many exclamation marks ({s['excl_1k']:.1f}/1k vs genre ~1.4/1k). "
                      "Save '!' for true shouts and peak moments; end normal intense beats with periods.")
-    if s["quest_1k"] < 2.0 and n_words >= 1000:
+    if s["quest_1k"] < 2.9 and n_words >= 1000:
         notes.append(f"Low questioning thought or dialogue ({s['quest_1k']:.1f} '?'/1k vs genre ~6.0/1k). "
                      "Let the protagonist wonder, doubt, and puzzle out threats or build choices in real questions.")
     if s["prop_1k"] > 3.5 and n_words >= 600:
@@ -285,8 +285,8 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None) -> l
     if s["ing_1k"] > 9.5 and n_words >= 600:
         sample = ", ".join(dict.fromkeys(s["ing_hits"][:6]))
         notes.append(f"Overusing trailing ', -ing' participial clauses ({s['ing_1k']:.1f}/1k vs genre ~5.9/1k; e.g. {sample}). "
-                     "Cut half of these ', <verb>ing' tails by splitting into crisp finite sentences using 'was'/'were'/'had' or 'but' "
-                     "(e.g. 'Heat washed over him, blistering paint and leaving soot' -> 'Heat washed over him and blistered the paint. Soot was already coating the wall.').")
+                     "Cut half of these ', <verb>ing' tails into finite clauses using 'As'/'When', 'was'/'were'/'had', or ', but' while keeping comma flow "
+                     "(e.g. 'Heat washed over him, blistering paint and leaving soot' -> 'As heat washed over him, it blistered the paint, and soot was already coating the wall.').")
     if s["hyph_1k"] > 7.0 and n_words >= 600:
         sample = ", ".join(dict.fromkeys(s["hyph_hits"][:8]))
         notes.append(f"Overusing hyphenated compounds ({s['hyph_1k']:.1f}/1k vs genre ~2.0/1k; e.g. {sample}). "
