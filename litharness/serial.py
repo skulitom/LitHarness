@@ -251,7 +251,7 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
                                 f"standalone [{missed[0]}: new] lines—print each changed STATUS SHEET label on its own [Label: value] line.")
             if dw > round(1.30 * target):
                 lo, hi = max(target, round(dw * 0.78)), max(round(1.15 * target), round(dw * 0.88))
-                notes.insert(0, f"Draft is long ({dw}w vs {target}w target; hard cap {int(2.50 * target)}w): "
+                notes.insert(0, f"Draft is long ({dw}w vs {target}w target; hard cap {int(2.80 * target)}w): "
                                 f"trim redundant description, recap, and stacked sensory beats down to ~{lo}-{hi}w while keeping every plot event and System line.")
             elif dw < round(0.80 * target):
                 notes.insert(0, f"Draft is short ({dw}w vs {target}w target): deepen sensory detail, character banter, and buildcraft reflection by ~20% to reach {round(0.85 * target)}-{round(1.15 * target)}w.")

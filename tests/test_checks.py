@@ -88,8 +88,8 @@ def with_status(text, early, late):
 
 class DocumentTests(unittest.TestCase):
     def test_length_and_band(self):
-        self.assertTrue(checks.length(LITE, 1600))  # 4065 words > 2.50*1600 (4000)
-        self.assertFalse(checks.length(LITE, 2400))  # 4065 <= 2.50*2400 (6000), within RR blockbuster ceiling
+        self.assertTrue(checks.length(LITE, 1400))  # 4065 words > 2.80*1400 (3920)
+        self.assertFalse(checks.length(LITE, 2400))  # 4065 <= 2.80*2400 (6720), within RR blockbuster ceiling
         self.assertIn("outside 1920-3120", checks.report(LITE, target=2400))
         self.assertNotIn("outside", checks.report(LITE, target=3500).splitlines()[0])
 
@@ -177,6 +177,9 @@ class DocumentTests(unittest.TestCase):
         self.assertEqual(checks.person('"I will," he said. *I have to move.*\n[My Rank: 2]\nHe moved.'), [])
         self.assertEqual(checks.person("The ruin was cold. " * 4 + "He took Hold Breath I at Tier I."), [])
         self.assertTrue(checks.person("I will move. I ran fast. My chest hurt."))
+        self.assertEqual(checks.length("word " * 2750, 1000), [])
+        self.assertTrue(checks.length("word " * 2850, 1000))
+        self.assertTrue(checks.length("word " * 550, 1000))
 
     def test_report_includes_rhythm_and_voice_benchmarks(self):
         page = "[Rank: Bronze]\n\n" + ("Elias thought about the glowing window while wind tore across the catwalk. " * 6)
