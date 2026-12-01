@@ -23,7 +23,7 @@ HERO_PROGRESS = re.compile(r"^\s*(?:level(?:\s+(?:up|gained))?|unspent\s+points?
 LEVEL_BANNER = re.compile(r"^\s*level\s+up\b.*(?:\blevel\s+|(?:->|→|=>|:)\s*)(\d+)\b", re.I)
 NOTICE_KEYS = frozenset({
     "requiredrank", "reward", "reach", "duration", "cooldown", "range", "type", "skillrank",
-    "grade", "tier", "rarity", "durability", "effect", "description", "note", "warning", "notice", "error",
+    "grade", "tier", "rarity", "effect", "description", "note", "warning", "notice", "error",
     "invalidanchor", "target", "targets", "targetgrade", "targetrank", "monstergrade", "slotcapacity",
     "levelup", "experience", "xp", "requirement", "requirements", "condition", "source", "harvest",
     "contribution", "prey", "preygrade", "preyovercome", "titlebenefit", "disputeresolved",
@@ -35,7 +35,7 @@ NOTICE_SUFFIX = (
     "cost", "required", "remaining", "remainingthiscontest", "awarded", "gained", "available",
     "anchored", "cleared", "claimed", "complete", "completed", "resolved", "reached", "unlocked",
     "triggered", "activated", "detected", "breached", "reduced", "increased", "restored",
-    "decreased", "updated", "recovery", "stabilized", "breakthrough",
+    "decreased", "updated", "recovery", "stabilized", "breakthrough", "durability",
 )
 CAP = 24
 

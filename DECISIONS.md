@@ -91,9 +91,9 @@ isolation (`useG1Credits=false`), zero-tool verification, `input_tokens + cache_
 Windows `_tempdir()` cleanup (`mkdtemp` + `shutil.rmtree`), and `canary agy` pinning.
 
 ## 2026-11-30 agy-calibration-and-multi-arc-planning
-Verified across all 8 briefs (60+ chapters, including 12ch two-arc `dungeon-hyd` and 6-8ch arcs on
-`agy` `gemini-4-neon`/`gemini-4-hydrogen` and `codex:gpt-6.2-sol`). Added arrow/`+N`/greedy Level Up
-parsing, `KILL_BANNER`/`Title Unlocked`/`Reward` exits, notice suffixes, `**bold**` stripping, 2.5x
-cap, LLM meta-leak/restart guard, pre-polish sheet-regression checks, rolling 6-chapter `arc.md`
-roadmaps (ch07/ch13/...) + `draft` recall injection, `hype_1k`/`but_1k`/`ing_1k`/`hyph_1k` diagnostics
-calibrated to Top-50 RR3 `p10`/`p90`. Best Prose-33: `cultivation-hyd ch01` `0.58 / 0.46` (RR3 `1.45`).
+Verified across all 8 briefs (75+ chapters, including a 24ch / 73k-word 4-arc novel `dungeon-hyd`
+with 54/54 Arc 2-4 draw-1 stages, 0/72 surface outside, median Prose-33 `0.76/0.56`, and 8/8 clean
+sweep on Codex `isekai-v4`). Added arrow/`+N`/Level Up parsing, `KILL_BANNER`/`Title`/`Reward` exits,
+notice suffixes (`durability`/`stabilized`/`breakthrough`), `**bold**` strip, 2.5x cap, LLM meta-leak
+guard, pre-polish regression checks, rolling 6ch `arc.md` roadmaps + chronological plan-targeted
+recall, and RR3-calibrated `hype`/`but`/`ing`/`hyph`/draft-targeted `was` diagnostics (best `0.55`).

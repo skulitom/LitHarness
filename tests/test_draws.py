@@ -22,6 +22,8 @@ class DrawsTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.home, self.err = Path(self.tmp.name), io.StringIO()
+        empty = self.home / "empty"
+        empty.mkdir()
         files.save(self.home / "cases.json", CASES)
         files.save(self.home / "canary.json", {name: {"version": version} for name, (_, version) in INSTALLED.items()})
         homes = dict.fromkeys(("LITHARNESS_HOME", "CODEX_HOME", "CLAUDE_CONFIG_DIR"), self.tmp.name)  # no real home is read
@@ -29,6 +31,7 @@ class DrawsTests(unittest.TestCase):
                         patch.object(draws, "CASES", self.home / "cases.json"), patch.object(draws.time, "sleep"),
                         patch.object(draws.files, "box_lock", return_value=self.home / "box.lock"),
                         contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(self.err),
+                        patch.object(transport, "_tempdir", lambda _p: contextlib.nullcontext(str(empty))),
                         patch.object(files.os, "fsync")):
             patcher.__enter__()
             self.addCleanup(patcher.__exit__, None, None, None)
