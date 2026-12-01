@@ -16,14 +16,10 @@ ADMIN_WORDS = (*MONEY_WORDS, *INSTITUTIONAL)
 LABELS = ("Title|Rise|Ladder|Start|Blurb|Protagonist|Hook|Arc Beat|Opening Arc|Where|Held|"
           "Skills & Build|So far|Scenes|Progression|Ending")
 BIBLE = (
-    ("Blurb", ("Blurb", "Listing")),
-    ("Protagonist & Voice", ("Protagonist & Voice", "Protagonist", "Person")),
+    ("Blurb", ("Blurb", "Listing")), ("Protagonist & Voice", ("Protagonist & Voice", "Protagonist", "Person")),
     ("The Hook & Progression Engine", ("The Hook & Progression Engine", "Hook & Progression Engine", "Hook", "Exception")),
-    ("System & Mechanics", ("System & Mechanics", "System")),
-    ("World, Scale & Mystery", ("World, Scale & Mystery", "World")),
-    ("Cast", ("Cast", "People")),
-    ("Opening Arc", ("Opening Arc", "Arc")),
-)
+    ("System & Mechanics", ("System & Mechanics", "System")), ("World, Scale & Mystery", ("World, Scale & Mystery", "World")),
+    ("Cast", ("Cast", "People")), ("Opening Arc", ("Opening Arc", "Arc")))
 STATE = (("Where", ("Where",)), ("Held", ("Held",)), ("Open", ("Open",)), ("So far", ("So far",)))
 PLAN = (("Arc Beat", ("Arc Beat", "Opening")), ("Scenes", ("Scenes", "Movements")),
         ("Progression", ("Progression", "Options")), ("People", ("People",)), ("Ending", ("Ending",)))
@@ -260,12 +256,8 @@ def rate(count: int, text: str) -> str:
 
 def voice_reference(bible: str) -> str:
     """Compact Voice, Hook, System, and Cast excerpt from the bible for the polish pass."""
-    parts = [f"## {name}\n{body}" for name, aliases in (
-        ("Protagonist & Voice", ("Protagonist & Voice", "Protagonist", "Person")),
-        ("The Hook & Progression Engine", ("The Hook & Progression Engine", "Hook & Progression Engine", "Hook", "Exception")),
-        ("System & Mechanics", ("System & Mechanics", "System")),
-        ("Cast", ("Cast", "People"))) if (body := section(bible, aliases))]
-    return "\n\n".join(parts)
+    keep = ("Protagonist & Voice", "The Hook & Progression Engine", "System & Mechanics", "Cast")
+    return "\n\n".join(f"## {n}\n{b}" for n, a in BIBLE if n in keep and (b := section(bible, a)))
 
 
 def report(chapter: str, *, raw: str = "", target: int = 2400, n: int = 1, plan: str = "", bible: str = "",
@@ -289,20 +281,15 @@ def report(chapter: str, *, raw: str = "", target: int = 2400, n: int = 1, plan:
         f"word_len {s['word_len']:.2f} (4.50), dash {s['dash_1k']:.1f}/1k (0.6), was {s['was_1k']:.1f}/1k (26), "
         f"but {s['but_1k']:.1f}/1k (6.6), ing {s['ing_1k']:.1f}/1k (5.9), hyph {s['hyph_1k']:.1f}/1k (2.9), simile {s['simile_1k']:.1f}/1k (3.0), props {s['prop_1k']:.1f}/1k (0.2), hype {s['hype_1k']:.1f}/1k (1.2), beneath/beside {s['spatial_1k']:.1f}/1k (0.2), while/without {s['glue_1k']:.1f}/1k (1.9)")
     if draft_shape:
+        d = draft_shape
         out.append(
-            f"- polish-delta: para_med {draft_shape['para_median']:.0f}->{s['para_median']:.0f}, "
-            f"sent_med {draft_shape['median']:.0f}->{s['median']:.0f}, "
-            f"comma {draft_shape['comma_1k']:.0f}->{s['comma_1k']:.0f}, "
-            f"word_len {draft_shape['word_len']:.2f}->{s['word_len']:.2f}, "
-            f"dash {draft_shape['dash_1k']:.1f}->{s['dash_1k']:.1f}, "
-            f"was {draft_shape['was_1k']:.1f}->{s['was_1k']:.1f}, "
-            f"but {draft_shape['but_1k']:.1f}->{s['but_1k']:.1f}, "
-            f"ing {draft_shape['ing_1k']:.1f}->{s['ing_1k']:.1f}, "
-            f"hyph {draft_shape['hyph_1k']:.1f}->{s['hyph_1k']:.1f}, "
-            f"simile {draft_shape['simile_1k']:.1f}->{s['simile_1k']:.1f}, "
-            f"contr {draft_shape['contr_1k']:.1f}->{s['contr_1k']:.1f}, "
-            f"props {draft_shape['prop_1k']:.1f}->{s['prop_1k']:.1f}, "
-            f"hype {draft_shape['hype_1k']:.1f}->{s['hype_1k']:.1f}")
+            f"- polish-delta: para_med {d['para_median']:.0f}->{s['para_median']:.0f}, sent_med {d['median']:.0f}->{s['median']:.0f}, "
+            f"comma {d['comma_1k']:.0f}->{s['comma_1k']:.0f}, word_len {d['word_len']:.2f}->{s['word_len']:.2f}, "
+            f"dash {d['dash_1k']:.1f}->{s['dash_1k']:.1f}, was {d['was_1k']:.1f}->{s['was_1k']:.1f}, "
+            f"but {d['but_1k']:.1f}->{s['but_1k']:.1f}, ing {d['ing_1k']:.1f}->{s['ing_1k']:.1f}, "
+            f"hyph {d['hyph_1k']:.1f}->{s['hyph_1k']:.1f}, simile {d['simile_1k']:.1f}->{s['simile_1k']:.1f}, "
+            f"contr {d['contr_1k']:.1f}->{s['contr_1k']:.1f}, props {d['prop_1k']:.1f}->{s['prop_1k']:.1f}, "
+            f"hype {d['hype_1k']:.1f}->{s['hype_1k']:.1f}")
     out.append("- tells: " + ", ".join(f"{f} {r:.1f}/{tells.CEILINGS[f]}" for f, r in rates.items()))
     out += [f"  - {f}: {q[:140]}" for f in [*[k for k, r in rates.items() if r > tells.CEILINGS[k]], "long"] for q in located[f][:3]]
     for note in tells.diagnose(chapter, s, located):

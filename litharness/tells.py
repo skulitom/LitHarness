@@ -163,39 +163,26 @@ def shape(text: str) -> dict:
     plain_s = [s for s in narr_s if 10 <= words(s) <= 28]
     return {
         "long": [s for s, n in zip(s_list, s_lens) if n > LONG_WORDS],
-        "median": float(median(s_lens)) if s_lens else 0.0,
-        "sent_mean": float(mean(s_lens)) if s_lens else 0.0,
+        "median": float(median(s_lens)) if s_lens else 0.0, "sent_mean": float(mean(s_lens)) if s_lens else 0.0,
         "short_share": sum(n <= SHORT_WORDS for n in s_lens) / (len(s_lens) or 1),
         "long_sent_share": sum(n >= 20 for n in s_lens) / (len(s_lens) or 1),
-        "para_median": float(median(p_lens)) if p_lens else 0.0,
-        "para_mean": float(mean(p_lens)) if p_lens else 0.0,
+        "para_median": float(median(p_lens)) if p_lens else 0.0, "para_mean": float(mean(p_lens)) if p_lens else 0.0,
         "para_ge50_share": sum(n >= 50 for n in p_lens) / (len(p_lens) or 1),
         "para_le12_share": sum(n <= 12 for n in p_lens) / (len(p_lens) or 1),
-        "short_para_streak": best_streak,
-        "dlg_share": dlg_w / total_w,
-        "inter_1k": 1000.0 * len(_INTERIOR.findall(prose)) / total_w,
-        "contr_1k": 1000.0 * len(_CONTR.findall(prose)) / total_w,
-        "excl_1k": 1000.0 * prose.count("!") / total_w,
-        "quest_1k": 1000.0 * prose.count("?") / total_w,
-        "comma_1k": 1000.0 * prose.count(",") / total_w,
-        "semi_1k": 1000.0 * prose.count(";") / total_w,
-        "spatial_1k": 1000.0 * len(_SPATIAL_TIC.findall(prose)) / total_w,
-        "glue_1k": 1000.0 * len(_GLUE_TIC.findall(prose)) / total_w,
-        "ly_1k": 1000.0 * len(_LY_WORD.findall(prose)) / total_w,
-        "prop_1k": 1000.0 * len(_PROP_TIC.findall(prose)) / total_w,
-        "hype_1k": 1000.0 * len(_HYPE_TIC.findall(prose)) / total_w,
-        "dash_1k": 1000.0 * len(_DASH.findall(prose)) / total_w,
-        "was_1k": 1000.0 * len(_WAS.findall(prose)) / total_w,
-        "but_1k": 1000.0 * len(_BUT.findall(prose)) / total_w,
+        "short_para_streak": best_streak, "dlg_share": dlg_w / total_w,
+        "inter_1k": 1000.0 * len(_INTERIOR.findall(prose)) / total_w, "contr_1k": 1000.0 * len(_CONTR.findall(prose)) / total_w,
+        "excl_1k": 1000.0 * prose.count("!") / total_w, "quest_1k": 1000.0 * prose.count("?") / total_w,
+        "comma_1k": 1000.0 * prose.count(",") / total_w, "semi_1k": 1000.0 * prose.count(";") / total_w,
+        "spatial_1k": 1000.0 * len(_SPATIAL_TIC.findall(prose)) / total_w, "glue_1k": 1000.0 * len(_GLUE_TIC.findall(prose)) / total_w,
+        "ly_1k": 1000.0 * len(_LY_WORD.findall(prose)) / total_w, "prop_1k": 1000.0 * len(_PROP_TIC.findall(prose)) / total_w,
+        "hype_1k": 1000.0 * len(_HYPE_TIC.findall(prose)) / total_w, "dash_1k": 1000.0 * len(_DASH.findall(prose)) / total_w,
+        "was_1k": 1000.0 * len(_WAS.findall(prose)) / total_w, "but_1k": 1000.0 * len(_BUT.findall(prose)) / total_w,
         "was_ex": ([s[:95] for s in plain_s if not _WAS.search(s) and _ING_TAIL.search(s)]
                    + [s[:95] for s in plain_s if not _WAS.search(s) and not _ING_TAIL.search(s)])[:3],
         "but_ex": [s[:95] for s in plain_s if not _BUT.search(s) and _CONTRAST.search(s)][:3],
-        "ing_hits": ing_hits,
-        "ing_1k": 1000.0 * len(ing_hits) / total_w,
-        "hyph_hits": hyph_hits,
-        "hyph_1k": 1000.0 * len(hyph_hits) / total_w,
-        "simile_1k": 1000.0 * len(_SIMILE.findall(prose)) / total_w,
-        "crutches": [m.group() for m in _CRUTCH.finditer(prose)],
+        "ing_hits": ing_hits, "ing_1k": 1000.0 * len(ing_hits) / total_w,
+        "hyph_hits": hyph_hits, "hyph_1k": 1000.0 * len(hyph_hits) / total_w,
+        "simile_1k": 1000.0 * len(_SIMILE.findall(prose)) / total_w, "crutches": [m.group() for m in _CRUTCH.finditer(prose)],
         "start_article": sum(w in _ARTICLES for w in starts) / (len(starts) or 1),
         "word_len": float(mean(len(w) for w in ws)) if ws else 0.0,
         "multi_speaker": sum(bool(_SPEAKER_SWITCH.search(p)) for p in paras),
@@ -290,8 +277,8 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None) -> l
     if s["ing_1k"] > 9.5 and n_words >= 600:
         sample = ", ".join(dict.fromkeys(s["ing_hits"][:6]))
         notes.append(f"Overusing trailing ', -ing' participial clauses ({s['ing_1k']:.1f}/1k vs genre ~5.9/1k; e.g. {sample}). "
-                     "Cut half of these ', <verb>ing' tails and rewrite them into plain finite clauses using 'was'/'were'/'had', 'and', or 'but' "
-                     "(e.g. 'Heat washed over him, blistering paint and leaving soot' -> 'Heat washed over him and blistered the paint, and soot was already coating the wall').")
+                     "Cut half of these ', <verb>ing' tails by splitting into crisp finite sentences using 'was'/'were'/'had' or 'but' "
+                     "(e.g. 'Heat washed over him, blistering paint and leaving soot' -> 'Heat washed over him and blistered the paint. Soot was already coating the wall.').")
     if s["hyph_1k"] > 7.0 and n_words >= 600:
         sample = ", ".join(dict.fromkeys(s["hyph_hits"][:8]))
         notes.append(f"Overusing hyphenated compounds ({s['hyph_1k']:.1f}/1k vs genre ~2.0/1k; e.g. {sample}). "

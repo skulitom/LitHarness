@@ -249,24 +249,19 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
                                 f"do not expand past {dw}w—tighten wordy description and redundant beats by 15-25% while keeping every plot event and System line.")
             elif dw < round(0.80 * target):
                 notes.insert(0, f"Draft is short ({dw}w vs {target}w target): deepen sensory detail, character banter, and buildcraft reflection by ~20% to reach {round(0.85 * target)}-{round(1.15 * target)}w.")
-            summary = (f"- Current draft rhythm ({dw}w vs {target}w target): para_med {draft_shape['para_median']:.0f}w (target 26-38w), "
-                       f"para>=50w {draft_shape['para_ge50_share']:.0%} (target 20-35%), "
-                       f"sent_med {draft_shape['median']:.0f}w (target 11-14w), comma {draft_shape['comma_1k']:.0f}/1k (target ~55), "
-                       f"ly {draft_shape['ly_1k']:.1f}/1k (target ~15-18), word_len {draft_shape['word_len']:.2f} (target ~4.45), "
-                       f"dash {draft_shape['dash_1k']:.1f}/1k (target <4), was {draft_shape['was_1k']:.1f}/1k (target ~20-30), "
-                       f"but {draft_shape['but_1k']:.1f}/1k (target ~5-7), ing {draft_shape['ing_1k']:.1f}/1k (target <9), "
-                       f"hyph {draft_shape['hyph_1k']:.1f}/1k (target <6), inter {draft_shape['inter_1k']:.1f}/1k (target ~5), "
-                       f"quest {draft_shape['quest_1k']:.1f}/1k (target ~5), simile {draft_shape['simile_1k']:.1f}/1k (target <4), "
-                       f"contr {draft_shape['contr_1k']:.1f}/1k (target ~15), props {draft_shape['prop_1k']:.1f}/1k (target <2), "
-                       f"hype {draft_shape['hype_1k']:.1f}/1k (target <4).")
+            ds = draft_shape
+            summary = (f"- Current draft rhythm ({dw}w vs {target}w target): para_med {ds['para_median']:.0f}w (target 26-38w), "
+                       f"para>=50w {ds['para_ge50_share']:.0%} (target 20-35%), sent_med {ds['median']:.0f}w (target 11-14w), "
+                       f"comma {ds['comma_1k']:.0f}/1k (target ~55), ly {ds['ly_1k']:.1f}/1k (target ~15-18), word_len {ds['word_len']:.2f} (target ~4.45), "
+                       f"dash {ds['dash_1k']:.1f}/1k (target <4), was {ds['was_1k']:.1f}/1k (target ~20-30), but {ds['but_1k']:.1f}/1k (target ~5-7), "
+                       f"ing {ds['ing_1k']:.1f}/1k (target <9), hyph {ds['hyph_1k']:.1f}/1k (target <6), inter {ds['inter_1k']:.1f}/1k (target ~5), "
+                       f"quest {ds['quest_1k']:.1f}/1k (target ~5), simile {ds['simile_1k']:.1f}/1k (target <4), contr {ds['contr_1k']:.1f}/1k (target ~15), "
+                       f"props {ds['prop_1k']:.1f}/1k (target <2), hype {ds['hype_1k']:.1f}/1k (target <4).")
             diag = "\n".join([summary] + ([f"- {line}" for line in notes] if notes else [
                 "- All rhythm and voice metrics are inside Top-15 RoyalRoad ranges; preserve paragraph breaks and focus on vivid voice, dialogue spark, and continuity."]))
-            parts = [("voice", "ch00/bible.md#voice", checks.voice_reference(bible)),
-                     ("sheet", f"{last}/sheet.txt", before_text),
-                     ("state", f"{here}/state.md", text(root, f"{here}/state.md")),
-                     ("plan", f"{here}/plan.md", plan),
-                     ("diagnostics", f"{here}/diagnostics", diag),
-                     ("draft", f"{here}/draft.md", draft_body)]
+            parts = [("voice", "ch00/bible.md#voice", checks.voice_reference(bible)), ("sheet", f"{last}/sheet.txt", before_text),
+                     ("state", f"{here}/state.md", text(root, f"{here}/state.md")), ("plan", f"{here}/plan.md", plan),
+                     ("diagnostics", f"{here}/diagnostics", diag), ("draft", f"{here}/draft.md", draft_body)]
             polished = stage(root, n, "polish", prompts.POLISH, parts, check_ch, call, agent)
             keep(root, f"{here}/chapter.md", checks.normalize(polished)[0])
         else:
