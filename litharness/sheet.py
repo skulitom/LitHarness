@@ -23,6 +23,7 @@ ITEM_CARD = re.compile(
 CARD_EXIT = re.compile(r"^\s*(?:status|character|sheet)\b", re.I)
 HERO_PROGRESS = re.compile(r"^\s*(?:level(?:\s+(?:up|gained))?|unspent\s+points?)\s*:", re.I)
 LEVEL_BANNER = re.compile(r"^\s*level\s+up\b.*(?:\blevel\s+|(?:->|→|=>|:)\s*)(\d+)\b", re.I)
+RANK_BANNER = re.compile(r"^\s*rank\s+(?:up|promotion|advancement|breakthrough)\b.*(?:->|→|=>|:)\s*([^\[\]\n]+)$", re.I)
 NOTICE_KEYS = frozenset({
     "requiredrank", "reward", "reach", "duration", "cooldown", "range", "type", "skillrank",
     "grade", "tier", "rarity", "effect", "description", "note", "warning", "notice", "error",
@@ -118,6 +119,9 @@ def fields(text: str) -> list[tuple[str, str, int]]:
                     if card != "entity" and (lvl := LEVEL_BANNER.match(part)):
                         card = ""
                         out.append(("Level", lvl[1], offset))
+                    elif card != "entity" and (rnk := RANK_BANNER.match(part)):
+                        card = ""
+                        out.append(("Rank", rnk[1].strip(), offset))
                     elif card != "entity" and (upd := STATS_UPDATED.match(part)):
                         card = ""
                         for item in re.split(r"\s*[,;]\s*", upd[1]):

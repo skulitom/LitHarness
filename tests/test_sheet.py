@@ -61,7 +61,7 @@ class SheetTests(unittest.TestCase):
         page = (
             "[Skill Seed: Skim]\n[Rank: Iron]\n[Cost: 4]\n\n"
             "[Required rank: Gold]\n[Level Gained: 2]\n[XP Gained: 250]\n[Promotion Available: Gold]\n"
-            "[Mana Required: 7]\n[Link Cost: 8]\n[Hunt Berth Awarded: Iron]\n[Claim Line Anchored: 6]\n[Durability: 94/100]\n[Ash-Vein Runeblade Durability: 180/180]\n[Fracture Load Reduced: 24/100]\n[Health Recovery: 39]\n[Cauldron Expansion Complete: 125]\n[Furnace Heat Stabilized: 45/120]\n[Rank Breakthrough: Gold]\n\n"
+            "[Mana Required: 7]\n[Link Cost: 8]\n[Hunt Berth Awarded: Iron]\n[Claim Line Anchored: 6]\n[Durability: 94/100]\n[Ash-Vein Runeblade Durability: 180/180]\n[Fracture Load Reduced: 24/100]\n[Health Recovery: 39]\n[Cauldron Expansion Complete: 125]\n[Furnace Heat Stabilized: 45/120]\n[Rank Breakthrough: Silver]\n\n"
             "[Skill Taken: Ballast]\n[Skill Rank: 1]\n[Grade: Mark]\n[Mana Cost: 4]\n"
             "[Level Up: 2]\n[Level: 2]\n[Mana: 16/24]\n\n"
             "[Enemy Sigil Copied: Wake Fang]\n[Mana: 18/24]\n[Skill: Wake Fang]\n[Rank: Iron]\n\n"
@@ -72,7 +72,7 @@ class SheetTests(unittest.TestCase):
             "[Target Slain: Centipede]\n[Level Up: 3 -> 4]\n[Mana: 22/24]\n\n"
             "[Mana: 16/24 | Fracture Load: 54/100 -> 60/100]\n"
             "[Experience Gained: +300 XP | Level Up! Level 4 -> Level 5]\n\n"
-            "[Target Neutralized: Gou Ren]\n[Level Up! Level: 6]\n[Attributes Updated: Strength 15, Toughness 20]\n\n"
+            "[Target Neutralized: Gou Ren]\n[Level Up! Level: 6]\n[Rank Promotion: Bronze -> Silver]\n[Rank Up! Rank: Bronze -> Silver]\n[Attributes Updated: Strength 15, Toughness 20]\n\n"
             "[Title Unlocked: Fate-Thief (+2 Resolve)]\n[Rank: Iron]\n[Resolve: 19]\n\n"
             "[Reward: +1 Arcana]\n[Rank: Iron]\n[Arcana: 21]\n\n"
             "[Core: Plated Rift Boar]\n[Grade: Rare]\n[Mana: 99/99]\n\n"
