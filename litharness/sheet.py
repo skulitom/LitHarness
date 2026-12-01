@@ -18,10 +18,12 @@ SKILL_INLINE = re.compile(r"^\s*(?:skill\s*:|title\s+(?:earned|acquired|unlocked
 ITEM_CARD = re.compile(
     r"^\s*(?:skill\s+(?:acquired|seed|unlocked|upgraded|card|taken|gained|learned|claimed)|"
     r"kill\s+confirmed|core\s+fusion|core(?=\s*:)|enchantment|spell[\s-]engine|destiny[\s-]card|destiny\s+invoked|card|"
-    r"(?:recognized\s+|binding\s+)?contest|quest|objective|"
+    r"(?:(?:recognized|binding)\s+)?contest|(?:(?:rank|class|guild|promotion)\s+)?trial(?!\s+(?:complete|completed|cleared|passed|won)\b)|"
+    r"quest(?!\s+(?:complete|completed|cleared)\b)|objective|"
     r"(?:artifact|relic|trophy|item|catalyst|consumable|weapon|armor|armour|equipment)"
     r"(?!\s+(?:consumed|absorbed|used|activated|bound|equipped|updated)\b))\b", re.I)
-CARD_EXIT = re.compile(r"^\s*(?:status|character|sheet)\b", re.I)
+CARD_EXIT = re.compile(
+    r"^\s*(?:status|character|sheet|(?:(?:rank|class|guild|promotion)\s+)?(?:trial|quest|contest)\s+(?:complete|completed|cleared|passed|won))\b", re.I)
 HERO_PROGRESS = re.compile(r"^\s*(?:level(?:\s+(?:up|gained))?|unspent\s+points?)\s*:", re.I)
 LEVEL_BANNER = re.compile(r"(?:^\s*|[-—–;]\s*)level\s+up\b.*(?:\blevel\s+|(?:->|→|=>|:)\s*)(\d+)\b", re.I)
 RANK_BANNER = re.compile(
@@ -33,13 +35,13 @@ NOTICE_KEYS = frozenset(
     "experience xp requirement requirements condition source harvest contribution prey preygrade preyovercome "
     "titlebenefit disputeresolved skilltaken promotion rankup temporaryclaim skillimpression humanallocation "
     "streetroute escortdesignationrequired streetpassage currentskillretained skillsafterinstallation "
-    "storedmana storedcharge storedenergy uses".split())
+    "storedmana storedcharge storedenergy uses contestants".split())
 NOTICE_SUFFIX = tuple(
     "cost required remaining remainingthiscontest awarded gained available anchored cleared claimed complete "
     "completed resolved reached locked triggered activated detected breached reduced increased restored decreased "
     "updated recovery stabilized breakthrough durability surging spiking rising falling ascended expanded extended "
     "upgraded evolved elimination eliminations threatgrade threatrank consumed absorbed regenerated recovered "
-    "replenished refilled".split())
+    "replenished refilled surviving".split())
 CAP = 24
 
 
@@ -49,7 +51,8 @@ def key(label: str) -> str:
 
 def is_notice(label: str) -> bool:
     k = key(label)
-    return k in NOTICE_KEYS or k.startswith("recommended") or k.endswith(NOTICE_SUFFIX) or len(label) > 32 or len(label.split()) > 4
+    return (k in NOTICE_KEYS or k.startswith("recommended") or k.endswith(NOTICE_SUFFIX)
+            or bool(re.search(r"\b(?:cost|award)\b", label, re.I)) or len(label) > 32 or len(label.split()) > 4)
 
 
 def ladder(bible: str) -> list[str]:
