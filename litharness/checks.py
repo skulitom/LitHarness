@@ -203,7 +203,8 @@ def plan_shape(output: str, n: int, ranks: list[str], before: dict | None = None
              for label, aliases in defs if section(part, aliases) is None]
     fails += ["no 'Title:' line"] * (not title(plan, "plan"))
     fails += [f"state is {tells.words(state)} words, over 1200"] * (tells.words(state) > 1200)
-    fails += [f"plan is {tells.words(plan)} words, over 1200"] * (tells.words(plan) > 1200)
+    plan_cap = 1500 if n > 6 and n % 6 == 1 else 1200
+    fails += [f"plan is {tells.words(plan)} words, over {plan_cap}"] * (tells.words(plan) > plan_cap)
     fails += ["Open has more than 10 lines"] * (items(section(state, "Open")) > 10)
     sofar_cap = 300 if n <= 12 else 450
     fails += [f"So far runs past {sofar_cap} words"] * (tells.words(section(state, "So far") or "") > sofar_cap)

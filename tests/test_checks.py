@@ -159,6 +159,9 @@ class DocumentTests(unittest.TestCase):
         long_sf = PLAN.replace("floating islands.", "floating islands. " + "word " * 340)
         self.assertTrue(checks.plan_shape(long_sf, 12, ranks))
         self.assertEqual(checks.plan_shape(long_sf, 13, ranks), [])
+        long_arc = PLAN.replace("Opening Arc:", "Opening Arc: " + "beat " * 1150)
+        self.assertTrue(checks.plan_shape(long_arc, 6, ranks))
+        self.assertEqual(checks.plan_shape(long_arc, 7, ranks), [])
 
     def test_leak_and_person(self):
         for leaked in ("**Title:** Hold Breath", "CHAPTER THREE: HOLD BREATH", "## Chapter Eleven", "Arc Beat",
