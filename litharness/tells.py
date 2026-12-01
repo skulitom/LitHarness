@@ -43,7 +43,8 @@ _PROP_TIC = re.compile(
     r"\b(?:rail|rails|brass|shelf|shelves|heel|heels|thumb|thumbs|ribs|gap|strip|seam|sideways|hauled)\b", re.I)
 _HYPE_TIC = re.compile(
     r"\b(?:straight|jagged|blinding|crisp|humming|cleanly|snapped|roaring|sharp|razor|"
-    r"heavy|glowing|pale|cracked|pulsing|smoking|flared|violently)\b", re.I)
+    r"heavy|glowing|pale|cracked|pulsing|smoking|flared|violently|"
+    r"violet|crimson|obsidian|sapphire|shrieked|shrieking|sternum|furious|furiously)\b", re.I)
 _DASH = re.compile(r"—|--")
 _WAS = re.compile(r"\b(?:was|were|had)\b", re.I)
 _BUT = re.compile(r"\bbut\b", re.I)
@@ -57,7 +58,7 @@ _SIMILE = re.compile(r"(?<!would )(?<!could )(?<!should )(?<!to )\b(?:like|as if
 _CRUTCH = re.compile(
     r"\b(?:for one \w+ (?:second|instant|heartbeat|moment)|"
     r"so (?:hard|fast|badly|tight|loud) (?:his|her|he|she|it|the)\b|"
-    r"whole damn|do a damn thing)\b", re.I)
+    r"whole damn|do a damn thing|planted (?:his|her) boots|sitting at \d+)\b", re.I)
 _ARTICLES = frozenset({"the", "a", "an"})
 _SPEAKER_SWITCH = re.compile(
     r'["“][^"“”\n]{2,}["”][^"“”\n]{1,90}\b(?:asked|said|replied|called|whispered|muttered|snapped|yelled|shouted|added|answered)\b'
@@ -159,6 +160,7 @@ def shape(text: str) -> dict:
     starts = [s.split()[0].lower().strip('"\'“”‘’*(') for s in s_list if s.split()]
     ing_hits = [m.group().strip() for m in _ING_TAIL.finditer(prose)]
     hyph_hits = [w for w in _HYPH.findall(prose) if w.split("-", 1)[0].lower() not in _HYPH_OK]
+    hype_hits = [w.lower() for w in _HYPE_TIC.findall(prose)]
     narr_s = [m.group() for p in paras for m in _SENTENCE.finditer(_SPEECH.sub(_cut, p)) if WORD.search(m.group())]
     plain_s = [s for s in narr_s if 10 <= words(s) <= 28]
     return {
@@ -175,7 +177,8 @@ def shape(text: str) -> dict:
         "comma_1k": 1000.0 * prose.count(",") / total_w, "semi_1k": 1000.0 * prose.count(";") / total_w,
         "spatial_1k": 1000.0 * len(_SPATIAL_TIC.findall(prose)) / total_w, "glue_1k": 1000.0 * len(_GLUE_TIC.findall(prose)) / total_w,
         "ly_1k": 1000.0 * len(_LY_WORD.findall(prose)) / total_w, "prop_1k": 1000.0 * len(_PROP_TIC.findall(prose)) / total_w,
-        "hype_1k": 1000.0 * len(_HYPE_TIC.findall(prose)) / total_w, "dash_1k": 1000.0 * len(_DASH.findall(prose)) / total_w,
+        "hype_1k": 1000.0 * len(hype_hits) / total_w, "hype_top": Counter(hype_hits).most_common(8),
+        "dash_1k": 1000.0 * len(_DASH.findall(prose)) / total_w,
         "was_1k": 1000.0 * len(_WAS.findall(prose)) / total_w, "but_1k": 1000.0 * len(_BUT.findall(prose)) / total_w,
         "was_ex": ([s[:95] for s in plain_s if not _WAS.search(s) and _ING_TAIL.search(s)]
                    + [s[:95] for s in plain_s if not _WAS.search(s) and not _ING_TAIL.search(s)])[:3],
@@ -259,9 +262,9 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None) -> l
                      "rail/brass/shelf/heel/thumb/ribs/gap/strip/seam/sideways/hauled). Zoom out to magic, mana/aura "
                      "sensation, body and mind surges, character eyes/voices, and the wider world.")
     if s["hype_1k"] > 5.5 and n_words >= 600:
-        notes.append(f"Overusing stock dramatic modifiers ({s['hype_1k']:.1f}/1k vs genre ~1.2/1k: "
-                     "straight/jagged/blinding/crisp/humming/cleanly/snapped/roaring/sharp/razor/heavy/glowing/pale/cracked/pulsing/smoking/flared/violently). "
-                     "Replace most with plain, varied everyday verbs and descriptions.")
+        top = ", ".join(f"{w} x{c}" for w, c in s.get("hype_top", ()))
+        notes.append(f"Overusing stock dramatic modifiers/jewel-tone clichés ({s['hype_1k']:.1f}/1k vs genre ~1.2/1k; {top}). "
+                     "Replace most with plain, varied everyday colors, body words, and verbs (e.g. red/purple/blue/dark stone/chest/wailed).")
     if s["dash_1k"] > 4.5 and n_words >= 600:
         notes.append(f"Overusing em-dashes ({s['dash_1k']:.1f}/1k vs 3rd-person genre ~0.4-3/1k). "
                      "Replace most mid-sentence em-dashes with natural commas, periods, or conjunctions.")
