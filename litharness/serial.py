@@ -167,7 +167,10 @@ def _prev_had_rise(root: Path, n: int, ranks: list[str]) -> bool:
         return False
     prev_before = sheet.read(text(root, f"ch{n - 2:02d}/sheet.txt"))
     prev_events = sheet.replay(prev_before, text(root, f"ch{n - 1:02d}/chapter.md"), ranks)[1]
-    return any(e[0] in {"rise", "new"} for e in prev_events)
+    if any(e[0] in {"rise", "new"} for e in prev_events):
+        return True
+    rp = checks.planned(text(root, f"ch{n - 1:02d}/plan.md"))
+    return bool(rp and sheet.rises(rp[1], rp[2], ranks))
 
 
 def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:

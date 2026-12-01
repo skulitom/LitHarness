@@ -10,7 +10,7 @@ from unittest.mock import patch
 import draws
 from litharness import files, serial, transport
 from tests.test_checks import BIBLE
-from tests.test_serial import Fake
+from tests.test_serial import Fake, fast_write
 from tests.test_transport import INSTALLED
 
 CASES = {"cases": [{"id": "slot", "tags": ["premise"], "brief": "System apocalypse. One Slot each; his holds every skill."},
@@ -32,7 +32,7 @@ class DrawsTests(unittest.TestCase):
                         patch.object(draws.files, "box_lock", return_value=self.home / "box.lock"),
                         contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(self.err),
                         patch.object(transport, "_tempdir", lambda _p: contextlib.nullcontext(str(empty))),
-                        patch.object(files.os, "fsync")):
+                        patch.object(files, "write", fast_write), patch.object(draws.os, "fsync")):
             patcher.__enter__()
             self.addCleanup(patcher.__exit__, None, None, None)
         self.flow = self.home / "evals" / "pitch-draws"

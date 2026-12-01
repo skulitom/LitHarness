@@ -60,6 +60,13 @@ class Fake:
         return subprocess.CompletedProcess(argv, 0, events(text).encode(), b"")
 
 
+def fast_write(path, value):
+    path, data = Path(path), value.encode("utf-8") if isinstance(value, str) else value
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data)
+    return files.sha(data)
+
+
 class SerialTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -68,7 +75,7 @@ class SerialTests(unittest.TestCase):
         empty.mkdir()
         for patcher in (patch.dict(os.environ, {"LITHARNESS_HOME": self.tmp.name}), patch.dict(transport.CLI, INSTALLED),
                         contextlib.redirect_stdout(io.StringIO()),
-                        patch.object(files.os, "fsync"),
+                        patch.object(files, "write", fast_write),
                         patch.object(transport, "_tempdir", lambda _p: contextlib.nullcontext(str(empty))),
                         patch.object(recall, "embed", lambda texts: [[t.count(c) + 0.1 for c in "aeiou"] for t in texts])):
             patcher.__enter__()
@@ -233,6 +240,12 @@ class SerialTests(unittest.TestCase):
         self.assertNotIn("to Rank inside a summary notice", polish_prompt)
         self.assertIn("Draft is short", polish_prompt)
         self.assertEqual(serial.totals([{"usage": {"input_tokens": 100, "cached_input_tokens": 200, "output_tokens": 10}}])["uncached_input_tokens"], 0)
+        (self.root / "ch00" / "sheet.txt").write_text("[Core Seats: 2/3]\n", encoding="utf-8")
+        (self.root / "ch01" / "plan.md").write_text("Rise: Core Seats: 2/3 -> 3/3 | scene 2 | fuse\n", encoding="utf-8")
+        (self.root / "ch01" / "chapter.md").write_text("[Core Seats: 3/3]\n", encoding="utf-8")
+        self.assertTrue(serial._prev_had_rise(self.root, 2, ["Iron", "Bronze"]))
+        (self.root / "ch01" / "plan.md").write_text("Rise: Discovery | scene 2 | lore\n", encoding="utf-8")
+        self.assertFalse(serial._prev_had_rise(self.root, 2, ["Iron", "Bronze"]))
 
     def test_draft_recall_and_rolling_arc_roadmap_past_ch06(self):
         fake = Fake(plan=lambda p: plan_for(p).replace("Mara Kest", "Mara Kest, Lantern Keeper") if "chapter 3" in p else plan_for(p))
