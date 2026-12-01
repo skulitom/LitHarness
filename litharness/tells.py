@@ -77,8 +77,8 @@ def _paragraphs(text: str) -> list[str]:
         s = line.strip()
         if not s or s == "***":
             return True
-        caps = [c.isupper() for c in s if c.isalpha()]
-        return (len(caps) >= 12 and sum(caps) > 0.8 * len(caps)) or bool(_MACHINE.match(line))
+        up = sum(map(str.isupper, s))
+        return (up >= 10 and (lo := sum(map(str.islower, s))) * 4 < up and up + lo >= 12) or bool(_MACHINE.match(line))
 
     page = "\n".join("" if machine(line) else line for line in text.splitlines())
     return [part.strip() for part in _PARAGRAPH.split(page) if part.strip()]

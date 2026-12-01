@@ -38,7 +38,7 @@ NOTICE_SUFFIX = (
     "cost", "required", "remaining", "remainingthiscontest", "awarded", "gained", "available",
     "anchored", "cleared", "claimed", "complete", "completed", "resolved", "reached", "unlocked",
     "triggered", "activated", "detected", "breached", "reduced", "increased", "restored",
-    "decreased", "updated", "recovery", "stabilized", "breakthrough", "durability", "surging", "spiking", "rising", "falling",
+    "decreased", "updated", "recovery", "stabilized", "breakthrough", "durability", "surging", "spiking", "rising", "falling", "ascended",
 )
 CAP = 24
 
@@ -110,9 +110,9 @@ def fields(text: str) -> list[tuple[str, str, int]]:
             inner = m[1].strip()
             if ENTITY_CARD.match(inner) and not KILL_BANNER.search(inner):
                 card = "entity"
-            elif ITEM_CARD.match(inner) or KILL_BANNER.search(inner):
+            elif ITEM_CARD.match(inner):
                 card = "item"
-            elif SKILL_INLINE.match(inner):
+            elif SKILL_INLINE.match(inner) or KILL_BANNER.search(inner):
                 card = "skill"
             else:
                 for part in re.split(r"\s*\|\s*", inner):
