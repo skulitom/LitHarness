@@ -195,7 +195,7 @@ def replay(sheet: dict[str, str], text: str, ranks: list[str]) -> tuple[dict[str
         # Ignore isolated enemy-appraisal rank flashes jumping >2 Ladder tiers (e.g. Spark -> Apex).
         if ranks and key(_token(raw)) in {key(r) for r in ranks} and before is not None and abs(now - before) > 2:
             continue
-        stored = _token(raw) if re.search(r"(?:->|→|=>)", raw) else raw
+        stored = _token(raw) if re.search(r"(?:->|→|=>)", raw) or value(raw, ranks)[1] is not None else raw
         if name not in current:
             events.append(("new", name, None, stored, offset))
         elif now != before:

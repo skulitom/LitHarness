@@ -239,7 +239,7 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
                                     "If unintentional (not an explicit curse/debuff in PLAN), restore the STATUS SHEET value/max.")
             changed = {sheet.key(e[1]) for e in replayed}
             br_text = "\n".join(m[1] for m in sheet.STATUS.finditer(draft_body))
-            missed = [lbl for lbl, raw in before.items() if sheet.key(lbl) not in changed and "/" not in raw
+            missed = [lbl for lbl, raw in before.items() if sheet.key(lbl) not in changed and raw.strip().isdecimal()
                       and re.search(rf"\+\d+\s+{re.escape(lbl)}\b", br_text, re.I)]
             if missed:
                 notes.insert(0, f"Continuity check: draft grants +N to {', '.join(missed)} inside a summary notice without printing "

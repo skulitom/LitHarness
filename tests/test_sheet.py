@@ -29,6 +29,7 @@ class SheetTests(unittest.TestCase):
         self.assertEqual(sheet.value("Iron → Bronze", RANKS), (2, None))
         self.assertEqual(sheet.value("100/100 -> 120/120", RANKS), (120, 120))
         self.assertEqual(sheet.replay({"Agility": "16"}, "[Agility: 16 -> 18]\n", RANKS)[0]["Agility"], "18")
+        self.assertEqual(sheet.replay({"Health": "50/50"}, "[Health: 60/60 (Restored)]\n", RANKS)[0]["Health"], "60/60")
         after_d, ev_d = sheet.replay({"Unspent Points": "0", "Health": "50/50"}, "[Unspent Points: +3]\n[Health: +10]\n", RANKS)
         self.assertEqual(after_d, {"Unspent Points": "3", "Health": "50/50"})
         self.assertEqual([(k, l, o, n) for k, l, o, n, _ in ev_d], [("rise", "Unspent Points", "0", "3")])

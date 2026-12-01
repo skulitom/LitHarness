@@ -224,12 +224,13 @@ class SerialTests(unittest.TestCase):
         self.assertEqual(fake.asked[-2:], ["plan", "draft"])
 
     def test_polish_flags_unexpected_sheet_regression_in_diagnostics(self):
-        fake = Fake(draft=lambda p: "\n\n".join([PROSE] * 13 + ["[Installed Skills: 2]\n[HP: 80/80]\n[Refinement Complete: +2 Level]\n"]))
+        fake = Fake(draft=lambda p: "\n\n".join([PROSE] * 13 + ["[Installed Skills: 2]\n[HP: 80/80]\n[Refinement Complete: +2 Level]\n[Effect: redirects spells up to +1 Rank]\n"]))
         self.run_new(fake, words=1000)
         self.run_next(fake, polish=True)
         polish_prompt = files.read(self.root / "ch01" / "calls" / "polish-d1" / "prompt.txt")
         self.assertIn("Continuity check: STATUS SHEET had [HP: 100/100] but draft drops it to 80/80", polish_prompt)
         self.assertIn("draft grants +N to Level inside a summary notice", polish_prompt)
+        self.assertNotIn("to Rank inside a summary notice", polish_prompt)
         self.assertIn("Draft is short", polish_prompt)
         self.assertEqual(serial.totals([{"usage": {"input_tokens": 100, "cached_input_tokens": 200, "output_tokens": 10}}])["uncached_input_tokens"], 0)
 
