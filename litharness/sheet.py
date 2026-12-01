@@ -20,7 +20,7 @@ ITEM_CARD = re.compile(
     r"kill\s+confirmed|core\s+fusion|core(?=\s*:)|enchantment|spell[\s-]engine|destiny[\s-]card|destiny\s+invoked|card|"
     r"(?:recognized\s+|binding\s+)?contest|quest|objective|"
     r"(?:artifact|relic|trophy|item|catalyst|consumable|weapon|armor|armour|equipment)"
-    r"(?!\s+(?:consumed|absorbed|used|activated|bound|equipped)\b))\b", re.I)
+    r"(?!\s+(?:consumed|absorbed|used|activated|bound|equipped|updated)\b))\b", re.I)
 CARD_EXIT = re.compile(r"^\s*(?:status|character|sheet)\b", re.I)
 HERO_PROGRESS = re.compile(r"^\s*(?:level(?:\s+(?:up|gained))?|unspent\s+points?)\s*:", re.I)
 LEVEL_BANNER = re.compile(r"(?:^\s*|[-—–;]\s*)level\s+up\b.*(?:\blevel\s+|(?:->|→|=>|:)\s*)(\d+)\b", re.I)
@@ -139,7 +139,7 @@ def fields(text: str) -> list[tuple[str, str, int]]:
                             if block_bare:
                                 del out[block_start:]
                             card = "entity"
-                        if card == "item" and key(field[1]) in {"effect", "description"}:
+                        if card == "item" and key(field[1]) in {"effect", "description", "trait", "passive", "function", "ability"}:
                             card = ""
                         if card == "skill" and (key(field[1]) != "rank" or re.search(r"->|→|=>", field[2])) and not is_notice(field[1]):
                             card = ""

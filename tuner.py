@@ -234,13 +234,19 @@ def run_step(name: str, brief_path: Path, agent: str, anchors: list[str], chapte
     for a in set([agent, *tuning["stage_agents"].values(), *judges]):
         serial.pinned(a)
     print(f"[tuner:{name}] ep {ep_id} slug={slug} agent={agent} tw={tw} disc={action['disc']}", flush=True)
-    serial.new(slug, brief_path, tw, agent, call=call)
-    for rep in serial.next_chapters(slug, chapters, agent, call=call, polish=True):
-        print(f"[tuner:{name}] ep {ep_id} ready: {rep.parent.name}", flush=True)
-    ch_sample = sorted({1, chapters}) if chapters <= 3 else sorted({1, (chapters + 1) // 2, chapters})
-    win_rate, matches = eval_against_anchors(root, slug, anchors, ch_sample, judges, call=call)
-    pen = objective_penalties(slug, tw)
-    reward = composite_reward(win_rate, pen)
+    try:
+        serial.new(slug, brief_path, tw, agent, call=call)
+        rem = chapters - serial.done(sroot)
+        if rem > 0:
+            for rep in serial.next_chapters(slug, rem, agent, call=call, polish=True):
+                print(f"[tuner:{name}] ep {ep_id} ready: {rep.parent.name}", flush=True)
+        ch_sample = sorted({1, chapters}) if chapters <= 3 else sorted({1, (chapters + 1) // 2, chapters})
+        win_rate, matches = eval_against_anchors(root, slug, anchors, ch_sample, judges, call=call)
+        pen = objective_penalties(slug, tw)
+        reward = composite_reward(win_rate, pen)
+    except serial.Stop as err:
+        print(f"[tuner:{name}] ep {ep_id} stopped ({err}); penalizing policy", flush=True)
+        win_rate, matches, pen, reward = 0.0, [], objective_penalties(slug, tw), -0.25
     update_policy(policy, x, ctx_key, action, reward)
     files.save(root / "policy.json", policy)
     row = {"ep": ep_id, "slug": slug, "agent": agent, "ctx": ctx_key, "brief": brief_path.name, "anchors": anchors,
