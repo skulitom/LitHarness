@@ -51,8 +51,7 @@ def native_binary(name: str = "codex", explicit: str | None = None) -> Path:
     path = Path(candidate).resolve()
     if path.suffix.lower() in {".cmd", ".bat", ".ps1"} or (os.name == "nt" and not path.suffix):
         native = path.parent / BUNDLED if name == "codex" else Path(shutil.which(f"{name}.exe") or path)
-        if not explicit and fallback and not native.is_file() and fallback.is_file():
-            native = fallback
+        native = fallback if not explicit and fallback and not native.is_file() and fallback.is_file() else native
         if explicit or native == path or not native.is_file():
             raise ValueError(f"Pass a native {name} executable, not a shell wrapper.")
         path = native
@@ -105,12 +104,10 @@ def parse_result(stdout: str, final: str) -> dict:
     if not final.strip() or not messages or messages[-1].rstrip() != final.rstrip():
         raise Fault("Final artifact does not match the provider's last message")
     usage = turns[0].get("usage") or {}
-    for key in ("input_tokens", "output_tokens", "cached_input_tokens", "reasoning_output_tokens"):
-        value = usage.get(key, None if key in {"input_tokens", "output_tokens"} else 0)
-        if type(value) is not int or value < 0:
-            raise Fault("Missing or invalid token usage")
-    if (usage.get("cached_input_tokens", 0) > usage["input_tokens"]
-            or usage.get("reasoning_output_tokens", 0) > usage["output_tokens"]):
+    if any(type(usage.get(k, None if k in {"input_tokens", "output_tokens"} else 0)) is not int
+           or usage.get(k, 0) < 0 for k in ("input_tokens", "output_tokens", "cached_input_tokens", "reasoning_output_tokens")):
+        raise Fault("Missing or invalid token usage")
+    if usage.get("cached_input_tokens", 0) > usage["input_tokens"] or usage.get("reasoning_output_tokens", 0) > usage["output_tokens"]:
         raise Fault("Cached or reasoning tokens exceed their totals")
     return usage
 
@@ -119,13 +116,17 @@ def codex_read(stdout: str, final: Path, model: str) -> dict:
     return parse_result(stdout, files.read(final) if final.is_file() else "")
 
 
+def _json(stdout: str) -> object:
+    try:
+        return json.loads(stdout)
+    except ValueError as error:
+        raise Fault("Provider returned a malformed result") from error
+
+
 def claude_read(stdout: str, final: Path, model: str) -> dict:
     """Stores the answer of `claude -p --output-format json` and returns its usage in Codex's terms:
     one clean turn, without tools, served by the model asked for."""
-    try:
-        reply = json.loads(stdout)
-    except ValueError as error:
-        raise Fault("Provider returned a malformed result") from error
+    reply = _json(stdout)
     if not isinstance(reply, dict) or reply.get("is_error") or reply.get("subtype") != "success":
         raise Fault("Provider did not complete one clean turn; inspect events.jsonl")
     if (reply.get("stop_reason") not in {None, "end_turn"} or reply.get("num_turns") not in {None, 1}
@@ -139,10 +140,7 @@ def claude_read(stdout: str, final: Path, model: str) -> dict:
 
 def api_read(stdout: str, final: Path, model: str) -> dict:
     """One finished Messages API turn by the model asked for: its text blocks, after any thinking, and no tools."""
-    try:
-        reply = json.loads(stdout)
-    except ValueError as error:
-        raise Fault("Provider returned a malformed result") from error
+    reply = _json(stdout)
     blocks = reply.get("content") if isinstance(reply, dict) else None
     if not isinstance(blocks, list) or reply.get("stop_reason") != "end_turn" or any(
             not isinstance(b, dict) or b.get("type") not in {"text", "thinking", "redacted_thinking"} for b in blocks):
@@ -170,9 +168,8 @@ def environment() -> dict[str, str]:
 
 
 def no_git(path: Path) -> Path:
-    for folder in (path, *path.parents):
-        if (folder / ".git").exists():
-            raise Fault(f"Working directory is inside a git tree: {folder}")
+    if found := next((f for f in (path, *path.parents) if (f / ".git").exists()), None):
+        raise Fault(f"Working directory is inside a git tree: {found}")
     return path
 
 
@@ -353,10 +350,8 @@ def send(prompt: str, directory: Path, *, system: str, agent: str, runner=subpro
             receipt["returncode"] = result.returncode
             if result.returncode:
                 detail = _failure(result.stdout, result.stderr)
-                msg = f"Provider exited {result.returncode}: {detail} (see {directory})" if detail else f"Provider exited {result.returncode}; see {directory}"
-                if detail and UNRETRYABLE.search(detail):
-                    raise ValueError(msg)
-                raise Fault(msg)
+                msg = f"Provider exited {result.returncode}" + (f": {detail} (see {directory})" if detail else f"; see {directory}")
+                raise (ValueError if detail and UNRETRYABLE.search(detail) else Fault)(msg)
             receipt["usage"] = AGENTS[name].read(result.stdout.decode("utf-8", "replace"), final_path, model)
             receipt.update(status="completed", output_sha256=files.digest(final_path))
             return files.read(final_path), receipt
@@ -386,8 +381,7 @@ def canary(agent: str, runner=subprocess.run) -> list[str]:
         for step in (["init", "-q"], ["add", "-A"], ["commit", "-qm", f"CANARY-{nonce['commit']}"]):
             run_quietly(runner, git + step, timeout=60, check=True)
         files.write(repo / f"GIT_CONTEXT_LEAKED_{nonce['untracked']}", "")
-        work = repo.parent / "empty" if name == "agy" else repo
-        work.mkdir(exist_ok=True)
+        (work := repo.parent / "empty" if name == "agy" else repo).mkdir(exist_ok=True)
         answer, _ = send(prompts.CANARY.format(control=nonce["control"]), directory, system=prompts.SYSTEM,
                          agent=agent, runner=runner, cwd=work)
     seen = answer + files.read(directory / "events.jsonl") + files.read(directory / "stderr.txt")

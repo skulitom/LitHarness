@@ -1,12 +1,8 @@
 """Byte-exact atomic writes, hashes, and locks that are cleared only when their holder provably ended."""
 from __future__ import annotations
 
-import hashlib
-import json
-import os
+import hashlib, json, os, re, time
 from pathlib import Path
-import re
-import time
 
 HOLDER = re.compile(r"^litharness pid=(\d+) start=(\S+) ")
 

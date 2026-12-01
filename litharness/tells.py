@@ -21,6 +21,7 @@ PATTERNS: dict[str, re.Pattern[str]] = {
         r"(?<!\bon )(?<!\bin )(?<!\bby )\bthe way (?:he|she|they|you|i|we|it|a|an|the|somebody|people|everybody|nobody)\b", re.I),
 }
 _TOKEN = re.compile(r"[A-Za-z][A-Za-z'’]*")
+_CHAIN_AND = re.compile(r"(?<!^)(?<!-)(?<!\bhundred )(?<!\bthousand )\band\b(?!-)", re.I)
 _STOP = frozenset(
     "that this with from they them their there then than were when what have been into over your "
     "will would could about which where while after before because zero four five seven eight nine "
@@ -128,7 +129,7 @@ def locate(text: str) -> dict[str, list[str]]:
                 tokens = [token.lower() for token in _TOKEN.findall(sentence)]
                 content = Counter(t for t in tokens if len(t) >= 4 and t not in _STOP)
                 whole = {"echo": len(tokens) >= 6 and sum(n >= 2 for n in content.values()) >= 2,
-                         "chained_and": tokens.count("and") >= CHAIN_ANDS,
+                         "chained_and": any(len(_CHAIN_AND.findall(p.strip().lstrip('"\'“‘* '))) >= CHAIN_ANDS for p in re.split(r"[;—]", sentence)),
                          "long": words(sentence) > LONG_WORDS}
                 hits += [family for family, hit in whole.items() if hit]
             for family in hits:

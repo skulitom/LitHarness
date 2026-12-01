@@ -156,10 +156,7 @@ def bad(label: str, raw: str, ranks: list[str], known: bool, allow_over: bool = 
     parsed = sheet.value(raw, ranks)
     if parsed is None:
         return f"[{label}: {raw}] does not parse" if known else None
-    number, size = parsed
-    if size is None:
-        return None
-    if size < 1 or (number > size and not (allow_over and OVERCHARGE.search(raw))):
+    if parsed[1] is not None and (parsed[1] < 1 or (parsed[0] > parsed[1] and not (allow_over and OVERCHARGE.search(raw)))):
         return f"[{label}: {raw}] is not a pool n/m with m >= 1 and n <= m"
     return None
 

@@ -27,24 +27,19 @@ LEVEL_BANNER = re.compile(r"(?:^\s*|[-—–;]\s*)level\s+up\b.*(?:\blevel\s+|(?
 RANK_BANNER = re.compile(
     r"^\s*rank\s+(?:up|promotion|advancement|breakthrough|ascension)\b"
     r"(?:.*(?:->|→|=>)\s*([^\[\]\n]+)|[^:\n]*:\s*([A-Za-z][A-Za-z0-9'-]*(?:\s+[A-Za-z0-9'-]+)?[!.]?))$", re.I)
-NOTICE_KEYS = frozenset({
-    "requiredrank", "reward", "reach", "duration", "cooldown", "range", "type", "skillrank",
-    "grade", "tier", "rarity", "effect", "description", "note", "warning", "notice", "error",
-    "invalidanchor", "target", "targets", "targetgrade", "targetrank", "monstergrade", "slotcapacity",
-    "levelup", "experience", "xp", "requirement", "requirements", "condition", "source", "harvest",
-    "contribution", "prey", "preygrade", "preyovercome", "titlebenefit", "disputeresolved",
-    "skilltaken", "promotion", "rankup", "temporaryclaim", "skillimpression", "humanallocation",
-    "streetroute", "escortdesignationrequired", "streetpassage", "currentskillretained",
-    "skillsafterinstallation", "storedmana", "storedcharge", "storedenergy",
-})
-NOTICE_SUFFIX = (
-    "cost", "required", "remaining", "remainingthiscontest", "awarded", "gained", "available",
-    "anchored", "cleared", "claimed", "complete", "completed", "resolved", "reached", "locked",
-    "triggered", "activated", "detected", "breached", "reduced", "increased", "restored",
-    "decreased", "updated", "recovery", "stabilized", "breakthrough", "durability", "surging", "spiking",
-    "rising", "falling", "ascended", "expanded", "extended", "upgraded", "evolved", "elimination", "eliminations",
-    "threatgrade", "threatrank", "consumed", "absorbed", "regenerated", "recovered", "replenished", "refilled",
-)
+NOTICE_KEYS = frozenset(
+    "requiredrank reward reach duration cooldown range type skillrank grade tier rarity effect description note "
+    "warning notice error invalidanchor target targets targetgrade targetrank monstergrade slotcapacity levelup "
+    "experience xp requirement requirements condition source harvest contribution prey preygrade preyovercome "
+    "titlebenefit disputeresolved skilltaken promotion rankup temporaryclaim skillimpression humanallocation "
+    "streetroute escortdesignationrequired streetpassage currentskillretained skillsafterinstallation "
+    "storedmana storedcharge storedenergy".split())
+NOTICE_SUFFIX = tuple(
+    "cost required remaining remainingthiscontest awarded gained available anchored cleared claimed complete "
+    "completed resolved reached locked triggered activated detected breached reduced increased restored decreased "
+    "updated recovery stabilized breakthrough durability surging spiking rising falling ascended expanded extended "
+    "upgraded evolved elimination eliminations threatgrade threatrank consumed absorbed regenerated recovered "
+    "replenished refilled".split())
 CAP = 24
 
 

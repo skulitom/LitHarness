@@ -33,6 +33,11 @@ class TellsTests(unittest.TestCase):
         self.assertIn("antithesis", families("It wasn't merely sound—it was thunder."))
         self.assertEqual(families("He wanted those boots more than he had ever wanted gold."), set())
         self.assertEqual(families("Forty-six Strength, forty-nine Agility, and fifty-nine Willpower stacked fifteen percent over fifteen percent."), set())
+        self.assertIn("chained_and", families("He tripped, and rolled, and scrambled up, and ran."))
+        self.assertEqual(families("And a flat ten percent discount on both Mana cost and recoil for storm and blade skills?"), set())
+        self.assertEqual(families("His reserves jumped—six hundred and twenty Health, five hundred and twenty Mana."), set())
+        self.assertEqual(families("The archway of blue-and-gold light carried the scent of pine smoke, cold stone, and rain."), set())
+        self.assertEqual(families("He rolled his shoulders and flicked his hand; a spark of lightning and dark red aura vanished."), set())
         self.assertEqual(families(PLAIN), set())
         self.assertEqual(tells.over(PLAIN), [])
 
