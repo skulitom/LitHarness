@@ -154,8 +154,10 @@ def new(slug: str, brief_file: Path, words: int, agent: str, call=transport.send
     elif files.load(root / "serial.json")["brief"] != files.sha(brief.encode()):
         raise Stop(f"{slug} exists with a different brief; edit its brief.md, or choose another slug")
     if not (root / "ch00" / "bible.md").is_file():
-        bible = stage(root, 0, "pitch", prompts.PITCH, [("brief", "brief.md", text(root, "brief.md"))],
-                      lambda out: checks.hard("pitch", out, brief=brief), call, agent)
+        tune = files.load(root / "tuning.json") if (root / "tuning.json").is_file() else {}
+        p_parts = [("brief", "brief.md", text(root, "brief.md"))] + ([("diagnostics", "tuning.json#pitch", tune["pitch_note"])] if tune.get("pitch_note") else [])
+        bible = stage(root, 0, "pitch", prompts.PITCH, p_parts,
+                      lambda out: checks.hard("pitch", out, brief=brief), call, (tune.get("stage_agents") or {}).get("pitch", agent))
         sys_sec = checks.section(bible, ("System & Mechanics", "System")) or ""
         keep(root, "ch00/sheet.txt", sheet.render(sheet.start(sys_sec)))
         keep(root, "ch00/bible.md", bible)
@@ -176,6 +178,8 @@ def _prev_had_rise(root: Path, n: int, ranks: list[str]) -> bool:
 def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
     """Plan, draft, polish, check, sheet replay, and report for chapter n."""
     here, last, target = f"ch{n:02d}", f"ch{n - 1:02d}", files.load(root / "serial.json")["words"]
+    tune = files.load(root / "tuning.json") if (root / "tuning.json").is_file() else {}
+    s_agent = lambda k: (tune.get("stage_agents") or {}).get(k, agent)  # noqa: E731
     bible, before_text = text(root, "ch00/bible.md"), text(root, f"{last}/sheet.txt")
     sys_sec = checks.section(bible, ("System & Mechanics", "System")) or ""
     ranks, before = sheet.ladder(sys_sec), sheet.read(before_text)
@@ -206,10 +210,11 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
                        f"write a 6-chapter arc roadmap (`Chapter {n}: ...` through `Chapter {n + 5}: ...`, 1-2 sentences each) "
                        f"escalating past the prior arc from STATE, Open threads, and World, Scale & Mystery toward an arc climax "
                        f"in chapter {n + 5}, then state chapter {n}'s pacing mode.")] * (n > 6 and n == arc_s)
+        t_plan = [("diagnostics", "tuning.json#plan", tune["plan_note"])] if tune.get("plan_note") else []
         output = stage(root, n, "plan", prompts.PLAN,
-                       base + plan_arc + state + [p for p in earlier if p[2].strip()] + previous + momentum + arc_prompt,
+                       base + plan_arc + state + [p for p in earlier if p[2].strip()] + previous + momentum + arc_prompt + t_plan,
                        lambda out: checks.hard("plan", out, n=n, ranks=ranks, before=before, need_numeric_rise=need_rise),
-                       call, agent)
+                       call, s_agent("plan"))
         state_out, plan_out = checks.split(output)
         keep(root, f"{here}/state.md", state_out)
         keep(root, f"{here}/plan.md", plan_out)
@@ -228,15 +233,18 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
             tail = [("state", f"{here}/state.md", text(root, f"{here}/state.md")), ("plan", f"{here}/plan.md", plan)]
             room = min(3500, MAX_REQUEST - len(prompts.DRAFT) - sum(len(b) + 30 for _, _, b in base + active_arc + previous + tail) - 400)
             rec = recall.recall(root, n, plan, room) if n > 2 and room >= recall.PASSAGE else ""
-            parts = base + active_arc + ([("recall", f"{here}/plan.md#recall", rec)] if rec else []) + previous + tail
-            raw = stage(root, n, "draft", prompts.DRAFT, parts, check_ch, call, agent)
+            t_draft = [("diagnostics", "tuning.json#draft", tune["draft_note"])] if tune.get("draft_note") else []
+            parts = base + active_arc + ([("recall", f"{here}/plan.md#recall", rec)] if rec else []) + previous + tail + t_draft
+            raw = stage(root, n, "draft", prompts.DRAFT, parts, check_ch, call, s_agent("draft"))
             files.write(root / here / "final.md", raw)
             keep(root, f"{here}/draft.md", checks.normalize(raw)[0])
     draft_body = text(root, f"{here}/draft.md")
     draft_shape = tells.shape(draft_body) if polish else None
     if not (root / here / "chapter.md").is_file():
         if polish:
-            notes, dw = tells.diagnose(draft_body, draft_shape), tells.words(draft_body)
+            notes, dw = tells.diagnose(draft_body, draft_shape, cfg=tune.get("diag")), tells.words(draft_body)
+            if tune.get("polish_note"):
+                notes.append(tune["polish_note"])
             replayed = sheet.replay(before, draft_body, ranks)[1]
             for kind, lbl, old, new, _ in replayed:
                 if kind == "fall" and not re.search(r"unspent|point|burden|heat|load|fatigue|stress|corrupt", lbl, re.I):
@@ -250,7 +258,7 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
                 notes.insert(0, f"Continuity check: draft grants +N to {', '.join(missed)} inside a summary notice without printing "
                                 f"standalone [{missed[0]}: new] lines—print each changed STATUS SHEET label on its own [Label: value] line.")
             if dw > round(1.30 * target):
-                lo, hi = max(target, round(dw * 0.68)), max(round(1.15 * target), round(dw * 0.80))
+                lo, hi = max(target, round(dw * tune.get("trim_lo", 0.68))), max(round(1.15 * target), round(dw * tune.get("trim_hi", 0.80)))
                 notes.insert(0, f"Draft is long ({dw}w vs {target}w target; hard cap {int(2.80 * target)}w): "
                                 f"trim redundant description, recap, and stacked sensory beats down to ~{lo}-{hi}w while keeping every plot event and System line.")
             elif dw < round(0.80 * target):
@@ -268,7 +276,7 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
             parts = [("voice", "ch00/bible.md#voice", checks.voice_reference(bible)), ("sheet", f"{last}/sheet.txt", before_text),
                      ("state", f"{here}/state.md", text(root, f"{here}/state.md")), ("plan", f"{here}/plan.md", plan),
                      ("diagnostics", f"{here}/diagnostics", diag), ("draft", f"{here}/draft.md", draft_body)]
-            polished = stage(root, n, "polish", prompts.POLISH, parts, check_ch, call, agent)
+            polished = stage(root, n, "polish", prompts.POLISH, parts, check_ch, call, s_agent("polish"))
             keep(root, f"{here}/chapter.md", checks.normalize(polished)[0])
         else:
             keep(root, f"{here}/chapter.md", draft_body)

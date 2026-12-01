@@ -200,9 +200,9 @@ def shape(text: str) -> dict:
     }
 
 
-def diagnose(text: str, s: dict | None = None, located: dict | None = None) -> list[str]:
+def diagnose(text: str, s: dict | None = None, located: dict | None = None, cfg: dict | None = None) -> list[str]:
     """Actionable craft diagnostics for the polish pass, calibrated on Top-50 3rd-person RoyalRoad prose."""
-    s, located, notes, n_words = s or shape(text), located or locate(text), [], words(text)
+    s, located, c, notes, n_words = s or shape(text), located or locate(text), cfg or {}, [], words(text)
     add = notes.append
     if s["para_median"] < 18 or s["para_ge50_share"] < 0.10 or s["para_le12_share"] > 0.48:
         add(f"Paragraphs are too fragmented (median {s['para_median']:.0f}w, {s['para_le12_share']:.0%} <=12w, {s['para_ge50_share']:.0%} >=50w vs top-genre ~26-34w median). Merge short narration beats into varied 20-80w paragraphs and add brief action beats to bare dialogue while keeping every new speaker on their own paragraph.")
@@ -216,7 +216,7 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None) -> l
         add(f"Sentence cadence is overly clipped (median {s['median']:.0f} words, {s['short_share']:.0%} <=5 words, {s['long_sent_share']:.0%} >=20 words vs 3rd-person genre ~18%+). Weave flowing 20-35 word multi-clause sentences with 'when'/'as'/'before' openers, relative clauses, and natural commas.")
     elif (s["median"] > 15.0 or s["long_sent_share"] > 0.32) and n_words >= 600:
         add(f"Sentences run overly long/ornate (median {s['median']:.0f}w, {s['long_sent_share']:.0%} >=20w vs 3rd-person genre ~11-13w median, ~18-28% >=20w). Trim stacked modifiers and weave in punchier 6-14 word beats.")
-    if s["comma_1k"] < 46.5 and n_words >= 600:
+    if s["comma_1k"] < c.get("comma_floor", 46.5) and n_words >= 600:
         need = max(15, round((54.0 - s["comma_1k"]) * n_words / 1000))
         add(f"Low comma/clause flow ({s['comma_1k']:.1f} commas/1k vs 3rd-person genre ~58/1k). Weave at least ~{need} natural commas via introductory 'When'/'As'/'Before' clauses, relative 'who'/'which' clauses, and layered ', and'/ ', but' beats.")
     if s["start_article"] > 0.155 and n_words >= 600:
@@ -227,7 +227,7 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None) -> l
         add(f"Overusing stiff spatial prepositions 'beneath'/'beside' ({s['spatial_1k']:.1f}/1k vs genre ~0.2/1k). Swap most occurrences for plain everyday words like 'under', 'next to', or 'by'.")
     if s["glue_1k"] > 4.2 and n_words >= 400:
         add(f"Repetitive 'while'/'without' clause glue ({s['glue_1k']:.1f}/1k vs genre ~1.9/1k). Vary sentence structure directly instead of chaining clauses with 'while' and 'without'.")
-    if s["ly_1k"] < 12.5 and n_words >= 600:
+    if s["ly_1k"] < c.get("ly_floor", 12.5) and n_words >= 600:
         need = max(10, round((16.0 - s["ly_1k"]) * n_words / 1000))
         add(f"Voice reads overly stripped/terse ({s['ly_1k']:.1f} '-ly' adverbs/1k vs 3rd-person genre ~16-18/1k). Weave at least ~{need} natural storytelling adverbs ('suddenly', 'slowly', 'finally', 'actually', 'apparently', 'completely', 'immediately', 'carefully', 'easily').")
     if s["word_len"] < 4.30 and n_words >= 600:
@@ -247,20 +247,20 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None) -> l
         add(f"Low questioning thought or dialogue ({s['quest_1k']:.1f} '?'/1k vs genre ~6.0/1k). Let the protagonist wonder, doubt, and puzzle out threats or build choices in real questions.")
     if s["prop_1k"] > 3.5 and n_words >= 600:
         add(f"Overusing cramped physical/hardware props ({s['prop_1k']:.1f}/1k vs genre ~0.0-0.5/1k: rail/brass/shelf/heel/thumb/ribs/gap/strip/seam/sideways/hauled). Zoom out to magic, mana/aura sensation, body and mind surges, character eyes/voices, and the wider world.")
-    if s["hype_1k"] > 5.5 and n_words >= 600:
+    if s["hype_1k"] > c.get("hype_cap", 5.5) and n_words >= 600:
         top = ", ".join(f"{w} x{c}" for w, c in s.get("hype_top", ()))
         add(f"Overusing stock dramatic modifiers/jewel-tone clichés ({s['hype_1k']:.1f}/1k vs genre ~1.2/1k; {top}). Replace most with plain, varied everyday colors, body words, and verbs (e.g. red/purple/blue/dark stone/chest/wailed).")
     if s["dash_1k"] > 4.5 and n_words >= 600:
         add(f"Overusing em-dashes ({s['dash_1k']:.1f}/1k vs 3rd-person genre ~0.4-3/1k). Replace most mid-sentence em-dashes with natural commas, periods, or conjunctions.")
-    if s["was_1k"] < 17.0 and n_words >= 600:
+    if s["was_1k"] < c.get("was_floor", 17.0) and n_words >= 600:
         need = max(18, round((21.5 - s["was_1k"]) * n_words / 1000))
         ex = f" (e.g. from this draft: {'; '.join(repr(x) for x in s['was_ex'])})" if s.get("was_ex") else ""
         add(f"Too few ordinary 'was'/'were'/'had' verbs ({s['was_1k']:.1f}/1k vs genre ~26/1k). Rewrite at least ~{need} sentences into active past progressive ('was burning', 'were closing in'), past perfect ('had already', 'had never seen'), or plain state ('the air was thick')—never expand contractions like wasn't/didn't/hadn't into 'was not'/'did not'{ex}.")
-    if s["but_1k"] < 4.2 and n_words >= 600:
+    if s["but_1k"] < c.get("but_floor", 4.2) and n_words >= 600:
         need = max(12, round((6.2 - s["but_1k"]) * n_words / 1000))
         ex = f" (e.g. from this draft: {'; '.join(repr(x) for x in s['but_ex'])})" if s.get("but_ex") else ""
         add(f"Too rarely using the everyday conjunction 'but' ({s['but_1k']:.1f}/1k vs genre ~6.6/1k). Replace 'Still,'/'Instead,'/'Though'/'Yet' and join at least ~{need} contrast pairs with ', but' or punchy 'But ...' sentence starts (e.g. 'He swung hard. The shield held.' -> 'He swung hard, but the shield held.'){ex}.")
-    if s["ing_1k"] > 9.5 and n_words >= 600:
+    if s["ing_1k"] > c.get("ing_cap", 9.5) and n_words >= 600:
         sample = ", ".join(dict.fromkeys(s["ing_hits"][:6]))
         add(f"Overusing trailing ', -ing' participial clauses ({s['ing_1k']:.1f}/1k vs genre ~5.9/1k; e.g. {sample}). Cut half of these ', <verb>ing' tails into finite clauses using 'As'/'When', 'was'/'were'/'had', or ', but' while keeping comma flow (e.g. 'Heat washed over him, blistering paint and leaving soot' -> 'As heat washed over him, it blistered the paint, and soot was already coating the wall.').")
     if s["hyph_1k"] > 7.0 and n_words >= 600:
