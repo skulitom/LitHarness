@@ -92,8 +92,9 @@ errands), the protagonist's internal reaction and buildcraft thoughts, and the c
 Balance kinetic action with lively banter, loot appraisal, and world curiosity.
 ## Progression
 What tangible growth, combat victory, level/rank up, attribute allocation, skill gain or upgrade,
-title, or loot payoff happens on the page. When the hero earns stat points or a new power, let
-them actively allocate, test, or exploit it on-page rather than endlessly deferring it!
+title, or loot payoff happens on the page. Tie each upgrade to a felt limitation, cost, or earlier
+failure so buildcraft forces hard tactical choices. When the hero earns stat points or a new power,
+let them actively allocate, test, or exploit it on-page rather than endlessly deferring it!
 Include one line in this form:
 Rise: Label: old -> new | scene k | the on-page action that earns it
 (Prefer a STATUS SHEET label—e.g. Level: 1 -> 2, Strength: 8 -> 10, Mana: 40/40 -> 55/55, or
@@ -120,9 +121,8 @@ Write in close third person, past tense.
 Commercial RoyalRoad / Kindle Unlimited LitRPG & Progression Fantasy craft standard:
 - **Rich, conversational storytelling voice & magical wonder**: Write like a #1 RoyalRoad / Kindle
   Unlimited author—NOT stiff MFA prose, cramped hardware props (`rail`/`brass`/`shelf`/`heel`/`thumb`/
-  `ribs`/`gap`/`strip`/`seam`/`sideways`/`hauled`), or stock dramatic modifiers (`straight`/`jagged`/
-  `blinding`/`crisp`/`humming`/`cleanly`/`snapped`/`roaring`/`sharp`/`razor`/`heavy`/`glowing`/`pale`/
-  `cracked`/`pulsing`/`smoking`/`flared`/`violently`). Zoom out to magic, mana/aura, body/mind surges,
+  `ribs`/`seam`/`hauled`), or stock dramatic modifiers (`jagged`/`blinding`/`crisp`/`humming`/`roaring`/
+  `razor`/`glowing`/`cracked`/`pulsing`/`flared`/`violently`). Zoom out to magic, mana/aura, body/mind surges,
   eyes/voices, and the wider world. Write with active past progressive (`was burning`, `were closing
   in`), past perfect (`had already`, `had never`), plain `, but` / `But ...` turns (don't swap `but`
   for `though`/`instead`!), everyday words ("just", "really", "still", "maybe", "honestly"), natural
@@ -139,11 +139,13 @@ Commercial RoyalRoad / Kindle Unlimited LitRPG & Progression Fantasy craft stand
   second"`, `"so hard his..."`, `"whole damn"`). Never wrap inline skills or stats in backticks.
 - **Savor LitRPG progression & buildcraft**: Whenever the hero levels up, earns a skill, checks
   their status, spends attribute points, or loots something rare, give them real space on the page
-  to read it, do the math, feel the surge of power, and get excited about their build!
+  to read it, do the math, feel the surge of power, and get excited about their build! Let the
+  hero's lived craft shape how they fight and build.
 - **Living dialogue**: Ground speech with expressions, gestures, and reactions (trailing `...`
   welcome in speech and startled thoughts), and start a new paragraph whenever a different character
   speaks—never combine two speakers in one paragraph. Show distinct character voices directly rather
-  than copying bible or plan voice similes verbatim into narration.
+  than copying bible or plan voice similes verbatim into narration. Give rivals sharp,
+  self-interested motives instead of stock villain taunts.
 - **Clean contiguous System blocks**: Put each System notification, skill card, or status line
   on its own line in square brackets as a tight contiguous block (no blank lines inside a window;
   blank lines only before and after). Print only changed lines or fresh cards after an initial
@@ -167,10 +169,8 @@ expansion range). Keep close third person, past tense, and tight contiguous `[..
 
 Focus your edit on making the prose genuinely indistinguishable from top published LitRPG:
 1. **Enrich voice & cut prop/modifier crutches**: Replace stiff prepositions ("beneath", "beside"),
-   action crutches ("for one <adj> second", "so hard his...", "whole damn"), cramped props
-   (`rail`/`brass`/`shelf`/`heel`/`thumb`/`ribs`/`sideways`), and stock dramatic modifiers flagged in
-   diagnostics (`straight`/`jagged`/`blinding`/`crisp`/`snapped`/`roaring`/`sharp`/`heavy`/`glowing`/
-   `pale`/`cracked`/`pulsing`/`smoking`/`flared`) with plainspoken LitRPG storytelling: magic/aura/world
+   action crutches ("for one <adj> second", "so hard his...", "whole damn"), and any cramped props
+   or stock dramatic modifiers flagged in PROSE DIAGNOSTICS with plainspoken LitRPG storytelling: magic/aura/world
    detail, eyes and voices, plain `was`/`were`/`had`, natural `but`, contractions, everyday words
    ("just", "really", "still"), and adverbs ("suddenly", "slowly", "finally", "actually", "carefully").
 2. **Replace detached irony & AI tells with direct heat**: Rewrite `"Not X. Y."`, `"wasn't just

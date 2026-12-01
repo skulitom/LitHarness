@@ -85,14 +85,15 @@ Added Antigravity CLI (`agy`, default `gemini-4-neon`, effort `medium`) in `tran
 stream-json I/O, strict tool/credit isolation (`useG1Credits=false`), `input_tokens + cache_read_tokens`
 accounting, Windows `_tempdir()` cleanup, and `canary agy` version pinning.
 
-## 2026-12-01 multi-genre-neon-and-codex-parity
-Verified across 275+ chapters and all 9/9 brief genres on Neon (92ch / 436k+ words) plus Codex
-`isekai-v4` (18/18 `0/6 & 0/3`, 44k words) and `cultivation-v86-codex` (19/19 draw-1, 6/6 in 0-2
-band & `0/18` surface, 8/8 sheet labels): `slot-v84` 24ch/109k 4-arc full-novel Neon (24/24
-`0/72` surface, 18/18 Arc 2-4 in 0-2 band, 0/33 banned hits, 9/9 spotless sheet labels, 30-feat
-RMS `1.05` vs RR3 `1.50`); `dungeon-neon` 12ch/59k (`27/27` draw-1 Ch 4-12, 12/12 surface, RMS
-`1.06`); `cook-neon` 18ch/86k; `dungeon-hyd` 24ch/73k; plus 6ch sweeps on `hunter`/`cultivation`/
-`cyber`/`healer`/`isekai`/`regressor-neon`. Hardened `sheet.py` (gear bind/equip/consume exits,
-`Current`/`Max` aliases, `locked` suffix, bare-name rewind, direct `read`, XP/Ascension banners,
-anchored `ladder`), `checks.py` (overcharged pools, stale-Rise, 2.80x), `recall.py` (stub merge),
-`prompts.py` (diversity refresh), and `tells.py` (RR3 calibration, `but_ex` fallback, number-stop `echo`).
+## 2026-12-01 multi-genre-neon-codex-parity-and-arena
+Verified across 330+ chapters, both backends, and 9/9 genres: 148/148 consecutive draw-1 stages
+across four 12ch 2-arc serials (`healer-neon`, `regressor-neon`, `cyber-neon`, `cultivation-v86-codex`)
+plus `slot-v84` 24ch/109k and `owen-arcade-v96` 6ch -> 90/90 `surface 0/3`, Prose-30 med RMS `0.72-0.77`
+vs RR3 `1.30` (p25 `0.97`). Hardened `sheet.py` (gear/consume/bind exits, `Current`/`Max` aliases,
+rank arrows after victory banners, leaderboard/timer/recommended filters, anchored `ladder`),
+`checks.py` (overcharge pools, 2500w bible cap), `recall.py` (stub merge), `tells.py` (scaled `comma`/`contr`,
+number-stop `echo`, precise `chained_and`, sentence-start `plain_s`), and `prompts.py` (diversity refresh).
+Added `arena.py` (blinded, order-swapped, cross-family Bradley-Terry Elo + shuffled coherence control):
+`cup-01` (60 calls) hit 87-93% consistency, 43-53% Slot-A neutrality, and 100% control detection, ranking
+`cultivation-v86-codex` (1939) > `healer-neon` (1606) > `regressor-neon` (1535) > `cyber-neon` (1465) >
+`slot-v84` (1394) > shuffled (1061) and motivating Wave 99's felt-cost buildcraft & sharp-rival rules.
