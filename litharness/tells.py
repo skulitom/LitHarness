@@ -44,7 +44,7 @@ _PROP_TIC = re.compile(
 _HYPE_TIC = re.compile(
     r"\b(?:straight|jagged|blinding|crisp|humming|cleanly|snapped|roaring|sharp|razor|"
     r"heavy|glowing|pale|cracked|pulsing|smoking|flared|violently|"
-    r"violet|crimson|obsidian|sapphire|shrieked|shrieking|sternum|furious|furiously)\b", re.I)
+    r"violet|crimson|obsidian|sapphire|cobalt|amber|scarlet|indigo|shrieked|shrieking|sternum|furious|furiously|breathless)\b", re.I)
 _DASH = re.compile(r"—|--")
 _WAS = re.compile(r"\b(?:was|were|had)\b", re.I)
 _BUT = re.compile(r"\bbut\b", re.I)
@@ -232,9 +232,10 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None) -> l
     if s["glue_1k"] > 4.2 and n_words >= 400:
         notes.append(f"Repetitive 'while'/'without' clause glue ({s['glue_1k']:.1f}/1k vs genre ~1.9/1k). "
                      "Vary sentence structure directly instead of chaining clauses with 'while' and 'without'.")
-    if s["ly_1k"] < 11.5 and n_words >= 600:
+    if s["ly_1k"] < 12.5 and n_words >= 600:
+        need = max(10, round((16.0 - s["ly_1k"]) * n_words / 1000))
         notes.append(f"Voice reads overly stripped/terse ({s['ly_1k']:.1f} '-ly' adverbs/1k vs 3rd-person genre ~16-18/1k). "
-                     "Weave natural storytelling adverbs ('suddenly', 'slowly', 'finally', 'actually', 'apparently', 'completely', 'immediately', 'carefully', 'easily').")
+                     f"Weave at least ~{need} natural storytelling adverbs ('suddenly', 'slowly', 'finally', 'actually', 'apparently', 'completely', 'immediately', 'carefully', 'easily').")
     if s["word_len"] < 4.30 and n_words >= 600:
         notes.append(f"Diction reads overly stripped/monosyllabic (mean word length {s['word_len']:.2f} vs 3rd-person genre ~4.50). "
                      "Enrich narration with expressive fantasy/LitRPG sensory, tactical, and atmospheric vocabulary instead of bare one-syllable action verbs.")
@@ -269,14 +270,16 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None) -> l
         notes.append(f"Overusing em-dashes ({s['dash_1k']:.1f}/1k vs 3rd-person genre ~0.4-3/1k). "
                      "Replace most mid-sentence em-dashes with natural commas, periods, or conjunctions.")
     if s["was_1k"] < 17.0 and n_words >= 600:
+        need = max(18, round((21.5 - s["was_1k"]) * n_words / 1000))
         ex = f" (e.g. from this draft: {'; '.join(repr(x) for x in s['was_ex'])})" if s.get("was_ex") else ""
         notes.append(f"Too few ordinary 'was'/'were'/'had' verbs ({s['was_1k']:.1f}/1k vs genre ~26/1k). "
-                     f"Rewrite at least 18-24 sentences into active past progressive ('was burning', 'were closing in'), "
+                     f"Rewrite at least ~{need} sentences into active past progressive ('was burning', 'were closing in'), "
                      f"past perfect ('had already', 'had never seen'), or plain state ('the air was thick'){ex}.")
-    if s["but_1k"] < 3.5 and n_words >= 600:
+    if s["but_1k"] < 4.2 and n_words >= 600:
+        need = max(12, round((6.2 - s["but_1k"]) * n_words / 1000))
         ex = f" (e.g. from this draft: {'; '.join(repr(x) for x in s['but_ex'])})" if s.get("but_ex") else ""
         notes.append(f"Too rarely using the everyday conjunction 'but' ({s['but_1k']:.1f}/1k vs genre ~6.6/1k). "
-                     f"Replace 'Still,'/'Instead,'/'Though'/'Yet' and join 12-18 split contrast sentences with ', but' or 'But ...'{ex}.")
+                     f"Replace 'Still,'/'Instead,'/'Though'/'Yet' and join at least ~{need} split contrast sentences with ', but' or 'But ...'{ex}.")
     if s["ing_1k"] > 9.5 and n_words >= 600:
         sample = ", ".join(dict.fromkeys(s["ing_hits"][:6]))
         notes.append(f"Overusing trailing ', -ing' participial clauses ({s['ing_1k']:.1f}/1k vs genre ~5.9/1k; e.g. {sample}). "

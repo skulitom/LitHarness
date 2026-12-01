@@ -64,7 +64,7 @@ def _token(raw: str) -> str:
     cleaned = re.sub(r"(?<=\d),(?=\d{3}\b)", "", raw.strip().strip("*`"))
     if re.search(r"(?:->|→|=>)", cleaned):
         cleaned = re.split(r"\s*(?:->|→|=>)\s*", cleaned)[-1]
-    return re.split(r"\s*(?:,\s|[—–(;]|\s-\s)", cleaned, maxsplit=1)[0].strip()
+    return re.split(r"\s*(?:,\s|[—–(;]|\s-\s)", cleaned, maxsplit=1)[0].strip(" .!")
 
 
 def value(raw: str, ranks: list[str]) -> tuple[int, int | None] | None:
@@ -195,7 +195,7 @@ def replay(sheet: dict[str, str], text: str, ranks: list[str]) -> tuple[dict[str
         # Ignore isolated enemy-appraisal rank flashes jumping >2 Ladder tiers (e.g. Spark -> Apex).
         if ranks and key(_token(raw)) in {key(r) for r in ranks} and before is not None and abs(now - before) > 2:
             continue
-        stored = _token(raw) if re.search(r"(?:->|→|=>)", raw) or value(raw, ranks)[1] is not None else raw
+        stored = _token(raw) if re.search(r"(?:->|→|=>)", raw) or value(raw, ranks)[1] is not None else raw.rstrip(" .!")
         if name not in current:
             events.append(("new", name, None, stored, offset))
         elif now != before:

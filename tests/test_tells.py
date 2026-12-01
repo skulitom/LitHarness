@@ -116,3 +116,7 @@ class TellsTests(unittest.TestCase):
         self.assertIn("from this draft:", tdiag)
         self.assertIn("past progressive", tdiag)
         self.assertNotIn("running around the canyon", tdiag)
+        self.assertIn("at least ~", tdiag)
+        jewels = "Cobalt sparks and amber glow left him breathless across the hall. " * 20
+        self.assertGreater(tells.shape(jewels)["hype_1k"], 5.5)
+        self.assertIn("cobalt", dict(tells.shape(jewels)["hype_top"]))

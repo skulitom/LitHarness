@@ -85,8 +85,8 @@ Where chapter {n} sits in the Opening Arc (or, past chapter 6, the next escalati
 STATE, Open threads, and World, Scale & Mystery) and its pacing mode (for example: Opening Hook &
 First Blood, Hunt & Loot, Dungeon Delve & Buildcraft, Rival Clash & Breakthrough, or World Expansion).
 ## Scenes
-Two to three focused numbered scenes sized to fit ~{words} words total (don't cram 4+ long
-set-pieces into one chapter). For each scene, specify: vivid setting and atmosphere, high-stakes
+Two to three focused numbered scenes for ~{words} words total (1 location and 1 main turn per
+scene—don't cram multiple sub-adventures into one chapter). For each scene, specify: vivid setting and atmosphere, high-stakes
 conflict or action (visceral combat, magic, exploration, or tense confrontation—not administrative
 errands), the protagonist's internal reaction and buildcraft thoughts, and the concrete turn.
 Balance kinetic action with lively banter, loot appraisal, and world curiosity.
@@ -111,12 +111,12 @@ sudden ambush—instead of repeating something knocking or tapping behind a door
 
 In chapter 1, hook fast with vivid voice and world immersion, bring the System and real danger
 onto the page, and deliver an exhilarating first taste of power. State under 700 words, plan under
-700 words.
+650 words.
 """
 
 DRAFT = """Write chapter {n} of this serial from the brief, bible, status sheet, state, and
-plan below. Aim for {words} words (~800-1,000 words per scene; stay focused and never exceed 1.6x
-{words} words). Write in close third person, past tense.
+plan below. Aim for {words} words (~800-1,000w per scene; wrap cleanly under 1.5x {words} words).
+Write in close third person, past tense.
 
 Commercial RoyalRoad / Kindle Unlimited LitRPG & Progression Fantasy craft standard:
 - **Rich, conversational storytelling voice & magical wonder**: Write like a #1 RoyalRoad / Kindle
@@ -140,11 +140,10 @@ Commercial RoyalRoad / Kindle Unlimited LitRPG & Progression Fantasy craft stand
 - **Savor LitRPG progression & buildcraft**: Whenever the hero levels up, earns a skill, checks
   their status, spends attribute points, or loots something rare, give them real space on the page
   to read it, do the math, feel the surge of power, and get excited about their build!
-- **Living dialogue**: Ground dialogue with expressions, gestures, and reactions (natural pauses or
-  trailing `...` welcome in speech and startled thoughts), and ALWAYS start a new paragraph whenever
-  a different character speaks—never put two different speakers' quotes in the same paragraph. Show
-  each character's distinct voice through their actual words and rhythm rather than copying bible or
-  plan voice similes verbatim into narration.
+- **Living dialogue**: Ground speech with expressions, gestures, and reactions (trailing `...`
+  welcome in speech and startled thoughts), and start a new paragraph whenever a different character
+  speaks—never combine two speakers in one paragraph. Show distinct character voices directly rather
+  than copying bible or plan voice similes verbatim into narration.
 - **Clean contiguous System blocks**: Put each System notification, skill card, or status line
   on its own line in square brackets as a tight contiguous block (no blank lines inside a window;
   blank lines only before and after). Print only changed lines or fresh cards after an initial
@@ -162,9 +161,9 @@ POLISH = """You are a top commercial LitRPG and Progression Fantasy line editor 
 chapter {n} so it reads with the effortless, addictive, plainspoken momentum of a #1 RoyalRoad
 and Kindle Unlimited bestseller.
 
-Preserve every plot event, character name, continuity fact, and every tracked `[Label: value]`
-System line (keep canonical progression outcomes and stay within 15% of {words} words). Keep
-close third person, past tense, and keep all System windows as tight contiguous `[...]` blocks.
+Preserve every plot event, character name, continuity fact, and tracked `[Label: value]` System
+line (keep canonical outcomes; target of {words} words unless PROSE DIAGNOSTICS sets a trim or
+expansion range). Keep close third person, past tense, and tight contiguous `[...]` System blocks.
 
 Focus your edit on making the prose genuinely indistinguishable from top published LitRPG:
 1. **Enrich voice & cut prop/modifier crutches**: Replace stiff prepositions ("beneath", "beside"),

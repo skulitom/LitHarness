@@ -92,3 +92,6 @@ class SheetTests(unittest.TestCase):
                          {"Rank": "Ash", "Level": "1"})
         fenced = "Start:\n```text\n[Rank: Chalk]\n[Level: 1]\n```\n\n```text\n[Inscription Captured: Heel]\n[Skill Rank: Chalk]\n```\n"
         self.assertEqual(sheet.start(fenced), {"Rank": "Chalk", "Level": "1"})
+        bang, ev3 = sheet.replay({"Level": "4", "Fracture Load": "76/100"}, "[Level: 5!]\n[Fracture Load: 76/100 -> 92/100!]\n", ["Iron", "Bronze"])
+        self.assertEqual(bang, {"Level": "5", "Fracture Load": "92/100"})
+        self.assertEqual([(k, l, n) for k, l, _, n, _ in ev3], [("rise", "Level", "5")])
