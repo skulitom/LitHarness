@@ -216,7 +216,8 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None) -> l
     elif (s["median"] > 15.0 or s["long_sent_share"] > 0.32) and n_words >= 600:
         add(f"Sentences run overly long/ornate (median {s['median']:.0f}w, {s['long_sent_share']:.0%} >=20w vs 3rd-person genre ~11-13w median, ~18-28% >=20w). Trim stacked modifiers and weave in punchier 6-14 word beats.")
     if s["comma_1k"] < 46.5 and n_words >= 600:
-        add(f"Low comma/clause flow ({s['comma_1k']:.1f} commas/1k vs 3rd-person genre ~58/1k). Let sentences breathe with introductory 'when'/'as'/'before' clauses, relative 'who'/'which' clauses, and layered 'and'/'but' beats.")
+        need = max(15, round((54.0 - s["comma_1k"]) * n_words / 1000))
+        add(f"Low comma/clause flow ({s['comma_1k']:.1f} commas/1k vs 3rd-person genre ~58/1k). Weave at least ~{need} natural commas via introductory 'When'/'As'/'Before' clauses, relative 'who'/'which' clauses, and layered ', and'/ ', but' beats.")
     if s["start_article"] > 0.155 and n_words >= 600:
         add(f"Too many sentences start with 'The/A/An' ({s['start_article']:.0%} vs genre ~10%). Vary openings with introductory 'When'/'As'/'Before' clauses, commas, character actions, and natural 'And'/'But'/'So' starts.")
     if s["semi_1k"] > 2.8 and n_words >= 400:
