@@ -75,25 +75,23 @@ usage-limit/quota/auth errors, fixed annotated rank-jump checks in `sheet.replay
 stale `manifest["files"]` entries in `serial.redraw()`.
 
 ## 2026-11-29 shatter-prop-attractor-and-event-notices
-Cross-genre n-gram forensics across 30 Wave 3-8 chapters (7 genres) vs 71 real Top-50 RR3 chapters
-exposed a `gpt-6.2-sol` cramped hardware/limb attractor (`rail`, `brass`, `shelf`, `heel`, `thumb`,
-`ribs`, `gap`, `strip`, `seam`, `sideways`, `hauled`: median 7.73/1k, p10 4.77/1k vs RR3 median 0.00/1k,
-max 1.37/1k) paired with 7-20x under-use of `magic`, `aura`, `world`, `mind`, `body`, `eyes`, and `voice`,
-plus repetitive door-knock cliffhangers. Added `prop_1k` (>3.5/1k, 0/71 RR3 false positives) in `tells.py`,
-updated `PITCH`/`PLAN`/`DRAFT`/`POLISH` to zoom out into magical/world sensory wonder and varied chapter
-hooks, and added past-participle event suffixes (`anchored`/`cleared`/`claimed`/`completed`/`resolved`)
-to `sheet.NOTICE_SUFFIX` (7/7 genres / 30/30 chapters spotless on replay).
+Cross-genre forensics across 30 chapters (7 genres) vs 71 Top-50 RR3 chapters exposed a cramped
+hardware/limb attractor (`rail`/`brass`/`shelf`/`heel`/`thumb`/`ribs`/`gap`/`strip`/`seam`/`sideways`/
+`hauled`: med 7.73/1k vs RR3 0.00/1k) and repetitive door-knock hooks. Added `prop_1k` (>3.5/1k, 0/71
+RR3 FP), zoomed prompts out to magic/world wonder, and added event suffixes to `sheet.NOTICE_SUFFIX`.
 
 ## 2026-11-30 antigravity-agy-backend
-Added Antigravity CLI (`agy`, default `gemini-4-neon`, effort `medium`) in `transport.py` via
-`--input-format stream-json --output-format stream-json --disable-slash-commands`, strict tool/credit
-isolation (`useG1Credits=false`), zero-tool verification, `input_tokens + cache_read_tokens` accounting,
-Windows `_tempdir()` cleanup (`mkdtemp` + `shutil.rmtree`), and `canary agy` pinning.
+Added Antigravity CLI (`agy`, default `gemini-4-neon`, effort `medium`) in `transport.py` with
+stream-json I/O, strict tool/credit isolation (`useG1Credits=false`), `input_tokens + cache_read_tokens`
+accounting, Windows `_tempdir()` cleanup, and `canary agy` version pinning.
 
-## 2026-11-30 agy-calibration-and-multi-arc-planning
-Verified across 95+ chapters (24ch/73k-word 4-arc `dungeon-hyd` 0/72 surface, Prose-33 `0.76/0.56`;
-14/14 `0/6 & 0/3` clean sweep on Codex `isekai-v4` across 3 arcs; 12ch `cultivation-hyd` & 12ch Neon
-`regressor-agy` 18/18 Arc 2 draw-1; fresh 6ch Neon `cook-neon` 0/18 surface, Prose-33 `0.77/0.58`;
-3/3 `draws.py` pass on `agy`). Added arrow/`+N`/Level/Rank/pipe/`Attributes Updated` parsing,
-card/stored-mana/pool-gloss scoping, narration-only `META` thinking-leak guard, pre-polish stat-sync
-checks, rolling 6ch `arc.md` + story-only recall, and RR3-calibrated prose/palette diagnostics.
+## 2026-12-01 multi-genre-neon-and-codex-parity
+Verified across 185+ chapters and 5 Neon genres: 18/18 `0/6 & 0/3` 3-arc clean sweep on Codex
+`isekai-v4` (44k words); 18ch/86k-word 3-arc Neon `cook-neon` (`0/54` surface, `ch12` Prose-33
+`0.60/0.44`); 24ch/73k-word 4-arc `dungeon-hyd` (`0/72` surface); `hunter-neon` (19/19 draw-1,
+`0.60/0.40`), `cultivation-neon` (19/19 draw-1, `0.66/0.46`), `dungeon-neon` (all-time Prose-33
+record `ch01 0.49/0.38`, `ch08 0.57/0.48` all 33 features <=1.1 MAD), `cyber-neon` (10/10 draw-1),
+and 5/5 (100%) `draws.py v70`. Hardened `sheet.py` (kill/Effect card exits, bare-name `Target Grade`
+entity rewind, `n/m` pool & `(+N)` gloss normalization), `checks.py` (stale-Rise, 1,500w arc-opener
+cap, 2.80x length ceiling, narration `META` guard), `serial.py` (arc-beat recall), and `tells.py`
+(1,768-chapter RR3 calibration, length-scaled `was`/`but`/`ly`, `_HYPH_OK`, and active `DRAFT` voice).

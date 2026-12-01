@@ -206,7 +206,8 @@ def replay(sheet: dict[str, str], text: str, ranks: list[str]) -> tuple[dict[str
         if prev_v is not None and prev_v[1] is not None and parsed[1] is None and _token(raw).isdecimal():
             now, stored = max(parsed[0], prev_v[1]), f"{parsed[0]}/{max(parsed[0], prev_v[1])}"
         else:
-            stored = _token(raw) if re.search(r"(?:->|→|=>)", raw) or parsed[1] is not None else raw.rstrip(" .!")
+            stored = (_token(raw) if re.search(r"(?:->|→|=>|\(\s*[+-]\d)", raw) or parsed[1] is not None
+                      else raw.rstrip(" .!"))
         if name not in current:
             events.append(("new", name, None, stored, offset))
         elif now != before:
