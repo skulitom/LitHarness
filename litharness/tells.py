@@ -252,7 +252,7 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None) -> l
     if s["but_1k"] < 4.2 and n_words >= 600:
         need = max(12, round((6.2 - s["but_1k"]) * n_words / 1000))
         ex = f" (e.g. from this draft: {'; '.join(repr(x) for x in s['but_ex'])})" if s.get("but_ex") else ""
-        add(f"Too rarely using the everyday conjunction 'but' ({s['but_1k']:.1f}/1k vs genre ~6.6/1k). Replace 'Still,'/'Instead,'/'Though'/'Yet' and join at least ~{need} contrast pairs with ', but' or 'But ...' (e.g. 'He swung hard. The shield held.' -> 'He swung hard, but the shield held.'){ex}.")
+        add(f"Too rarely using the everyday conjunction 'but' ({s['but_1k']:.1f}/1k vs genre ~6.6/1k). Replace 'Still,'/'Instead,'/'Though'/'Yet' and join at least ~{need} contrast pairs with ', but' or punchy 'But ...' sentence starts (e.g. 'He swung hard. The shield held.' -> 'He swung hard, but the shield held.'){ex}.")
     if s["ing_1k"] > 9.5 and n_words >= 600:
         sample = ", ".join(dict.fromkeys(s["ing_hits"][:6]))
         add(f"Overusing trailing ', -ing' participial clauses ({s['ing_1k']:.1f}/1k vs genre ~5.9/1k; e.g. {sample}). Cut half of these ', <verb>ing' tails into finite clauses using 'As'/'When', 'was'/'were'/'had', or ', but' while keeping comma flow (e.g. 'Heat washed over him, blistering paint and leaving soot' -> 'As heat washed over him, it blistered the paint, and soot was already coating the wall.').")

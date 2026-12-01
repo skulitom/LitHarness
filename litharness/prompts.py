@@ -124,17 +124,18 @@ Commercial RoyalRoad / Kindle Unlimited LitRPG & Progression Fantasy craft stand
   `ribs`/`gap`/`strip`/`seam`/`sideways`/`hauled`), or stock dramatic modifiers (`straight`/`jagged`/
   `blinding`/`crisp`/`humming`/`cleanly`/`snapped`/`roaring`/`sharp`/`razor`/`heavy`/`glowing`/`pale`/
   `cracked`/`pulsing`/`smoking`/`flared`/`violently`). Zoom out to magic, mana/aura, body/mind surges,
-  eyes/voices, and the wider world using plenty of plain `was`/`were`/`had`, natural `but` (don't swap
-  every `but` for `though`/`yet`!), everyday words ("just", "really", "well", "still", "maybe",
-  "honestly", "would", "be"), natural adverbs ("suddenly", "slowly", "finally", "actually",
-  "completely", "carefully"), questions, contractions, and sparing similes.
+  eyes/voices, and the wider world. Write with active past progressive (`was burning`, `were closing
+  in`), past perfect (`had already`, `had never`), plain `, but` / `But ...` turns (don't swap `but`
+  for `though`/`instead`!), everyday words ("just", "really", "still", "maybe", "honestly"), natural
+  adverbs ("suddenly", "slowly", "finally", "actually", "completely", "carefully"), questions,
+  contractions, and sparing similes.
 - **Real emotional heat & kinetic action**: Let moments hit with genuine energy—adrenaline, panic,
   anger, loot greed, dark humor, wonder, and fierce pride—without detached understatement. Let
   characters shout, swear, gasp, or laugh out loud when big moments land.
 - **Flowing rhythm & clean punctuation**: Write varied 20-80 word paragraphs mixing brisk beats with
   rich 55-85 word immersion paragraphs. Balance action with unhurried reflection and layered 20-35
   word sentences using natural commas, occasional colons/ellipses (`...`), sparing em-dashes (not
-  every paragraph!), and `but`/`though`/`as`/`while` clauses—never nonstop `"The X verbed"` chains,
+  every paragraph!), `but`/`as`/`while` clauses, and occasional `And`/`But`/`So` sentence starts—never nonstop `"The X verbed"` chains,
   `"wasn't just X—it was Y"` / `"didn't merely X—it Y"` antithesis, or crutches (`"for one <adj>
   second"`, `"so hard his..."`, `"whole damn"`). Never wrap inline skills or stats in backticks.
 - **Savor LitRPG progression & buildcraft**: Whenever the hero levels up, earns a skill, checks
