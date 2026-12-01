@@ -19,7 +19,7 @@ ITEM_CARD = re.compile(
     r"^\s*(?:skill\s+(?:acquired|seed|unlocked|upgraded|card|taken|gained|learned|claimed)|"
     r"kill\s+confirmed|core\s+fusion|core(?=\s*:)|enchantment|spell[\s-]engine|destiny[\s-]card|destiny\s+invoked|card|"
     r"(?:recognized\s+|binding\s+)?contest|quest|objective|"
-    r"(?:artifact|relic|item|catalyst|consumable|weapon|armor|armour|equipment)"
+    r"(?:artifact|relic|trophy|item|catalyst|consumable|weapon|armor|armour|equipment)"
     r"(?!\s+(?:consumed|absorbed|used|activated|bound|equipped)\b))\b", re.I)
 CARD_EXIT = re.compile(r"^\s*(?:status|character|sheet)\b", re.I)
 HERO_PROGRESS = re.compile(r"^\s*(?:level(?:\s+(?:up|gained))?|unspent\s+points?)\s*:", re.I)
@@ -33,7 +33,7 @@ NOTICE_KEYS = frozenset(
     "experience xp requirement requirements condition source harvest contribution prey preygrade preyovercome "
     "titlebenefit disputeresolved skilltaken promotion rankup temporaryclaim skillimpression humanallocation "
     "streetroute escortdesignationrequired streetpassage currentskillretained skillsafterinstallation "
-    "storedmana storedcharge storedenergy".split())
+    "storedmana storedcharge storedenergy uses".split())
 NOTICE_SUFFIX = tuple(
     "cost required remaining remainingthiscontest awarded gained available anchored cleared claimed complete "
     "completed resolved reached locked triggered activated detected breached reduced increased restored decreased "

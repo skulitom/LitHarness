@@ -114,5 +114,5 @@ class SheetTests(unittest.TestCase):
         self.assertEqual([(k, l, n) for k, l, _, n, _ in ev8], [("rise", "Level", "5"), ("rise", "Rank", "Bronze")])
         cons, ev9 = sheet.replay({"Willpower": "17", "Agility": "56"}, "[Item Consumed: Anchor Catalyst]\n[Mana Absorbed: 40]\n[Mana Regenerated: 340/340]\n[Spire Resonance Locked: 1/7]\n[Willpower: 19]\n\n[Equipment Bound: Manticore Wrap]\n[Agility: 58]\n", RANKS)
         self.assertEqual((cons, [(k, l, n) for k, l, _, n, _ in ev9]), ({"Willpower": "19", "Agility": "58"}, [("rise", "Willpower", "19"), ("rise", "Agility", "58")]))
-        promo, ev10 = sheet.replay({"Rank": "Iron", "Level": "3"}, "[BOSS STAGE CLEARED — PROMOTION GRANTED]\n[Rank: Iron -> Bronze]\n[Level: 4]\n[1. Owen — Rank: Bronze | Level: 4]\n[2. Rival — Rank: Iron | Level: 3]\n[Recommended Level: 6–8]\n[STAGE LOCKDOWN IN 00:05]\n", RANKS)
+        promo, ev10 = sheet.replay({"Rank": "Iron", "Level": "3"}, "[BOSS STAGE CLEARED — PROMOTION GRANTED]\n[Rank: Iron -> Bronze]\n[Level: 4]\n[1. Owen — Rank: Bronze | Level: 4]\n[2. Rival — Rank: Iron | Level: 3]\n[Recommended Level: 6–8]\n[STAGE LOCKDOWN IN 00:05]\n[Trophy: Feeding Palate]\n[Grade: Iron]\n[Uses: 1]\n", RANKS)
         self.assertEqual((promo, [(k, l, n) for k, l, _, n, _ in ev10]), ({"Rank": "Bronze", "Level": "4"}, [("rise", "Rank", "Bronze"), ("rise", "Level", "4")]))
