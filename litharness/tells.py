@@ -159,7 +159,8 @@ def shape(text: str) -> dict:
     starts = [s.split()[0].lower().strip('"\'“”‘’*(') for s in s_list if s.split()]
     ing_hits = [m.group().strip() for m in _ING_TAIL.finditer(prose)]
     hyph_hits = [w for w in _HYPH.findall(prose) if w.split("-", 1)[0].lower() not in _HYPH_OK]
-    plain_s = [s for s, n in zip(s_list, s_lens) if 10 <= n <= 28 and '"' not in s and "“" not in s]
+    narr_s = [m.group() for p in paras for m in _SENTENCE.finditer(_SPEECH.sub(_cut, p)) if WORD.search(m.group())]
+    plain_s = [s for s in narr_s if 10 <= words(s) <= 28]
     return {
         "long": [s for s, n in zip(s_list, s_lens) if n > LONG_WORDS],
         "median": float(median(s_lens)) if s_lens else 0.0,

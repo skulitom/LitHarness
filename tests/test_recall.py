@@ -63,10 +63,12 @@ class RecallTests(unittest.TestCase):
         self.assertEqual(files.load(self.root / "ch01" / "vectors.json")["model"], "another:1m")
 
     def test_lexical_tfidf_fallback_when_ollama_is_unavailable(self):
+        sheet_dump = "\n".join(["[Rank: Iron]", "[Level: 1]", "[Health: 50/50]", "[Mana: 20/20]", "[Might: 8]", "He checked status."])
+        files.write(self.root / "ch01" / "chapter.md", sheet_dump + "\n\n***\n\nGarrick warned Corvin about the Seventh Seal.")
         with patch.object(recall, "embed", side_effect=ValueError("Ollama offline")):
-            found = recall.recall(self.root, 4, "the dragon came back to the valley", 2000)
-        self.assertIn("dragon", found)
-        self.assertNotIn("river", found)
+            found = recall.recall(self.root, 4, "[Rank: Iron]\n[Mana: 20/20]\nWhat did Garrick warn about the Seventh Seal?", 2000)
+        self.assertIn("Garrick warned Corvin", found)
+        self.assertNotIn("[Health: 50/50]", found)
 
 
 class EmbedTests(unittest.TestCase):

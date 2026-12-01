@@ -15,6 +15,7 @@ from . import files
 
 MODEL, URL, DIMS, PASSAGE, BUDGET = "embeddinggemma-2:270m", "http://127.0.0.1:11434/api/embed", 256, 1200, 8_000
 _WORD = re.compile(r"[a-z]{3,}")
+_BRACKET = re.compile(r"^[ \t>]*\[[^\n]+\]$", re.M)
 _STOP = frozenset("the and that this with from they them their there then than were when what have been into over "
                   "your will would could about which where while after before because his her him she you not but for "
                   "are was had one out all can said back down just like more some than through still only".split())
@@ -44,20 +45,30 @@ def passages(chapter: str) -> list[str]:
     return out + [current] * bool(current)
 
 
+def _prose(text: str) -> str:
+    return _BRACKET.sub("", text).strip()
+
+
+def _sheet_dump(text: str) -> bool:
+    lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+    br = sum(bool(_BRACKET.match(ln)) for ln in lines)
+    return br >= 5 and br * 2 >= len(lines)
+
+
 def index(root: Path, k: int) -> list[tuple[str, list[float]]]:
     """Chapter k's passages with their vectors, embedded once per chapter text, model and cut."""
     body, cache = files.read(root / f"ch{k:02d}" / "chapter.md"), root / f"ch{k:02d}" / "vectors.json"
-    stamp = {"model": MODEL, "dims": DIMS, "passage": PASSAGE, "chapter": files.sha(body.encode())}
+    stamp = {"model": MODEL, "dims": DIMS, "passage": PASSAGE, "v": 2, "chapter": files.sha(body.encode())}
     found = files.load(cache) if cache.is_file() else {}
     if {name: found.get(name) for name in stamp} != stamp:
         chunks = passages(body)
-        found = stamp | {"passages": chunks, "vectors": embed([f"title: none | text: {c}" for c in chunks])}
+        found = stamp | {"passages": chunks, "vectors": embed([f"title: none | text: {_prose(c) or c}" for c in chunks])}
         files.save(cache, found)
     return list(zip(found["passages"], found["vectors"]))
 
 
 def _tokens(text: str) -> Counter[str]:
-    return Counter(w for w in _WORD.findall(text.lower()) if w not in _STOP)
+    return Counter(w for w in _WORD.findall(_prose(text).lower()) if w not in _STOP)
 
 
 def _lexical_scores(pool: list[tuple[int, int, str]], lines: list[str]) -> dict[tuple[int, int], float]:
@@ -83,18 +94,20 @@ def _lexical_scores(pool: list[tuple[int, int, str]], lines: list[str]) -> dict[
 def recall(root: Path, n: int, query: str, room: int) -> str:
     """For chapter n's plan: passages of chapters 1 to n-2 closest to any line of the query, best first until
     room (at most BUDGET) characters are used, then put back in story order. Before chapter 3 there are none."""
-    lines = [line.strip(" \t-*") for line in query.splitlines() if not line.startswith("#")]
+    lines = [line.strip(" \t-*") for line in query.splitlines() if not line.lstrip().startswith(("#", "["))]
     lines, room = [line for line in lines if len(line) > 12], min(room, BUDGET)
     if n < 3 or room < PASSAGE or not lines:
         return ""
     try:
-        pool_v = [(k, i, text, vector) for k in range(1, n - 1) for i, (text, vector) in enumerate(index(root, k))]
+        pool_v = [(k, i, text, vector) for k in range(1, n - 1)
+                  for i, (text, vector) in enumerate(index(root, k)) if not _sheet_dump(text)]
         asked = embed([f"task: search result | query: {line}" for line in lines])
         score = {(k, i): max(sum(map(operator.mul, q, v)) for q in asked) for k, i, _, v in pool_v}
         pool = [(k, i, text) for k, i, text, _ in pool_v]
     except ValueError:
         pool = [(k, i, text) for k in range(1, n - 1)
-                for i, text in enumerate(passages(files.read(root / f"ch{k:02d}" / "chapter.md")))]
+                for i, text in enumerate(passages(files.read(root / f"ch{k:02d}" / "chapter.md")))
+                if not _sheet_dump(text)]
         score = _lexical_scores(pool, lines)
     chosen, counts, used, cap = [], Counter(), 0, 2 if n >= 6 else 99
     for k, i, text in sorted(pool, key=lambda p: -score[p[0], p[1]]):
