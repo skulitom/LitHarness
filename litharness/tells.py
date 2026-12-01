@@ -18,7 +18,7 @@ PATTERNS: dict[str, re.Pattern[str]] = {
         r"\b(\w{4,})\b[^.;:]{0,40}\b(?:without|not)\b[^.;:]{0,25}\b\1\b|\bnot (?:a|an|the) "
         r"\w+(?:['’]s)?[,;] (?:a|an|the|that['’]s|it['’]s|just|but) \w+", re.I),
     "the_way": re.compile(
-        r"\bthe way (?:he|she|they|you|i|we|it|a|an|the|somebody|people|everybody|nobody)\b", re.I),
+        r"(?<!\bon )(?<!\bin )(?<!\bby )\bthe way (?:he|she|they|you|i|we|it|a|an|the|somebody|people|everybody|nobody)\b", re.I),
 }
 _TOKEN = re.compile(r"[A-Za-z][A-Za-z'’]*")
 _STOP = frozenset(
@@ -48,7 +48,7 @@ _HYPE_TIC = re.compile(
 _DASH = re.compile(r"—|--")
 _WAS = re.compile(r"\b(?:was|were|had)\b", re.I)
 _BUT = re.compile(r"\bbut\b", re.I)
-_CONTRAST = re.compile(r"\b(?:though|yet|instead|however|although|still|despite)\b", re.I)
+_CONTRAST = re.compile(r"(?:\b(?:though|yet|instead|however|although|despite)\b|\bstill,)", re.I)
 _ING_TAIL = re.compile(
     r",\s+(?!(?:nothing|something|everything|anything|morning|evening|ceiling|building|warning|"
     r"opening|clearing|landing|training|footing|lightning|ring|king|wing|thing|spring|string)\b)[a-z]{3,}ing\b", re.I)
@@ -117,7 +117,8 @@ def locate(text: str) -> dict[str, list[str]]:
         for match in _SENTENCE.finditer(paragraph):
             (a, b), sentence = match.span(), match.group()
             told = " ".join(masked[a:b].replace("\0", " ").split())
-            hits = [f for f in ("paradox", "the_way") if PATTERNS[f].search(told)]
+            hits = [f for f in ("paradox", "the_way")
+                    if (pm := PATTERNS[f].search(told)) and (f != "paradox" or not pm[1] or pm[1].lower() not in _STOP)]
             if masked[a:b].count("\0") * 2 <= b - a:
                 tokens = [token.lower() for token in _TOKEN.findall(sentence)]
                 content = Counter(t for t in tokens if len(t) >= 4 and t not in _STOP)

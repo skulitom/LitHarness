@@ -120,5 +120,7 @@ class TellsTests(unittest.TestCase):
         jewels = "Cobalt sparks and amber glow left him breathless across the hall. " * 20
         self.assertGreater(tells.shape(jewels)["hype_1k"], 5.5)
         self.assertIn("cobalt", dict(tells.shape(jewels)["hype_top"]))
-        sim = "She walked slowly across the stone hall while her silver lantern drifted beside her elbow. " * 5
+        sim = "She walked slowly across the stone hall while her silver lantern drifted beside her elbow. He was still sitting on the ledge. " * 5
         self.assertEqual(tells.shape(sim)["but_ex"], [])
+        self.assertEqual(tells.locate("They watched from their windows without realizing their city was turning.")["paradox"], [])
+        self.assertEqual(tells.locate("On the way he picked up a shard of glass.")["the_way"], [])
