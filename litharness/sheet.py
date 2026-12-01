@@ -111,18 +111,20 @@ def fields(text: str) -> list[tuple[str, str, int]]:
                 card = "item"
             elif SKILL_INLINE.match(inner):
                 card = "skill"
-            elif card != "entity" and (lvl := LEVEL_BANNER.match(inner)):
-                card = ""
-                out.append(("Level", lvl[1], offset))
-            elif CARD_EXIT.match(inner) or (card == "item" and HERO_PROGRESS.match(inner)):
-                card = ""
-                if (field := FIELD.match(inner)) and not is_notice(field[1]):
-                    out.append((field[1], field[2], offset))
-            elif field := FIELD.match(inner):
-                if card == "skill" and key(field[1]) != "rank" and not is_notice(field[1]):
-                    card = ""
-                if not card and not is_notice(field[1]):
-                    out.append((field[1], field[2], offset))
+            else:
+                for part in re.split(r"\s*\|\s*", inner):
+                    if card != "entity" and (lvl := LEVEL_BANNER.match(part)):
+                        card = ""
+                        out.append(("Level", lvl[1], offset))
+                    elif CARD_EXIT.match(part) or (card == "item" and HERO_PROGRESS.match(part)):
+                        card = ""
+                        if (field := FIELD.match(part)) and not is_notice(field[1]):
+                            out.append((field[1], field[2], offset))
+                    elif field := FIELD.match(part):
+                        if card == "skill" and key(field[1]) != "rank" and not is_notice(field[1]):
+                            card = ""
+                        if not card and not is_notice(field[1]):
+                            out.append((field[1], field[2], offset))
         offset += len(line)
     return out
 
