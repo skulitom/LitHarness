@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 
 STATUS = re.compile(r"^[ \t>]*\[([^\[\]\n]+)\][ \t\r]*$", re.M)
-FIELD = re.compile(r"^\s*([^:\[\]]+?)\s*:\s*(\S.*?)\s*$")
+FIELD = re.compile(r"^\s*([^:\[\]]+?)\s*(?:(?<!\d):|:(?!\d))\s*(\S.*?)\s*$")
 POOL = re.compile(r"^(\d+)\s*/\s*(\d+)$")
 DELTA = re.compile(r"^\+(\d+)$")
 ENTITY_CARD = re.compile(
@@ -49,7 +49,7 @@ def key(label: str) -> str:
 
 def is_notice(label: str) -> bool:
     k = key(label)
-    return k in NOTICE_KEYS or k.endswith(NOTICE_SUFFIX) or len(label) > 32 or len(label.split()) > 4
+    return k in NOTICE_KEYS or k.startswith("recommended") or k.endswith(NOTICE_SUFFIX) or len(label) > 32 or len(label.split()) > 4
 
 
 def ladder(bible: str) -> list[str]:
