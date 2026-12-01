@@ -48,7 +48,7 @@ _HYPE_TIC = re.compile(
 _DASH = re.compile(r"—|--")
 _WAS = re.compile(r"\b(?:was|were|had)\b", re.I)
 _BUT = re.compile(r"\bbut\b", re.I)
-_CONTRAST = re.compile(r"\b(?:though|yet|while|instead|however|although|still)\b|—", re.I)
+_CONTRAST = re.compile(r"\b(?:though|yet|instead|however|although|still|despite)\b", re.I)
 _ING_TAIL = re.compile(
     r",\s+(?!(?:nothing|something|everything|anything|morning|evening|ceiling|building|warning|"
     r"opening|clearing|landing|training|footing|lightning|ring|king|wing|thing|spring|string)\b)[a-z]{3,}ing\b", re.I)
@@ -279,7 +279,8 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None) -> l
         need = max(12, round((6.2 - s["but_1k"]) * n_words / 1000))
         ex = f" (e.g. from this draft: {'; '.join(repr(x) for x in s['but_ex'])})" if s.get("but_ex") else ""
         notes.append(f"Too rarely using the everyday conjunction 'but' ({s['but_1k']:.1f}/1k vs genre ~6.6/1k). "
-                     f"Replace 'Still,'/'Instead,'/'Though'/'Yet' and join at least ~{need} split contrast sentences with ', but' or 'But ...'{ex}.")
+                     f"Replace 'Still,'/'Instead,'/'Though'/'Yet' and join at least ~{need} contrast pairs with ', but' or 'But ...' "
+                     f"(e.g. 'He swung hard. The shield held.' -> 'He swung hard, but the shield held.'){ex}.")
     if s["ing_1k"] > 9.5 and n_words >= 600:
         sample = ", ".join(dict.fromkeys(s["ing_hits"][:6]))
         notes.append(f"Overusing trailing ', -ing' participial clauses ({s['ing_1k']:.1f}/1k vs genre ~5.9/1k; e.g. {sample}). "
@@ -288,8 +289,8 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None) -> l
     if s["hyph_1k"] > 7.0 and n_words >= 600:
         sample = ", ".join(dict.fromkeys(s["hyph_hits"][:8]))
         notes.append(f"Overusing hyphenated compounds ({s['hyph_1k']:.1f}/1k vs genre ~2.0/1k; e.g. {sample}). "
-                     "Unpack most ordinary lowercase two-word nouns and modifiers without hyphens ('forge-tents' -> 'forge tents', "
-                     "'frost-spear' -> 'frost spear', 'soot-darkened stone' -> 'stone that was dark with soot'); keep proper skill names intact.")
+                     "Unpack invented noun-noun compounds ('forge-tents' -> 'forge tents', 'frost-spear' -> 'frost spear') "
+                     "down to ~2-4/1k; keep standard compound adjectives ('waist-deep', 'eight-foot', 'white-hot') and proper skill names intact.")
     if s["simile_1k"] > 4.8 and n_words >= 600:
         notes.append(f"Overusing 'like ...' / 'as if' similes ({s['simile_1k']:.1f}/1k vs genre ~3.0/1k). "
                      "Cut half the 'like ...' comparisons and state concrete sensory details directly.")
