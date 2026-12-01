@@ -49,7 +49,18 @@ class TunerTests(unittest.TestCase):
         self.assertGreater(r_clean, r_hack)
         with tempfile.TemporaryDirectory() as tmp, unittest.mock.patch.dict(os.environ, {"LITHARNESS_HOME": tmp}):
             root = tuner.tuner_root("demo")
-            files.save(root / "policy.json", tuner.init_policy())
+            pol = tuner.init_policy(allow_hybrid=True)
+            files.save(root / "policy.json", pol)
+            x, _ = tuner.context("codex:gpt-6.2-sol:medium")
+            act = tuner.sample_action(pol, x, greedy=True)
+            act["disc"]["effort_mode"] = "med-plan-high-draft"
+            tuner.append_episode(root / "episodes.jsonl", {
+                "ep": 1, "slug": "e1", "agent": "codex:gpt-6.2-sol:medium", "ctx": "codex", "brief": "b.txt",
+                "anchors": ["a"], "action": act, "target_words": 2600, "win_rate": 0.9,
+                "penalties": {"avg_words": 2550}, "reward": 0.85})
+            replayed = tuner.replay_policy("demo")
+            self.assertEqual(replayed["step"], 1)
+            self.assertEqual(tuner.sample_action(replayed, x, greedy=True)["disc"]["effort_mode"], "med-plan-high-draft")
             md = files.read(tuner.write_summary("demo"))
             self.assertIn("LitHarness RL Writer Tuner: demo", md)
             self.assertIn("Greedy Learned Policy Per Backend", md)

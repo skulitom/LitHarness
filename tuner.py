@@ -100,11 +100,11 @@ def sample_action(policy: dict, x: list[float], rng: random.Random | None = None
 
 
 def update_policy(policy: dict, x: list[float], ctx_key: str, action: dict, reward: float) -> dict:
-    """Baseline-subtracted REINFORCE update with gradient clipping and smooth sigma decay."""
+    """Baseline-subtracted REINFORCE update with neutral 0.5 prior, gradient clipping, and sigma decay."""
     lr = policy.get("lr", 0.25)
-    base = policy["baselines"].get(ctx_key, reward)
+    base = policy["baselines"].get(ctx_key, 0.5)
     adv = max(-1.0, min(1.0, reward - base))
-    policy["baselines"][ctx_key] = round(0.7 * base + 0.3 * reward, 4) if ctx_key in policy["baselines"] else round(reward, 4)
+    policy["baselines"][ctx_key] = round(0.7 * base + 0.3 * reward, 4)
     for k, (lo, hi, _, _, min_sig) in CONT_SPECS.items():
         st = policy["cont"][k]
         mu = max(lo, min(hi, _dot(st["w"], x)))
@@ -283,6 +283,19 @@ def write_summary(name: str) -> Path:
     return out
 
 
+def replay_policy(name: str) -> dict:
+    """Recompute policy.json cleanly from stored episodes.jsonl using current update rules."""
+    root = tuner_root(name)
+    old = files.load(root / "policy.json")
+    policy = init_policy(allow_hybrid=old.get("allow_hybrid", False), lr=old.get("lr", 0.25), seed=old.get("seed", 42))
+    for ep in load_episodes(root / "episodes.jsonl"):
+        x, ctx_key = context(ep["agent"])
+        update_policy(policy, x, ctx_key, ep["action"], ep["reward"])
+    files.save(root / "policy.json", policy)
+    write_summary(name)
+    return policy
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Contextual RL parameter controller for LitHarness writers.")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -298,6 +311,7 @@ def main(argv: list[str] | None = None) -> int:
     p_best = sub.add_parser("best")
     p_best.add_argument("--name", required=True); p_best.add_argument("--agent", required=True)
     p_best.add_argument("--brief", default=""); p_best.add_argument("--out", default="")
+    sub.add_parser("replay").add_argument("--name", required=True)
     sub.add_parser("report").add_argument("--name", required=True)
     args = ap.parse_args(argv)
     if args.cmd == "init":
@@ -319,6 +333,8 @@ def main(argv: list[str] | None = None) -> int:
             files.save(Path(args.out), tuning)
         print(json.dumps(payload, indent=2))
         return 0
+    if args.cmd == "replay":
+        replay_policy(args.name)
     print(files.read(write_summary(args.name)))
     return 0
 
