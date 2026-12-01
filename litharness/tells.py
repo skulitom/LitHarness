@@ -47,7 +47,7 @@ _HYPE_TIC = re.compile(
 _DASH = re.compile(r"—|--")
 _WAS = re.compile(r"\b(?:was|were|had)\b", re.I)
 _BUT = re.compile(r"\bbut\b", re.I)
-_CONTRAST = re.compile(r"\b(?:though|yet|while|instead|however|although)\b", re.I)
+_CONTRAST = re.compile(r"\b(?:though|yet|while|instead|however|although)\b|—", re.I)
 _ING_TAIL = re.compile(
     r",\s+(?!(?:nothing|something|everything|anything|morning|evening|ceiling|building|warning|"
     r"opening|clearing|landing|training|footing|lightning|ring|king|wing|thing|spring|string)\b)[a-z]{3,}ing\b", re.I)

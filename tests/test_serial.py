@@ -74,7 +74,7 @@ class SerialTests(unittest.TestCase):
         self.brief.write_bytes(b"System apocalypse. One Slot each; his holds every skill he can take.\n")
         self.root = serial.folder("slot")
 
-    def run_new(self, fake, words=1500):
+    def run_new(self, fake, words=1000):
         return serial.new("slot", self.brief, words, serial.writer(), partial(transport.send, runner=fake))
 
     def run_next(self, fake, n=1, polish=True):
