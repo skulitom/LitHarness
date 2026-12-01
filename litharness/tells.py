@@ -48,7 +48,7 @@ _HYPE_TIC = re.compile(
 _DASH = re.compile(r"—|--")
 _WAS = re.compile(r"\b(?:was|were|had)\b", re.I)
 _BUT = re.compile(r"\bbut\b", re.I)
-_CONTRAST = re.compile(r"(?:\b(?:though|yet|instead|however|although|despite)\b|\bstill,)", re.I)
+_CONTRAST = re.compile(r"(?:\b(?:though|instead|however|although|despite)\b|(?<!better )\byet\b|\bstill,)", re.I)
 _ING_TAIL = re.compile(
     r",\s+(?!(?:nothing|something|everything|anything|morning|evening|ceiling|building|warning|"
     r"opening|clearing|landing|training|footing|lightning|ring|king|wing|thing|spring|string)\b)[a-z]{3,}ing\b", re.I)
@@ -249,7 +249,7 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None) -> l
     if s["was_1k"] < 17.0 and n_words >= 600:
         need = max(18, round((21.5 - s["was_1k"]) * n_words / 1000))
         ex = f" (e.g. from this draft: {'; '.join(repr(x) for x in s['was_ex'])})" if s.get("was_ex") else ""
-        add(f"Too few ordinary 'was'/'were'/'had' verbs ({s['was_1k']:.1f}/1k vs genre ~26/1k). Rewrite at least ~{need} sentences into active past progressive ('was burning', 'were closing in'), past perfect ('had already', 'had never seen'), or plain state ('the air was thick'){ex}.")
+        add(f"Too few ordinary 'was'/'were'/'had' verbs ({s['was_1k']:.1f}/1k vs genre ~26/1k). Rewrite at least ~{need} sentences into active past progressive ('was burning', 'were closing in'), past perfect ('had already', 'had never seen'), or plain state ('the air was thick')—never expand contractions like wasn't/didn't/hadn't into 'was not'/'did not'{ex}.")
     if s["but_1k"] < 4.2 and n_words >= 600:
         need = max(12, round((6.2 - s["but_1k"]) * n_words / 1000))
         ex = f" (e.g. from this draft: {'; '.join(repr(x) for x in s['but_ex'])})" if s.get("but_ex") else ""
