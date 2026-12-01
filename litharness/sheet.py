@@ -43,7 +43,7 @@ NOTICE_SUFFIX = (
     "triggered", "activated", "detected", "breached", "reduced", "increased", "restored",
     "decreased", "updated", "recovery", "stabilized", "breakthrough", "durability", "surging", "spiking",
     "rising", "falling", "ascended", "expanded", "extended", "upgraded", "evolved", "elimination", "eliminations",
-    "threatgrade", "threatrank", "consumed", "absorbed",
+    "threatgrade", "threatrank", "consumed", "absorbed", "regenerated", "recovered", "replenished", "refilled",
 )
 CAP = 24
 
