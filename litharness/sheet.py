@@ -18,9 +18,9 @@ SKILL_INLINE = re.compile(r"^\s*(?:skill\s*:|title\s+(?:earned|acquired|unlocked
 ITEM_CARD = re.compile(
     r"^\s*(?:skill\s+(?:acquired|seed|unlocked|upgraded|card|taken|gained|learned|claimed)|"
     r"kill\s+confirmed|core\s+fusion|core(?=\s*:)|enchantment|spell[\s-]engine|destiny[\s-]card|destiny\s+invoked|card|"
-    r"(?:recognized\s+|binding\s+)?contest|artifact|relic|"
-    r"(?:item|catalyst|consumable)(?!\s+(?:consumed|absorbed|used|activated)\b)|weapon|armor|armour|equipment|"
-    r"quest|objective)\b", re.I)
+    r"(?:recognized\s+|binding\s+)?contest|quest|objective|"
+    r"(?:artifact|relic|item|catalyst|consumable|weapon|armor|armour|equipment)"
+    r"(?!\s+(?:consumed|absorbed|used|activated|bound|equipped)\b))\b", re.I)
 CARD_EXIT = re.compile(r"^\s*(?:status|character|sheet)\b", re.I)
 HERO_PROGRESS = re.compile(r"^\s*(?:level(?:\s+(?:up|gained))?|unspent\s+points?)\s*:", re.I)
 LEVEL_BANNER = re.compile(r"(?:^\s*|[-—–;]\s*)level\s+up\b.*(?:\blevel\s+|(?:->|→|=>|:)\s*)(\d+)\b", re.I)
