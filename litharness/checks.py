@@ -211,12 +211,15 @@ def plan_shape(output: str, n: int, ranks: list[str], before: dict | None = None
     fails += [f"Scenes has {len(scenes)} numbered scenes, expected 2-5"] * (not 2 <= len(scenes) <= 5)
     if rise_plan:
         grew = sheet.rises(rise_plan[1], rise_plan[2], ranks)
+        cur = {sheet.key(k): v for k, v in before.items()}.get(sheet.key(rise_plan[0]))
         if not rise_plan[4]:
             fails.append("'Rise: Label: old -> new | scene k | act' lacks its act")
         elif need_numeric_rise and grew is None:
             fails.append("this chapter requires a concrete numeric/rank sheet Rise (e.g. Level, Rank, pool max, stat, or skill count)")
         elif grew is False:
             fails.append(f"the Rise {rise_plan[1]} -> {rise_plan[2]} does not rise")
+        elif cur is not None and sheet.rises(cur, rise_plan[2], ranks) is False:
+            fails.append(f"the Rise {rise_plan[0]}: {rise_plan[2]} does not rise past current sheet value {cur}")
     elif need_numeric_rise:
         fails.append("missing numeric/rank 'Rise: Label: old -> new | scene k | act' (no back-to-back Discovery-only chapters)")
     elif not disc or not disc[2].strip():

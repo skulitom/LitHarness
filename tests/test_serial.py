@@ -267,9 +267,13 @@ class SerialTests(unittest.TestCase):
             (self.root / f"ch{k:02d}").mkdir(parents=True, exist_ok=True)
             for f, txt in (base | {"chapter.md": "Short stub.\n"}).items():
                 (self.root / f"ch{k:02d}" / f).write_text(txt, encoding="utf-8")
-        self.run_next(fake, 2, polish=False)
+        self.run_next(fake, 1, polish=False)
         self.assertIn("opens a new 6-chapter arc (Chapters 7-12)", files.read(self.root / "ch07" / "calls" / "plan-d1" / "prompt.txt"))
         self.assertTrue((self.root / "ch07" / "arc.md").is_file())
+        (self.root / "ch07" / "arc.md").write_text("Chapter 8: Return to the Lantern Keeper's bronze key.\n", encoding="utf-8")
+        with patch.object(recall, "embed", side_effect=ValueError):
+            self.run_next(fake, 1, polish=False)
+        self.assertIn("Lantern Keeper handed Elias a cracked bronze key", files.read(self.root / "ch08" / "recall.md"))
         self.assertIn("ACTIVE ARC:", files.read(self.root / "ch08" / "calls" / "plan-d1" / "prompt.txt"))
         self.assertIn("ACTIVE ARC:", files.read(self.root / "ch08" / "calls" / "draft-d1" / "prompt.txt"))
         for k in range(9, 13):
