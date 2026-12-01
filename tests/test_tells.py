@@ -110,6 +110,7 @@ class TellsTests(unittest.TestCase):
         self.assertIn("hyphenated compounds", "\n".join(tells.diagnose(hyph_heavy)))
         self.assertEqual(tells.shape("Twenty-four self-taught men stood on the pre-dawn hill.")["hyph_1k"], 0.0)
         self.assertEqual(tells.shape("Corvin used Core-Channeling and Gale-Stride with Flash-Reflex.")["hyph_1k"], 0.0)
-        targets = "\n\n".join(["Green spores drifted through volcanic ash, swirling across the stone floor though he stood firm. " * 14] * 4)
+        targets = "\n\n".join(["Green spores drifted through volcanic ash across the stone floor. Still, he stood firm and drew his blade. " * 14] * 4)
         tdiag = "\n".join(tells.diagnose(targets))
         self.assertIn("from this draft:", tdiag)
+        self.assertIn("past progressive", tdiag)

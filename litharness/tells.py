@@ -47,7 +47,7 @@ _HYPE_TIC = re.compile(
 _DASH = re.compile(r"—|--")
 _WAS = re.compile(r"\b(?:was|were|had)\b", re.I)
 _BUT = re.compile(r"\bbut\b", re.I)
-_CONTRAST = re.compile(r"\b(?:though|yet|while|instead|however|although)\b|—", re.I)
+_CONTRAST = re.compile(r"\b(?:though|yet|while|instead|however|although|still)\b|—", re.I)
 _ING_TAIL = re.compile(
     r",\s+(?!(?:nothing|something|everything|anything|morning|evening|ceiling|building|warning|"
     r"opening|clearing|landing|training|footing|lightning|ring|king|wing|thing|spring|string)\b)[a-z]{3,}ing\b", re.I)
@@ -186,8 +186,9 @@ def shape(text: str) -> dict:
         "dash_1k": 1000.0 * len(_DASH.findall(prose)) / total_w,
         "was_1k": 1000.0 * len(_WAS.findall(prose)) / total_w,
         "but_1k": 1000.0 * len(_BUT.findall(prose)) / total_w,
-        "was_ex": [s[:95] for s in plain_s if not _WAS.search(s) and _ING_TAIL.search(s)][:2],
-        "but_ex": [s[:95] for s in plain_s if not _BUT.search(s) and _CONTRAST.search(s)][:2],
+        "was_ex": ([s[:95] for s in plain_s if not _WAS.search(s) and _ING_TAIL.search(s)]
+                   + [s[:95] for s in plain_s if not _WAS.search(s) and not _ING_TAIL.search(s)])[:3],
+        "but_ex": [s[:95] for s in plain_s if not _BUT.search(s) and _CONTRAST.search(s)][:3],
         "ing_hits": ing_hits,
         "ing_1k": 1000.0 * len(ing_hits) / total_w,
         "hyph_hits": hyph_hits,
@@ -279,12 +280,12 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None) -> l
     if s["was_1k"] < 17.0 and n_words >= 600:
         ex = f" (e.g. from this draft: {'; '.join(repr(x) for x in s['was_ex'])})" if s.get("was_ex") else ""
         notes.append(f"Too few ordinary 'was'/'were'/'had' verbs ({s['was_1k']:.1f}/1k vs genre ~26/1k). "
-                     f"Rewrite at least 15-20 participial '-ing' or hyper-active sentences into plain 'was'/'were'/'had' "
-                     f"narration{ex} (e.g. 'Smoke rolled across the floor, burning his lungs' -> 'The floor was thick with smoke that had already started burning his lungs').")
+                     f"Rewrite at least 18-24 sentences into active past progressive ('was burning', 'were closing in'), "
+                     f"past perfect ('had already', 'had never seen'), or plain state ('the air was thick'){ex}.")
     if s["but_1k"] < 3.5 and n_words >= 600:
         ex = f" (e.g. from this draft: {'; '.join(repr(x) for x in s['but_ex'])})" if s.get("but_ex") else ""
         notes.append(f"Too rarely using the everyday conjunction 'but' ({s['but_1k']:.1f}/1k vs genre ~6.6/1k). "
-                     f"Weave 12-18 natural 'but' clauses and 'But ...' sentence starts instead of swapping every contrast to 'though', 'yet', or 'while'{ex}.")
+                     f"Replace 'Still,'/'Instead,'/'Though'/'Yet' and join 12-18 split contrast sentences with ', but' or 'But ...'{ex}.")
     if s["ing_1k"] > 9.5 and n_words >= 600:
         sample = ", ".join(dict.fromkeys(s["ing_hits"][:6]))
         notes.append(f"Overusing trailing ', -ing' participial clauses ({s['ing_1k']:.1f}/1k vs genre ~5.9/1k; e.g. {sample}). "
