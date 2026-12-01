@@ -110,6 +110,7 @@ class TellsTests(unittest.TestCase):
         hyph_heavy = "\n\n".join(["The soot-darkened frost-spear cut the ash-choked forge-tents by twenty-four paces. " * 16] * 4)
         self.assertIn("hyphenated compounds", "\n".join(tells.diagnose(hyph_heavy)))
         self.assertEqual(tells.shape("Twenty-four self-taught men stood on the pre-dawn hill.")["hyph_1k"], 0.0)
+        self.assertEqual(tells.shape("Half-buried five-foot stakes stood dead-center on the high-grade ledge.")["hyph_1k"], 0.0)
         self.assertEqual(tells.shape("Corvin used Core-Channeling and Gale-Stride with Flash-Reflex.")["hyph_1k"], 0.0)
         targets = "\n\n".join(['"Wait. Instead, you are running around the canyon with a dull blade?" Green spores drifted through volcanic ash across the stone floor. Still, he stood firm and drew his blade. ' * 14] * 4)
         tdiag = "\n".join(tells.diagnose(targets))

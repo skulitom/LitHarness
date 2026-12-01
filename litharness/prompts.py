@@ -48,13 +48,13 @@ the Ladder, or a pool n/m (include core stats like Rank/Grade, Level, Health, Ma
 key Attributes, or Unspent Points).
 ## World, Scale & Mystery
 Both the immediate opening hunting ground/zone and the vast magical world beyond: vivid fantasy/magical
-atmosphere, aura or energy texture (avoid defaulting every setting to brass hardware, rails, or scrap),
+atmosphere, aura or energy texture (avoid defaulting every setting to brass hardware, rails, basalt, or ozone),
 lethal beasts, dungeons or rifts, power factions, treasures and loot economy, and an overarching mystery
 that gives the story grand scale.
 ## Cast
 Three to five vivid characters with sharply contrasting personalities, speech rhythms, and fresh
 setting-rooted names (avoid recycled names/titles like Venn, Sedge, Pike, Bram, Cassian, Lyra,
-Vance, Vaelen, Preceptor, or Name-of-Number, and avoid cloning the same dry voice): name, role,
+Vance, Vaelen, Solis, Preceptor, Inquisitor, Pale Warden, or Name-of-Number, and avoid cloning the same dry voice): name, role,
 ambition, speech style, and dynamic with the protagonist.
 ## Opening Arc
 A 6-chapter roadmap (Chapters 1 to 6), two or three sentences per chapter, delivering real

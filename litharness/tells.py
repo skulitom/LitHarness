@@ -53,7 +53,9 @@ _ING_TAIL = re.compile(
     r",\s+(?!(?:nothing|something|everything|anything|morning|evening|ceiling|building|warning|"
     r"opening|clearing|landing|training|footing|lightning|ring|king|wing|thing|spring|string)\b)[a-z]{3,}ing\b", re.I)
 _HYPH = re.compile(r"\b[a-z]{3,}-[a-z]{2,}(?:-[a-z]{2,})*\b")
-_HYPH_OK = frozenset("twenty thirty forty fifty sixty seventy eighty ninety self non pre re co ex mid anti sub un".split())
+_HYPH_OK = frozenset(
+    "one two three four five six seven eight nine ten twenty thirty forty fifty sixty seventy eighty ninety "
+    "half well high low long short full dead self non pre re co ex mid anti sub un".split())
 _SIMILE = re.compile(r"(?<!would )(?<!could )(?<!should )(?<!to )\b(?:like|as if|as though)\b", re.I)
 _CRUTCH = re.compile(
     r"\b(?:for one \w+ (?:second|instant|heartbeat|moment)|"
