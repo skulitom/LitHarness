@@ -109,9 +109,9 @@ def update_policy(policy: dict, x: list[float], ctx_key: str, action: dict, rewa
         st = policy["cont"][k]
         mu = max(lo, min(hi, _dot(st["w"], x)))
         sig = max(min_sig, st["sigma"])
-        span = hi - lo
-        step = max(-0.25, min(0.25, lr * adv * ((action["cont"][k] - mu) / (sig * sig)) * (sig * 0.25)))
-        st["w"] = [round(w + step * xi * span * 0.15, 5) for w, xi in zip(st["w"], x)]
+        z = max(-2.5, min(2.5, (action["cont"][k] - mu) / sig))
+        step = max(-0.35, min(0.35, lr * adv * z))
+        st["w"] = [round(w + step * xi * sig * 0.6, 5) for w, xi in zip(st["w"], x)]
         st["w"][0] = round(max(lo, min(hi, st["w"][0])), 5)
         st["sigma"] = round(max(min_sig, sig * 0.94), 5)
     for k, st in policy["disc"].items():

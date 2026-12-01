@@ -9,17 +9,16 @@ claim to have used any."""
 
 PITCH = """Develop the series bible for an original, high-energy LitRPG / Progression Fantasy
 serial from the brief below. Preserve every literal constraint of the brief and invent the
-rest with vivid imagination, visceral action, genuine power-fantasy excitement, and a vast sense
-of wonder. Make this story feel completely distinct—tailor the hero, world, System aesthetic, and opening
+rest with vivid imagination, visceral action, power-fantasy excitement, and vast wonder. Make this story feel completely distinct—tailor the hero, world, System aesthetic, and opening
 crisis organically to the brief rather than defaulting to generic safety-rescue, vertical
 cliff-hanging/falling-up stunts, or industrial-repair tropes. Ground combat and action in the
 brief's own arena (weapons, spells, dungeons, martial duels, monster hunts, or exploration).
 
-Return Markdown in exactly this shape (aim for 1,000-1,600 words, at most 2,000 words):
+Return Markdown in exactly this shape (1,000-1,600 words, max 2,000):
 
 # The Serial's Title
 ## Blurb
-A punchy RoyalRoad synopsis in one or two short paragraphs that hooks a reader immediately:
+A punchy 1-2 paragraph RoyalRoad synopsis that hooks immediately:
 the protagonist, the inciting rupture or awakening, their game-breaking progression edge, and the
 thrilling climb ahead.
 ## Protagonist & Voice
@@ -56,9 +55,9 @@ setting-rooted names (avoid Vaelen, Solis, Halstead, Oakhart, Kestrel, Morales, 
 Inquisitor, Pale Warden, or the Protagonist avoid list, and don't clone one dry voice): name, role,
 ambition, speech style, and dynamic with the protagonist.
 ## Opening Arc
-A 6-chapter roadmap (Chapters 1 to 6), two or three sentences per chapter, delivering real
-early combat or magical action, tangible level/stat/skill upgrades, loot and buildcraft payoff,
-world expansion, and an unforgettable first-arc climax.
+A 6-chapter roadmap (Chapters 1 to 6), 2-3 sentences per chapter, delivering early combat or
+magic, tangible level/stat/skill upgrades, loot/buildcraft payoff, and a Chapter 6 climax that
+resolves Chapter 1's personal threat or promise before widening the world.
 """
 
 PLAN = """Plan chapter {n} of this serial, targeting about {words} words in close third person,
@@ -80,9 +79,10 @@ The story so far in at most 250 words.
 === PLAN ===
 Title: engaging RoyalRoad title (no "Chapter N" prefix)
 ## Arc Beat
-Where chapter {n} sits in the Opening Arc (or, past chapter 6, the next escalating arc built from
-STATE, Open threads, and World, Scale & Mystery) and its pacing mode (for example: Opening Hook &
-First Blood, Hunt & Loot, Dungeon Delve & Buildcraft, Rival Clash & Breakthrough, or World Expansion).
+Where chapter {n} sits in the Opening Arc (or, past chapter 6, the next arc built from STATE, Open
+threads, and World, Scale & Mystery) and its pacing mode (e.g. Opening Hook, Hunt & Loot, Dungeon
+Delve, Rival Clash, or World Expansion). On an arc finale (ch 6, 12, ...), resolve its opening
+threat or promise before widening the world.
 ## Scenes
 Two focused numbered scenes (3 only for a climax) for ~{words} words total (1 location, 1 main
 turn, and a word budget per scene—no crammed sub-adventures). For each scene, specify: vivid setting and atmosphere, high-stakes
