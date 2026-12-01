@@ -183,7 +183,7 @@ def pitch_shape(bible: str) -> list[str]:
     fails += ["Ladder names fewer than 3 ranks"] * (len(ranks) < 3)
     fails += [f"Start has {len(starts)} fields, not 1-12"] * (not 1 <= len(starts) <= 12)
     fails += [f"Start {problem}" for key, raw in starts.items() if (problem := bad(key, raw, ranks, True))]
-    fails += [f"bible is {tells.words(bible)} words, over 2200"] * (tells.words(bible) > 2200)
+    fails += [f"bible is {tells.words(bible)} words, over 2500"] * (tells.words(bible) > 2500)
     return [f"pitch-shape: {problem}" for problem in fails]
 
 

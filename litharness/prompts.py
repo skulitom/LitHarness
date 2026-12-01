@@ -23,8 +23,8 @@ A punchy RoyalRoad synopsis in one or two short paragraphs that hooks a reader i
 the protagonist, the inciting rupture or awakening, their game-breaking progression edge, and the
 thrilling climb ahead.
 ## Protagonist & Voice
-Name, age, background, personality, flaws, and fire (fresh setting-rooted name—avoid Ivo, Kael,
-Tomas, Dax, Bram, Cassian, Lyra, Vance, Rowan, Maren, Dorian, Orin). Build a bold protagonist readers love riding
+Name, age, background, personality, flaws, and fire (fresh, culturally varied or setting-native name—avoid
+Kael, Lyra, Vance, Rowan, Maren, Dorian, Nadia, Tessa, Sera, Devon, Hector, Cho). Build a bold protagonist readers love riding
 shotgun with—real ambition, curiosity, grit, or dark humor who wants to grow stronger (not a timid
 helper apologizing for standing out). Describe their close-third Narrative Voice tailored to this
 brief (e.g. witty & analytical, atmospheric & visceral, high-banter, or brooding & tactical) rather
@@ -48,13 +48,13 @@ the Ladder, or a pool n/m (include core stats like Rank/Grade, Level, Health, Ma
 key Attributes, or Unspent Points).
 ## World, Scale & Mystery
 Both the immediate opening hunting ground/zone and the vast magical world beyond: vivid fantasy/magical
-atmosphere, aura or energy texture (avoid defaulting to brass, rails, basalt, ozone, cinder, ember, furnace, crucible, slag, sunken, or terraced),
+atmosphere, aura or energy texture (avoid defaulting to aether, spire, prism, brass, rails, basalt, ozone, cinder, ember, furnace, crucible, slag, sunken, or terraced),
 lethal beasts, dungeons or rifts, power factions, treasures and loot economy, and an overarching mystery
 that gives the story grand scale.
 ## Cast
 Three to five vivid characters with sharply contrasting personalities, speech rhythms, and fresh
-setting-rooted names (avoid Venn, Sedge, Pike, Vaelen, Solis, Halstead, Oakhart, Kestrel, Preceptor,
-Inquisitor, Pale Warden, Name-of-Number, or the Protagonist avoid list, and don't clone one dry voice): name, role,
+setting-rooted names (avoid Vaelen, Solis, Halstead, Oakhart, Kestrel, Morales, Mercer, Preceptor,
+Inquisitor, Pale Warden, or the Protagonist avoid list, and don't clone one dry voice): name, role,
 ambition, speech style, and dynamic with the protagonist.
 ## Opening Arc
 A 6-chapter roadmap (Chapters 1 to 6), two or three sentences per chapter, delivering real
