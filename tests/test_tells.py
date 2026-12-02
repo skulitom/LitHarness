@@ -38,6 +38,7 @@ class TellsTests(unittest.TestCase):
         self.assertEqual(families("His reserves jumped—six hundred and twenty Health, five hundred and twenty Mana."), set())
         self.assertEqual(families("The archway of blue-and-gold light carried the scent of pine smoke, cold stone, and rain."), set())
         self.assertEqual(families("He rolled his shoulders and flicked his hand; a spark of lightning and dark red aura vanished."), set())
+        self.assertEqual(families("The hound trotted back the way it had come, shaking sand all the way down the ridge."), set())
         self.assertEqual(families(PLAIN), set())
         self.assertEqual(tells.over(PLAIN), [])
 

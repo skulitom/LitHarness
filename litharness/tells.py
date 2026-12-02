@@ -18,7 +18,7 @@ PATTERNS: dict[str, re.Pattern[str]] = {
         r"\b(\w{4,})\b[^.;:]{0,40}\b(?:without|not)\b[^.;:]{0,25}\b\1\b|\bnot (?:a|an|the) "
         r"\w+(?:['’]s)?[,;] (?:a|an|the|that['’]s|it['’]s|just|but) \w+", re.I),
     "the_way": re.compile(
-        r"(?<!\bon )(?<!\bin )(?<!\bby )\bthe way (?:he|she|they|you|i|we|it|a|an|the|somebody|people|everybody|nobody)\b", re.I),
+        r"(?<!\bon )(?<!\bin )(?<!\bby )(?<!\bback )(?<!\ball )(?<!\bout )(?<!\bdown )(?<!\bup )(?<!\balong )\bthe way (?:he|she|they|you|i|we|it|a|an|the|somebody|people|everybody|nobody)\b", re.I),
 }
 _TOKEN = re.compile(r"[A-Za-z][A-Za-z'’]*")
 _CHAIN_AND = re.compile(r"(?<!^)(?<!-)(?<!\bhundred )(?<!\bthousand )\band\b(?!-)", re.I)
