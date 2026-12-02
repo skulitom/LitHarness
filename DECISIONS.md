@@ -92,9 +92,9 @@ retention, Codex name guard (`Aruq`/`Iru`/`Iruq`), `sheet.py` notice suffixes (`
 & Ch 1 `Start:` awakening Rise matchers.
 
 ## 2026-12-02 horizon-fair-arena-and-rl-defaults
-Wave 129 fixed `arena.py` `dossier()` (`ch{chosen[-1]}/sheet.txt`; `cup-22`..`cup-37`, up to 100% consistency &
-control beat). Waves 130-139 hardened `sheet.py` (`household`/`bid`/`increase`/`decrease`/`credited`, `catalyst`
-notices, `Attribute Allocated`), `tells.py` (66-ep RL defaults `was_floor` 17->19, `hype_cap` 5.5->4.5, `against
-the way`), `PITCH`/`PLAN`/`serial.py` (rival + adaptive threat, `arc-roadmap` hook, Rank-up pool-cap scaling, clue
-handoff), and `POLISH` (keep `was`/`but`). Verified: 24ch `slot-v131-rl` swept `cup-35` 8-0-0 (1923 Elo, +467 over
-`v109-rl`); `regressor-v132-rl` won 12ch `cup-33`/`cup-37` (1710/1765); `healer-v137-rl` +203 Elo over `v123-rl` at 12ch.
+Wave 129 fixed `arena.py` `dossier()` (`ch{chosen[-1]}/sheet.txt`; `cup-22`..`cup-39`, up to 100% consistency &
+control beat). Waves 130-140 hardened `sheet.py` (`household`/`bid`/`increase`/`decrease`/`credited`, `catalyst`
+notices, `Attribute Allocated`), `tells.py` (71-ep RL defaults `was_floor` 17->19, `hype_cap` 5.5->4.5, `against
+the way`), `PITCH`/`PLAN`/`serial.py` (rival + adaptive threat, `arc-roadmap` hook, combat/boss/System variety,
+Rank-up pool-cap scaling, clue handoff), and `POLISH` (keep `was`/`but`). Verified: 24ch `slot-v131-rl` swept
+`cup-39` 5-way 24ch World Championship 10-0-0 (1935 Elo, 20-0); `healer-v137-rl` hit 73/73 draw-1 & 24/24 `surface 0/3`.
