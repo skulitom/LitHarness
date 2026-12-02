@@ -213,7 +213,7 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
                        f"Chapter {n} opens a new 6-chapter arc (Chapters {n}-{n + 5}). Inside `## Arc Beat`, first "
                        f"write a 6-chapter arc roadmap (`Chapter {n}: ...` through `Chapter {n + 5}: ...`, 1-2 sentences each) "
                        f"keeping the protagonist's signature hook active from STATE, Open threads, and World, Scale & Mystery, "
-                       f"culminating in a chapter {n + 5} Rank or resource-cap breakthrough that pays off a prior clue and hands a concrete consequence to the next arc, then state chapter {n}'s pacing mode.")] * (n > 6 and n == arc_s)
+                       f"culminating in a chapter {n + 5} Rank breakthrough (with pool/resource cap scaling) that pays off a prior clue and hands a concrete consequence to the next arc, then state chapter {n}'s pacing mode.")] * (n > 6 and n == arc_s)
         t_plan = [("diagnostics", "tuning.json#plan", tune["plan_note"])] if tune.get("plan_note") else []
         output = stage(root, n, "plan", prompts.PLAN,
                        base + plan_arc + state + [p for p in earlier if p[2].strip()] + previous + momentum + arc_prompt + t_plan,

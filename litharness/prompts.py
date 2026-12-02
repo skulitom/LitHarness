@@ -81,7 +81,7 @@ Title: engaging RoyalRoad title (no "Chapter N" prefix)
 ## Arc Beat
 Chapter {n}'s place in the Opening Arc (or past ch 6, the next arc keeping its signature hook
 active) and its pacing mode (Opening Hook, Hunt & Loot, Dungeon Delve, Rival Clash, or World Expansion). On
-arc finales (ch 6, 12, ...), chain 2+ earlier skills/wounds into a Rank breakthrough or cap-raising payoff
+arc finales (ch 6, 12, ...), chain 2+ earlier skills/wounds into a Rank breakthrough scaling a pool/resource cap,
 resolving the arc's opening threat before widening the world.
 ## Scenes
 Two focused numbered scenes (3 only for a climax) for ~{words} words total (1 location, 1 main
@@ -166,7 +166,7 @@ Preserve every plot event, character name, continuity fact, and tracked `[Label:
 line (keep canonical outcomes; target of {words} words unless PROSE DIAGNOSTICS sets a trim or
 expansion range). Keep close third person, past tense, and tight contiguous `[...]` System blocks.
 
-Focus your edit on making the prose genuinely indistinguishable from top published LitRPG:
+Make the prose genuinely indistinguishable from top published LitRPG:
 1. **Enrich voice & cut crutches**: Replace stiff prepositions ("beneath", "beside"),
    action crutches ("for one <adj> second", "so hard his...", "whole damn"), and cramped props
    or dramatic modifiers flagged in PROSE DIAGNOSTICS with plainspoken LitRPG storytelling: magic/aura/world
@@ -174,7 +174,7 @@ Focus your edit on making the prose genuinely indistinguishable from top publish
    ("just", "really", "still"), and adverbs ("suddenly", "slowly", "finally", "actually", "carefully").
 2. **Replace detached irony & AI tells with direct heat**: Rewrite `"Not X. Y."`, `"wasn't just
    X—it was Y"`, and `"didn't merely X—it Y"` turns. Trim purple chains, excess em-dashes (`>4/1k`),
-   and excess similes; restore `was`/`were`/`had` and `but` when flagged. Let the hero feel adrenaline,
+   and excess similes; keep natural `was`/`were`/`had` and `but`. Let the hero feel adrenaline,
    *italicized thoughts*, questions, humor, loot greed, and awe directly!
 3. **Flowing rhythm & dialogue paragraphing**: Break up `"The X ..."` / `"Then ..."` chains and
    overused trailing `", <verb>ing"` tails with 20-35w multi-clause sentences (relative clauses, commas,
