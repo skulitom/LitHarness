@@ -143,9 +143,10 @@ def rise(chapter: str, n: int, before: dict, ranks: list[str], rise_plan=None) -
             if any(c >= wanted for c in listed):
                 hit = True
         if hit is None and sheet.is_notice(rise_plan[0]):
-            # Card-scoped rises (e.g. [Skill Rank: Copper]) stay off sheet.txt but still satisfy a planned Rise.
+            # Card-scoped rises (e.g. [Skill Rank: 3] for "Yielding Rib Skill Rank") stay off sheet.txt but satisfy Rise.
+            rk = sheet.key(rise_plan[0])
             hit = next((p for m in sheet.STATUS.finditer(chapter) for p in re.split(r"\s*\|\s*", m[1].strip())
-                        if (f := sheet.FIELD.match(p)) and sheet.key(f[1]) == sheet.key(rise_plan[0])
+                        if (f := sheet.FIELD.match(p)) and (sheet.key(f[1]) == rk or (sheet.is_notice(f[1]) and rk.endswith(sheet.key(f[1]))))
                         and sheet.order(f[2], ranks) == wanted), None)
         if hit is None:
             fails.append(f"rise: the planned [{rise_plan[0]}: {rise_plan[2]}] is not printed as a rise")
