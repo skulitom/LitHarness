@@ -18,8 +18,8 @@ SKILL_INLINE = re.compile(r"^\s*(?:skill\s*:|title\s+(?:earned|acquired|unlocked
 ITEM_CARD = re.compile(
     r"^\s*(?:skill\s+(?:acquired|seed|unlocked|upgraded|card|taken|gained|learned|claimed)|"
     r"kill\s+confirmed|core\s+fusion|core(?=\s*:)|enchantment|spell[\s-]engine|destiny[\s-]card|destiny\s+invoked|card|"
-    r"(?:(?:recognized|binding)\s+)?contest|(?:(?:rank|class|guild|promotion)\s+)?trial(?!\s+(?:complete|completed|cleared|passed|won)\b)|"
-    r"quest(?!\s+(?:complete|completed|cleared)\b)|objective|"
+    r"(?:(?:recognized|binding)\s+)?contest|(?:(?:rank|class|guild|promotion)\s+)?trial(?!\s*(?::\s*)?(?:complete|completed|cleared|passed|won)\b|\s+(?:condition|feat|result|reward|summary)\b)|"
+    r"quest(?!\s*(?::\s*)?(?:complete|completed|cleared)\b)|objective|"
     r"(?:artifact|relic|trophy|item|catalyst|consumable|weapon|armor|armour|equipment)"
     r"(?!\s+(?:consumed|absorbed|used|activated|bound|equipped|updated)\b))\b", re.I)
 CARD_EXIT = re.compile(
