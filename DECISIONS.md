@@ -45,55 +45,32 @@ Runtime remains pure stdlib Python (only `transport.py` imports `subprocess`), c
 total physical lines (any file <=400), prompts <=2,000 words, tests <= runtime lines and serial
 under 15s, with zero third-party prose tracked in git (`tests/test_guards.py`).
 
-## 2026-11-29 v3-voice-anti-attractor-and-cards
-Lexical and 34-feature forensics against Top-30 RoyalRoad exposed a `gpt-6.1-sol` safety-gantry /
-`beneath`/`beside` clone attractor and card-line leaks into `sheet.txt`. Switched Codex default to
-`gpt-6.2-sol` (with Windows native fallback in `transport.py`); sharpened `PITCH`/`DRAFT`/`POLISH`
-for bold protagonists, plainspoken storytelling, questioning thought, varied sentence openings and
-20-60w paragraphs, anti-attractor naming, and no verbatim bible voice-simile echoes. Added `tells`
-diagnostics (`start_article`, `ly_1k`, `quest_1k`, `spatial_1k`, `glue_1k`, `word_len`,
-`multi_speaker`) and split `sheet.fields()` into `ENTITY_CARD` vs `ITEM_CARD` plus Ladder-jump
-guards so enemy appraisals and Skill/Item cards never corrupt hero stats while post-card `[Level:]`
-rises still land. Verified across 8 subgenres (`slot-v3` 6ch, `dungeon-v3` 8ch, `regressor-v3` 6ch,
-`healer-v3` 2ch, `cyber-v3` 2ch, `isekai-v3`, `cultivation-v3`, `hunter-62sol` — 31 chapters /
-~78k words): Waves 3-8 added anti-crutch detection, grounded banter pacing, gender-neutral prompts,
-`Current draft rhythm:` polish anchoring (zero paragraph bloat), post-ch06 Arc 2 guidance, natural
-reflective clauses, card-scoped skill-rank rises, and suffix-generalized `sheet.is_notice()`. All
-v3+ serials beat Top-30 RoyalRoad's real Prose-33 median (0.89 / 0.69), down to `healer-v3`
-0.71 / 0.59, `regressor-v3` 0.76 / 0.58, `dungeon-v3` 0.78 / 0.62, and `cyber-v3` 0.79 / 0.69.
-
-## 2026-11-29 rr3-richness-calibration-and-transport
-Apples-to-apples ML audit against 71 real 3rd-person Top-50 RoyalRoad chapters (plus Primal Hunter,
-Defiance of the Fall, and Randidly Ghosthound) showed Wave 3-8 `gpt-6.2-sol` prose had drifted
-overly minimalist (`word_len 4.12` vs `4.49`, `comma 37.6/1k` vs `57.4/1k`, `ly_1k 7.3` vs `15.5`)
-with narrow cross-book voice diversity. Updated `PITCH`/`DRAFT`/`POLISH` for distinct brief-tailored
-registers, richer sensory/tactical diction, layered multi-clause 20-35w sentences, and natural
-commas/em-dashes/ellipses; fixed `tells._SENTENCE` ellipsis splitting (`...` + lowercase stays one
-sentence) and calibrated `tells.diagnose()` thresholds against real RR3 bestsellers. Hardened
-`transport.py` to surface provider JSON/stderr failures and raise non-retryable `ValueError` on
-usage-limit/quota/auth errors, fixed annotated rank-jump checks in `sheet.replay()`, and pruned
-stale `manifest["files"]` entries in `serial.redraw()`.
-
-## 2026-11-29 shatter-prop-attractor-and-event-notices
-Cross-genre forensics across 30 chapters (7 genres) vs 71 Top-50 RR3 chapters exposed a cramped
-hardware/limb attractor (`rail`/`brass`/`shelf`/`heel`/`thumb`/`ribs`/`gap`/`strip`/`seam`/`sideways`/
-`hauled`: med 7.73/1k vs RR3 0.00/1k) and repetitive door-knock hooks. Added `prop_1k` (>3.5/1k, 0/71
-RR3 FP), zoomed prompts out to magic/world wonder, and added event suffixes to `sheet.NOTICE_SUFFIX`.
+## 2026-11-29 v3-voice-richness-and-card-guards
+Forensics against 71 Top-50 RoyalRoad 3rd-person chapters exposed a `gpt-6.1-sol` safety-gantry /
+cramped-prop attractor (`rail`/`brass`/`shelf`/`heel`/`thumb`/`ribs`/`gap`/`strip`/`seam`/`hauled`),
+clipped diction (`word_len 4.12` vs `4.49`, `comma 37.6/1k` vs `57.4/1k`), and card-line sheet leaks.
+Switched Codex default to `gpt-6.2-sol`; calibrated `PITCH`/`DRAFT`/`POLISH` and `tells.diagnose()`
+(`start_article`, `ly_1k`, `quest_1k`, `spatial_1k`, `glue_1k`, `prop_1k`, `hype_1k`, `word_len`,
+`multi_speaker`, ellipsis sentence-joining, `Current draft rhythm:` polish anchoring); split
+`sheet.fields()` into `ENTITY_CARD` vs `ITEM_CARD` with Ladder-jump and suffix notice guards;
+hardened `transport.py` quota/auth non-retry errors and `serial.redraw()` manifest cleanup.
 
 ## 2026-11-30 antigravity-agy-backend
 Added Antigravity CLI (`agy`, default `gemini-4-neon`, effort `medium`) in `transport.py` with
 stream-json I/O, strict tool/credit isolation (`useG1Credits=false`), `input_tokens + cache_read_tokens`
 accounting, Windows `_tempdir()` cleanup, and `canary agy` version pinning.
 
-## 2026-12-01 multi-genre-neon-codex-parity-and-arena
-Verified across 330+ chapters, both backends, and 9/9 genres: 148/148 consecutive draw-1 stages
-across four 12ch 2-arc serials (`healer-neon`, `regressor-neon`, `cyber-neon`, `cultivation-v86-codex`)
-plus `slot-v84` 24ch/109k and `owen-arcade-v96` 6ch -> 90/90 `surface 0/3`, Prose-30 med RMS `0.72-0.77`
-vs RR3 `1.30` (p25 `0.97`). Hardened `sheet.py` (gear/consume/bind exits, `Current`/`Max` aliases,
-rank arrows after victory banners, leaderboard/timer/recommended filters, anchored `ladder`),
-`checks.py` (overcharge pools, 2500w bible cap), `recall.py` (stub merge), `tells.py` (scaled `comma`/`contr`,
-number-stop `echo`, precise `chained_and`, sentence-start `plain_s`), and `prompts.py` (diversity refresh).
-Added `arena.py` (blinded, order-swapped, cross-family Bradley-Terry Elo + shuffled coherence control):
-`cup-01` (60 calls) hit 87-93% consistency, 43-53% Slot-A neutrality, and 100% control detection, ranking
-`cultivation-v86-codex` (1939) > `healer-neon` (1606) > `regressor-neon` (1535) > `cyber-neon` (1465) >
-`slot-v84` (1394) > shuffled (1061) and motivating Wave 99's felt-cost buildcraft & sharp-rival rules.
+## 2026-12-01 arena-and-hierarchical-rl-tuner
+Built `arena.py` (blinded, order-swapped, cross-family Bradley-Terry Elo, 55/45 head+tail trimming,
+bias & shuffled-control calibration; 600 calls across `cup-01`..`cup-10`, 80-100% consistency, 40-53%
+Slot-A neutrality, 100% control detection) and `tuner.py` (3-tier hierarchical contextual REINFORCE:
+Tier-1 `polish-step` per-beat `opening`/`middle`/`climax`, Tier-2 `step` Arc RL, Tier-3 `promote`
+championship feedback, orthogonal 2x backend/beat features, beat-merged `tuning.json` in `serial.py`).
+Hardened `sheet.py` (trial/quest cards & `Trial: Passed` exits, middle-label `cost`/`award`, `uses`,
+`contestants`, `surviving`, leaderboard/timer/recommended filters), `tells.py` (`chained_and`,
+directional `the_way`), `prompts.py` (2-scene budgets, tight 5-15/20-100 stats, ch 6/12 personal-promise
+finale payoff, felt-cost buildcraft), and `serial.py` (calibrated polish anti-bloat cap `1.03x`/`1.25x`).
+Verified across `cup-06`..`cup-10`: RL-tuned `cultivation-v109-rl` won 4 straight titles (`cup-07` 1994
+Elo 10-0-0, `cup-08` 12ch 1775 Elo 8-1-1, `cup-09` 1872, `cup-10` 2002 10-0-0; `+275` Elo over prior
+champ on same brief); held-out 3-tier RL `isekai-v114-rl` hit 1727 Elo (`+229` over earlier RL); hybrid
+`hybrid-v118-rl` (`agy` pitch/plan + `codex` draft/beat-polish) hit 1637 Elo (`+646` over `dungeon-neon`).
