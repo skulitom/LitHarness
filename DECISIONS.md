@@ -75,22 +75,18 @@ Elo 10-0-0, `cup-08` 12ch 1775 Elo 8-1-1, `cup-09` 1872, `cup-10` 2002 10-0-0; `
 champ on same brief); held-out 3-tier RL `isekai-v114-rl` hit 1727 Elo (`+229` over earlier RL); hybrid
 `hybrid-v118-rl` (`agy` pitch/plan + `codex` draft/beat-polish) hit 1637 Elo (`+646` over `dungeon-neon`).
 
-## 2026-12-02 24ch-novel-and-all-rl-parity
-Extended `cultivation-v109-rl` to 24 chapters (55,565w, 4 arcs): 72/72 draw-1, 24/24 RR `0-2` band
-(22/24 `surface 0/3`), 9 spotless sheet labels, and 8 straight Arena titles (`cup-07`..`cup-14`,
-including `cup-11` 24ch championship at 100% consistency, 50% Slot-A, 100% shuffled-control beat).
-Converged 24-episode Tier-1 beat RL (`rl-v1`, `codex:climax` 14-2 / 88% with `high` + `punchy-dialogue`,
-beating `cyber-v119-rl/ch06` 4-0 and `cultivation-v109-rl/ch12` 3-1) produced cross-genre 3-tier RL
-contenders (`cyber-v119-rl` #2 at 1586 Elo & tied #1 on `codex` at 1757; `regressor-v119-rl` 12ch
-36/36 draw-1, 7 spotless sheet labels, 1644 Elo in `cup-12`). Waves 120-122 encoded the Top-3 Arena
-pattern into `PITCH`/`PLAN` (recurring adaptive rival escalating with the build + finale chaining 2+
-earlier skills/wounds into one payoff), refreshed Codex's protagonist avoid list (`Aruq`/`Iru`/`Iruq`),
-and filtered `opened`/`compatibility` bloodline notices in `sheet.py`.
-
-## 2026-12-02 12ch-championship-and-arc2-hook-retention
-Expanded `regressor-v119-rl` (36/36 draw-1, 12/12 RR band) and `cyber-v119-rl` (37/37 draw-1, 12/12
-`surface 0/3`, 9/12 at `0 of 6`) to 12ch and converged Tier-1 RL to 30 episodes (deviations from
-learned beat policy lost 0-4). In `cup-15` (12ch championship `--chapters 1,6,12`), `cultivation-v109-rl`
-won its 9th straight title (1670 Elo, 3-1 over `cultivation-v86-codex` on same brief), and `cyber-v119-rl`
-swept `cyber-neon` 4-0 (+381 Elo, #2 on `codex` 1617). Waves 123-124 filtered `attached`/`records`/`population`
-notices in `sheet.py` and updated `PLAN` so Arc 2+ keeps the protagonist's core progression hook active.
+## 2026-12-02 24ch-novel-3tier-rl-and-cup20-parity
+Extended `cultivation-v109-rl` to 24ch (55,565w, 72/72 draw-1, 24/24 RR band, 9 spotless sheet labels;
+13 straight Arena titles `cup-07`..`cup-19`, `cup-11` 24ch at 100% consistency & 100% control beat),
+plus 12ch RL serials `regressor-v119-rl` (36/36 draw-1), `cyber-v119-rl` (37/37 draw-1, 12/12 `surface 0/3`,
+4-0 `+381` over `cyber-neon`), and `cultivation-v125-rl` (37/37 effective draw-1, 7 spotless sheet labels).
+Converged 3-tier `rl-v1` (`arc=11, beat=33, promo=3`; deviations lost 0-4 on Tier-1 and 0-8 on Tier-2;
+`agy:high` beat-polish compressed `2731->1936w` and won 3-1). Controlled ladders: `healer-v123-rl` hit
+1554 Elo (`+303` over early RL `tune-rl-v1-e04`, `+536` over `healer-v104-neon` in `cup-16`); tight pure-`agy`
+`cultivation-v125-neon` (`--words 1500` -> 2,503w/ch, 19/19 draw-1) beat `cultivation-neon` 3-1 (`+148` Elo,
+`+224` on `codex` in `cup-19`). In `cup-20` (12ch All-Time Championship, 6 elite Codex/RL books),
+`cultivation-v125-rl` tied #1 overall (1552 Elo) and led `codex` undefeated at 1720 (`+270` over `v109-rl`).
+Waves 120-128 encoded recurring adaptive rivals, compounding Ch 6/12 Rank/cap-raising finales, Arc-2 hook
+retention, Codex name guard (`Aruq`/`Iru`/`Iruq`), `sheet.py` notice suffixes (`opened`/`compatibility`/
+`attached`/`records`/`population`/`earned`/`spent`/`skillrank`/`skilllevel`), and `checks.py` skill-card
+& Ch 1 `Start:` awakening Rise matchers.
