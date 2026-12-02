@@ -79,10 +79,10 @@ The story so far in at most 250 words.
 === PLAN ===
 Title: engaging RoyalRoad title (no "Chapter N" prefix)
 ## Arc Beat
-Where chapter {n} sits in the Opening Arc (or, past chapter 6, the next arc built from STATE, Open
-threads, and World, Scale & Mystery) and its pacing mode (e.g. Opening Hook, Hunt & Loot, Dungeon
-Delve, Rival Clash, or World Expansion). On an arc finale (ch 6, 12, ...), resolve its opening
-threat or promise before widening the world.
+Chapter {n}'s place in the Opening Arc (or past ch 6, the next arc from STATE, Open, and World) and
+its pacing mode (Opening Hook, Hunt & Loot, Dungeon Delve, Rival Clash, or World Expansion). On an
+arc finale (ch 6, 12, ...), chain 2+ earlier skills or wounds into one climactic payoff resolving
+the arc's opening threat before widening the world.
 ## Scenes
 Two focused numbered scenes (3 only for a climax) for ~{words} words total (1 location, 1 main
 turn, and a word budget per scene—no crammed sub-adventures). For each scene, specify: vivid setting and atmosphere, high-stakes
