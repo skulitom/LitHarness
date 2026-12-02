@@ -41,7 +41,7 @@ NOTICE_SUFFIX = tuple(
     "completed resolved reached locked triggered activated detected breached reduced increased restored decreased "
     "updated recovery stabilized breakthrough durability surging spiking rising falling ascended expanded extended "
     "upgraded evolved elimination eliminations threatgrade threatrank consumed absorbed regenerated recovered "
-    "replenished refilled surviving opened compatibility".split())
+    "replenished refilled surviving opened compatibility attached records population".split())
 CAP = 24
 
 
