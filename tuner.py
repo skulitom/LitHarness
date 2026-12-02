@@ -11,7 +11,7 @@ from pathlib import Path
 
 from litharness import checks, files, prompts, serial, sheet, tells, transport
 
-CTX_DIM, BEAT_DIM = 4, 6  # Arc: [1, agy, codex, long_brief]; Beat: [1, agy, codex, opening, climax, bloated]
+CTX_DIM, BEAT_DIM = 4, 7  # Arc: [1, agy, codex, long_brief]; Beat: [1, agy, codex, opening, middle, climax, bloated]
 CONT_SPECS = {
     "target_words": (1300.0, 2800.0, 2200.0, 260.0, 80.0), "trim_lo": (0.55, 0.82, 0.66, 0.07, 0.025),
     "was_floor": (14.0, 21.0, 17.0, 1.8, 0.6), "but_floor": (3.5, 5.5, 4.2, 0.55, 0.2),
@@ -44,17 +44,15 @@ def context(agent: str, brief_text: str = "") -> tuple[list[float], str]:
     fam = transport.resolve(agent)[0]
     return [1.0, float(fam == "agy"), float(fam == "codex"), float(tells.words(brief_text) >= 60)], fam
 
-
 def beat_context(agent: str, beat: str, bloated: bool = False) -> tuple[list[float], str]:
     fam = transport.resolve(agent)[0]
-    return [1.0, float(fam == "agy"), float(fam == "codex"), float(beat == "opening"), float(beat == "climax"), float(bloated)], f"{fam}:{beat}"
-
+    return [1.0, float(fam == "agy"), float(fam == "codex"), 2.0 * float(beat == "opening"),
+            2.0 * float(beat == "middle"), 2.0 * float(beat == "climax"), float(bloated)], f"{fam}:{beat}"
 
 def _make_sub(specs: dict, disc: dict, dim: int, lr: float) -> dict:
     return {"lr": lr, "step": 0, "baselines": {},
             "cont": {k: {"w": [mu] + [0.0] * (dim - 1), "sigma": sig} for k, (_, _, mu, sig, _) in specs.items()},
             "disc": {k: {"choices": list(opts), "W": [[0.0] * dim for _ in opts]} for k, opts in disc.items()}}
-
 
 def init_policy(allow_hybrid: bool = False, lr: float = 0.25, seed: int = 42) -> dict:
     disc = {**DISC_BASE, "effort_mode": HYBRID_EFFORTS if allow_hybrid else DISC_BASE["effort_mode"]}
@@ -63,7 +61,9 @@ def init_policy(allow_hybrid: bool = False, lr: float = 0.25, seed: int = 42) ->
 
 
 def ensure_beat(policy: dict) -> dict:
-    return policy.setdefault("beat", _make_sub(BEAT_SPECS, BEAT_DISC, BEAT_DIM, policy.get("lr", 0.25)))
+    b = policy.get("beat")
+    if not b or len(next(iter(b["cont"].values()))["w"]) != BEAT_DIM: policy["beat"] = _make_sub(BEAT_SPECS, BEAT_DISC, BEAT_DIM, policy.get("lr", 0.25))
+    return policy["beat"]
 
 
 def _dot(a: list[float], b: list[float]) -> float: return sum(x * y for x, y in zip(a, b))
