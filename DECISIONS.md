@@ -90,3 +90,11 @@ Waves 120-128 encoded recurring adaptive rivals, compounding Ch 6/12 Rank/cap-ra
 retention, Codex name guard (`Aruq`/`Iru`/`Iruq`), `sheet.py` notice suffixes (`opened`/`compatibility`/
 `attached`/`records`/`population`/`earned`/`spent`/`skillrank`/`skilllevel`), and `checks.py` skill-card
 & Ch 1 `Start:` awakening Rise matchers.
+
+## 2026-12-02 horizon-fair-arena-and-rl-defaults
+Wave 129 fixed `arena.py` `dossier()` to read `ch{chosen[-1]}/sheet.txt` (eliminating future-sheet/length
+leakage across 6ch/12ch/24ch cups); verified across `cup-22`..`cup-24` (80-93% consistency, 40-53% Slot-A;
+`cultivation-v109-rl` 17th title at 1850 Elo, `cultivation-v125-rl` tied #1 `codex` at 1769). Waves 130-131
+added `household` to `sheet.NOTICE_SUFFIX`, encoded 41-episode Tier-1 RL defaults into `tells.py`
+(`was_floor` 17->19, `hype_cap` 5.5->4.5, non-fragmented 38w-median guard), and refined `tuner.py`
+`restrained-subtext` (`spare` -> `crisp` dialogue) after `dungeon-v130-rl`/`isekai-v130-rl` 19/19 draw-1 audits.

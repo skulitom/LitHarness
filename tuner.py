@@ -14,7 +14,7 @@ from litharness import checks, files, prompts, serial, sheet, tells, transport
 CTX_DIM, BEAT_DIM = 4, 7  # Arc: [1, agy, codex, long_brief]; Beat: [1, agy, codex, opening, middle, climax, bloated]
 CONT_SPECS = {
     "target_words": (1300.0, 2800.0, 2200.0, 260.0, 80.0), "trim_lo": (0.55, 0.82, 0.66, 0.07, 0.025),
-    "was_floor": (14.0, 21.0, 17.0, 1.8, 0.6), "but_floor": (3.5, 5.5, 4.2, 0.55, 0.2),
+    "was_floor": (14.0, 21.0, 19.0, 1.8, 0.6), "but_floor": (3.5, 5.5, 4.2, 0.55, 0.2),
     "comma_floor": (42.0, 54.0, 46.5, 3.0, 1.0), "hype_cap": (3.0, 6.5, 4.5, 0.9, 0.3),
 }
 BEAT_SPECS = {k: CONT_SPECS[k] for k in ("trim_lo", "was_floor", "but_floor", "comma_floor", "hype_cap")}
@@ -24,7 +24,7 @@ BEAT_DISC = {"voice_mode": ("restrained-subtext", "balanced", "high-heat"),
              "polish_effort": ("medium", "high"), "trim_style": ("surgical", "tight-cut", "punchy-dialogue")}
 HYBRID_EFFORTS = (*DISC_BASE["effort_mode"], "codex-draft-agy-polish", "agy-plan-codex-draft")
 VOICE_NOTES = {
-    "restrained-subtext": "Favor sharp subtext, spare dialogue, and understated physical detail over loud quips or recap.",
+    "restrained-subtext": "Favor sharp subtext, crisp dialogue, and grounded sensory detail over loud quips or recap.",
     "balanced": "",
     "high-heat": "Lean into vivid sensory heat, sharp emotional urgency, and punchy character banter.",
 }
