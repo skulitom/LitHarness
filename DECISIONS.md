@@ -86,3 +86,11 @@ contenders (`cyber-v119-rl` #2 at 1586 Elo & tied #1 on `codex` at 1757; `regres
 pattern into `PITCH`/`PLAN` (recurring adaptive rival escalating with the build + finale chaining 2+
 earlier skills/wounds into one payoff), refreshed Codex's protagonist avoid list (`Aruq`/`Iru`/`Iruq`),
 and filtered `opened`/`compatibility` bloodline notices in `sheet.py`.
+
+## 2026-12-02 12ch-championship-and-arc2-hook-retention
+Expanded `regressor-v119-rl` (36/36 draw-1, 12/12 RR band) and `cyber-v119-rl` (37/37 draw-1, 12/12
+`surface 0/3`, 9/12 at `0 of 6`) to 12ch and converged Tier-1 RL to 30 episodes (deviations from
+learned beat policy lost 0-4). In `cup-15` (12ch championship `--chapters 1,6,12`), `cultivation-v109-rl`
+won its 9th straight title (1670 Elo, 3-1 over `cultivation-v86-codex` on same brief), and `cyber-v119-rl`
+swept `cyber-neon` 4-0 (+381 Elo, #2 on `codex` 1617). Waves 123-124 filtered `attached`/`records`/`population`
+notices in `sheet.py` and updated `PLAN` so Arc 2+ keeps the protagonist's core progression hook active.
