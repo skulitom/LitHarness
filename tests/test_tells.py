@@ -140,6 +140,7 @@ class TellsTests(unittest.TestCase):
         self.assertEqual(tells.shape(sim)["but_ex"], [])
         self.assertEqual(tells.locate("They watched from their windows without realizing their city was turning.")["paradox"], [])
         self.assertEqual(tells.locate("On the way he picked up a shard of glass.")["the_way"], [])
+        self.assertEqual(tells.locate("The guide swung inward, against the way the current wanted to go.")["the_way"], [])
         steady = "\n\n".join([" ".join(["He checked the courtyard gate carefully while rain tapped across the stone ledges, noting every guard who stepped past the lantern posts."] * 2)] * 8)
         self.assertNotIn("fragmented", "\n".join(tells.diagnose(steady)))
         mild_was = "\n\n".join([("He was calm, and then he ran across the hall, checked the latch, spoke quietly, stepped forward, lifted the staff, turned the dial, watched the door, crossed the courtyard, grabbed a lantern, tested the hinge, counted three guards, tightened his strap, ducked under an arch, listened to the wind, tapped his blade, and waited patiently. " * 4)] * 4)
