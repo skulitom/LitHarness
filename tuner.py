@@ -147,7 +147,8 @@ def to_tuning(action: dict, agent: str, policy: dict | None = None) -> tuple[int
         "polish_note": v_note, "diag": {k: c[k] for k in ("was_floor", "but_floor", "comma_floor", "hype_cap")},
     }
     if (bpol := (policy or {}).get("beat")) and bpol.get("step", 0) > 0:
-        tuning["beats"] = {b: beat_override(sample_action(bpol, beat_context(agent, b, fam == "agy")[0], greedy=True, specs=BEAT_SPECS), agent)
+        pa, pf = stage_agents["polish"], transport.resolve(stage_agents["polish"])[0]
+        tuning["beats"] = {b: beat_override(sample_action(bpol, beat_context(pa, b, pf == "agy")[0], greedy=True, specs=BEAT_SPECS), pa)
                            for b in ("opening", "middle", "climax")}
     return tw, tuning
 

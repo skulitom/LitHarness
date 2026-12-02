@@ -78,6 +78,10 @@ class TunerTests(unittest.TestCase):
         _, tuning = tuner.to_tuning(tuner.sample_action(pol, tuner.context("agy:gemini-4-neon:medium")[0], greedy=True), "agy:gemini-4-neon:medium", policy=pol)
         self.assertEqual(tuning["beats"]["opening"]["stage_agents"]["polish"], "agy:gemini-4-neon:high")
         self.assertEqual(tuning["beats"]["middle"]["stage_agents"]["polish"], "agy:gemini-4-neon:medium")
+        hyb = tuner.sample_action(pol, tuner.context("agy:gemini-4-neon:medium")[0], greedy=True)
+        hyb["disc"]["effort_mode"] = "agy-plan-codex-draft"
+        _, htuning = tuner.to_tuning(hyb, "agy:gemini-4-neon:medium", policy=pol)
+        self.assertTrue(htuning["beats"]["opening"]["stage_agents"]["polish"].startswith("codex:"))
         with tempfile.TemporaryDirectory() as tmp, unittest.mock.patch.dict(os.environ, {"LITHARNESS_HOME": tmp}):
             root = tuner.tuner_root("hier")
             files.save(root / "policy.json", tuner.init_policy(allow_hybrid=True))
