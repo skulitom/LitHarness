@@ -56,8 +56,8 @@ Inquisitor, Pale Warden, or the Protagonist avoid list, and don't clone one dry 
 ambition, speech style, and dynamic with the protagonist.
 ## Opening Arc
 A 6-chapter roadmap (Ch 1-6), 2-3 sentences each: early combat/magic, compounding skill synergies,
-a recurring rival or adaptive threat escalating with the build, and a Ch 6 Rank breakthrough
-climax resolving Ch 1's threat/promise before widening the world.
+an active human rival plus adaptive threat escalating with the build, and a Ch 6 Rank breakthrough
+settling Ch 1's threat/betrayal before widening the world.
 """
 
 PLAN = """Plan chapter {n} of this serial, targeting about {words} words in close third person,

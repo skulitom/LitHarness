@@ -92,9 +92,9 @@ retention, Codex name guard (`Aruq`/`Iru`/`Iruq`), `sheet.py` notice suffixes (`
 & Ch 1 `Start:` awakening Rise matchers.
 
 ## 2026-12-02 horizon-fair-arena-and-rl-defaults
-Wave 129 fixed `arena.py` `dossier()` to read `ch{chosen[-1]}/sheet.txt` (eliminating future-sheet/length
-leakage across 6ch/12ch/24ch cups); verified across `cup-22`..`cup-24` (80-93% consistency, 40-53% Slot-A;
-`cultivation-v109-rl` 17th title at 1850 Elo, `cultivation-v125-rl` tied #1 `codex` at 1769). Waves 130-131
-added `household` to `sheet.NOTICE_SUFFIX`, encoded 41-episode Tier-1 RL defaults into `tells.py`
-(`was_floor` 17->19, `hype_cap` 5.5->4.5, non-fragmented 38w-median guard), and refined `tuner.py`
-`restrained-subtext` (`spare` -> `crisp` dialogue) after `dungeon-v130-rl`/`isekai-v130-rl` 19/19 draw-1 audits.
+Wave 129 fixed `arena.py` `dossier()` to read `ch{chosen[-1]}/sheet.txt` (verified `cup-22`..`cup-28`,
+80-93% consistency, 47-53% Slot-A, 100% shuffled-control beat). Waves 130-132 added `household` suffix
+filter, encoded 46-ep RL defaults into `tells.py` (`was_floor` 17->19, `hype_cap` 5.5->4.5, 38w-median
+guard), refined `tuner.py` `restrained-subtext`, and added active human-rival + adaptive-threat friction
+in `PITCH`. Verified: 24ch `cultivation-v125-rl` (52,207w, 0/120 tells) tied 24ch `v109-rl` 1654-1654 in
+`cup-26`; Wave-131 `slot-v131-rl` (1690) swept `slot-v101-codex` 4-0 (+305 Elo) in `cup-28` (93%/93%).
