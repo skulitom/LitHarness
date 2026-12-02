@@ -132,8 +132,8 @@ def rise(chapter: str, n: int, before: dict, ranks: list[str], rise_plan=None) -
         wanted = sheet.order(rise_plan[2], ranks)
         hit = next((e for e in events if e[0] in {"rise", "new"} and sheet.key(e[1]) == sheet.key(rise_plan[0])
                     and sheet.order(e[3], ranks) == wanted), None)
-        if hit is None and wanted_val[1] is not None:
-            # Pool count rise at equal max (e.g. Active Bonds: 0/1 -> 1/1): match exact printed pool value.
+        if hit is None and (wanted_val[1] is not None or n == 1):
+            # Pool count rise at equal max (e.g. Active Bonds: 0/1 -> 1/1) or Ch 1 awakening into Start sheet.
             hit = next((raw for lbl, raw, _ in sheet.fields(chapter)
                         if sheet.key(lbl) == sheet.key(rise_plan[0]) and sheet.value(raw, ranks) == wanted_val), None)
         if hit is None and "skill" in rise_plan[0].lower():
@@ -219,7 +219,7 @@ def plan_shape(output: str, n: int, ranks: list[str], before: dict | None = None
             fails.append("this chapter requires a concrete numeric/rank sheet Rise (e.g. Level, Rank, pool max, stat, or skill count)")
         elif grew is False:
             fails.append(f"the Rise {rise_plan[1]} -> {rise_plan[2]} does not rise")
-        elif cur is not None and sheet.rises(cur, rise_plan[2], ranks) is False:
+        elif cur is not None and sheet.rises(cur, rise_plan[2], ranks) is False and not (n == 1 and grew and sheet.value(cur, ranks) == sheet.value(rise_plan[2], ranks)):
             fails.append(f"the Rise {rise_plan[0]}: {rise_plan[2]} does not rise past current sheet value {cur}")
     elif need_numeric_rise:
         fails.append("missing numeric/rank 'Rise: Label: old -> new | scene k | act' (no back-to-back Discovery-only chapters)")

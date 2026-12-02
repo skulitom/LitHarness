@@ -112,10 +112,10 @@ class DocumentTests(unittest.TestCase):
         # Enumerated skill-slot lines satisfy an Installed Skills count rise.
         slot_line = LITE + "\n\n[Slot 1: Tether, Skim.]\n"
         self.assertEqual(checks.rise(slot_line, 2, {}, [], planned), [])
-        # Pool fill rises like Active Bonds: 0/1 -> 1/1 are valid in plan and chapter.
+        # Pool fill rises like Active Bonds: 0/1 -> 1/1 are valid in plan and chapter (including Ch 1 Start-sheet match).
         bond_plan = PLAN.replace("Installed Skills: 0 -> 2", "Active Bonds: 0/1 -> 1/1")
-        self.assertEqual(checks.hard("plan", bond_plan, n=1, ranks=["Iron", "Bronze", "Silver"]), [])
-        self.assertEqual(checks.rise(LITE + "\n\n[Active Bonds: 1/1]\n", 1, {"Active Bonds": "0/1"}, [], checks.planned(bond_plan)), [])
+        self.assertEqual(checks.hard("plan", bond_plan, n=1, before={"Active Bonds": "1/1"}, ranks=["Iron", "Bronze", "Silver"]), [])
+        self.assertEqual(checks.rise(LITE + "\n\n[Active Bonds: 1/1]\n", 1, {"Active Bonds": "1/1"}, [], checks.planned(bond_plan)), [])
         # Card-scoped skill rank rises (e.g. [Skill Rank: Bronze]) satisfy a planned Rise without polluting sheet.txt.
         sr_plan = PLAN.replace("Installed Skills: 0 -> 2", "Skill Rank: Iron -> Bronze")
         ranks = ["Iron", "Bronze", "Silver"]
