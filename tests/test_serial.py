@@ -338,7 +338,7 @@ class RecheckTests(unittest.TestCase):
     def test_polish_trim_cap_rejects_expanding_a_bloated_draft(self):
         long_ch = "\n\n".join([PROSE] * 35 + ["[Installed Skills: 2]\n"])
         trimmed = "\n\n".join([PROSE] * 25 + ["[Installed Skills: 2]\n"])
-        fake = Fake(draft=long_ch, polish=[long_ch + "\n\n" + PROSE, trimmed])
+        fake = Fake(draft=long_ch, polish=[long_ch + "\n\n" + "\n\n".join([PROSE] * 3), trimmed])
         self.run_new(fake, words=1000)
         self.run_next(fake, polish=True)
         draws = files.load(self.root / "manifest.json")["stages"]["ch01/polish"]["draws"]

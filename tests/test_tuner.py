@@ -35,7 +35,7 @@ class TunerTests(unittest.TestCase):
         act = tuner.sample_action(pol, x, greedy=True)
         act["disc"]["effort_mode"] = "codex-draft-agy-polish"
         tw, tuning = tuner.to_tuning(act, "agy:gemini-4-neon:medium")
-        self.assertIn(tw, range(1600, 2900, 100))
+        self.assertIn(tw, range(1300, 2900, 100))
         self.assertEqual(tuning["stage_agents"]["draft"], "codex:gpt-6.2-sol:medium")
         self.assertEqual(tuning["stage_agents"]["polish"], "agy:gemini-4-neon:medium")
         # tells.diagnose respects cfg overrides

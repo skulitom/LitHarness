@@ -13,7 +13,7 @@ from litharness import checks, files, prompts, serial, sheet, tells, transport
 
 CTX_DIM, BEAT_DIM = 4, 6  # Arc: [1, agy, codex, long_brief]; Beat: [1, agy, codex, opening, climax, bloated]
 CONT_SPECS = {
-    "target_words": (1600.0, 2800.0, 2200.0, 260.0, 80.0), "trim_lo": (0.55, 0.82, 0.66, 0.07, 0.025),
+    "target_words": (1300.0, 2800.0, 2200.0, 260.0, 80.0), "trim_lo": (0.55, 0.82, 0.66, 0.07, 0.025),
     "was_floor": (14.0, 21.0, 17.0, 1.8, 0.6), "but_floor": (3.5, 5.5, 4.2, 0.55, 0.2),
     "comma_floor": (42.0, 54.0, 46.5, 3.0, 1.0), "hype_cap": (3.0, 6.5, 4.5, 0.9, 0.3),
 }
@@ -216,10 +216,10 @@ def run_polish_step(name: str, book: str, ch: int, agent: str, judges: list[str]
     ds, notes = tells.shape(draft_body), tells.diagnose(draft_body, cfg=ov["diag"])
     if ov["polish_note"]:
         notes.append(ov["polish_note"])
-    trim_cap = max(round(1.35 * target), round(dw * 0.90)) if dw > round(1.30 * target) else 0
+    trim_cap = max(round(1.35 * target), round(dw * 1.03)) if dw > round(1.30 * target) else 0
     if trim_cap:
         lo, hi = max(target, round(dw * ov["trim_lo"])), max(round(1.15 * target), round(dw * ov["trim_hi"]))
-        notes.insert(0, f"Draft is long ({dw}w vs {target}w target): MUST trim down to ~{lo}-{hi}w (strictly under {trim_cap}w; do NOT expand).")
+        notes.insert(0, f"Draft is long ({dw}w vs {target}w target): trim down toward ~{lo}-{hi}w (never exceed {trim_cap}w; do NOT expand).")
     diag = "\n".join([f"- Draft ({dw}w vs {target}w): comma {ds['comma_1k']:.0f}/1k, was {ds['was_1k']:.1f}/1k, but {ds['but_1k']:.1f}/1k, hype {ds['hype_1k']:.1f}/1k."] + [f"- {ln}" for ln in notes])
     parts = [("voice", "ch00/bible.md#voice", checks.voice_reference(bible)), ("sheet", f"{last}/sheet.txt", before_text),
              ("state", f"{here}/state.md", state_txt), ("plan", f"{here}/plan.md", plan), ("diagnostics", "beat-rl", diag), ("draft", f"{here}/draft.md", draft_body)]
@@ -241,7 +241,8 @@ def run_polish_step(name: str, book: str, ch: int, agent: str, judges: list[str]
         matches = [arena.judge_once(pdir / "judge", "cand", "base", order, j, dossiers, call=call) for j in judges for order in ("ab", "ba")]
         w, d, l = arena.score_matches(["cand", "base"], matches)["wdl"]["cand"]
         win_rate = round((w + 0.5 * d) / max(w + d + l, 1), 4)
-        reward = round(win_rate - 0.15 * int(bool(tells.over(cand))) - 0.15 * int(cw > target * 1.45), 4)
+        bloat_pen = min(0.25, max(0.0, (cw / max(target, 1) - 1.35) * 0.20))
+        reward = round(win_rate - 0.15 * int(bool(tells.over(cand))) - bloat_pen, 4)
     update_policy(bpol, bx, bkey, bact, reward, specs=BEAT_SPECS)
     files.save(root / "policy.json", policy)
     row = {"ep": ep_id, "book": book, "ch": ch, "beat": beat, "agent": agent, "ctx": bkey, "bloated": dw > round(1.30 * target),
