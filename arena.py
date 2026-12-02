@@ -110,9 +110,10 @@ def dossier(book_id: str, chapters: list[int] | None = None, char_budget: int = 
     if total < 1:
         raise ValueError(f"{slug}: no completed chapters found")
     chosen = pick_chapters(total, chapters)
+    horizon = chosen[-1]
     blurb = (checks.section(serial.text(root, "ch00/bible.md"), ("Blurb", "Listing")) or "").strip()[:1400]
-    latest_sheet = serial.text(root, f"ch{total:02d}/sheet.txt").strip()[:900]
-    parts = [f"Scope: {total} chapters completed (sampling chapters {', '.join(map(str, chosen))})."]
+    latest_sheet = serial.text(root, f"ch{horizon:02d}/sheet.txt").strip()[:900]
+    parts = [f"Scope: {horizon} chapters evaluated (sampling chapters {', '.join(map(str, chosen))})."]
     if blurb:
         parts.append("Premise Blurb:\n" + blurb)
     per_ch = max(2500, (char_budget - sum(len(p) for p in parts) - len(latest_sheet) - 400) // len(chosen))
@@ -120,9 +121,9 @@ def dossier(book_id: str, chapters: list[int] | None = None, char_budget: int = 
         excerpt = _trim_paragraphs(serial.text(root, f"ch{ch:02d}/chapter.md").strip(), per_ch)
         if shuffled:
             excerpt = _shuffle_paragraphs(excerpt, seed=1009 * (i + 1) + sum(ord(c) for c in slug))
-        parts.append(f"=== Chapter {ch} of {total} ===\n{excerpt}")
+        parts.append(f"=== Chapter {ch} of {horizon} ===\n{excerpt}")
     if latest_sheet:
-        parts.append(f"=== Latest Status Sheet (after Chapter {total}) ===\n{latest_sheet}")
+        parts.append(f"=== Latest Status Sheet (after Chapter {horizon}) ===\n{latest_sheet}")
     return "\n\n".join(parts)
 
 

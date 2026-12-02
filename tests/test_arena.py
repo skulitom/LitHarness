@@ -59,14 +59,17 @@ class ArenaTests(unittest.TestCase):
     def test_dossier_blinding_control_and_resumable_run(self):
         with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, {"LITHARNESS_HOME": tmp}):
             home = Path(tmp)
-            _seed_serial(home, "alpha-slug", "Secret Title Alpha", 6, "stormblade")
+            _seed_serial(home, "alpha-slug", "Secret Title Alpha", 12, "stormblade")
             _seed_serial(home, "beta-slug", "Secret Title Beta", 6, "ironforge")
-            d_intact = arena.dossier("alpha-slug")
-            d_shuf = arena.dossier("alpha-slug__shuffled")
+            d_intact = arena.dossier("alpha-slug", chapters=[1, 3, 6])
+            d_shuf = arena.dossier("alpha-slug__shuffled", chapters=[1, 3, 6])
             self.assertNotIn("Secret Title Alpha", d_intact)
             self.assertNotIn("alpha-slug", d_intact)
             self.assertIn("Chapter 1 of 6", d_intact)
             self.assertIn("Chapter 6 of 6", d_intact)
+            self.assertIn("[Level: 6]", d_intact)
+            self.assertNotIn("[Level: 12]", d_intact)
+            self.assertNotIn("of 12", d_intact)
             self.assertNotEqual(d_intact, d_shuf)
             calls = []
 
