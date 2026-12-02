@@ -12,8 +12,8 @@ ENTITY_CARD = re.compile(
     r"^\s*(?:monster|enemy(?!\s+(?:sigil|skill|spell|ability))|creature|beast|boss|"
     r"target(?!\s+(?:grade|rank)\b)|prey(?!\s+(?:grade|overcome)\b)|dungeon)\b", re.I)
 KILL_BANNER = re.compile(r"\b(?:slain|killed|defeated|cleared|eliminated|vanquished|neutralized|destroyed)\b", re.I)
-STATS_UPDATED = re.compile(r"^\s*(?:attributes?|stats?)\s+updated\s*:\s*(.+)$", re.I)
-STAT_ITEM = re.compile(r"^([A-Za-z][A-Za-z ]{1,24}?)\s*(?::\s*|\s+)(\d+(?:\s*/\s*\d+)?)$")
+STATS_UPDATED = re.compile(r"^\s*(?:attributes?|stats?)\s+(?:updated|allocated|increased|gained)\s*:\s*(.+)$", re.I)
+STAT_ITEM = re.compile(r"^([A-Za-z][A-Za-z ]{1,24}?)\s*(?::\s*|\s+)(?:\d+(?:\s*/\s*\d+)?\s*(?:->|→|=>)\s*)?(\d+(?:\s*/\s*\d+)?)$")
 SKILL_INLINE = re.compile(r"^\s*(?:skill\s*:|title\s+(?:earned|acquired|unlocked)\b|reward\b)", re.I)
 ITEM_CARD = re.compile(
     r"^\s*(?:skill\s+(?:acquired|seed|unlocked|upgraded|card|taken|gained|learned|claimed)|"
