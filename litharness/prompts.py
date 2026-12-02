@@ -23,7 +23,7 @@ the protagonist, the inciting rupture or awakening, their game-breaking progress
 thrilling climb ahead.
 ## Protagonist & Voice
 Name, age, background, personality, flaws, and fire (fresh, culturally varied or setting-native name—avoid
-Kael, Lyra, Vance, Rowan, Maren, Dorian, Nadia, Tessa, Sera, Devon, Hector, Cho). Build a bold protagonist readers love riding
+Kael, Lyra, Vance, Rowan, Maren, Dorian, Aruq, Iru, Sera, Devon, Iruq, Cho). Build a bold protagonist readers love riding
 shotgun with—real ambition, curiosity, grit, or dark humor who wants to grow stronger (not a timid
 helper apologizing for standing out). Describe their close-third Narrative Voice tailored to this
 brief (e.g. witty & analytical, atmospheric & visceral, high-banter, or brooding & tactical) rather
@@ -55,9 +55,9 @@ setting-rooted names (avoid Vaelen, Solis, Halstead, Oakhart, Kestrel, Morales, 
 Inquisitor, Pale Warden, or the Protagonist avoid list, and don't clone one dry voice): name, role,
 ambition, speech style, and dynamic with the protagonist.
 ## Opening Arc
-A 6-chapter roadmap (Chapters 1 to 6), 2-3 sentences per chapter, delivering early combat or
-magic, tangible level/stat/skill upgrades, loot/buildcraft payoff, and a Chapter 6 climax that
-resolves Chapter 1's personal threat or promise before widening the world.
+A 6-chapter roadmap (Ch 1-6), 2-3 sentences each, delivering early combat/magic, stat/skill
+upgrades, a recurring rival or adaptive threat escalating with the build, and a Ch 6 climax
+resolving Ch 1's personal threat or promise before widening the world.
 """
 
 PLAN = """Plan chapter {n} of this serial, targeting about {words} words in close third person,

@@ -74,3 +74,15 @@ Verified across `cup-06`..`cup-10`: RL-tuned `cultivation-v109-rl` won 4 straigh
 Elo 10-0-0, `cup-08` 12ch 1775 Elo 8-1-1, `cup-09` 1872, `cup-10` 2002 10-0-0; `+275` Elo over prior
 champ on same brief); held-out 3-tier RL `isekai-v114-rl` hit 1727 Elo (`+229` over earlier RL); hybrid
 `hybrid-v118-rl` (`agy` pitch/plan + `codex` draft/beat-polish) hit 1637 Elo (`+646` over `dungeon-neon`).
+
+## 2026-12-02 24ch-novel-and-all-rl-parity
+Extended `cultivation-v109-rl` to 24 chapters (55,565w, 4 arcs): 72/72 draw-1, 24/24 RR `0-2` band
+(22/24 `surface 0/3`), 9 spotless sheet labels, and 8 straight Arena titles (`cup-07`..`cup-14`,
+including `cup-11` 24ch championship at 100% consistency, 50% Slot-A, 100% shuffled-control beat).
+Converged 24-episode Tier-1 beat RL (`rl-v1`, `codex:climax` 14-2 / 88% with `high` + `punchy-dialogue`,
+beating `cyber-v119-rl/ch06` 4-0 and `cultivation-v109-rl/ch12` 3-1) produced cross-genre 3-tier RL
+contenders (`cyber-v119-rl` #2 at 1586 Elo & tied #1 on `codex` at 1757; `regressor-v119-rl` 12ch
+36/36 draw-1, 7 spotless sheet labels, 1644 Elo in `cup-12`). Waves 120-122 encoded the Top-3 Arena
+pattern into `PITCH`/`PLAN` (recurring adaptive rival escalating with the build + finale chaining 2+
+earlier skills/wounds into one payoff), refreshed Codex's protagonist avoid list (`Aruq`/`Iru`/`Iruq`),
+and filtered `opened`/`compatibility` bloodline notices in `sheet.py`.
