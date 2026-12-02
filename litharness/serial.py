@@ -263,9 +263,10 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
                                 f"standalone [{missed[0]}: new] lines—print each changed STATUS SHEET label on its own [Label: value] line.")
             trim_cap = max(round(1.35 * target), round(dw * (1.03 if dw > round(1.30 * target) else 1.25)))
             if dw > round(1.30 * target):
+                notes = [ln for ln in notes if not re.match(r"Low (?:interiority|questioning)", ln)]
                 lo, hi = max(target, round(dw * tune.get("trim_lo", 0.68))), max(round(1.15 * target), round(dw * tune.get("trim_hi", 0.80)))
-                notes.insert(0, f"Draft is long ({dw}w vs {target}w target): trim redundant description, recap, and stacked beats "
-                                f"down toward ~{lo}-{hi}w (never exceed {trim_cap}w; do NOT expand) while keeping every plot event and System line.")
+                notes.insert(0, f"Draft is long ({dw}w vs {target}w target): priority #1 is cutting length—trim redundant description, recap, and stacked beats "
+                                f"down toward ~{lo}-{hi}w (never exceed {trim_cap}w; do NOT add new thoughts or expand) while keeping every plot event and System line.")
             elif dw < round(0.80 * target):
                 notes.insert(0, f"Draft is short ({dw}w vs {target}w target): deepen sensory detail, character banter, and buildcraft reflection by ~20% to reach {round(0.85 * target)}-{round(1.15 * target)}w.")
             ds = draft_shape
