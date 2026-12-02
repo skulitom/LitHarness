@@ -42,11 +42,11 @@ def tuner_root(name: str) -> Path:
 
 def context(agent: str, brief_text: str = "") -> tuple[list[float], str]:
     fam = transport.resolve(agent)[0]
-    return [1.0, float(fam == "agy"), float(fam == "codex"), float(tells.words(brief_text) >= 60)], fam
+    return [1.0, 2.0 * float(fam == "agy"), 2.0 * float(fam == "codex"), float(tells.words(brief_text) >= 60)], fam
 
 def beat_context(agent: str, beat: str, bloated: bool = False) -> tuple[list[float], str]:
     fam = transport.resolve(agent)[0]
-    return [1.0, float(fam == "agy"), float(fam == "codex"), 2.0 * float(beat == "opening"),
+    return [1.0, 2.0 * float(fam == "agy"), 2.0 * float(fam == "codex"), 2.0 * float(beat == "opening"),
             2.0 * float(beat == "middle"), 2.0 * float(beat == "climax"), float(bloated)], f"{fam}:{beat}"
 
 def _make_sub(specs: dict, disc: dict, dim: int, lr: float) -> dict:
