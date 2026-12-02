@@ -92,8 +92,9 @@ retention, Codex name guard (`Aruq`/`Iru`/`Iruq`), `sheet.py` notice suffixes (`
 & Ch 1 `Start:` awakening Rise matchers.
 
 ## 2026-12-02 horizon-fair-arena-and-rl-defaults
-Wave 129 fixed `arena.py` `dossier()` to read `ch{chosen[-1]}/sheet.txt` (`cup-22`..`cup-31`, 73-93%
-consistency, 47-57% Slot-A, 100% control beat). Waves 130-135 added `household`/`bid`/`increase`/`decrease`
-& `catalyst` notice guards (`sheet.py`), 54-ep RL defaults (`tells.py`: `was_floor` 17->19, `hype_cap` 5.5->4.5),
-and human-rival + adaptive-threat friction (`PITCH`). `slot-v131-rl` won sole #1 in `cup-30` (12ch 1640 Elo,
-1681/1610; 24ch 52,405w, 24/24 RR, 0/120 tells); Wave-132 `regressor-v132-rl` swept `v119-rl` 4-0 & beat `slot-v131-rl` 3-1.
+Wave 129 fixed `arena.py` `dossier()` (`ch{chosen[-1]}/sheet.txt`; `cup-22`..`cup-35`, up to 90%/100%
+consistency & 100% control beat). Waves 130-138 hardened `sheet.py` (`household`/`bid`/`increase`/`decrease`/
+`credited`, `catalyst` notices, `Attribute Allocated`), `tells.py` (66-ep RL defaults `was_floor` 17->19,
+`hype_cap` 5.5->4.5, `against the way`), `PITCH` (human rival + adaptive threat), and `serial.py` (`arc-roadmap`
+hook + cap/clue handoff). Verified: 24ch `slot-v131-rl` swept `cup-35` 8-0-0 (1923 Elo, 1829/1809; +467 over
+`v109-rl`); Wave-132 `regressor-v132-rl` won 12ch `cup-33` 7-3-0 (1710, +325 over `v119-rl`) & #2 in 24ch `cup-35` (24/24 `surface 0/3`).
