@@ -92,8 +92,8 @@ retention, Codex name guard (`Aruq`/`Iru`/`Iruq`), `sheet.py` notice suffixes (`
 & Ch 1 `Start:` awakening Rise matchers.
 
 ## 2026-12-03 horizon-fair-arena-rl-hybrid-and-triple-crown
-Wave 129 fixed `arena.py` `dossier()` (`cup-22`..`cup-59`, 100% control beat). Waves 130-153 hardened `sheet.py`
-(`bout`/`duel` cards, `full`/`custody`/`elapsed`/`credited`/`household`/`bid`, `Rank Trial Cleared`), `checks.py` (narrative
-`Chapter N` meta-leak), `tells.py` (`was_floor` 19, `hype_cap` 4.5, `ly_1k>26`, unified `trim`), `PITCH`/`PLAN`/`serial.py`
-(varied stages, Arc 2+ variety, no free full-heal rank-ups, Ch-1 causal spine, anti-recycled finale, `1.03x` trim cap),
-and `POLISH` (unbackticked prop/hype guard `-57%` props/`-56%` hype). `tune-rl-v1-e35` won 12/18/24ch Triple Crown (`56-4`); `slot-v150-neon` leads pure-`agy` (`cup-58` 1732).
+Wave 129 fixed `arena.py` `dossier()` (`cup-22`..`cup-63`, 100% control beat). Waves 130-157 hardened `sheet.py`
+(`bout`/`duel`, `full`/`broken`/`custody`/`elapsed`/`credited`/`household`/`bid`, `Rank Trial Cleared`), `checks.py`
+(`Chapter N` leak), `tells.py` (`was_floor` 19, `hype_cap` 4.5, `ly_1k>26`, `agy` body crutches, `trim`), `PITCH`/`PLAN`/`serial.py`
+(local-culture worldbuilding, anti-archetype cast, no free full-heal rank-ups, Ch-1 causal spine, anti-recycled finale), and `POLISH`
+(unbackticked prop/hype guard, embodied stats, emotion clichés). `tune-rl-v1-e35` won 12/18/24ch Triple Crown (`56-4`); `cultivation-v151-neon` completed 1st pure-`agy` 24ch novel (72.9kw, 7 labels).

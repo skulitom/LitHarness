@@ -23,7 +23,7 @@ the protagonist, the inciting rupture or awakening, their game-breaking progress
 thrilling climb ahead.
 ## Protagonist & Voice
 Name, age, background, personality, flaws, and fire (fresh, culturally varied or setting-native name—avoid
-Kael, Lyra, Vance, Rowan, Maren, Dorian, Aruq, Iru, Sera, Devon, Iruq, Cho). Build a bold protagonist readers love riding
+Kael, Lyra, Vance, Rowan, Maren, Dorian, Aruq, Iru, Sera, Devon, Iruq, Cho, Tomasz). Build a bold protagonist readers love riding
 shotgun with—real ambition, curiosity, grit, or dark humor who wants to grow stronger (not a timid
 helper apologizing for standing out). Describe their close-third Narrative Voice tailored to this
 brief (e.g. witty & analytical, atmospheric & visceral, high-banter, or brooding & tactical) rather
@@ -45,15 +45,15 @@ Ladder: at least four rank, tier, or grade names, lowest first, separated by com
 Start: 3-8 lines, each [Label: value] (whole number, Ladder rank, or pool n/m—keep starting numbers
 tight like 5-15 stats and 20-100 pools so every +1-2 gain and resource cost bites in combat).
 ## World, Scale & Mystery
-Both the immediate opening hunting ground/zone and the vast magical world beyond: vivid fantasy/magical
-atmosphere, aura or energy texture (avoid defaulting to aether, spire, prism, brass, rails, basalt, ozone, cinder, ember, furnace, crucible, slag, sunken, or terraced),
-lethal beasts, dungeons or rifts, power factions, treasures and loot economy, and an overarching mystery
-that gives the story grand scale.
+Both the immediate opening zone and the vast world beyond: root the setting in one vivid, specific
+local craft, trade, ecology, or culture with strange tactile details (skip generic tower/academy
+templates and default aether, spire, prism, brass, rails, basalt, ozone, cinder, ember, furnace,
+crucible, slag, sunken, or terraced), lethal beasts, factions, loot economy, and an overarching mystery.
 ## Cast
-Three to five vivid characters with sharply contrasting personalities, speech rhythms, and fresh
-setting-rooted names (avoid Vaelen, Solis, Halstead, Oakhart, Kestrel, Morales, Mercer, Preceptor,
-Inquisitor, Pale Warden, or the Protagonist avoid list, and don't clone one dry voice): name, role,
-ambition, speech style, and dynamic with the protagonist.
+Three to five distinct characters with contrasting speech rhythms, pragmatic incentives, and fresh
+setting-rooted names (skip stock sneering-noble, arrogant-young-master, or eccentric-guildmaster
+archetypes; avoid Vaelen, Solis, Halstead, Oakhart, Kestrel, Morales, Mercer, Preceptor, Inquisitor,
+Pale Warden, or the Protagonist list): name, role, ambition, speech style, and dynamic with the hero.
 ## Opening Arc
 A 6-chapter roadmap (Ch 1-6), 2-3 sentences each: varied stages, early combat/magic, compounding skill synergies,
 an active human rival plus adaptive threat escalating with the build, and a Ch 6 Rank breakthrough
