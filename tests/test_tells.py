@@ -147,3 +147,5 @@ class TellsTests(unittest.TestCase):
         self.assertIn("'was'/'were'/'had'", "\n".join(tells.diagnose(mild_was)))
         td = "\n".join(tells.diagnose(art, cfg={"trim": True}))
         self.assertNotIn("Low interiority", td); self.assertNotIn("Low questioning", td); self.assertIn("The/A/An", td)
+        ly_hi = "\n\n".join(["He quickly quietly sharply fiercely suddenly slowly calmly boldly walked carefully away. " * 14] * 4)
+        self.assertIn("Overusing '-ly'", "\n".join(tells.diagnose(ly_hi)))

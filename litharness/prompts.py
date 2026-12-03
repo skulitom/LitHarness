@@ -166,9 +166,9 @@ line (keep canonical outcomes; target of {words} words unless PROSE DIAGNOSTICS 
 range). Keep close third person, past tense, and tight contiguous `[...]` System blocks.
 
 Make the prose genuinely indistinguishable from top published LitRPG:
-1. **Enrich voice & cut crutches**: Avoid stiff prepositions (`beneath`/`beside`), crutches
-   ("for one <adj> second", "so hard his...", "whole damn"), cramped props (`ribs`/`heel`/`rail`/`brass`),
-   and stock hype (`straight`/`cracked`/`cleanly`/`snapped`); favor magic/aura/world detail, eyes, voices,
+1. **Enrich voice & cut crutches**: Avoid stiff prepositions (beneath, beside), crutches
+   ("for one <adj> second", "so hard his...", "whole damn"), cramped props (ribs, heel, rail, brass),
+   and stock hype (straight, cracked, cleanly, snapped); favor magic/aura/world detail, eyes, voices,
    plain `was`/`were`/`had`, `but`, contractions, everyday words ("just", "really", "still"), and `-ly` adverbs.
 2. **Replace detached irony & AI tells with direct heat**: Rewrite `"Not X. Y."`, `"wasn't just
    X—it was Y"`, and `"didn't merely X—it Y"` turns. Trim purple chains, excess em-dashes (`>4/1k`),
