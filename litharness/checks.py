@@ -42,6 +42,7 @@ META = re.compile(
     r"editorial\s+notes?|prose\s+diagnostics|word[- ]count\s*:|"
     r"let['’]s\s+(?:restart|replace|rewrite|make\s+sure\s+we|check\s+our)\b|"
     r"actual\s+output|output\s+block|still\s+in\s+thinking|"
+    r"(?:the|in|from)\s+chapter\s+(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)\b|"
     r"here\s+is\s+the\s+(?:polished|revised|rewritten|complete)\b)", re.I)
 FIRST = re.compile(r"\b(?:I|[Mm]e|[Mm]y|[Mm]yself|[Ww]e|[Uu]s|[Oo]ur|[Oo]urs|[Oo]urselves)\b")
 RISE = re.compile(r"^[ \t>*_-]*\**Rise\**[ \t]*:\**[ \t]*(.+?)[ \t]*:[ \t]*(.+?)[ \t]*(?:->|→)[ \t]*(.+?)[ \t]*\|"
