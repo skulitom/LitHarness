@@ -55,7 +55,7 @@ setting-rooted names (avoid Vaelen, Solis, Halstead, Oakhart, Kestrel, Morales, 
 Inquisitor, Pale Warden, or the Protagonist avoid list, and don't clone one dry voice): name, role,
 ambition, speech style, and dynamic with the protagonist.
 ## Opening Arc
-A 6-chapter roadmap (Ch 1-6), 2-3 sentences each: early combat/magic, compounding skill synergies,
+A 6-chapter roadmap (Ch 1-6), 2-3 sentences each: varied stages, early combat/magic, compounding skill synergies,
 an active human rival plus adaptive threat escalating with the build, and a Ch 6 Rank breakthrough
 settling Ch 1's threat/betrayal before widening the world.
 """
