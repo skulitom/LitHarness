@@ -23,7 +23,7 @@ ITEM_CARD = re.compile(
     r"(?:artifact|relic|trophy|item|catalyst|consumable|weapon|armor|armour|equipment)"
     r"(?!\s+(?:consumed|absorbed|used|activated|bound|equipped|updated|retained|recognized|accepted|claimed|verified)\b))\b", re.I)
 CARD_EXIT = re.compile(
-    r"^\s*(?:status|character|sheet|(?:(?:rank|class|guild|promotion)\s+)?(?:trial|quest|contest)\s+(?:complete|completed|cleared|passed|won))\b", re.I)
+    r"^\s*(?:status|character|sheet|(?:[a-z]+\s+){0,2}(?:trial|quest|contest)\s+(?:complete|completed|cleared|passed|won))\b", re.I)
 HERO_PROGRESS = re.compile(r"^\s*(?:level(?:\s+(?:up|gained))?|unspent\s+points?)\s*:", re.I)
 LEVEL_BANNER = re.compile(r"(?:^\s*|[-—–;]\s*)level\s+up\b.*(?:\blevel\s+|(?:->|→|=>|:)\s*)(\d+)\b", re.I)
 RANK_BANNER = re.compile(
@@ -116,7 +116,7 @@ def fields(text: str) -> list[tuple[str, str, int]]:
                 card = "entity"
             elif ITEM_CARD.match(inner):
                 card = "item"
-            elif SKILL_INLINE.match(inner) or KILL_BANNER.search(inner):
+            elif SKILL_INLINE.match(inner) or (KILL_BANNER.search(inner) and not CARD_EXIT.match(inner)):
                 card, block_hero = "skill", block_hero or bool(KILL_BANNER.search(inner))
             elif re.match(r"^\s*#?\d+[.)]\s+", inner):
                 pass
