@@ -80,9 +80,8 @@ The story so far in at most 250 words.
 Title: engaging RoyalRoad title (no "Chapter N" prefix)
 ## Arc Beat
 Chapter {n}'s place in the Opening Arc (or past ch 6, the next arc keeping its signature hook
-active) and its pacing mode (Opening Hook, Hunt & Loot, Dungeon Delve, Rival Clash, or World Expansion). On
-arc finales (ch 6, 12, ...), chain 2+ earlier skills/wounds into a Rank breakthrough scaling a pool/resource cap,
-resolving the arc's opening threat before widening the world.
+active) and its pacing mode (Opening Hook, Hunt & Loot, Dungeon Delve, Rival Clash, or World Expansion). On arc finales (ch 6, 12, ...), chain 2+ earlier skills/wounds into a Rank breakthrough scaling a pool/resource cap
+(no free full heal or cooldown reset), resolving the arc's opening threat before widening the world.
 ## Scenes
 Two focused numbered scenes (3 only for a climax) for ~{words} words total (1 location, 1 main
 turn, and a word budget per scene—no crammed sub-adventures). For each scene, specify: vivid setting and atmosphere, high-stakes
@@ -177,7 +176,7 @@ Make the prose genuinely indistinguishable from top published LitRPG:
 3. **Flowing rhythm & dialogue paragraphing**: Break up `"The X ..."` / `"Then ..."` chains and
    overused trailing `", <verb>ing"` tails with 20-35w multi-clause sentences (relative clauses, commas,
    sparing em-dashes, `...`, and `but`/`as`/`while` clauses) plus punchy hits. Keep balanced breaks (`para_med` 25-40w), ground
-   bare dialogue, cut bible voice echoes, start a new paragraph per speaker, and fix every PROSE DIAGNOSTICS item.
+   bare dialogue, cut repeated action phrasing, stock quips, and bible voice echoes, start a new paragraph per speaker, and fix every PROSE DIAGNOSTICS item.
 4. **Savor buildcraft & continuity**: Make skill gains, level-ups, stat choices, and combat hits
    visceral and rewarding; verify items, injuries, and stats match STATUS SHEET and STATE.
 
