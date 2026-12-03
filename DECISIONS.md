@@ -92,9 +92,9 @@ retention, Codex name guard (`Aruq`/`Iru`/`Iruq`), `sheet.py` notice suffixes (`
 & Ch 1 `Start:` awakening Rise matchers.
 
 ## 2026-12-02 horizon-fair-arena-and-rl-defaults
-Wave 129 fixed `arena.py` `dossier()` (`ch{chosen[-1]}/sheet.txt`; `cup-22`..`cup-42`, up to 100% consistency &
-control beat). Waves 130-143 hardened `sheet.py` (`household`/`bid`/`increase`/`decrease`/`credited`/`elapsed`,
-`catalyst`, `Attribute Allocated`), `tells.py` (77-ep RL defaults `was_floor` 17->19, `hype_cap` 5.5->4.5,
-`against the way`), `PITCH`/`PLAN`/`serial.py` (varied stages, rival + adaptive threat, Arc 2+ combat/boss/System
-variety, Rank-up pool-cap scaling, bloated-draft trim priority), and `POLISH` (keep `was`/`but`). Verified:
-`slot-v131-rl` 10-0-0 (1935) in 5-way 24ch `cup-39`; Wave-140 `tune-rl-v1-e19` went 7-3-0 (1728, 4-0 over `v131`) in `cup-41`.
+Wave 129 fixed `arena.py` `dossier()` (`cup-22`..`cup-48`, 100% control beat). Waves 130-145 hardened `sheet.py`
+(`household`/`bid`/`increase`/`decrease`/`credited`/`elapsed`, `catalyst`, `Attribute Allocated`, `Rank Trial Cleared`),
+`tells.py` (78-ep RL defaults `was_floor` 17->19, `hype_cap` 5.5->4.5, `against the way`), `PITCH`/`PLAN`/`serial.py`
+(varied stages, rival + adaptive threat, Arc 2+ combat/boss/System variety, Rank-up pool-cap scaling, Ch-1 causal
+cost/reward spine, bloated-draft trim priority), and `POLISH`. Verified: RL converged on `agy-plan-codex-draft`;
+Wave-140/144 hybrid `tune-rl-v1-e27` won 6/12/18ch (`40-0` on `agy`) & #2 24ch (`cup-48` 1641 vs `slot-v131-rl` 1708).
