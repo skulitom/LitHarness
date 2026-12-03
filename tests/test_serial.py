@@ -349,7 +349,7 @@ class RecheckTests(unittest.TestCase):
         self.assertIn("priority #1 is cutting length", pol_p)
         self.assertNotRegex(pol_p, r"Low (?:interiority|questioning)")
         huge = "\n\n".join([PROSE] * 45 + ["[Installed Skills: 4]\n"])
-        fake2 = Fake(draft=huge, polish=["\n\n".join([PROSE] * 43 + ["[Installed Skills: 4]\n"]), "\n\n".join([PROSE] * 36 + ["[Installed Skills: 4]\n"])])
+        fake2 = Fake(draft=huge, polish=["\n\n".join([PROSE] * 45 + ["[Installed Skills: 4]\n"]), "\n\n".join([PROSE] * 42 + ["[Installed Skills: 4]\n"])])
         self.run_next(fake2, polish=True)
         draws2 = files.load(self.root / "manifest.json")["stages"]["ch02/polish"]["draws"]
         self.assertEqual(len(draws2), 2)
