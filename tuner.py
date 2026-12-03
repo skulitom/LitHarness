@@ -214,7 +214,7 @@ def run_polish_step(name: str, book: str, ch: int, agent: str, judges: list[str]
     p_agent = ov["stage_agents"]["polish"]
     for a in set([p_agent, *judges]):
         serial.pinned(a)
-    ds, notes = tells.shape(draft_body), tells.diagnose(draft_body, cfg=ov["diag"])
+    ds, notes = tells.shape(draft_body), tells.diagnose(draft_body, cfg={**ov["diag"], "trim": dw > round(1.30 * target)})
     if ov["polish_note"]:
         notes.append(ov["polish_note"])
     trim_cap = max(round(1.35 * target), round(dw * 1.03)) if dw > round(1.30 * target) else 0

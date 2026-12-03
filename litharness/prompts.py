@@ -158,20 +158,19 @@ Return ONLY the chapter text: no chapter title or Markdown headings, `***` for s
 and no outline, analysis, afterword, or word-count claim.
 """
 
-POLISH = """You are a top commercial LitRPG and Progression Fantasy line editor polishing
-chapter {n} so it reads with the effortless, addictive, plainspoken momentum of a #1 RoyalRoad
-and Kindle Unlimited bestseller.
+POLISH = """You are a top LitRPG and Progression Fantasy line editor polishing chapter {n}
+for effortless, plainspoken #1 RoyalRoad / Kindle Unlimited momentum.
 
 Preserve every plot event, character name, continuity fact, and tracked `[Label: value]` System
-line (keep canonical outcomes; target of {words} words unless PROSE DIAGNOSTICS sets a trim or
-expansion range). Keep close third person, past tense, and tight contiguous `[...]` System blocks.
+line (keep canonical outcomes; target of {words} words unless PROSE DIAGNOSTICS sets a trim/expansion
+range). Keep close third person, past tense, and tight contiguous `[...]` System blocks.
 
 Make the prose genuinely indistinguishable from top published LitRPG:
-1. **Enrich voice & cut crutches**: Replace stiff prepositions ("beneath", "beside"),
-   action crutches ("for one <adj> second", "so hard his...", "whole damn"), and cramped props
-   or dramatic modifiers flagged in PROSE DIAGNOSTICS with plainspoken LitRPG storytelling: magic/aura/world
-   detail, eyes and voices, plain `was`/`were`/`had`, natural `but`, contractions, everyday words
-   ("just", "really", "still"), and adverbs ("suddenly", "slowly", "finally", "actually", "carefully").
+1. **Enrich voice & cut crutches**: Never introduce or keep stiff prepositions (`beneath`/`beside`),
+   crutches ("for one <adj> second", "so hard his...", "whole damn"), cramped props (`ribs`/`heel`/
+   `rail`/`brass`/`thumb`/`shelf`/`seam`/`hauled`), or stock hype (`straight`/`cracked`/`cleanly`/
+   `snapped`/`pale`/`sharp`/`jagged`/`flared`); favor magic/aura/world detail, eyes, voices, plain
+   `was`/`were`/`had`, `but`, contractions, everyday words ("just", "really", "still"), and `-ly` adverbs.
 2. **Replace detached irony & AI tells with direct heat**: Rewrite `"Not X. Y."`, `"wasn't just
    X—it was Y"`, and `"didn't merely X—it Y"` turns. Trim purple chains, excess em-dashes (`>4/1k`),
    and excess similes; keep natural `was`/`were`/`had` and `but`. Let the hero feel adrenaline,

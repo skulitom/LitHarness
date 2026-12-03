@@ -246,7 +246,8 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
     draft_shape = tells.shape(draft_body) if polish else None
     if not (root / here / "chapter.md").is_file():
         if polish:
-            notes, dw = tells.diagnose(draft_body, draft_shape, cfg=tune.get("diag")), tells.words(draft_body)
+            dw = tells.words(draft_body)
+            notes = tells.diagnose(draft_body, draft_shape, cfg={**(tune.get("diag") or {}), "trim": dw > round(1.30 * target)})
             if tune.get("polish_note"):
                 notes.append(tune["polish_note"])
             replayed = sheet.replay(before, draft_body, ranks)[1]
@@ -263,7 +264,6 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
                                 f"standalone [{missed[0]}: new] lines—print each changed STATUS SHEET label on its own [Label: value] line.")
             trim_cap = max(round(1.35 * target), round(dw * (1.03 if dw > round(1.30 * target) else 1.25)))
             if dw > round(1.30 * target):
-                notes = [ln for ln in notes if not re.match(r"Low (?:interiority|questioning)", ln)]
                 lo, hi = max(target, round(dw * tune.get("trim_lo", 0.68))), max(round(1.15 * target), round(dw * tune.get("trim_hi", 0.80)))
                 notes.insert(0, f"Draft is long ({dw}w vs {target}w target): priority #1 is cutting length—trim redundant description, recap, and stacked beats "
                                 f"down toward ~{lo}-{hi}w (never exceed {trim_cap}w; do NOT add new thoughts or expand) while keeping every plot event and System line.")

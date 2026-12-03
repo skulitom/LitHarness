@@ -234,7 +234,7 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None, cfg:
         add(f"Diction reads overly stripped/monosyllabic (mean word length {s['word_len']:.2f} vs 3rd-person genre ~4.50). Enrich narration with expressive fantasy/LitRPG sensory, tactical, and atmospheric vocabulary instead of bare one-syllable action verbs.")
     elif s["word_len"] > 4.72 and n_words >= 600:
         add(f"Diction reads slightly clinical/academic (mean word length {s['word_len']:.2f} vs 3rd-person genre ~4.50). Replace heavy jargon and stacked modifiers with plain, everyday storytelling words.")
-    if s["inter_1k"] < 3.2:
+    if s["inter_1k"] < 3.2 and not c.get("trim"):
         add(f"Low interiority density ({s['inter_1k']:.1f}/1k vs genre ~5.0/1k). Deepen close-third thought, emotion, and buildcraft using plain verbs (thought, knew, felt, wondered, realized, figured, wanted — e.g. 'He knew the blade wouldn't hold, and wondered if he had enough mana left').")
     if s["contr_1k"] < 12.0 and n_words >= 400:
         need = max(10, round((16.0 - s["contr_1k"]) * n_words / 1000))
@@ -243,7 +243,7 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None, cfg:
         add("Emotional peaks feel overly dry/restrained (zero exclamations). Let characters genuinely shout, swear, gasp, or celebrate when danger or triumph hits.")
     elif s["excl_1k"] > 5.0 and n_words >= 600:
         add(f"Too many exclamation marks ({s['excl_1k']:.1f}/1k vs genre ~1.4/1k). Save '!' for true shouts and peak moments; end normal intense beats with periods.")
-    if s["quest_1k"] < 2.9 and n_words >= 1000:
+    if s["quest_1k"] < 2.9 and n_words >= 1000 and not c.get("trim"):
         add(f"Low questioning thought or dialogue ({s['quest_1k']:.1f} '?'/1k vs genre ~6.0/1k). Let the protagonist wonder, doubt, and puzzle out threats or build choices in real questions.")
     if s["prop_1k"] > 3.5 and n_words >= 600:
         add(f"Overusing cramped physical/hardware props ({s['prop_1k']:.1f}/1k vs genre ~0.0-0.5/1k: rail/brass/shelf/heel/thumb/ribs/gap/strip/seam/sideways/hauled). Zoom out to magic, mana/aura sensation, body and mind surges, character eyes/voices, and the wider world.")

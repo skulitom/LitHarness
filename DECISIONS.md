@@ -91,10 +91,9 @@ retention, Codex name guard (`Aruq`/`Iru`/`Iruq`), `sheet.py` notice suffixes (`
 `attached`/`records`/`population`/`earned`/`spent`/`skillrank`/`skilllevel`), and `checks.py` skill-card
 & Ch 1 `Start:` awakening Rise matchers.
 
-## 2026-12-02 horizon-fair-arena-and-rl-defaults
-Wave 129 fixed `arena.py` `dossier()` (`cup-22`..`cup-48`, 100% control beat). Waves 130-145 hardened `sheet.py`
-(`household`/`bid`/`increase`/`decrease`/`credited`/`elapsed`, `catalyst`, `Attribute Allocated`, `Rank Trial Cleared`),
-`tells.py` (78-ep RL defaults `was_floor` 17->19, `hype_cap` 5.5->4.5, `against the way`), `PITCH`/`PLAN`/`serial.py`
-(varied stages, rival + adaptive threat, Arc 2+ combat/boss/System variety, Rank-up pool-cap scaling, Ch-1 causal
-cost/reward spine, bloated-draft trim priority), and `POLISH`. Verified: RL converged on `agy-plan-codex-draft`;
-Wave-140/144 hybrid `tune-rl-v1-e27` won 6/12/18ch (`40-0` on `agy`) & #2 24ch (`cup-48` 1641 vs `slot-v131-rl` 1708).
+## 2026-12-03 horizon-fair-arena-rl-hybrid-and-triple-crown
+Wave 129 fixed `arena.py` `dossier()` (`cup-22`..`cup-52`, 100% control beat). Waves 130-147 hardened `sheet.py`
+(`household`/`bid`/`increase`/`decrease`/`credited`/`elapsed`/`custody`, `catalyst`, `Attribute Allocated`, `Rank Trial Cleared`),
+`tells.py` (`was_floor` 17->19, `hype_cap` 5.5->4.5, `against the way`, unified `trim` suppression), `PITCH`/`PLAN`/`serial.py`
+(varied stages, rival+adaptive threat, Arc 2+ variety, Rank pool-cap scaling, Ch-1 causal spine), and `POLISH` (inline prop/hype ban).
+RL converged on `agy-plan-codex-draft`; Wave-145 `tune-rl-v1-e35` won the 12/18/24ch Triple Crown (`cup-50` 1895, `cup-51` 1710, `cup-52` 1864, `56-4`).
