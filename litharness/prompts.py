@@ -135,10 +135,10 @@ Commercial RoyalRoad / Kindle Unlimited LitRPG & Progression Fantasy craft stand
   every paragraph!), `but`/`as`/`while` clauses, and occasional `And`/`But`/`So` sentence starts—never nonstop `"The X verbed"` chains,
   `"wasn't just X—it was Y"` / `"didn't merely X—it Y"` antithesis, or crutches (`"for one <adj>
   second"`, `"so hard his..."`, `"whole damn"`). Never wrap inline skills or stats in backticks.
-- **Savor LitRPG progression & buildcraft**: Whenever the hero levels up, earns a skill, checks
-  their status, spends attribute points, or loots something rare, give them real space on the page
-  to read it, do the math, feel the surge of power, and get excited about their build! Let the
-  hero's lived craft shape how they fight and build.
+- **Savor LitRPG progression & buildcraft**: When the hero levels up, gains a skill, spends
+  points, or loots something rare, give them space to read it, do the math, and turn every stat or
+  skill gain into concrete physical sensation and tactical leverage (never abstract "bonus tore
+  through..."). Let their lived craft shape how they fight and build.
 - **Living dialogue**: Ground speech with expressions, gestures, and reactions (trailing `...`
   welcome in speech and startled thoughts), and start a new paragraph whenever a different character
   speaks—never combine two speakers in one paragraph. Show distinct character voices directly rather
@@ -170,9 +170,9 @@ Make the prose genuinely indistinguishable from top published LitRPG:
    and stock hype (straight, cracked, cleanly, snapped); favor magic/aura/world detail, eyes, voices,
    plain `was`/`were`/`had`, `but`, contractions, everyday words ("just", "really", "still"), and `-ly` adverbs.
 2. **Replace detached irony & AI tells with direct heat**: Rewrite `"Not X. Y."`, `"wasn't just
-   X—it was Y"`, and `"didn't merely X—it Y"` turns. Trim purple chains, excess em-dashes (`>4/1k`),
-   and excess similes; keep natural `was`/`were`/`had` and `but`. Let the hero feel adrenaline,
-   *italicized thoughts*, questions, humor, loot greed, and awe directly!
+   X—it was Y"`, and `"didn't merely X—it Y"` turns. Trim paired-adjective emotion clichés ("cold,
+   wild thrill", "icy, deadly clarity"), excess em-dashes (`>4/1k`), and similes; keep natural
+   `was`/`were`/`had`, `but`, consistent POV in *italicized thoughts*, questions, humor, and awe!
 3. **Flowing rhythm & dialogue paragraphing**: Break up `"The X ..."` / `"Then ..."` chains and
    overused trailing `", <verb>ing"` tails with 20-35w multi-clause sentences (relative clauses, commas,
    sparing em-dashes, `...`, and `but`/`as`/`while` clauses) plus punchy hits. Keep balanced breaks (`para_med` 25-40w), ground
