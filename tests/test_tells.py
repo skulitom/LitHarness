@@ -149,3 +149,5 @@ class TellsTests(unittest.TestCase):
         self.assertNotIn("Low interiority", td); self.assertNotIn("Low questioning", td); self.assertIn("The/A/An", td)
         ly_hi = "\n\n".join(["He quickly quietly sharply fiercely suddenly slowly calmly boldly walked carefully away. " * 14] * 4)
         self.assertIn("Overusing '-ly'", "\n".join(tells.diagnose(ly_hi)))
+        body = "A slow grin spread across his face before his grin vanished and his stomach tightened as his breath caught."
+        self.assertIn("crutches", "\n".join(tells.diagnose(body)))

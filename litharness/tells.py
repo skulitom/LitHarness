@@ -64,7 +64,11 @@ _SIMILE = re.compile(r"(?<!would )(?<!could )(?<!should )(?<!to )\b(?:like|as if
 _CRUTCH = re.compile(
     r"\b(?:for one \w+ (?:second|instant|heartbeat|moment)|"
     r"so (?:hard|fast|badly|tight|loud) (?:his|her|he|she|it|the)\b|"
-    r"whole damn|do a damn thing|planted (?:his|her) boots|sitting at \d+)\b", re.I)
+    r"whole damn|do a damn thing|planted (?:his|her) boots|sitting at \d+|"
+    r"(?:slow|wild|sharp|feral|reckless|fierce|cold|wicked|wolfish|grim|crooked)\s+(?:,\s*\w+\s+)?grin|"
+    r"grin\s+(?:spread|broke|died|vanished|faded|split|stretched|widened)|"
+    r"(?:stomach|gut|throat|chest)\s+(?:tightened|dropped|knotted|sank|clenched)|"
+    r"breath\s+(?:caught|hitched)|eyes\s+(?:widened|narrowed))\b", re.I)
 _ARTICLES = frozenset({"the", "a", "an"})
 _SPEAKER_SWITCH = re.compile(
     r'["“][^"“”\n]{2,}["”][^"“”\n]{1,90}\b(?:asked|said|replied|called|whispered|muttered|snapped|yelled|shouted|added|answered)\b'
