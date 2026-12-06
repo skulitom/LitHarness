@@ -138,12 +138,10 @@ Commercial RoyalRoad / Kindle Unlimited LitRPG & Progression Fantasy craft stand
   points, or loots rare gear, let them read it, do the math, keep gains hard-won and
   constrained, and turn every stat or skill into concrete physical sensation and
   tactical leverage (never abstract "bonus tore through..."). Let their lived craft shape how they fight and build.
-- **Living dialogue**: Ground speech with expressions, gestures, and reactions (trailing `...`
-  welcome in speech and startled thoughts), and start a new paragraph whenever a different character
-  speaks—never combine two speakers in one paragraph. Show distinct character voices directly
-  without copying bible or plan voice similes. Give rivals sharp,
-  self-interested motives instead of theatrical villain monologues, and ground close-third voice in
-  specific personal memories and quiet unspoken thought.
+- **Living dialogue**: Ground speech in quiet physical gestures and trade-rooted observations, not
+  cartoon action-movie taunts ("Not on my clock", "Cute trick", "bloody teeth")—trailing `...`
+  welcome in speech/startled thought; start a new paragraph per speaker. Give rivals dry,
+  matter-of-fact speech instead of villain monologues, and ground close-third voice in personal memories and quiet unspoken thought.
 - **Clean contiguous System blocks**: Put each System notification, skill card, or status line
   on its own line in square brackets as a tight contiguous block (no blank lines inside a window;
   blank lines only before and after). Print only changed lines or fresh cards after an initial
@@ -177,7 +175,7 @@ Make the prose genuinely indistinguishable from top published LitRPG:
 3. **Flowing rhythm & dialogue paragraphing**: Break up `"The X ..."` / `"Then ..."` chains and
    overused trailing `", <verb>ing"` tails by mixing brisk 6-14w beats with occasional 20-30w layered
    sentences (commas, sparing em-dashes, `...`, and `but`/`as`/`while` clauses). Keep balanced breaks (`para_med` 25-40w), ground
-   bare dialogue, cut repeated action phrasing, fight one-liners, and bible voice echoes, start a new paragraph per speaker, and fix every PROSE DIAGNOSTICS item.
+   bare dialogue with quiet gestures, cut cartoon taunts, fight one-liners, repeated action phrasing, and bible voice echoes, start a new paragraph per speaker, and fix every PROSE DIAGNOSTICS item.
 4. **Savor buildcraft & continuity**: Make skill gains, level-ups, and combat hits
    visceral; verify items, injuries, spent pools, and Rank tags match STATUS SHEET and STATE.
 
