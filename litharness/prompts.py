@@ -35,10 +35,10 @@ what it does in chapter one, what wild combat or magical synergies it unlocks as
 what deadly enemies, rival powers, scarce catalysts, or high-risk trials keep every power-up
 earned and thrilling.
 ## System & Mechanics
-Give the System a brief-native name and visual/tonal identity (e.g. ice-blue windows, jade slips,
-ink scrolls, or slate-glass; avoid "Ledger" or chimes unless asked, and don't hyphenate plain two-word
-nouns). Include notifications, skill cards, rarities or grades, titles, and stats
-that make "numbers go up" genuinely rewarding. Show example System blocks as contiguous `[...]`
+Give the System a brief-native name and visual/tonal identity (ice-blue windows, jade slips, ink
+scrolls, or slate-glass; avoid "Ledger"/chimes unless asked; name skills/gear plain phrases like
+Salt Stitch—no hyphenated Title-Case compounds). Include notifications, skill cards, grades,
+titles, and stats that make "numbers go up" rewarding. Show System blocks as contiguous `[...]`
 lines (no `>` blockquotes), using `[Skill Rank: ...]` or `[Grade: ...]` inside skill/item cards
 so `[Rank: ...]` stays reserved for the hero's sheet.
 Ladder: at least four rank, tier, or grade names, lowest first, separated by commas.
@@ -133,8 +133,8 @@ Commercial RoyalRoad / Kindle Unlimited LitRPG & Progression Fantasy craft stand
   (20-80w range). Balance action with unhurried reflection and layered 20-35
   word sentences using natural commas, occasional colons/ellipses (`...`), sparing em-dashes (not
   every paragraph!), `but`/`as`/`while` clauses, and occasional `And`/`But`/`So` sentence starts—never nonstop `"The X verbed"` chains,
-  `"wasn't just X—it was Y"` / `"didn't merely X—it Y"` antithesis, or crutches (`"for one <adj>
-  second"`, `"so hard his..."`, `"whole damn"`). Never wrap inline skills or stats in backticks.
+  `"wasn't just X—it was Y"` / `"didn't merely X—it Y"` antithesis, hyphenated skill/gear names
+  (`Keel-Saw`), or crutches (`"for one <adj> second"`, `"so hard his..."`, `"whole damn"`). Never wrap inline skills or stats in backticks.
 - **Savor LitRPG progression & buildcraft**: When the hero levels up, gains a skill, spends
   points, or loots rare gear, let them read it, do the math, keep gains hard-won and
   constrained, and turn every stat or skill into concrete physical sensation and
