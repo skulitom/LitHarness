@@ -45,9 +45,9 @@ META = re.compile(
     r"(?:the|in|from)\s+chapter\s+(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)\b|"
     r"here\s+is\s+the\s+(?:polished|revised|rewritten|complete)\b)", re.I)
 FIRST = re.compile(r"\b(?:I|[Mm]e|[Mm]y|[Mm]yself|[Ww]e|[Uu]s|[Oo]ur|[Oo]urs|[Oo]urselves)\b")
-RISE = re.compile(r"^[ \t>*_-]*\**Rise\**[ \t]*:\**[ \t]*(.+?)[ \t]*:[ \t]*(.+?)[ \t]*(?:->|→)[ \t]*(.+?)[ \t]*\|"
+RISE = re.compile(r"^[ \t>*_-]*(?:\**Rise\**[ \t]*:\**[ \t]*)+(.+?)[ \t]*:[ \t]*(.+?)[ \t]*(?:->|→)[ \t]*(.+?)[ \t]*\|"
                   r"[ \t]*(?:scenes?|movements?)[ \t]*(\d+(?:[ \t]*[-–][ \t]*\d+)?)[ \t]*\|[ \t]*(.*?)[ \t]*$", re.M | re.I)
-DISCOVERY = re.compile(r"^[ \t>*_-]*\**Rise\**[ \t]*:\**[ \t]*Discovery[ \t]*\|[ \t]*(?:scenes?|movements?)[ \t]*"
+DISCOVERY = re.compile(r"^[ \t>*_-]*(?:\**Rise\**[ \t]*:\**[ \t]*)+Discovery[ \t]*\|[ \t]*(?:scenes?|movements?)[ \t]*"
                        r"(\d+(?:[ \t]*[-–][ \t]*\d+)?)[ \t]*\|[ \t]*(.*?)[ \t]*$", re.M | re.I)
 ROW = re.compile(r"^([ \t]*)((?:[-*]|\**\d+[.)])[ \t]+)?\S", re.M)
 OVERCHARGE = re.compile(r"\b(?:redline|overload\w*|overcharg\w*|overheal\w*|overdriv\w*|overflow\w*|exceed\w*|surging|boosted|temp)\b", re.I)
