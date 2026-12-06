@@ -117,10 +117,9 @@ plan below. Aim for {words} words (~800-1,000w per scene; wrap cleanly under 1.5
 Write in close third person, past tense.
 
 Commercial RoyalRoad / Kindle Unlimited LitRPG & Progression Fantasy craft standard:
-- **Rich, conversational storytelling voice & magical wonder**: Write like a top RoyalRoad author—NOT
-  stiff MFA prose, cramped props (`rail`/`brass`/`shelf`/`heel`/`thumb`/
-  `ribs`/`seam`/`hauled`), or stock dramatic modifiers (`straight`/`snapped`/`heavy`/`sharp`/`pale`/
-  `cleanly`/`jagged`/`blinding`/`crisp`/`glowing`/`cracked`/`pulsing`/`flared`/`violently`). Zoom out to magic, mana/aura, body/mind surges,
+- **Rich, conversational storytelling voice & magical wonder**: Write like a top RoyalRoad author—plain,
+  vivid, and direct rather than stiff MFA prose, cramped hardware props, or repetitive dramatic
+  modifiers (never break character or self-correct mid-sentence like `"—wait, no"`). Zoom out to magic, mana/aura, body/mind surges,
   eyes/voices, and the wider world. Write with active past progressive (`was burning`, `were closing
   in`), past perfect (`had already`, `had never`), plain `, but` / `But ...` turns (don't swap `but`
   for `though`/`instead`!), everyday words ("just", "really", "still", "maybe"), natural
