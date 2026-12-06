@@ -271,11 +271,11 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
                 notes.insert(0, f"Draft is short ({dw}w vs {target}w target): deepen sensory detail, character banter, and buildcraft reflection by ~20% to reach {round(0.85 * target)}-{round(1.15 * target)}w.")
             ds = draft_shape
             summary = (f"- Current draft rhythm ({dw}w vs {target}w target): para_med {ds['para_median']:.0f}w (target 26-38w), "
-                       f"para>=50w {ds['para_ge50_share']:.0%} (target 20-35%), sent_med {ds['median']:.0f}w (target 11-14w), "
-                       f"comma {ds['comma_1k']:.0f}/1k (target ~55), ly {ds['ly_1k']:.1f}/1k (target ~15-18), word_len {ds['word_len']:.2f} (target ~4.45), "
+                       f"para>=50w {ds['para_ge50_share']:.0%} (target 20-35%), sent_med {ds['median']:.0f}w (target 11-13w), "
+                       f"comma {ds['comma_1k']:.0f}/1k (target ~55), ly {ds['ly_1k']:.1f}/1k (target 6-18), word_len {ds['word_len']:.2f} (target ~4.45), "
                        f"dash {ds['dash_1k']:.1f}/1k (target <4), was {ds['was_1k']:.1f}/1k (target ~20-30), but {ds['but_1k']:.1f}/1k (target ~5-7), "
                        f"ing {ds['ing_1k']:.1f}/1k (target <9), hyph {ds['hyph_1k']:.1f}/1k (target <6), inter {ds['inter_1k']:.1f}/1k (target ~5), "
-                       f"quest {ds['quest_1k']:.1f}/1k (target ~5), simile {ds['simile_1k']:.1f}/1k (target <4), contr {ds['contr_1k']:.1f}/1k (target ~15), "
+                       f"quest {ds['quest_1k']:.1f}/1k (dialogue ?), simile {ds['simile_1k']:.1f}/1k (target <4), contr {ds['contr_1k']:.1f}/1k (target ~15), "
                        f"props {ds['prop_1k']:.1f}/1k (target <2), hype {ds['hype_1k']:.1f}/1k (target <4).")
             diag = "\n".join([summary] + ([f"- {line}" for line in notes] if notes else [
                 "- All rhythm and voice metrics are inside Top-15 RoyalRoad ranges; preserve paragraph breaks and focus on vivid voice, dialogue spark, and continuity."]))

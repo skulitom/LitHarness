@@ -232,9 +232,9 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None, cfg:
         add(f"Overusing stiff spatial prepositions 'beneath'/'beside' ({s['spatial_1k']:.1f}/1k vs genre ~0.2/1k). Swap most occurrences for plain everyday words like 'under', 'next to', or 'by'.")
     if s["glue_1k"] > 4.2 and n_words >= 400:
         add(f"Repetitive 'while'/'without' clause glue ({s['glue_1k']:.1f}/1k vs genre ~1.9/1k). Vary sentence structure directly instead of chaining clauses with 'while' and 'without'.")
-    if s["ly_1k"] < c.get("ly_floor", 10.0) and n_words >= 600:
-        need = max(8, round((14.0 - s["ly_1k"]) * n_words / 1000))
-        add(f"Voice reads overly stripped/terse ({s['ly_1k']:.1f} '-ly' adverbs/1k vs 3rd-person genre ~16-18/1k). Weave at least ~{need} natural storytelling adverbs ('suddenly', 'slowly', 'finally', 'actually', 'apparently', 'completely', 'immediately', 'carefully', 'easily').")
+    if s["ly_1k"] < c.get("ly_floor", 5.0) and n_words >= 600:
+        need = max(5, round((9.0 - s["ly_1k"]) * n_words / 1000))
+        add(f"Voice reads overly stripped/terse ({s['ly_1k']:.1f} '-ly' adverbs/1k vs genre ~10-18/1k). Weave ~{need} natural framing adverbs ('actually', 'finally', 'nearly', 'barely', 'probably', 'already')—never manner-padding pairs like 'ached badly', 'flared brightly', or 'grumbled softly'.")
     elif s["ly_1k"] > 21.5 and n_words >= 600:
         add(f"Overusing '-ly' adverbs ({s['ly_1k']:.1f}/1k vs 3rd-person genre ~16-18/1k). Cut redundant '-ly' modifiers and let plain verbs carry the beat.")
     if s["word_len"] < 4.30 and n_words >= 600:
@@ -252,8 +252,8 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None, cfg:
         add("Emotional peaks feel overly dry/restrained (zero exclamations). Let characters genuinely shout, swear, gasp, or celebrate when danger or triumph hits.")
     elif s["excl_1k"] > 5.0 and n_words >= 600:
         add(f"Too many exclamation marks ({s['excl_1k']:.1f}/1k vs genre ~1.4/1k). Save '!' for true shouts and peak moments; end normal intense beats with periods.")
-    if s["quest_1k"] < 2.9 and n_words >= 1000 and not c.get("trim"):
-        add(f"Low questioning thought or dialogue ({s['quest_1k']:.1f} '?'/1k vs genre ~6.0/1k). Let the protagonist wonder, doubt, and puzzle out threats or build choices in real questions.")
+    if s["quest_1k"] < 1.2 and n_words >= 1000 and not c.get("trim"):
+        add(f"Low questioning in dialogue ({s['quest_1k']:.1f} '?'/1k). Let characters ask sharp spoken questions in dialogue—never inject filler rhetorical narrator questions ('Would he...?', 'Could he really...?', 'Did he even...?').")
     if s["prop_1k"] > 3.5 and n_words >= 600:
         add(f"Overusing cramped physical/hardware props ({s['prop_1k']:.1f}/1k vs genre ~0.0-0.5/1k: rail/brass/shelf/heel/thumb/ribs/gap/strip/seam/sideways/hauled). Zoom out to magic, mana/aura sensation, body and mind surges, character eyes/voices, and the wider world.")
     if s["hype_1k"] > c.get("hype_cap", 4.5) and n_words >= 600:
