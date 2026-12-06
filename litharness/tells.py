@@ -62,13 +62,14 @@ _HYPH_OK = frozenset(
     "half well high low long short full dead self non pre re co ex mid anti sub un single double triple multi bare waist chest knee fist palm point level follow brand".split())
 _SIMILE = re.compile(r"(?<!would )(?<!could )(?<!should )(?<!to )\b(?:like|as if|as though)\b", re.I)
 _CRUTCH = re.compile(
-    r"\b(?:for one \w+ (?:second|instant|heartbeat|moment)|"
-    r"so (?:hard|fast|badly|tight|loud) (?:his|her|he|she|it|the)\b|"
-    r"whole damn|do a damn thing|planted (?:his|her) boots|sitting at \d+|"
+    r"\b(?:for one \w+ (?:second|instant|heartbeat|moment)|so (?:hard|fast|badly|tight|loud) (?:his|her|he|she|it|the)\b|"
+    r"whole damn|do a damn thing|planted (?:his|her) boots|sitting at \d+|breath\s+(?:caught|hitched)|flush\s+crept\s+up|color\s+drained|"
     r"(?:slow|wild|sharp|feral|reckless|fierce|cold|wicked|wolfish|grim|crooked)(?:,\s*\w+)?\s+(?:grin|smile|thrill)|"
     r"(?:grin|smile)\s+(?:spread|broke|died|vanished|faded|split|stretched|widened|thinned|tightened|tugged)|"
-    r"(?:stomach|gut|throat|chest|jaw)\s+(?:tightened|dropped|knotted|sank|clenched)|"
-    r"breath\s+(?:caught|hitched)|eyes\s+(?:widened|narrowed|went\s+wide)|flush\s+crept\s+up)\b", re.I)
+    r"(?:stomach|gut|throat|chest|jaw)\s+(?:tightened|dropped|knotted|sank|clenched)|eyes\s+(?:widened|narrowed|went\s+wide)|"
+    r"white-hot\s+(?:pain|agony|fire|light|fury|rage|heat|terror)|(?:quiet|silence)\s+(?:rushed\s+back|descended|fell\s+over)|"
+    r"went\s+(?:strangely|eerily|unnaturally|deadly)\s+(?:quiet|still|silent))\b"
+    r"|\?\s+(?:It\s+had\s+to\s+be|No\.\s+None\s+of\s+it|Of\s+course\s+(?:not|it\s+was)|Maybe\s+not|Not\s+a\s+chance|Hardly)\b|\b(?:weren['’]t\s+they|wasn['’]t\s+it|didn['’]t\s+he|didn['’]t\s+she|couldn['’]t\s+it)\?", re.I)
 _ARTICLES = frozenset({"the", "a", "an"})
 _SPEAKER_SWITCH = re.compile(
     r'["“][^"“”\n]{2,}["”][^"“”\n]{1,90}\b(?:asked|said|replied|called|whispered|muttered|snapped|yelled|shouted|added|answered)\b'

@@ -155,3 +155,5 @@ class TellsTests(unittest.TestCase):
         ornate = "\n\n".join([("He checked the iron gate beside the narrow flooded stairwell while winter wind rattled. " * 3
                                + "He checked the old iron gate near the narrow flooded stairwell while winter wind rattled past every rusted wall bracket tonight. ") * 4] * 4)
         self.assertIn("overly long/ornate", "\n".join(tells.diagnose(ornate)))
+        melo = "White-hot pain hit as color drained from her face, quiet rushed back, and the hall went strangely quiet. Was that enough? It had to be. Tight odds, weren't they?"
+        self.assertGreaterEqual(len(tells.shape(melo)["crutches"]), 6)

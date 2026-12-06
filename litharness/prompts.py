@@ -99,13 +99,13 @@ Rise: Label: old -> new | scene k | the on-page action that earns it
 Rank—and print the exact `[Label: new]` line. Only on a breather chapter after a sheet rise may
 you write: Rise: Discovery | scene k | new rule unlocked.)
 ## People
-Characters appearing on the page (2-5 with distinct energies and scene-specific behavior; don't
-paste bible voice taglines verbatim).
+Characters on the page (2-4 with distinct energies and scene-specific behavior; don't multiply new
+named extras or paste bible taglines).
 ## Ending
-A gripping, varied RoyalRoad hook: what changed, what power or loot they hold, and the escalation
-pulling into next chapter (vary hook types—title twist, rare loot, rival arrival, uncanny physical
-evidence, or ambush—and show mysteries through concrete objects or action rather than booming magic
-broadcasts, exposition popups, or knocking behind a door).
+A gripping, varied RoyalRoad hook driven by deliberate agency: what changed, what power or loot
+they hold, and the escalation pulling into next chapter (vary hooks—title twist, rare loot, rival
+arrival, physical evidence, or ambush—never contrived accidents, magic broadcasts, exposition
+popups, or knocking behind a door).
 
 In chapter 1, hook fast with vivid voice and world immersion, bring the System and real danger
 onto the page, and deliver an exhilarating first taste of power. State under 700 words, plan under
@@ -167,16 +167,17 @@ range). Keep close third person, past tense, and tight contiguous `[...]` System
 
 Make the prose genuinely indistinguishable from top published LitRPG:
 1. **Enrich voice & cut crutches**: Avoid stiff prepositions (beneath, beside), crutches
-   ("for one <adj> second", "so hard his...", "whole damn"), cramped props (ribs, heel, rail, brass),
-   and stock hype (straight, cracked, cleanly, snapped); favor magic/aura/world detail, eyes, voices,
-   plain `was`/`were`/`had`, `but`, contractions, everyday words ("just", "really", "still"), and `-ly` adverbs.
+   ("for one <adj> second", "so hard his...", "whole damn"), melodrama ("white-hot pain", "color
+   drained", "quiet rushed back"), cramped props (ribs, heel, rail, brass), and stock hype (straight,
+   cracked, cleanly, snapped); favor magic/aura/world detail, eyes, voices, plain `was`/`were`/`had`,
+   `but`, contractions, and everyday words ("just", "really", "still").
 2. **Replace detached irony & AI tells with direct heat**: Rewrite `"Not X. Y."`, `"wasn't just
-   X—it was Y"`, and `"didn't merely X—it Y"` turns. Trim paired-adjective emotion clichés ("cold,
-   wild thrill", "icy, deadly clarity"), excess em-dashes (`>4/1k`), and similes; keep natural
-   `was`/`were`/`had`, `but`, consistent POV in *italicized thoughts*, questions, humor, and awe!
+   X—it was Y"`, `"didn't merely X—it Y"`, and self-answering rhetorical questions (`"Was that enough?
+   It had to be."`). Trim paired-adjective clichés ("cold, wild thrill"), excess em-dashes, and
+   similes; keep natural `was`/`were`/`had`, `but`, *italicized thoughts*, humor, and awe!
 3. **Flowing rhythm & dialogue paragraphing**: Break up `"The X ..."` / `"Then ..."` chains and
-   overused trailing `", <verb>ing"` tails with 20-35w multi-clause sentences (relative clauses, commas,
-   sparing em-dashes, `...`, and `but`/`as`/`while` clauses) plus punchy hits. Keep balanced breaks (`para_med` 25-40w), ground
+   overused trailing `", <verb>ing"` tails by mixing brisk 6-14w beats with occasional 20-30w layered
+   sentences (commas, sparing em-dashes, `...`, and `but`/`as`/`while` clauses). Keep balanced breaks (`para_med` 25-40w), ground
    bare dialogue, cut repeated action phrasing, fight one-liners, and bible voice echoes, start a new paragraph per speaker, and fix every PROSE DIAGNOSTICS item.
 4. **Savor buildcraft & continuity**: Make skill gains, level-ups, and combat hits
    visceral; verify items, injuries, spent pools, and Rank tags match STATUS SHEET and STATE.
