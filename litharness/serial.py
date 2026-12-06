@@ -250,10 +250,10 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
             notes = tells.diagnose(draft_body, draft_shape, cfg={**(tune.get("diag") or {}), "trim": dw > round(1.30 * target)})
             if tune.get("polish_note"):
                 notes.append(tune["polish_note"])
-            replayed = sheet.replay(before, draft_body, ranks)[1]
+            replayed, bmap = sheet.replay(before, draft_body, ranks)[1], {sheet.key(k): v for k, v in before.items()}
             for kind, lbl, old, new, _ in replayed:
-                if kind == "fall" and not re.search(r"unspent|point|burden|heat|load|fatigue|stress|corrupt", lbl, re.I):
-                    notes.insert(0, f"Continuity check: STATUS SHEET had [{lbl}: {old}] but draft drops it to {new}. "
+                if kind == "fall" and sheet.rises(new, bmap.get(sheet.key(lbl), new), ranks) and not re.search(r"unspent|point|burden|heat|load|fatigue|stress|corrupt", lbl, re.I):
+                    notes.insert(0, f"Continuity check: STATUS SHEET had [{lbl}: {bmap.get(sheet.key(lbl), old)}] but draft drops it to {new}. "
                                     "If unintentional (not an explicit curse/debuff in PLAN), restore the STATUS SHEET value/max.")
             changed = {sheet.key(e[1]) for e in replayed}
             br_text = "\n".join(m[1] for m in sheet.STATUS.finditer(draft_body))

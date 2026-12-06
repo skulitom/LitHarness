@@ -126,17 +126,18 @@ def first_rise(events: list[tuple], known: bool) -> int | None:
 
 def rise(chapter: str, n: int, before: dict, ranks: list[str], rise_plan=None) -> list[str]:
     """Chapter 1 must bring the System onto the page; a numeric/rank planned Rise must land on the page."""
-    events, fails = sheet.replay(before, chapter, ranks)[1], []
+    (after, events), fails = sheet.replay(before, chapter, ranks), []
     if n == 1 and not sheet.STATUS.search(chapter):
         fails.append("rise: chapter 1 has no System bracket line")
     if rise_plan and (wanted_val := sheet.value(rise_plan[2], ranks)) is not None:
-        wanted = sheet.order(rise_plan[2], ranks)
-        hit = next((e for e in events if e[0] in {"rise", "new"} and sheet.key(e[1]) == sheet.key(rise_plan[0])
-                    and sheet.order(e[3], ranks) == wanted), None)
+        wanted, rk = sheet.order(rise_plan[2], ranks), sheet.key(rise_plan[0])
+        cur, end = next((v for k, v in before.items() if sheet.key(k) == rk), None), next((v for k, v in after.items() if sheet.key(k) == rk), None)
+        hit = (next((e for e in events if e[0] in {"rise", "new"} and sheet.key(e[1]) == rk and sheet.order(e[3], ranks) == wanted), None)
+               or (end is not None and sheet.order(end, ranks) == wanted and (cur is None or sheet.rises(cur, end, ranks))) or None)
         if hit is None and (wanted_val[1] is not None or n == 1):
             # Pool count rise at equal max (e.g. Active Bonds: 0/1 -> 1/1) or Ch 1 awakening into Start sheet.
             hit = next((raw for lbl, raw, _ in sheet.fields(chapter)
-                        if sheet.key(lbl) == sheet.key(rise_plan[0]) and sheet.value(raw, ranks) == wanted_val), None)
+                        if sheet.key(lbl) == rk and sheet.value(raw, ranks) == wanted_val), None)
         if hit is None and "skill" in rise_plan[0].lower():
             # Also accept enumerated skill-slot lines like [Slot 1: Tether, Skim, Bellpulse.]
             listed = [len([x for x in raw.strip(".").split(",") if x.strip()])
@@ -145,7 +146,6 @@ def rise(chapter: str, n: int, before: dict, ranks: list[str], rise_plan=None) -
                 hit = True
         if hit is None and sheet.is_notice(rise_plan[0]):
             # Card-scoped rises (e.g. [Skill Rank: 3] for "Yielding Rib Skill Rank") stay off sheet.txt but satisfy Rise.
-            rk = sheet.key(rise_plan[0])
             hit = next((p for m in sheet.STATUS.finditer(chapter) for p in re.split(r"\s*\|\s*", m[1].strip())
                         if (f := sheet.FIELD.match(p)) and (sheet.key(f[1]) == rk or (sheet.is_notice(f[1]) and rk.endswith(sheet.key(f[1]))))
                         and sheet.order(f[2], ranks) == wanted), None)
