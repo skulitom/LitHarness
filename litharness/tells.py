@@ -231,8 +231,8 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None, cfg:
         add(f"Overusing stiff spatial prepositions 'beneath'/'beside' ({s['spatial_1k']:.1f}/1k vs genre ~0.2/1k). Swap most occurrences for plain everyday words like 'under', 'next to', or 'by'.")
     if s["glue_1k"] > 4.2 and n_words >= 400:
         add(f"Repetitive 'while'/'without' clause glue ({s['glue_1k']:.1f}/1k vs genre ~1.9/1k). Vary sentence structure directly instead of chaining clauses with 'while' and 'without'.")
-    if s["ly_1k"] < c.get("ly_floor", 12.5) and n_words >= 600:
-        need = max(10, round((16.0 - s["ly_1k"]) * n_words / 1000))
+    if s["ly_1k"] < c.get("ly_floor", 10.0) and n_words >= 600:
+        need = max(8, round((14.0 - s["ly_1k"]) * n_words / 1000))
         add(f"Voice reads overly stripped/terse ({s['ly_1k']:.1f} '-ly' adverbs/1k vs 3rd-person genre ~16-18/1k). Weave at least ~{need} natural storytelling adverbs ('suddenly', 'slowly', 'finally', 'actually', 'apparently', 'completely', 'immediately', 'carefully', 'easily').")
     elif s["ly_1k"] > 21.5 and n_words >= 600:
         add(f"Overusing '-ly' adverbs ({s['ly_1k']:.1f}/1k vs 3rd-person genre ~16-18/1k). Cut redundant '-ly' modifiers and let plain verbs carry the beat.")
