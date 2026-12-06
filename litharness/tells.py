@@ -65,10 +65,10 @@ _CRUTCH = re.compile(
     r"\b(?:for one \w+ (?:second|instant|heartbeat|moment)|"
     r"so (?:hard|fast|badly|tight|loud) (?:his|her|he|she|it|the)\b|"
     r"whole damn|do a damn thing|planted (?:his|her) boots|sitting at \d+|"
-    r"(?:slow|wild|sharp|feral|reckless|fierce|cold|wicked|wolfish|grim|crooked)\s+(?:,\s*\w+\s+)?grin|"
-    r"grin\s+(?:spread|broke|died|vanished|faded|split|stretched|widened)|"
-    r"(?:stomach|gut|throat|chest)\s+(?:tightened|dropped|knotted|sank|clenched)|"
-    r"breath\s+(?:caught|hitched)|eyes\s+(?:widened|narrowed))\b", re.I)
+    r"(?:slow|wild|sharp|feral|reckless|fierce|cold|wicked|wolfish|grim|crooked)(?:,\s*\w+)?\s+(?:grin|smile|thrill)|"
+    r"(?:grin|smile)\s+(?:spread|broke|died|vanished|faded|split|stretched|widened|thinned|tightened|tugged)|"
+    r"(?:stomach|gut|throat|chest|jaw)\s+(?:tightened|dropped|knotted|sank|clenched)|"
+    r"breath\s+(?:caught|hitched)|eyes\s+(?:widened|narrowed|went\s+wide)|flush\s+crept\s+up)\b", re.I)
 _ARTICLES = frozenset({"the", "a", "an"})
 _SPEAKER_SWITCH = re.compile(
     r'["“][^"“”\n]{2,}["”][^"“”\n]{1,90}\b(?:asked|said|replied|called|whispered|muttered|snapped|yelled|shouted|added|answered)\b'
@@ -218,7 +218,7 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None, cfg:
         add(f"Found a streak of {s['short_para_streak']} consecutive short non-dialogue paragraphs. Eliminate staccato one-liner chains except for rare dramatic punch.")
     if s["median"] < 9.0 or s["short_share"] > 0.36 or s["long_sent_share"] < 0.13:
         add(f"Sentence cadence is overly clipped (median {s['median']:.0f} words, {s['short_share']:.0%} <=5 words, {s['long_sent_share']:.0%} >=20 words vs 3rd-person genre ~18%+). Weave flowing 20-35 word multi-clause sentences with 'when'/'as'/'before' openers, relative clauses, and natural commas.")
-    elif (s["median"] > 15.0 or s["long_sent_share"] > 0.32) and n_words >= 600:
+    elif (s["median"] > 15.0 or s["long_sent_share"] > 0.30) and n_words >= 600:
         add(f"Sentences run overly long/ornate (median {s['median']:.0f}w, {s['long_sent_share']:.0%} >=20w vs 3rd-person genre ~11-13w median, ~18-28% >=20w). Trim stacked modifiers and weave in punchier 6-14 word beats.")
     if s["comma_1k"] < c.get("comma_floor", 46.5) and n_words >= 600:
         need = max(15, round((54.0 - s["comma_1k"]) * n_words / 1000))
@@ -238,11 +238,11 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None, cfg:
         add(f"Overusing '-ly' adverbs ({s['ly_1k']:.1f}/1k vs 3rd-person genre ~16-18/1k). Cut redundant '-ly' modifiers and let plain verbs carry the beat.")
     if s["word_len"] < 4.30 and n_words >= 600:
         add(f"Diction reads overly stripped/monosyllabic (mean word length {s['word_len']:.2f} vs 3rd-person genre ~4.50). Enrich narration with expressive fantasy/LitRPG sensory, tactical, and atmospheric vocabulary instead of bare one-syllable action verbs.")
-    elif s["word_len"] > 4.72 and n_words >= 600:
+    elif s["word_len"] > 4.65 and n_words >= 600:
         add(f"Diction reads slightly clinical/academic (mean word length {s['word_len']:.2f} vs 3rd-person genre ~4.50). Replace heavy jargon and stacked modifiers with plain, everyday storytelling words.")
     if s["inter_1k"] < 3.2 and not c.get("trim"):
         add(f"Low interiority density ({s['inter_1k']:.1f}/1k vs genre ~5.0/1k). Deepen close-third thought, emotion, and buildcraft using plain verbs (thought, knew, felt, wondered, realized, figured, wanted — e.g. 'He knew the blade wouldn't hold, and wondered if he had enough mana left').")
-    elif s["inter_1k"] < 2.5 and c.get("trim") and n_words >= 600:
+    elif s["inter_1k"] < 3.2 and c.get("trim") and n_words >= 600:
         add(f"Thin interiority ({s['inter_1k']:.1f}/1k vs genre ~5.0/1k). Replace redundant external description with concise close-third thought, doubt, or personal memory (thought, knew, felt, wondered, realized) without adding words.")
     if s["contr_1k"] < 12.0 and n_words >= 400:
         need = max(10, round((16.0 - s["contr_1k"]) * n_words / 1000))
