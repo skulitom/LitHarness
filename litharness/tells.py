@@ -64,9 +64,10 @@ _SIMILE = re.compile(r"(?<!would )(?<!could )(?<!should )(?<!to )\b(?:like|as if
 _CRUTCH = re.compile(
     r"\b(?:for one \w+ (?:second|instant|heartbeat|moment)|so (?:hard|fast|badly|tight|loud) (?:his|her|he|she|it|the)\b|"
     r"whole damn|do a damn thing|planted (?:his|her) boots|sitting at \d+|breath\s+(?:caught|hitched)|flush\s+crept\s+up|color\s+drained|"
-    r"(?:slow|wild|sharp|feral|reckless|fierce|cold|wicked|wolfish|grim|crooked)(?:,\s*\w+)?\s+(?:grin|smile|thrill)|"
-    r"(?:grin|smile)\s+(?:spread|broke|died|vanished|faded|split|stretched|widened|thinned|tightened|tugged)|"
+    r"(?:slow|wild|sharp|feral|reckless|fierce|cold|wicked|wolfish|grim|crooked|tight|thin|savage|mean|bloody|ugly)(?:,\s*\w+)?\s+(?:grin|smile|thrill)|"
+    r"(?:grin|smile)\s+(?:spread|broke|died|vanished|faded|split|stretched|widened|thinned|tightened|tugged|pull(?:ed|ing)?|tug(?:ged|ging)?|curv(?:ed|ing)?)|"
     r"(?:stomach|gut|throat|chest|jaw)\s+(?:tightened|dropped|knotted|sank|clenched)|eyes\s+(?:widened|narrowed|went\s+wide)|"
+    r"(?:tasting|tasted|taste\s+of|smell\s+of|mouth\s+full\s+of)\s+copper|copper\s+(?:flooded|filled|pooled|coated)\s+(?:his|her)|"
     r"white-hot\s+(?:pain|agony|fire|light|fury|rage|heat|terror)|(?:quiet|silence)\s+(?:rushed\s+back|descended|fell\s+over)|"
     r"went\s+(?:strangely|eerily|unnaturally|deadly)\s+(?:quiet|still|silent))\b"
     r"|\?\s+(?:It\s+had\s+to\s+be|No\.\s+None\s+of\s+it|Of\s+course\s+(?:not|it\s+was)|Maybe\s+not|Not\s+a\s+chance|Hardly)\b|\b(?:weren['’]t\s+they|wasn['’]t\s+it|didn['’]t\s+he|didn['’]t\s+she|couldn['’]t\s+it)\?", re.I)

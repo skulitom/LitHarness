@@ -157,3 +157,4 @@ class TellsTests(unittest.TestCase):
         self.assertIn("overly long/ornate", "\n".join(tells.diagnose(ornate)))
         melo = "White-hot pain hit as color drained from her face, quiet rushed back, and the hall went strangely quiet. Was that enough? It had to be. Tight odds, weren't they?"
         self.assertGreaterEqual(len(tells.shape(melo)["crutches"]), 6)
+        self.assertGreaterEqual(len(tells.shape("Tasting copper, he felt a tight grin pull at his mouth as copper flooded his tongue.")["crutches"]), 3)
