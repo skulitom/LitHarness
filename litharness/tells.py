@@ -218,7 +218,7 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None, cfg:
         add(f"Found a streak of {s['short_para_streak']} consecutive short non-dialogue paragraphs. Eliminate staccato one-liner chains except for rare dramatic punch.")
     if s["median"] < 9.0 or s["short_share"] > 0.36 or s["long_sent_share"] < 0.13:
         add(f"Sentence cadence is overly clipped (median {s['median']:.0f} words, {s['short_share']:.0%} <=5 words, {s['long_sent_share']:.0%} >=20 words vs 3rd-person genre ~18%+). Weave flowing 20-35 word multi-clause sentences with 'when'/'as'/'before' openers, relative clauses, and natural commas.")
-    elif (s["median"] > 15.0 or s["long_sent_share"] > 0.30) and n_words >= 600:
+    elif (s["median"] > 13.5 or s["long_sent_share"] > 0.30) and n_words >= 600:
         add(f"Sentences run overly long/ornate (median {s['median']:.0f}w, {s['long_sent_share']:.0%} >=20w vs 3rd-person genre ~11-13w median, ~18-28% >=20w). Trim stacked modifiers and weave in punchier 6-14 word beats.")
     if s["comma_1k"] < c.get("comma_floor", 46.5) and n_words >= 600:
         need = max(15, round((54.0 - s["comma_1k"]) * n_words / 1000))

@@ -152,3 +152,6 @@ class TellsTests(unittest.TestCase):
         body = "His jaw tightened as a cold smile thinned and a wild, hungry thrill hit before a flush crept up and his eyes went wide."
         self.assertGreaterEqual(len(tells.shape(body)["crutches"]), 5)
         self.assertIn("crutches", "\n".join(tells.diagnose("His jaw tightened before his eyes went wide.")))
+        ornate = "\n\n".join([("He checked the iron gate beside the narrow flooded stairwell while winter wind rattled. " * 3
+                               + "He checked the old iron gate near the narrow flooded stairwell while winter wind rattled past every rusted wall bracket tonight. ") * 4] * 4)
+        self.assertIn("overly long/ornate", "\n".join(tells.diagnose(ornate)))
