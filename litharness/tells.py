@@ -244,8 +244,8 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None, cfg:
         add(f"Low interiority density ({s['inter_1k']:.1f}/1k vs genre ~5.0/1k). Deepen close-third thought, emotion, and buildcraft using plain verbs (thought, knew, felt, wondered, realized, figured, wanted — e.g. 'He knew the blade wouldn't hold, and wondered if he had enough mana left').")
     elif s["inter_1k"] < 3.2 and c.get("trim") and n_words >= 600:
         add(f"Thin interiority ({s['inter_1k']:.1f}/1k vs genre ~5.0/1k). Replace redundant external description with concise close-third thought, doubt, or personal memory (thought, knew, felt, wondered, realized) without adding words.")
-    if s["contr_1k"] < 12.0 and n_words >= 400:
-        need = max(10, round((16.0 - s["contr_1k"]) * n_words / 1000))
+    if s["contr_1k"] < 14.5 and n_words >= 400:
+        need = max(10, round((17.0 - s["contr_1k"]) * n_words / 1000))
         add(f"Narration feels slightly stiff/formal ({s['contr_1k']:.1f} contractions/1k vs genre ~17/1k). Fold in at least ~{need} natural close-third contractions (didn't, wasn't, couldn't, wouldn't, hadn't, it's, he'd, she'd, that's, there's) in narration and thought.")
     if s["excl_1k"] == 0.0 and n_words >= 1200:
         add("Emotional peaks feel overly dry/restrained (zero exclamations). Let characters genuinely shout, swear, gasp, or celebrate when danger or triumph hits.")

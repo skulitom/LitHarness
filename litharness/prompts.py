@@ -89,10 +89,10 @@ conflict or action (visceral combat, magic, exploration, or tense confrontation�
 errands), the protagonist's internal reaction and buildcraft thoughts, and the concrete turn.
 Balance kinetic action with lively banter, loot appraisal, and world curiosity.
 ## Progression
-What tangible growth, combat victory, level/rank up, attribute allocation, skill gain or upgrade,
-title, or loot payoff happens on the page. Tie each upgrade to a felt limitation, cost, or earlier
-failure so buildcraft forces hard tactical choices. When the hero earns stat points or a new power,
-let them actively allocate, test, or exploit it on-page rather than endlessly deferring it!
+What tangible growth, combat victory, level/rank up, stat spend, skill twist, title, or loot
+payoff happens on-page. Tie each gain to a felt limitation, cost, or failure—favoring lateral
+rule-exploits and qualitative skill evolutions over raw stat bloat—and let the hero actively
+allocate, test, or exploit new points and powers on-page rather than deferring them!
 Include one line in this form:
 Rise: Label: old -> new | scene k | the on-page action that earns it
 (Prefer a STATUS SHEET label—e.g. Level: 1 -> 2, Strength: 8 -> 10, Mana: 40/40 -> 55/55, or
