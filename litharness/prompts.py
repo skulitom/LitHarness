@@ -152,7 +152,7 @@ Commercial RoyalRoad / Kindle Unlimited LitRPG & Progression Fantasy craft stand
   `[Grade: ...]` inside skill/item cards, and `[Target Grade: ...]` when inspecting enemies so
   `[Rank: ...]` stays reserved for the protagonist's own status.
 - **Continuity & hook**: Establish objects, injuries, and terrain before using them, follow the
-  plan organically without reciting it, and end on a strong page-turner hook.
+  plan without reciting it or naming "Chapter N", and end on a page-turner hook.
 
 Return ONLY the chapter text: no chapter title or Markdown headings, `***` for scene breaks,
 and no outline, analysis, afterword, or word-count claim.

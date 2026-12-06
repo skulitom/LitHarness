@@ -151,4 +151,4 @@ class TellsTests(unittest.TestCase):
         self.assertIn("Overusing '-ly'", "\n".join(tells.diagnose(ly_hi)))
         body = "His jaw tightened as a cold smile thinned and a wild, hungry thrill hit before a flush crept up and his eyes went wide."
         self.assertGreaterEqual(len(tells.shape(body)["crutches"]), 5)
-        self.assertIn("crutches", "\n".join(tells.diagnose(body)))
+        self.assertIn("crutches", "\n".join(tells.diagnose("His jaw tightened before his eyes went wide.")))

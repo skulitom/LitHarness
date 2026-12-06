@@ -276,9 +276,9 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None, cfg:
         add(f"Overusing hyphenated compounds ({s['hyph_1k']:.1f}/1k vs genre ~2.0/1k; e.g. {sample}). Unpack invented noun-noun compounds ('forge-tents' -> 'forge tents', 'frost-spear' -> 'frost spear') down to ~2-4/1k; keep standard compound adjectives ('sixty-foot', 'three-mile', 'multi-core', 'full-scale', 'white-hot') and proper names intact—never strip hyphens into broken pairs like 'sixty foot'.")
     if s["simile_1k"] > 4.8 and n_words >= 600:
         add(f"Overusing 'like ...' / 'as if' similes ({s['simile_1k']:.1f}/1k vs genre ~3.0/1k). Cut half the 'like ...' comparisons and state concrete sensory details directly.")
-    if len(s["crutches"]) >= 3:
-        sample = ", ".join(repr(x) for x in s["crutches"][:4])
-        add(f"Repeated stock action crutches ({len(s['crutches'])} hits: {sample}). Rewrite with fresh, varied physical phrasing instead of 'for one <adj> second' or 'so hard his...'.")
+    if len(s["crutches"]) >= 2:
+        sample = ", ".join(repr(x) for x in s["crutches"][:6])
+        add(f"Repeated stock action/facial crutches ({len(s['crutches'])} hits: {sample}). Rewrite each with fresh, specific physical or behavioral detail instead of stock grin/smile/jaw/eyes/stomach/breath tics.")
     prose_w = max(words(" ".join(_paragraphs(text))), 1)
     for fam, ceil in CEILINGS.items():
         if 1000.0 * len(located[fam]) / prose_w > ceil:
