@@ -36,7 +36,7 @@ what deadly enemies, rival powers, scarce catalysts, or high-risk trials keep ev
 earned and thrilling.
 ## System & Mechanics
 Give the System a brief-native name and visual/tonal identity (e.g. ice-blue windows, jade slips,
-ink scrolls, or slate-glass; skip "Ledger" or bells unless asked, and don't hyphenate plain two-word
+ink scrolls, or slate-glass; avoid "Ledger" or chimes unless asked, and don't hyphenate plain two-word
 nouns). Include notifications, skill cards, rarities or grades, titles, and stats
 that make "numbers go up" genuinely rewarding. Show example System blocks as contiguous `[...]`
 lines (no `>` blockquotes), using `[Skill Rank: ...]` or `[Grade: ...]` inside skill/item cards

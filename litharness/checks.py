@@ -41,7 +41,7 @@ META = re.compile(
     r"\b(?:(?:polished|rewritten|revised|complete)\s+chapter|chapter\s+draft|forbidden\s+words|"
     r"editorial\s+notes?|prose\s+diagnostics|word[- ]count\s*:|"
     r"let['’]s\s+(?:restart|replace|rewrite|make\s+sure\s+we|check\s+our)\b|"
-    r"actual\s+output|output\s+block|still\s+in\s+thinking|"
+    r"actual\s+output|output\s+block|still\s+in\s+thinking|(?:—|--|\()\s*wait,\s*(?:skip|avoid|not|never|no)\b|"
     r"(?:the|in|from)\s+chapter\s+(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)\b|"
     r"here\s+is\s+the\s+(?:polished|revised|rewritten|complete)\b)", re.I)
 FIRST = re.compile(r"\b(?:I|[Mm]e|[Mm]y|[Mm]yself|[Ww]e|[Uu]s|[Oo]ur|[Oo]urs|[Oo]urselves)\b")
@@ -186,6 +186,7 @@ def pitch_shape(bible: str) -> list[str]:
     fails += [f"Start has {len(starts)} fields, not 1-12"] * (not 1 <= len(starts) <= 12)
     fails += [f"Start {problem}" for key, raw in starts.items() if (problem := bad(key, raw, ranks, True))]
     fails += [f"bible is {tells.words(bible)} words, over 2500"] * (tells.words(bible) > 2500)
+    fails += ["inline self-correction leak"] * bool(re.search(r"(?:—|--|\()\s*wait,\s*(?:skip|avoid|not|never|no)\b", bible, re.I))
     return [f"pitch-shape: {problem}" for problem in fails]
 
 

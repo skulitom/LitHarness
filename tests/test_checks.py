@@ -171,6 +171,7 @@ class DocumentTests(unittest.TestCase):
         for leaked in ("**Title:** Hold Breath", "CHAPTER THREE: HOLD BREATH", "## Chapter Eleven", "Arc Beat",
                        "He checked the Chapter One transfer log on the slate.",
                        "Let's restart and write the complete polished chapter cleanly.", "Let's replace ribs with chest.",
+                       "He checked the diving bells—wait, skip bells—diving rigs along the dock.",
                        "Let's check our actual output—still in thinking? I AM in the output block!"):
             self.assertTrue(checks.leak(leaked), leaked)
         p1 = "The cold air rolling up from the stairs felt like an open cellar door in dead winter, carrying a sharp chill."
