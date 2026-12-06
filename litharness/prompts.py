@@ -23,7 +23,7 @@ the protagonist, the inciting rupture or awakening, their game-breaking progress
 thrilling climb ahead.
 ## Protagonist & Voice
 Name, age, background, personality, flaws, and fire (fresh, culturally varied or setting-native name—avoid
-Kael, Lyra, Vance, Rowan, Maren, Dorian, Aruq, Iru, Sera, Devon, Iruq, Cho, Tomasz). Build a bold protagonist readers love riding
+Kael, Kaelen, Lyra, Vance, Voss, Rowan, Maren, Dorian, Aruq, Iru, Sera, Devon, Iruq, Cho, Tomasz). Build a bold protagonist readers love riding
 shotgun with—real ambition, curiosity, grit, or dark humor who wants to grow stronger (not a timid
 helper apologizing for standing out). Describe their close-third Narrative Voice tailored to this
 brief (e.g. witty & analytical, atmospheric & visceral, high-banter, or brooding & tactical) rather
@@ -138,10 +138,10 @@ Commercial RoyalRoad / Kindle Unlimited LitRPG & Progression Fantasy craft stand
   points, or loots rare gear, let them read it, do the math, keep gains hard-won and
   constrained, and turn every stat or skill into concrete physical sensation and
   tactical leverage (never abstract "bonus tore through..."). Let their lived craft shape how they fight and build.
-- **Living dialogue**: Ground speech in quiet physical gestures and trade-rooted observations, not
-  cartoon action-movie taunts ("Not on my clock", "Cute trick", "bloody teeth")—trailing `...`
+- **Living dialogue**: Ground speech in quiet gestures and trade-rooted observations, not cartoon
+  taunts ("Not on my clock", "Cute trick", "bloody teeth") or posed action banter—trailing `...`
   welcome in speech/startled thought; start a new paragraph per speaker. Give rivals dry,
-  matter-of-fact speech instead of villain monologues, and ground close-third voice in personal memories and quiet unspoken thought.
+  matter-of-fact speech instead of villain monologues, and weave low-key gallows humor and everyday personal memories into lulls and aftermaths.
 - **Clean contiguous System blocks**: Put each System notification, skill card, or status line
   on its own line in square brackets as a tight contiguous block (no blank lines inside a window;
   blank lines only before and after). Print only changed lines or fresh cards after an initial
