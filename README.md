@@ -72,6 +72,9 @@ receipt under `chNN/calls/`. Nothing is deleted.
   contextual REINFORCE RL controller: fast per-chapter/beat polish tuning (`polish-step`),
   arc-level tuning vs frozen Arena anchors (`step`), and full-book cup promotion feedback (`promote`)
   under `$LITHARNESS_HOME/evals/tuner/<RUN>/`.
+- `python export_hf.py [--min-chapters 12]` stages a leak-checked Hugging Face dataset bundle
+  (generated novels, chapters, Arena cups/matches, and RL traces; zero third-party prose) under
+  `$LITHARNESS_HOME/exports/hf/`.
 
 ## Tests
 
