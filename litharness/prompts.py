@@ -102,10 +102,10 @@ you write: Rise: Discovery | scene k | new rule unlocked.)
 Characters appearing on the page (2-5 with distinct energies and scene-specific behavior; don't
 paste bible voice taglines verbatim).
 ## Ending
-A gripping, varied RoyalRoad chapter-end hook: what changed, what new power or treasure they hold,
-and the escalation that pulls the reader straight into the next chapter (vary hook types across
-chapters—shocking System/title twist, rare loot reveal, rival arrival, sweeping world mystery, or
-sudden ambush—instead of repeating something knocking or tapping behind a door).
+A gripping, varied RoyalRoad hook: what changed, what power or loot they hold, and the escalation
+pulling into next chapter (vary hook types—title twist, rare loot, rival arrival, uncanny physical
+evidence, or ambush—and show mysteries through concrete objects or action rather than booming magic
+broadcasts, exposition popups, or knocking behind a door).
 
 In chapter 1, hook fast with vivid voice and world immersion, bring the System and real danger
 onto the page, and deliver an exhilarating first taste of power. State under 700 words, plan under
