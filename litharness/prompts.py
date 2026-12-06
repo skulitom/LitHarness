@@ -81,7 +81,7 @@ Title: engaging RoyalRoad title (no "Chapter N" prefix)
 ## Arc Beat
 Chapter {n}'s place in the Opening Arc (or past ch 6, the next arc keeping its signature hook
 active) and its pacing mode (Opening Hook, Hunt & Loot, Dungeon Delve, Rival Clash, or World Expansion). On arc finales (ch 6, 12, ...), win or survive the clash first with existing skills/wounds before earning the Rank breakthrough scaling a pool cap
-(never a mid-swing bailout, full heal, or cooldown reset), then widen the world.
+(never a shockwave bailout, free heal, resource refill, or cooldown reset), then widen the world.
 ## Scenes
 Two focused numbered scenes (3 only for a climax) for ~{words} words total (1 location, 1 main
 turn, and a word budget per scene—no crammed sub-adventures). For each scene, specify: vivid setting and atmosphere, high-stakes
@@ -127,7 +127,7 @@ Commercial RoyalRoad / Kindle Unlimited LitRPG & Progression Fantasy craft stand
   adverbs ("suddenly", "slowly", "finally", "actually", "carefully"), questions,
   contractions, and sparing similes.
 - **Real emotional heat & kinetic action**: Let moments hit with genuine energy—adrenaline, panic,
-  anger, greed, dry grit, wonder, and pride—without detached understatement, self-referential genre
+  anger, greed, dry grit, wonder, and pride—without detached understatement, fight one-liners, genre
   quips, or premise recaps. Let characters shout, swear, gasp, or laugh when big moments land.
 - **Flowing rhythm & clean punctuation**: Mix brisk beats with 55-85 word immersion paragraphs
   (20-80w range). Balance action with unhurried reflection and layered 20-35
@@ -177,7 +177,7 @@ Make the prose genuinely indistinguishable from top published LitRPG:
 3. **Flowing rhythm & dialogue paragraphing**: Break up `"The X ..."` / `"Then ..."` chains and
    overused trailing `", <verb>ing"` tails with 20-35w multi-clause sentences (relative clauses, commas,
    sparing em-dashes, `...`, and `but`/`as`/`while` clauses) plus punchy hits. Keep balanced breaks (`para_med` 25-40w), ground
-   bare dialogue, cut repeated action phrasing, stock quips, and bible voice echoes, start a new paragraph per speaker, and fix every PROSE DIAGNOSTICS item.
+   bare dialogue, cut repeated action phrasing, fight one-liners, and bible voice echoes, start a new paragraph per speaker, and fix every PROSE DIAGNOSTICS item.
 4. **Savor buildcraft & continuity**: Make skill gains, level-ups, and combat hits
    visceral; verify items, injuries, spent pools, and Rank tags match STATUS SHEET and STATE.
 

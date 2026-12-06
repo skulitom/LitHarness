@@ -92,7 +92,7 @@ retention, Codex name guard (`Aruq`/`Iru`/`Iruq`), `sheet.py` notice suffixes (`
 & Ch 1 `Start:` awakening Rise matchers.
 
 ## 2026-12-03 horizon-fair-arena-rl-hybrid-and-triple-crown
-Wave 129 fixed `arena.py` `dossier()` (`cup-22`..`cup-70`, 100% control beat). Waves 130-162 hardened `sheet.py`
+Wave 129 fixed `arena.py` `dossier()` (`cup-22`..`cup-75`, 100% control beat). Waves 130-164 hardened `sheet.py`
 (`bout`/`duel`, `full`/`broken`/`custody`/`elapsed`/`credited`/`household`/`bid`, `Rank Trial Cleared`), `checks.py`
-(`Chapter N` leak), `tells.py` (`was_floor` 19, `hype_cap` 4.5, `contr_1k<14.5`, `ly_1k>26`, `word_len>4.65`, `long>0.30`, `crutches>=2` facial/thrill guard, `Thin interiority <3.2`), `PITCH`/`PLAN`/`DRAFT`/`POLISH`
-(local-culture worlds, anti-archetype cast, lateral skill evolutions, anti-quip voice, post-clash Rank breakthroughs, no `"Chapter N"` in prose), and `export_hf.py` (`Skulitom/LitHarness`, 1.40Mw, 69 cups). `tune-rl-v1-e35` won Triple Crown (`56-4`); `dungeon-v158-neon` beat `isekai-v157-neon` (`cup-68`/`70`) and split 12ch vs `regressor-v119-rl` (`codex:high`).
+(`Chapter N` leak), `tells.py` (`was_floor` 19, `hype_cap` 4.5, `contr_1k<14.5`, `ly_1k>26`, `word_len>4.65`, `long>0.30`, `crutches>=2` facial/thrill guard, `Thin interiority <3.2`), `serial.py` (`1.06x` grammar headroom), `PITCH`/`PLAN`/`DRAFT`/`POLISH`
+(local-culture worlds, anti-archetype cast, lateral skill twists, anti-quip/one-liner voice, post-clash breakthroughs with no shockwave/heal/refill bailout), and `export_hf.py` (`Skulitom/LitHarness`, 12 full 24ch novels, 1.44Mw). `dungeon-v158-neon` won 6/12/18/24ch pure-`agy` Grand Slam & tied `cultivation-v109-rl` at 24ch (`cup-74`); Wave-163 `healer-v163-neon` swept `dungeon-v158-neon` 2-0 (`cup-75`, 5/6 `0/6` RR bands).
