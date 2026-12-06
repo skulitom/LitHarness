@@ -50,7 +50,7 @@ RISE = re.compile(r"^[ \t>*_-]*(?:\**Rise\**[ \t]*:\**[ \t]*)+(.+?)[ \t]*:[ \t]*
 DISCOVERY = re.compile(r"^[ \t>*_-]*(?:\**Rise\**[ \t]*:\**[ \t]*)+Discovery[ \t]*\|[ \t]*(?:scenes?|movements?)[ \t]*"
                        r"(\d+(?:[ \t]*[-–][ \t]*\d+)?)[ \t]*\|[ \t]*(.*?)[ \t]*$", re.M | re.I)
 ROW = re.compile(r"^([ \t]*)((?:[-*]|\**\d+[.)])[ \t]+)?\S", re.M)
-OVERCHARGE = re.compile(r"\b(?:redline|overload\w*|overcharg\w*|overheal\w*|overdriv\w*|overflow\w*|exceed\w*|surging|boosted|temp)\b", re.I)
+OVERCHARGE = re.compile(r"\b(?:redline|overload\w*|overcharg\w*|overheal\w*|overheat\w*|overclock\w*|overpressur\w*|overdriv\w*|overflow\w*|exceed\w*|surging|boosted|temp)\b", re.I)
 
 
 def around(text: str, start: int, end: int) -> str:

@@ -194,6 +194,7 @@ class DocumentTests(unittest.TestCase):
         # Temporary mid-fight buff ([Reflex: 15]) before permanent planned rise ([Reflex: 14]) still satisfies Rise 12 -> 14.
         self.assertEqual(checks.rise("Burst!\n[Reflex: 15]\nPermanent!\n[Reflex: 14]\n", 4, {"Reflex": "12"}, [], ("Reflex", "12", "14", "2", "act")), [])
         self.assertTrue(checks.rise("Burst!\n[Reflex: 15]\nBack!\n[Reflex: 12]\n", 4, {"Reflex": "12"}, [], ("Reflex", "12", "14", "2", "act")))
+        self.assertEqual(checks.fields("[Heat Load: 26/24 (Overheat)]", {"Heat Load": "10/24"}, []), [])
 
 
 class CheckVerbTests(unittest.TestCase):
