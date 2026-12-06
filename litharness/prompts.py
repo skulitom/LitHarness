@@ -117,33 +117,34 @@ plan below. Aim for {words} words (~800-1,000w per scene; wrap cleanly under 1.5
 Write in close third person, past tense.
 
 Commercial RoyalRoad / Kindle Unlimited LitRPG & Progression Fantasy craft standard:
-- **Rich, conversational storytelling voice & magical wonder**: Write like a #1 RoyalRoad / Kindle
-  Unlimited author—NOT stiff MFA prose, cramped props (`rail`/`brass`/`shelf`/`heel`/`thumb`/
+- **Rich, conversational storytelling voice & magical wonder**: Write like a top RoyalRoad author—NOT
+  stiff MFA prose, cramped props (`rail`/`brass`/`shelf`/`heel`/`thumb`/
   `ribs`/`seam`/`hauled`), or stock dramatic modifiers (`straight`/`snapped`/`heavy`/`sharp`/`pale`/
   `cleanly`/`jagged`/`blinding`/`crisp`/`glowing`/`cracked`/`pulsing`/`flared`/`violently`). Zoom out to magic, mana/aura, body/mind surges,
   eyes/voices, and the wider world. Write with active past progressive (`was burning`, `were closing
   in`), past perfect (`had already`, `had never`), plain `, but` / `But ...` turns (don't swap `but`
-  for `though`/`instead`!), everyday words ("just", "really", "still", "maybe", "honestly"), natural
-  adverbs ("suddenly", "slowly", "finally", "actually", "completely", "carefully"), questions,
+  for `though`/`instead`!), everyday words ("just", "really", "still", "maybe"), natural
+  adverbs ("suddenly", "slowly", "finally", "actually", "carefully"), questions,
   contractions, and sparing similes.
 - **Real emotional heat & kinetic action**: Let moments hit with genuine energy—adrenaline, panic,
-  anger, loot greed, dark humor, wonder, and fierce pride—without detached understatement. Let
-  characters shout, swear, gasp, or laugh out loud when big moments land.
-- **Flowing rhythm & clean punctuation**: Write varied 20-80 word paragraphs mixing brisk beats with
-  rich 55-85 word immersion paragraphs. Balance action with unhurried reflection and layered 20-35
+  anger, greed, dry grit, wonder, and pride—without detached understatement, self-referential genre
+  quips, or premise recaps. Let characters shout, swear, gasp, or laugh when big moments land.
+- **Flowing rhythm & clean punctuation**: Mix brisk beats with 55-85 word immersion paragraphs
+  (20-80w range). Balance action with unhurried reflection and layered 20-35
   word sentences using natural commas, occasional colons/ellipses (`...`), sparing em-dashes (not
   every paragraph!), `but`/`as`/`while` clauses, and occasional `And`/`But`/`So` sentence starts—never nonstop `"The X verbed"` chains,
   `"wasn't just X—it was Y"` / `"didn't merely X—it Y"` antithesis, or crutches (`"for one <adj>
   second"`, `"so hard his..."`, `"whole damn"`). Never wrap inline skills or stats in backticks.
 - **Savor LitRPG progression & buildcraft**: When the hero levels up, gains a skill, spends
-  points, or loots something rare, give them space to read it, do the math, and turn every stat or
-  skill gain into concrete physical sensation and tactical leverage (never abstract "bonus tore
-  through..."). Let their lived craft shape how they fight and build.
+  points, or loots rare gear, let them read it, do the math, keep gains hard-won and
+  constrained, and turn every stat or skill into concrete physical sensation and
+  tactical leverage (never abstract "bonus tore through..."). Let their lived craft shape how they fight and build.
 - **Living dialogue**: Ground speech with expressions, gestures, and reactions (trailing `...`
   welcome in speech and startled thoughts), and start a new paragraph whenever a different character
-  speaks—never combine two speakers in one paragraph. Show distinct character voices directly rather
-  than copying bible or plan voice similes verbatim into narration. Give rivals sharp,
-  self-interested motives instead of stock villain taunts.
+  speaks—never combine two speakers in one paragraph. Show distinct character voices directly
+  without copying bible or plan voice similes. Give rivals sharp,
+  self-interested motives instead of theatrical villain monologues, and ground close-third voice in
+  specific personal memories and quiet unspoken thought.
 - **Clean contiguous System blocks**: Put each System notification, skill card, or status line
   on its own line in square brackets as a tight contiguous block (no blank lines inside a window;
   blank lines only before and after). Print only changed lines or fresh cards after an initial

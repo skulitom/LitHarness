@@ -146,7 +146,7 @@ class TellsTests(unittest.TestCase):
         mild_was = "\n\n".join([("He was calm, and then he ran across the hall, checked the latch, spoke quietly, stepped forward, lifted the staff, turned the dial, watched the door, crossed the courtyard, grabbed a lantern, tested the hinge, counted three guards, tightened his strap, ducked under an arch, listened to the wind, tapped his blade, and waited patiently. " * 4)] * 4)
         self.assertIn("'was'/'were'/'had'", "\n".join(tells.diagnose(mild_was)))
         td = "\n".join(tells.diagnose(art, cfg={"trim": True}))
-        self.assertNotIn("Low interiority", td); self.assertNotIn("Low questioning", td); self.assertIn("The/A/An", td)
+        self.assertNotIn("Low interiority", td); self.assertNotIn("Low questioning", td); self.assertIn("Thin interiority", td); self.assertIn("The/A/An", td)
         ly_hi = "\n\n".join(["He quickly quietly sharply fiercely suddenly slowly calmly boldly walked carefully away. " * 14] * 4)
         self.assertIn("Overusing '-ly'", "\n".join(tells.diagnose(ly_hi)))
         body = "A slow grin spread across his face before his grin vanished and his stomach tightened as his breath caught."
