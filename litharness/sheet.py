@@ -31,7 +31,7 @@ RANK_BANNER = re.compile(
     r"(?:.*(?:->|→|=>)\s*([^\[\]\n]+)|[^:\n]*:\s*([A-Za-z][A-Za-z0-9'-]*(?:\s+[A-Za-z0-9'-]+)?[!.]?))$", re.I)
 NOTICE_KEYS = frozenset(
     "requiredrank reward reach duration cooldown range type skillrank grade tier rarity effect description note "
-    "warning notice error invalidanchor target targets targetgrade targetrank monstergrade slotcapacity levelup "
+    "warning notice notification alert error invalidanchor target targets targetgrade targetrank monstergrade slotcapacity levelup "
     "experience xp requirement requirements condition source harvest contribution prey preygrade preyovercome breakthrough breakthroughachieved "
     "titlebenefit disputeresolved skilltaken promotion rankup temporaryclaim skillimpression humanallocation "
     "streetroute escortdesignationrequired streetpassage currentskillretained skillsafterinstallation "
