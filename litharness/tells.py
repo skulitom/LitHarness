@@ -233,12 +233,12 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None, cfg:
         add(f"Overusing stiff spatial prepositions 'beneath'/'beside' ({s['spatial_1k']:.1f}/1k vs genre ~0.2/1k). Swap most occurrences for plain everyday words like 'under', 'next to', or 'by'.")
     if s["glue_1k"] > 4.2 and n_words >= 400:
         add(f"Repetitive 'while'/'without' clause glue ({s['glue_1k']:.1f}/1k vs genre ~1.9/1k). Vary sentence structure directly instead of chaining clauses with 'while' and 'without'.")
-    if s["ly_1k"] < c.get("ly_floor", 5.0) and n_words >= 600:
+    if s["ly_1k"] < c.get("ly_floor", 5.0) and n_words >= 600 and not c.get("trim"):
         need = max(5, round((9.0 - s["ly_1k"]) * n_words / 1000))
         add(f"Voice reads overly stripped/terse ({s['ly_1k']:.1f} '-ly' adverbs/1k vs genre ~10-18/1k). Weave ~{need} natural framing adverbs ('actually', 'finally', 'nearly', 'barely', 'probably', 'already')—never manner-padding pairs like 'ached badly', 'flared brightly', or 'grumbled softly'.")
     elif s["ly_1k"] > 21.5 and n_words >= 600:
         add(f"Overusing '-ly' adverbs ({s['ly_1k']:.1f}/1k vs 3rd-person genre ~16-18/1k). Cut redundant '-ly' modifiers and let plain verbs carry the beat.")
-    if s["word_len"] < 4.30 and n_words >= 600:
+    if s["word_len"] < 4.30 and n_words >= 600 and not c.get("trim"):
         add(f"Diction reads overly stripped/monosyllabic (mean word length {s['word_len']:.2f} vs 3rd-person genre ~4.50). Enrich narration with expressive fantasy/LitRPG sensory, tactical, and atmospheric vocabulary instead of bare one-syllable action verbs.")
     elif s["word_len"] > 4.65 and n_words >= 600:
         add(f"Diction reads slightly clinical/academic (mean word length {s['word_len']:.2f} vs 3rd-person genre ~4.50). Replace heavy jargon and stacked modifiers with plain, everyday storytelling words.")
@@ -249,7 +249,7 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None, cfg:
     if s["contr_1k"] < 14.5 and n_words >= 400:
         need = max(10, round((17.0 - s["contr_1k"]) * n_words / 1000))
         add(f"Narration feels slightly stiff/formal ({s['contr_1k']:.1f} contractions/1k vs genre ~17/1k). Fold in at least ~{need} natural close-third contractions (didn't, wasn't, couldn't, wouldn't, hadn't, it's, he'd, she'd, that's, there's) in narration and thought.")
-    if s["excl_1k"] == 0.0 and n_words >= 1200:
+    if s["excl_1k"] == 0.0 and n_words >= 1200 and not c.get("trim"):
         add("Emotional peaks feel overly dry/restrained (zero exclamations). Let characters genuinely shout, swear, gasp, or celebrate when danger or triumph hits.")
     elif s["excl_1k"] > 5.0 and n_words >= 600:
         add(f"Too many exclamation marks ({s['excl_1k']:.1f}/1k vs genre ~1.4/1k). Save '!' for true shouts and peak moments; end normal intense beats with periods.")
