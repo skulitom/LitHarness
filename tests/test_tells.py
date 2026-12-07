@@ -120,6 +120,7 @@ class TellsTests(unittest.TestCase):
         self.assertEqual(tells.shape("Half-buried five-foot stakes stood dead-center on the high-grade ledge.")["hyph_1k"], 0.0)
         flat = "\n\n".join(["He walked along the stone dock and checked the ropes and iron crates." * 14] * 4)
         self.assertIn("free indirect thought", "\n".join(tells.diagnose(flat, cfg={"trim": True})))
+        self.assertGreaterEqual(len(tells.shape("He didn't wait for the bell. It wasn't trying to kill him fast, but auditing him.")["crutches"]), 2)
         self.assertEqual(tells.shape("Twelve-foot multi-core pillars and fist-sized stones sat bare-handed at point-blank range.")["hyph_1k"], 0.0)
         self.assertEqual(tells.shape("Corvin used Core-Channeling and Gale-Stride with Flash-Reflex.")["hyph_1k"], 0.0)
         targets = "\n\n".join(['"Wait. Instead, you are running around the canyon with a dull blade?" the smith grumbled, lifting the hammer and eyeing the crack. *When bad ore starts splitting the crucible, cooling breaks it.* Better yet, he stood tall and smiled. Instead, the rapier *drank* the cold frost spell from the hall. Still, he stood firm and drew his blade. ' * 14] * 4)

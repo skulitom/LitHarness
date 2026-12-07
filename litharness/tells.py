@@ -69,7 +69,7 @@ _CRUTCH = re.compile(
     r"(?:stomach|gut|throat|chest|jaw)\s+(?:tightened|dropped|knotted|sank|clenched)|eyes\s+(?:widened|narrowed|went\s+wide)|"
     r"(?:tasting|tasted|taste\s+of|smell\s+of|mouth\s+full\s+of)\s+copper|copper\s+(?:flooded|filled|pooled|coated)\s+(?:his|her)|"
     r"white-hot\s+(?:pain|agony|fire|light|fury|rage|heat|terror)|(?:quiet|silence)\s+(?:rushed\s+back|descended|fell\s+over)|"
-    r"went\s+(?:strangely|eerily|unnaturally|deadly)\s+(?:quiet|still|silent))\b"
+    r"went\s+(?:strangely|eerily|unnaturally|deadly)\s+(?:quiet|still|silent)|didn['’]t\s+wait|(?:wasn|weren|didn)['’]t\s+[^.!?\n]{2,50},\s+but)\b"
     r"|\?\s+(?:It\s+had\s+to\s+be|No\.\s+None\s+of\s+it|Of\s+course\s+(?:not|it\s+was)|Maybe\s+not|Not\s+a\s+chance|Hardly)\b|\b(?:weren['’]t\s+they|wasn['’]t\s+it|didn['’]t\s+he|didn['’]t\s+she|couldn['’]t\s+it)\?", re.I)
 _ARTICLES = frozenset({"the", "a", "an"})
 _SPEAKER_SWITCH = re.compile(
@@ -263,13 +263,13 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None, cfg:
     if s["dash_1k"] > 4.5 and n_words >= 600:
         add(f"Overusing em-dashes ({s['dash_1k']:.1f}/1k vs 3rd-person genre ~0.4-3/1k). Replace most mid-sentence em-dashes with natural commas, periods, or conjunctions.")
     if s["was_1k"] < c.get("was_floor", 19.0) and n_words >= 600:
-        need = max(18, round((23.0 - s["was_1k"]) * n_words / 1000))
+        need = max(14, round((20.0 - s["was_1k"]) * n_words / 1000))
         ex = f" (e.g. from this draft: {'; '.join(repr(x) for x in s['was_ex'])})" if s.get("was_ex") else ""
-        add(f"Too few ordinary 'was'/'were'/'had' verbs ({s['was_1k']:.1f}/1k vs genre ~26/1k). Rewrite at least ~{need} sentences into active past progressive ('was burning', 'were closing in'), past perfect ('had already', 'had never seen'), or plain state ('the air was thick')—never expand contractions like wasn't/didn't/hadn't into 'was not'/'did not'{ex}.")
+        add(f"Too few ordinary 'was'/'were'/'had' verbs ({s['was_1k']:.1f}/1k vs genre ~26/1k). Rewrite ~{need} sentences with plain state ('the air was thick'), past perfect ('had already'), or natural past progressive ('was burning')—never expand contractions or stuff awkward 'while ... was -ing' clauses{ex}.")
     if s["but_1k"] < c.get("but_floor", 4.2) and n_words >= 600:
-        need = max(12, round((6.2 - s["but_1k"]) * n_words / 1000))
+        need = max(10, round((5.8 - s["but_1k"]) * n_words / 1000))
         ex = f" (e.g. from this draft: {'; '.join(repr(x) for x in s['but_ex'])})" if s.get("but_ex") else ""
-        add(f"Too rarely using the everyday conjunction 'but' ({s['but_1k']:.1f}/1k vs genre ~6.6/1k). Replace 'Still,'/'Instead,'/'Though'/'Yet' and join at least ~{need} contrast pairs with ', but' or punchy 'But ...' sentence starts (e.g. 'He swung hard. The shield held.' -> 'He swung hard, but the shield held.'){ex}.")
+        add(f"Too rarely using the everyday conjunction 'but' ({s['but_1k']:.1f}/1k vs genre ~6.6/1k). Join ~{need} contrast pairs with ', but' or 'But ...' (e.g. 'He swung hard, but the shield held.')—never write synthetic 'wasn't/didn't X, but Y' antithesis{ex}.")
     if s["ing_1k"] > c.get("ing_cap", 9.5) and n_words >= 600:
         sample = ", ".join(dict.fromkeys(s["ing_hits"][:6]))
         add(f"Overusing trailing ', -ing' participial clauses ({s['ing_1k']:.1f}/1k vs genre ~5.9/1k; e.g. {sample}). Cut half of these ', <verb>ing' tails into finite clauses using 'As'/'When', 'was'/'were'/'had', or ', but' while keeping comma flow (e.g. 'Heat washed over him, blistering paint and leaving soot' -> 'As heat washed over him, it blistered the paint, and soot was already coating the wall.').")
