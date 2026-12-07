@@ -102,10 +102,10 @@ you write: Rise: Discovery | scene k | new rule unlocked.)
 Characters on the page (2-4 with distinct energies and scene-specific behavior; don't multiply new
 named extras or paste bible taglines).
 ## Ending
-A gripping, varied RoyalRoad hook driven by deliberate agency: what changed, what power or loot
-they hold, and the escalation pulling into next chapter (vary hooks—title twist, rare loot, rival
-arrival, physical evidence, or ambush—never contrived accidents, magic broadcasts, exposition
-popups, or knocking behind a door).
+One single-focus RoyalRoad hook driven by deliberate agency (never stack simultaneous cliffhangers):
+what changed, what power or loot they hold, and the escalation ahead (vary hooks—title twist, rare
+loot, rival arrival, physical evidence, or ambush—never contrived accidents, magic broadcasts,
+exposition popups, or knocking behind a door).
 
 In chapter 1, hook fast with vivid voice and world immersion, bring the System and real danger
 onto the page, and deliver an exhilarating first taste of power. State under 700 words, plan under
@@ -141,7 +141,8 @@ Commercial RoyalRoad / Kindle Unlimited LitRPG & Progression Fantasy craft stand
 - **Living dialogue**: Ground speech in quiet gestures and trade-rooted observations, not cartoon
   taunts ("Not on my clock", "Cute trick", "bloody teeth") or posed action banter—trailing `...`
   welcome in speech/startled thought; start a new paragraph per speaker. Give rivals dry,
-  matter-of-fact speech instead of villain monologues, and weave low-key gallows humor and everyday personal memories into lulls and aftermaths.
+  matter-of-fact speech instead of villain monologues, weaving wry, understated inner observations
+  (dry cost math, trade details, quiet bodily complaints) and personal memories into lulls.
 - **Clean contiguous System blocks**: Put each System notification, skill card, or status line
   on its own line in square brackets as a tight contiguous block (no blank lines inside a window;
   blank lines only before and after). Print only changed lines or fresh cards after an initial

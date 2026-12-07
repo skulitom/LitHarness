@@ -348,3 +348,11 @@ class RecheckTests(unittest.TestCase):
         pol_p = files.read(self.root / "ch01" / "calls" / "polish-d1" / "prompt.txt")
         self.assertIn("priority #1 is cutting length", pol_p)
         self.assertNotRegex(pol_p, r"Low (?:interiority|questioning)")
+        huge = "\n\n".join([PROSE] * 45 + ["[Installed Skills: 4]\n"])
+        lazy = "\n\n".join([PROSE] * 43 + ["[Installed Skills: 4]\n"])
+        crisp = "\n\n".join([PROSE] * 36 + ["[Installed Skills: 4]\n"])
+        fake.replies["draft"], fake.replies["polish"] = huge, [lazy, crisp]
+        self.run_next(fake, polish=True)
+        draws2 = files.load(self.root / "manifest.json")["stages"]["ch02/polish"]["draws"]
+        self.assertEqual(len(draws2), 2)
+        self.assertTrue(any("exceeds polish trim cap" in f for f in draws2[0]["fails"]))
