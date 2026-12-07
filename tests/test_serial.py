@@ -356,4 +356,6 @@ class RecheckTests(unittest.TestCase):
         draws2 = files.load(self.root / "manifest.json")["stages"]["ch02/polish"]["draws"]
         self.assertEqual(len(draws2), 2)
         self.assertTrue(any("exceeds polish trim cap" in f for f in draws2[0]["fails"]))
-        self.assertIn("PREVIOUS ATTEMPT FAILED (fix directly): length:", files.read(self.root / "ch02" / "calls" / "polish-d2" / "prompt.txt"))
+        d2p = files.read(self.root / "ch02" / "calls" / "polish-d2" / "prompt.txt")
+        self.assertIn("RETRY — PREVIOUS ATTEMPT FAILED (MUST FIX FIRST): length:", d2p)
+        self.assertLess(d2p.index("RETRY — PREVIOUS ATTEMPT FAILED"), d2p.index("CHAPTER DRAFT TO POLISH:"))
