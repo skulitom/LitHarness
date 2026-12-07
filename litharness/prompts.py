@@ -102,10 +102,10 @@ you write: Rise: Discovery | scene k | new rule unlocked.)
 Characters on the page (2-4 with distinct energies and scene-specific behavior; don't multiply new
 named extras or paste bible taglines).
 ## Ending
-One single-focus RoyalRoad hook driven by deliberate agency (never stack simultaneous cliffhangers):
-what changed, what power or loot they hold, and the escalation ahead (vary hooks—title twist, rare
-loot, rival arrival, physical evidence, or ambush—never contrived accidents, magic broadcasts,
-exposition popups, or knocking behind a door).
+One single-focus RoyalRoad hook driven by deliberate agency (never stack cliffhangers or end on
+"patch me up / break the next one" sign-offs): what changed, what loot/power they hold, and the
+escalation ahead (vary hooks—title twist, loot, rival arrival, evidence, or ambush—never contrived
+accidents, broadcasts, popups, or knocking doors).
 
 In chapter 1, hook fast with vivid voice and world immersion, bring the System and real danger
 onto the page, and deliver an exhilarating first taste of power. State under 700 words, plan under
@@ -176,7 +176,7 @@ Make the prose genuinely indistinguishable from top published LitRPG:
 3. **Flowing rhythm & dialogue paragraphing**: Break up `"The X ..."` / `"Then ..."` chains and
    overused trailing `", <verb>ing"` tails by mixing brisk 6-14w beats with occasional 20-30w layered
    sentences (commas, sparing em-dashes, `...`, and `but`/`as`/`while` clauses). Keep balanced breaks (`para_med` 25-40w), ground
-   bare dialogue with quiet gestures, cut cartoon taunts, fight one-liners, repeated action phrasing, and bible voice echoes, start a new paragraph per speaker, and fix every PROSE DIAGNOSTICS item.
+   bare dialogue with quiet gestures, cut cartoon taunts, fight one-liners, tough-guy sign-offs, repeated phrasing, and bible echoes, start a new paragraph per speaker, and fix every PROSE DIAGNOSTICS item.
 4. **Savor buildcraft & continuity**: Make skill gains, level-ups, and combat hits
    visceral; verify items, injuries, spent pools, and Rank tags match STATUS SHEET and STATE.
 
