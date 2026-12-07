@@ -130,7 +130,8 @@ def stage(root: Path, n: int, name: str, template: str, parts: list[tuple[str, s
     while len(same) < DRAWS:
         k = len(entry["draws"]) + 1
         print(f"ch{n:02d} {name}: draw {k} of {window}", flush=True)
-        output, directory = ask(calls, f"{name}-d{k}", prompt, call, agent)
+        note = f"\nPREVIOUS ATTEMPT FAILED (fix directly): {'; '.join(same[-1]['fails'])[:600]}\n" if same and same[-1]["fails"] else ""
+        output, directory = ask(calls, f"{name}-d{k}", prompt + note, call, agent)
         fails = checked(check, output)
         same.append({"k": k, "of": window, "dir": directory, "agent": agent, "inputs": key, "sent": sent, "fails": fails,
                      "output": files.sha(output.encode()), "located": None})
