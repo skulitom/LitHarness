@@ -274,7 +274,7 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
                        f"para>=50w {ds['para_ge50_share']:.0%} (target 20-35%), sent_med {ds['median']:.0f}w (target 11-13w), "
                        f"comma {ds['comma_1k']:.0f}/1k (target ~55), ly {ds['ly_1k']:.1f}/1k (target 6-18), word_len {ds['word_len']:.2f} (target ~4.45), "
                        f"dash {ds['dash_1k']:.1f}/1k (target <4), was {ds['was_1k']:.1f}/1k (target ~20-30), but {ds['but_1k']:.1f}/1k (target ~5-7), "
-                       f"ing {ds['ing_1k']:.1f}/1k (target <9), hyph {ds['hyph_1k']:.1f}/1k (target <6), inter {ds['inter_1k']:.1f}/1k (target ~5), "
+                       f"ing {ds['ing_1k']:.1f}/1k (target <9), hyph {ds['hyph_1k']:.1f}/1k (target <6), inter {ds['inter_1k']:.1f}/1k (free indirect thought), "
                        f"quest {ds['quest_1k']:.1f}/1k (dialogue ?), simile {ds['simile_1k']:.1f}/1k (target <4), contr {ds['contr_1k']:.1f}/1k (target ~15), "
                        f"props {ds['prop_1k']:.1f}/1k (target <2), hype {ds['hype_1k']:.1f}/1k (target <4).")
             diag = "\n".join([summary] + ([f"- {line}" for line in notes] if notes else [
