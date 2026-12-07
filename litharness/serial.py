@@ -131,7 +131,7 @@ def stage(root: Path, n: int, name: str, template: str, parts: list[tuple[str, s
         k = len(entry["draws"]) + 1
         print(f"ch{n:02d} {name}: draw {k} of {window}", flush=True)
         note = f"\nRETRY — PREVIOUS ATTEMPT FAILED (MUST FIX FIRST): {'; '.join(same[-1]['fails'])[:600]}\n" if same and same[-1]["fails"] else ""
-        output, directory = ask(calls, f"{name}-d{k}", (rendered + note + prompt[len(rendered):]) if note else prompt, call, agent)
+        output, directory = ask(calls, f"{name}-d{k}", (rendered + note + prompt[len(rendered):] + note) if note else prompt, call, agent)
         fails = checked(check, output)
         same.append({"k": k, "of": window, "dir": directory, "agent": agent, "inputs": key, "sent": sent, "fails": fails,
                      "output": files.sha(output.encode()), "located": None})
@@ -266,8 +266,7 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
             trim_cap = max(round(1.35 * target), round(dw * (0.90 if dw > round(1.80 * target) else (1.06 if dw > round(1.30 * target) else 1.25))))
             if dw > round(1.30 * target):
                 lo, hi = max(target, round(dw * tune.get("trim_lo", 0.68))), max(round(1.15 * target), round(dw * tune.get("trim_hi", 0.80)))
-                notes.insert(0, f"Draft is long ({dw}w vs {target}w target): priority #1 is cutting length by ~20-35% (cut ~{max(200, dw - hi)}-{max(350, dw - lo)}w)—condense verbose description, recap, and stacked beats "
-                                f"down into ~{lo}-{hi}w (do NOT add new scenes, thoughts, or expand) while keeping every plot event and System line.")
+                notes.insert(0, f"Draft is long ({dw}w vs {target}w target): priority #1 is cutting length by ~20-35% (cut ~{max(200, dw - hi)}-{max(350, dw - lo)}w into ~{lo}-{hi}w)—in EVERY paragraph, cut ~1 in 4 sentences and tighten stacked description, recap, and blow-by-blow beats (do NOT add scenes or expand) while keeping every plot event and System line.")
             elif dw < round(0.80 * target):
                 notes.insert(0, f"Draft is short ({dw}w vs {target}w target): deepen sensory detail, character banter, and buildcraft reflection by ~20% to reach {round(0.85 * target)}-{round(1.15 * target)}w.")
             ds = draft_shape
@@ -283,7 +282,7 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
             parts = [("voice", "ch00/bible.md#voice", checks.voice_reference(bible)), ("sheet", f"{last}/sheet.txt", before_text),
                      ("state", f"{here}/state.md", text(root, f"{here}/state.md")), ("plan", f"{here}/plan.md", plan),
                      ("diagnostics", f"{here}/diagnostics", diag), ("draft", f"{here}/draft.md", draft_body)]
-            check_pol = lambda out: check_ch(out) + ([f"length: {pw}w exceeds polish trim cap {trim_cap}w (draft {dw}w — cut at least {pw - trim_cap + 150}w by condensing verbose narration)"] if trim_cap and (pw := tells.words(out)) > trim_cap else [])  # noqa: E731
+            check_pol = lambda out: check_ch(out) + ([f"length: {pw}w exceeds polish trim cap {trim_cap}w (draft {dw}w — cut at least {pw - trim_cap + 200}w by dropping ~1 in 4 sentences and tightening verbose beats in every scene)"] if trim_cap and (pw := tells.words(out)) > trim_cap else [])  # noqa: E731
             polished = stage(root, n, "polish", prompts.POLISH, parts, check_pol, call, s_agent("polish"))
             keep(root, f"{here}/chapter.md", checks.normalize(polished)[0])
         else:
