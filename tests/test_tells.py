@@ -161,3 +161,5 @@ class TellsTests(unittest.TestCase):
         melo = "White-hot pain hit as color drained from her face, quiet rushed back, and the hall went strangely quiet. Was that enough? It had to be. Tight odds, weren't they?"
         self.assertGreaterEqual(len(tells.shape(melo)["crutches"]), 6)
         self.assertGreaterEqual(len(tells.shape("Tasting copper, he felt a tight grin pull at his mouth as copper flooded his tongue.")["crutches"]), 3)
+        self.assertGreater(tells.shape("He barked and muttered across the slick rusted catwalk winch dais while slag whipped past. " * 20)["prop_1k"], 3.5)
+        self.assertGreater(tells.shape("He barked, hissed, rasped, spat, and muttered as his lethal brutal blade whipped fast. " * 20)["hype_1k"], 4.5)

@@ -61,38 +61,32 @@ stream-json I/O, strict tool/credit isolation (`useG1Credits=false`), `input_tok
 accounting, Windows `_tempdir()` cleanup, and `canary agy` version pinning.
 
 ## 2026-12-01 arena-and-hierarchical-rl-tuner
-Built `arena.py` (blinded, order-swapped, cross-family Bradley-Terry Elo, 55/45 head+tail trimming,
-bias & shuffled-control calibration; 600 calls across `cup-01`..`cup-10`, 80-100% consistency, 40-53%
-Slot-A neutrality, 100% control detection) and `tuner.py` (3-tier hierarchical contextual REINFORCE:
-Tier-1 `polish-step` per-beat `opening`/`middle`/`climax`, Tier-2 `step` Arc RL, Tier-3 `promote`
-championship feedback, orthogonal 2x backend/beat features, beat-merged `tuning.json` in `serial.py`).
-Hardened `sheet.py` (trial/quest cards & `Trial: Passed` exits, middle-label `cost`/`award`, `uses`,
-`contestants`, `surviving`, leaderboard/timer/recommended filters), `tells.py` (`chained_and`,
-directional `the_way`), `prompts.py` (2-scene budgets, tight 5-15/20-100 stats, ch 6/12 personal-promise
-finale payoff, felt-cost buildcraft), and `serial.py` (calibrated polish anti-bloat cap `1.03x`/`1.25x`).
-Verified across `cup-06`..`cup-10`: RL-tuned `cultivation-v109-rl` won 4 straight titles (`cup-07` 1994
-Elo 10-0-0, `cup-08` 12ch 1775 Elo 8-1-1, `cup-09` 1872, `cup-10` 2002 10-0-0; `+275` Elo over prior
-champ on same brief); held-out 3-tier RL `isekai-v114-rl` hit 1727 Elo (`+229` over earlier RL); hybrid
-`hybrid-v118-rl` (`agy` pitch/plan + `codex` draft/beat-polish) hit 1637 Elo (`+646` over `dungeon-neon`).
+Built `arena.py` (blinded, order-swapped, cross-family Bradley-Terry Elo, 55/45 head+tail trimming, bias &
+shuffled-control calibration; 80-100% consistency, 100% control beat) and `tuner.py` (3-tier hierarchical
+contextual REINFORCE: Tier-1 `polish-step` beat RL, Tier-2 `step` Arc RL, Tier-3 `promote` championship feedback,
+beat-merged `tuning.json`). Hardened `sheet.py` (trial/quest cards & exits, middle-label `cost`/`award`),
+`tells.py` (`chained_and`, `the_way`), `prompts.py` (2-scene budgets, tight 5-15/20-100 stats), and `serial.py`.
+RL-tuned `cultivation-v109-rl` won 4 straight titles (`cup-07`..`cup-10`, up to 2002 Elo); held-out `isekai-v114-rl`
+hit 1727 Elo; hybrid `hybrid-v118-rl` (`agy` pitch/plan + `codex` draft/beat-polish) hit 1637 Elo.
 
 ## 2026-12-02 24ch-novel-3tier-rl-and-cup20-parity
-Extended `cultivation-v109-rl` to 24ch (55,565w, 72/72 draw-1, 24/24 RR band, 9 spotless sheet labels;
-13 straight Arena titles `cup-07`..`cup-19`, `cup-11` 24ch at 100% consistency & 100% control beat),
-plus 12ch RL serials `regressor-v119-rl` (36/36 draw-1), `cyber-v119-rl` (37/37 draw-1, 12/12 `surface 0/3`,
-4-0 `+381` over `cyber-neon`), and `cultivation-v125-rl` (37/37 effective draw-1, 7 spotless sheet labels).
-Converged 3-tier `rl-v1` (`arc=11, beat=33, promo=3`; deviations lost 0-4 on Tier-1 and 0-8 on Tier-2;
-`agy:high` beat-polish compressed `2731->1936w` and won 3-1). Controlled ladders: `healer-v123-rl` hit
-1554 Elo (`+303` over early RL `tune-rl-v1-e04`, `+536` over `healer-v104-neon` in `cup-16`); tight pure-`agy`
-`cultivation-v125-neon` (`--words 1500` -> 2,503w/ch, 19/19 draw-1) beat `cultivation-neon` 3-1 (`+148` Elo,
-`+224` on `codex` in `cup-19`). In `cup-20` (12ch All-Time Championship, 6 elite Codex/RL books),
-`cultivation-v125-rl` tied #1 overall (1552 Elo) and led `codex` undefeated at 1720 (`+270` over `v109-rl`).
-Waves 120-128 encoded recurring adaptive rivals, compounding Ch 6/12 Rank/cap-raising finales, Arc-2 hook
-retention, Codex name guard (`Aruq`/`Iru`/`Iruq`), `sheet.py` notice suffixes (`opened`/`compatibility`/
-`attached`/`records`/`population`/`earned`/`spent`/`skillrank`/`skilllevel`), and `checks.py` skill-card
-& Ch 1 `Start:` awakening Rise matchers.
+Extended `cultivation-v109-rl` to 24ch (55,565w, 72/72 draw-1, 24/24 RR band, 13 straight Arena titles) alongside
+12ch RL serials `regressor-v119-rl`, `cyber-v119-rl`, and `cultivation-v125-rl` (tied #1 in `cup-20` at 1552 Elo,
+undefeated 1720 on `codex`). Converged 3-tier `rl-v1` (`arc=11, beat=33, promo=3`); `healer-v123-rl` hit 1554 Elo
+(`+536` over `healer-v104-neon` in `cup-16`); tight pure-`agy` `cultivation-v125-neon` (`--words 1500`) beat
+`cultivation-neon` 3-1 (`cup-19`). Waves 120-128 encoded adaptive rivals, compounding Ch 6/12 Rank/cap-raising
+finales, Codex name guards, `sheet.py` notice suffixes, and `checks.py` skill-card / Ch 1 `Start:` matchers.
 
 ## 2026-12-03 horizon-fair-arena-rl-hybrid-and-triple-crown
-Wave 129 fixed `arena.py` `dossier()` (`cup-22`..`cup-84`, 100% control beat). Waves 130-168 hardened `sheet.py`
-(`bout`/`duel`, `full`/`broken`/`custody`/`elapsed`/`credited`/`household`/`bid`, `Rank Trial Cleared`), `checks.py`
-(`Chapter N` & `—wait, skip` leaks), `tells.py` (`was_floor` 19, `hype_cap` 4.5, `contr_1k<14.5`, `ly_1k>21.5`, `smed>13.5`, `word_len>4.65`, `long>0.30`, `crutches>=2`, `Thin interiority <3.2`), `serial.py` (`1.06x`), `PITCH`/`PLAN`/`DRAFT`/`POLISH`
-(local-culture worlds, lateral skill twists, anti-quip/one-liner voice, post-clash zero-refill breakthroughs, physical mystery reveals), and `export_hf.py` (`Skulitom/LitHarness`, 13 24ch novels, 1.59Mw, 83 cups). `healer-v163-neon` won 6/12/18/24ch pure-`agy` Grand Slam & placed #3 (`1500`, 5-5, 2-0 over `cultivation-v125-rl`) vs 5 `codex:high` 24ch novels (`cup-80`); `regressor-v167-high` swept `healer-v163-neon` 2-0 at 6ch (`cup-83`) & split 12ch vs `cyber-v119-rl` (`cup-84`).
+Wave 129 fixed `arena.py` `dossier()` (`cup-22`..`cup-84`, 100% control beat). Waves 130-168 hardened `sheet.py`,
+`checks.py`, `tells.py`, `serial.py`, `prompts.py`, and `export_hf.py` (`Skulitom/LitHarness`). `healer-v163-neon`
+won the pure-`agy` 6/12/18/24ch Grand Slam & placed #3 (`1500`, 5-5) vs 5 `codex:high` 24ch novels (`cup-80`).
+
+## 2026-12-07 polish-compression-tells-and-voice
+Waves 169-191 tightened bloated-draft `polish` compression (`trim_cap` 0.925x / 0.945x on 3-scene finales),
+top+bottom retry failure feedback with local 1-in-4 paragraph trim guidance, and `not trim` expansion gating;
+cut `POLISH` reward-hacking tells (filter-verb checklist -> free indirect thought, `wasn't/didn't X, but Y`,
+`while ... was -ing`, `didn't wait`, tough-guy sign-offs) and `gemini-4-neon` speech-tag/stage attractors
+(`muttered`/`barked`/`hissed`/`rasped`/`spat`/`whipped`/`winch`/`catwalk`/`dais`/`slag`/`rusted`); hardened
+`sheet.py` (`notification`/`alert`/`expended`/`prey consumed`). `regressor-v187-neon` went 5-0-0 (`1842`, `cup-132`)
+and solo #2 (`1547`, 3-0-2, three 2-0 sweeps) vs 5 `codex:high` 24ch RL novels (`cup-128`).

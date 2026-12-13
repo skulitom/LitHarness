@@ -43,10 +43,10 @@ _SPATIAL_TIC = re.compile(r"\b(?:beneath|beside)\b", re.I)
 _GLUE_TIC = re.compile(r"\b(?:while|without)\b", re.I)
 _LY_WORD = re.compile(r"\b[a-z]{3,}ly\b", re.I)
 _PROP_TIC = re.compile(
-    r"\b(?:rail|rails|brass|shelf|shelves|heel|heels|thumb|thumbs|ribs|gap|strip|seam|sideways|hauled)\b", re.I)
+    r"\b(?:rail|rails|brass|shelf|shelves|heel|heels|thumb|thumbs|ribs|gap|strip|seam|sideways|hauled|winch|winches|catwalk|catwalks|dais|slag|rusted)\b", re.I)
 _HYPE_TIC = re.compile(
     r"\b(?:straight|jagged|blinding|crisp|humming|cleanly|snapped|roaring|sharp|razor|"
-    r"heavy|glowing|pale|cracked|pulsing|smoking|flared|violently|"
+    r"heavy|glowing|pale|cracked|pulsing|smoking|flared|violently|muttered|barked|hissed|rasped|spat|grunted|snarled|whipped|slick|brutal|lethal|"
     r"violet|crimson|obsidian|sapphire|cobalt|amber|scarlet|indigo|shrieked|shrieking|sternum|furious|furiously|breathless|fierce|scorched)\b", re.I)
 _DASH = re.compile(r"—|--")
 _WAS = re.compile(r"\b(?:was|were|had)\b", re.I)
@@ -256,10 +256,10 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None, cfg:
     if s["quest_1k"] < 1.2 and n_words >= 1000 and not c.get("trim"):
         add(f"Low questioning in dialogue ({s['quest_1k']:.1f} '?'/1k). Let characters ask sharp spoken questions in dialogue—never inject filler rhetorical narrator questions ('Would he...?', 'Could he really...?', 'Did he even...?').")
     if s["prop_1k"] > 3.5 and n_words >= 600:
-        add(f"Overusing cramped physical/hardware props ({s['prop_1k']:.1f}/1k vs genre ~0.0-0.5/1k: rail/brass/shelf/heel/thumb/ribs/gap/strip/seam/sideways/hauled). Zoom out to magic, mana/aura sensation, body and mind surges, character eyes/voices, and the wider world.")
+        add(f"Overusing cramped physical/hardware props ({s['prop_1k']:.1f}/1k vs genre ~0.0-0.5/1k: rail/brass/shelf/heel/thumb/ribs/gap/strip/seam/winch/catwalk/dais/slag/rusted). Zoom out to magic, mana/aura sensation, ordinary people, character eyes/voices, and the wider world.")
     if s["hype_1k"] > c.get("hype_cap", 4.5) and n_words >= 600:
         top = ", ".join(f"{w} x{c}" for w, c in s.get("hype_top", ()))
-        add(f"Overusing stock dramatic modifiers/jewel-tone clichés ({s['hype_1k']:.1f}/1k vs genre ~1.2/1k; {top}). Replace most with plain, varied everyday colors, body words, and verbs (e.g. red/purple/blue/dark stone/chest/wailed).")
+        add(f"Overusing stock dramatic modifiers/melodramatic speech tags ({s['hype_1k']:.1f}/1k vs genre ~1.2/1k; {top}). Replace most with plain 'said', quiet gestures, and everyday colors, body words, and verbs (e.g. red/purple/blue/dark stone/chest).")
     if s["dash_1k"] > 4.5 and n_words >= 600:
         add(f"Overusing em-dashes ({s['dash_1k']:.1f}/1k vs 3rd-person genre ~0.4-3/1k). Replace most mid-sentence em-dashes with natural commas, periods, or conjunctions.")
     if s["was_1k"] < c.get("was_floor", 19.0) and n_words >= 600:

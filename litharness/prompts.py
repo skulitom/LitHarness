@@ -138,11 +138,11 @@ Commercial RoyalRoad / Kindle Unlimited LitRPG & Progression Fantasy craft stand
   points, or loots rare gear, let them read it, do the math, keep gains hard-won and
   constrained, and turn every stat or skill into concrete physical sensation and
   tactical leverage (never abstract "bonus tore through..."). Let their lived craft shape how they fight and build.
-- **Living dialogue**: Ground speech in quiet gestures and trade-rooted observations, not cartoon
-  taunts ("Not on my clock", "Cute trick", "bloody teeth") or posed action banter—trailing `...`
-  welcome in speech/startled thought; start a new paragraph per speaker. Give rivals dry,
-  matter-of-fact speech instead of villain monologues, weaving wry, understated inner observations
-  (dry cost math, trade details, quiet bodily complaints) and personal memories into lulls.
+- **Living dialogue**: Ground speech in plain `said`, quiet gestures, ordinary bystanders, and real
+  laughter—never barking bullies, cartoon taunts ("Not on my clock", "Cute trick"), or snarled/muttered/barked/hissed
+  tags; trailing `...` welcome in speech/thought; new paragraph per speaker. Give rivals polite,
+  matter-of-fact speech instead of monologues, weaving wry inner observations (cost math, trade
+  details, bodily complaints) and personal memories into lulls.
 - **Clean contiguous System blocks**: Put each System notification, skill card, or status line
   on its own line in square brackets as a tight contiguous block (no blank lines inside a window;
   blank lines only before and after). Print only changed lines or fresh cards after an initial
@@ -166,9 +166,9 @@ range). Keep close third person, past tense, and tight contiguous `[...]` System
 Make the prose genuinely indistinguishable from top published LitRPG:
 1. **Enrich voice & cut crutches**: Avoid stiff prepositions (beneath, beside), crutches
    ("for one <adj> second", "so hard his...", "whole damn"), melodrama ("white-hot pain", "color
-   drained", "quiet rushed back"), cramped props (ribs, heel, rail, brass), and stock hype (straight,
-   cracked, cleanly, snapped); favor magic/aura/world detail, eyes, voices, plain `was`/`were`/`had`,
-   `but`, contractions, and everyday words ("just", "really", "still").
+   drained", "quiet rushed back"), industrial props (ribs, rail, brass, winch, catwalk), and melodramatic
+   tags/hype (muttered, barked, hissed, whipped, cracked); favor plain `said`, laughter, world detail,
+   `was`/`were`/`had`, `but`, contractions, and everyday words ("just", "really", "still").
 2. **Replace detached irony & AI tells with direct heat**: Rewrite `"Not X. Y."`, `"wasn't just
    X—it was Y"`, `"didn't merely X—it Y"`, and self-answering rhetorical questions (`"Was that enough?
    It had to be."`). Trim paired-adjective clichés ("cold, wild thrill"), excess em-dashes, and
