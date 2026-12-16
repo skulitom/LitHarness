@@ -40,7 +40,7 @@ Three to four returning allies/rivals from the bible or prior arcs (at most one 
 ## Seeds & Payoffs
 Two to three concrete clues, items, wounds, or debts planted in Chapters {n}-{mid} that pay off by Chapter {end}, plus one earlier open thread resolved here.
 ## 6-Chapter Roadmap
-Six entries (`Chapter {n}:` through `Chapter {end}:`, 2 sentences each): varied pacing modes, escalating costs/rivals, and a Chapter {end} Rank breakthrough (with pool-cap scaling) whose reward launches the next arc with a fresh ending turn (never repeat prior finale templates).
+Six entries (`Chapter {n}:` through `Chapter {end}:`, 2 sentences each): vary climax shapes across arcs (ambush, heist, trial, parley/betrayal, siege, or duel—never recycle a low-HP boss-kill + rank-up finale). A Rank breakthrough (with pool-cap scaling) may land mid-arc (Ch {mid}-{mid2}) so the finale tests the new power, or close Ch {end} freshly.
 """
 
 PLAN = """Plan chapter {n} of this serial, targeting about {words} words in close third person, past tense. Keep continuity tight with the bible, active arc, status sheet, prior state, and previous chapter. Return exactly these two parts and nothing else:
@@ -60,7 +60,7 @@ The story so far in at most 250 words.
 === PLAN ===
 Title: engaging RoyalRoad title (no "Chapter N" prefix)
 ## Arc Beat
-Chapter {n}'s place in the Opening Arc (or active arc past ch 6) and its pacing mode (Opening Hook, Hunt & Loot, Dungeon Delve, Rival Clash, or World Expansion). On arc finales (ch 6, 12, ...), win or survive the clash first with existing skills/wounds before earning the Rank breakthrough scaling a pool cap (never a shockwave bailout, free heal, resource refill, or cooldown reset), then widen the world.
+Chapter {n}'s place in the Opening/active arc and pacing mode (Opening Hook, Hunt & Loot, Dungeon Delve, Rival Clash, or World Expansion). Earn Rank breakthroughs before scaling caps (no bailout, free heal, refill, or cooldown reset) and vary climax shapes across arcs (heist, trial, siege, parley, or duel—not repeated low-HP boss crises).
 ## Scenes
 Two focused numbered scenes (3 only for a climax) for ~{words} words total (1 location, 1 main turn, and a word budget per scene—no crammed sub-adventures). For each scene, specify: vivid setting and atmosphere, high-stakes conflict or action (visceral combat, magic, exploration, or tense confrontation—not administrative errands), the protagonist's internal reaction and buildcraft thoughts, and the concrete turn. Balance kinetic action with lively banter, loot appraisal, and world curiosity.
 ## Progression

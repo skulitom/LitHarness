@@ -110,7 +110,7 @@ def checked(check, output: str) -> list[str]:
 def stage(root: Path, n: int, name: str, template: str, parts: list[tuple[str, str, str]], check,
           call, agent: str) -> str:
     """Draw until the output passes its hard checks: at most DRAWS per input set, numbered on."""
-    rendered = template.format(n=n, end=n + 5, mid=n + 2, words=files.load(root / "serial.json")["words"])
+    rendered = template.format(n=n, end=n + 5, mid=n + 2, mid2=n + 3, words=files.load(root / "serial.json")["words"])
     prompt = rendered + "".join(f"\n{prompts.PARTS[label]}:\n{body.strip()}\n" for label, _, body in parts)
     if len(prompt) > MAX_REQUEST:
         raise ValueError(f"ch{n:02d} {name}: the request is {len(prompt)} characters, over {MAX_REQUEST}")
@@ -259,7 +259,8 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
             if missed:
                 notes.insert(0, f"Continuity check: draft grants +N to {', '.join(missed)} inside a summary notice without printing "
                                 f"standalone [{missed[0]}: new] lines—print each changed STATUS SHEET label on its own [Label: value] line.")
-            trim_cap = max(round(1.35 * target), round(dw * ((0.945 if n % 6 == 0 else 0.925) if dw > round(1.80 * target) else (1.06 if dw > round(1.30 * target) else 1.25))))
+            ratio = (0.945 if n % 6 == 0 else 0.925) if dw > round(2.25 * target) else (0.955 if dw > round(1.80 * target) else (1.06 if dw > round(1.30 * target) else 1.25))
+            trim_cap = max(round(1.35 * target), round(dw * ratio))
             if dw > round(1.30 * target):
                 lo, hi = max(target, round(dw * tune.get("trim_lo", 0.68))), max(round(1.15 * target), round(dw * tune.get("trim_hi", 0.80)))
                 notes.insert(0, f"Draft is long ({dw}w vs {target}w target): priority #1 is cutting length by ~20-35% (cut ~{max(200, dw - hi)}-{max(350, dw - lo)}w into ~{lo}-{hi}w; hard cap {trim_cap}w)—in EVERY paragraph, cut ~1 in 4 sentences and tighten stacked description, recap, and blow-by-blow beats (do NOT add scenes or expand) while keeping every plot event and System line.")
