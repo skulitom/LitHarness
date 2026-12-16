@@ -23,6 +23,9 @@ BIBLE = (
 STATE = (("Where", ("Where",)), ("Held", ("Held",)), ("Open", ("Open",)), ("So far", ("So far",)))
 PLAN = (("Arc Beat", ("Arc Beat", "Opening")), ("Scenes", ("Scenes", "Movements")),
         ("Progression", ("Progression", "Options")), ("People", ("People",)), ("Ending", ("Ending",)))
+ARC = (("Premise Anchor & Stakes", ("Premise Anchor & Stakes", "Premise Anchor")),
+       ("Core Cast & Trajectories", ("Core Cast & Trajectories", "Core Cast")),
+       ("Seeds & Payoffs", ("Seeds & Payoffs",)), ("6-Chapter Roadmap", ("6-Chapter Roadmap", "Roadmap")))
 
 
 def lexicon(*words: str) -> re.Pattern[str]:
@@ -235,10 +238,21 @@ def length(chapter: str, target: int) -> list[str]:
     return [f"length: {count} words for a {target}-word target"] if not 0.60 * target <= count <= 2.80 * target else []
 
 
+def arc_shape(text: str, n: int) -> list[str]:
+    fails = [f"'## {label}' is missing or empty" for label, aliases in ARC if not section(text, aliases)]
+    fails += [f"arc roadmap is {tells.words(text)} words, over 900"] * (tells.words(text) > 900)
+    road = section(text, ("6-Chapter Roadmap", "Roadmap")) or ""
+    hits_n = sum(bool(re.search(rf"(?:^\s*[-*]*\s*\**{k}[.):]|\bchapter\s+{k}\b)", road, re.M | re.I)) for k in range(n, n + 6))
+    fails += [f"roadmap covers only {hits_n}/6 chapters ({n}-{n + 5})"] * (hits_n < 4)
+    return [f"arc-shape: {problem}" for problem in fails]
+
+
 def hard(stage: str, text: str, *, raw: str = "", target: int = 2400, n: int = 1, before=None,
          ranks=(), rise_plan=None, brief: str = "", need_numeric_rise: bool = False) -> list[str]:
     """Every hard failure for one stage's output, each with its located quote."""
     before, ranks = before or {}, list(ranks)
+    if stage == "arc":
+        return arc_shape(text, n)
     fails = leak(title(text, stage), whole_title=True, brief=brief) if stage != "chapter" else leak(text)
     if stage != "chapter":
         return fails + (pitch_shape(text) if stage == "pitch"

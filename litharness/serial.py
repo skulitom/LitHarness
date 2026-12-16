@@ -110,7 +110,7 @@ def checked(check, output: str) -> list[str]:
 def stage(root: Path, n: int, name: str, template: str, parts: list[tuple[str, str, str]], check,
           call, agent: str) -> str:
     """Draw until the output passes its hard checks: at most DRAWS per input set, numbered on."""
-    rendered = template.format(n=n, words=files.load(root / "serial.json")["words"])
+    rendered = template.format(n=n, end=n + 5, mid=n + 2, words=files.load(root / "serial.json")["words"])
     prompt = rendered + "".join(f"\n{prompts.PARTS[label]}:\n{body.strip()}\n" for label, _, body in parts)
     if len(prompt) > MAX_REQUEST:
         raise ValueError(f"ch{n:02d} {name}: the request is {len(prompt)} characters, over {MAX_REQUEST}")
@@ -191,16 +191,21 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
     need_rise = n > 1 and not _prev_had_rise(root, n, ranks)
     arc_s = ((n - 1) // 6) * 6 + 1
     arc_file = f"ch{arc_s:02d}/arc.md"
-    prev_arc = f"ch{arc_s - 6:02d}/arc.md"
-    active_arc = [("arc", arc_file, text(root, arc_file))] if n > 6 and text(root, arc_file).strip() else []
-    plan_arc = active_arc or ([("arc", prev_arc, text(root, prev_arc))] if n > 12 and n == arc_s and text(root, prev_arc).strip() else [])
     base = [("brief", "brief.md", text(root, "brief.md")), ("bible", "ch00/bible.md", bible),
             ("sheet", f"{last}/sheet.txt", before_text)]
     previous = [("previous", f"{last}/chapter.md", text(root, f"{last}/chapter.md"))] * (n > 1)
+    state = [("state", f"{last}/state.md", text(root, f"{last}/state.md"))] * (n > 1)
+    if n > 6 and n == arc_s and not (root / arc_file).is_file():
+        priors = [f"### Arc {k // 6 + 1} (Chapters {k}-{k + 5})\n{b}" for k in range(7, n, 6) if (b := text(root, f"ch{k:02d}/arc.md").strip())]
+        prior_part = [("prior_arcs", "prior-arcs", "\n\n---\n\n".join(priors))] if priors else []
+        t_arc = [("diagnostics", "tuning.json#arc", tune["arc_note"])] if tune.get("arc_note") else []
+        arc_out = stage(root, n, "arc", prompts.ARC, base + prior_part + state + previous + t_arc,
+                        lambda out: checks.hard("arc", out, n=n), call, (tune.get("stage_agents") or {}).get("arc", s_agent("plan")))
+        keep(root, arc_file, arc_out.strip() + "\n")
+    active_arc = [("arc", arc_file, text(root, arc_file))] if n > 6 and text(root, arc_file).strip() else []
     if not (root / here / "plan.md").is_file():
-        state = [("state", f"{last}/state.md", text(root, f"{last}/state.md"))] * (n > 1)
         if n > 2 and not (root / here / "recall.md").is_file():
-            room = MAX_REQUEST - len(prompts.PLAN) - sum(len(body) + 30 for _, _, body in base + plan_arc + state + previous) - 500
+            room = MAX_REQUEST - len(prompts.PLAN) - sum(len(body) + 30 for _, _, body in base + active_arc + state + previous) - 500
             arc_src = active_arc[0][2] if active_arc else (checks.section(bible, ("Opening Arc", "Arc")) or "")
             arc_beat = "\n".join(ln for ln in arc_src.splitlines() if re.search(rf"(?:^\s*[-*]*\s*\**{n}[.):]|\bchapter\s+{n}\b)", ln, re.I))
             query = (arc_beat + "\n" if arc_beat else "") + state[0][2] + "\n" + previous[0][2][-recall.PASSAGE:]
@@ -210,23 +215,14 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
                      "The previous chapter had no numeric sheet progression. This chapter MUST earn a tangible "
                      "numeric or rank Rise on the status sheet (such as a Level up, stat/attribute gain, pool "
                      "expansion, Rank advance, or tracked skill count increase) with a satisfying on-page payoff.")] * need_rise
-        arc_prompt = [("diagnostics", "arc-roadmap",
-                       f"Chapter {n} opens a new 6-chapter arc (Chapters {n}-{n + 5}). Inside `## Arc Beat`, first "
-                       f"write a 6-chapter arc roadmap (`Chapter {n}: ...` through `Chapter {n + 5}: ...`, 1-2 sentences each) "
-                       f"keeping the protagonist's signature hook and active System/skill progression front-and-center in a fresh arena with escalating combat/boss/rival stakes (vary pacing mode; never repeat logistics/repair cycles), "
-                       f"culminating in a chapter {n + 5} Rank breakthrough (with pool/resource cap scaling) that builds on earlier costs/rules without erasing them, pays off an opening-chapter clue, and turns that reward into the next arc's central conflict with a fresh ending turn (never repeat the previous arc's finale template), then state chapter {n}'s pacing mode.")] * (n > 6 and n == arc_s)
         t_plan = [("diagnostics", "tuning.json#plan", tune["plan_note"])] if tune.get("plan_note") else []
         output = stage(root, n, "plan", prompts.PLAN,
-                       base + plan_arc + state + [p for p in earlier if p[2].strip()] + previous + momentum + arc_prompt + t_plan,
+                       base + active_arc + state + [p for p in earlier if p[2].strip()] + previous + momentum + t_plan,
                        lambda out: checks.hard("plan", out, n=n, ranks=ranks, before=before, need_numeric_rise=need_rise),
                        call, s_agent("plan"))
         state_out, plan_out = checks.split(output)
         keep(root, f"{here}/state.md", state_out)
         keep(root, f"{here}/plan.md", plan_out)
-        if n > 6 and n == arc_s and (arc_body := checks.section(plan_out, ("Arc Beat", "Opening"))):
-            keep(root, arc_file, arc_body + "\n")
-    if n > 6 and not active_arc and text(root, arc_file).strip():
-        active_arc = [("arc", arc_file, text(root, arc_file))]
     plan = text(root, f"{here}/plan.md")
     rise_plan = checks.planned(plan)
     check_ch = lambda out: checks.hard(  # noqa: E731
@@ -269,16 +265,22 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
                 notes.insert(0, f"Draft is long ({dw}w vs {target}w target): priority #1 is cutting length by ~20-35% (cut ~{max(200, dw - hi)}-{max(350, dw - lo)}w into ~{lo}-{hi}w; hard cap {trim_cap}w)—in EVERY paragraph, cut ~1 in 4 sentences and tighten stacked description, recap, and blow-by-blow beats (do NOT add scenes or expand) while keeping every plot event and System line.")
             elif dw < round(0.80 * target):
                 notes.insert(0, f"Draft is short ({dw}w vs {target}w target): deepen sensory detail, character banter, and buildcraft reflection by ~20% to reach {round(0.85 * target)}-{round(1.15 * target)}w.")
-            ds = draft_shape
-            summary = (f"- Current draft rhythm ({dw}w vs {target}w target): para_med {ds['para_median']:.0f}w (target 26-38w), "
-                       f"para>=50w {ds['para_ge50_share']:.0%} (target 20-35%), sent_med {ds['median']:.0f}w (target 11-13w), "
-                       f"comma {ds['comma_1k']:.0f}/1k (target ~55), ly {ds['ly_1k']:.1f}/1k (target 6-18), word_len {ds['word_len']:.2f} (target ~4.45), "
-                       f"dash {ds['dash_1k']:.1f}/1k (target <4), was {ds['was_1k']:.1f}/1k (target ~20-30), but {ds['but_1k']:.1f}/1k (target ~5-7), "
-                       f"ing {ds['ing_1k']:.1f}/1k (target <9), hyph {ds['hyph_1k']:.1f}/1k (target <6), inter {ds['inter_1k']:.1f}/1k (free indirect thought), "
-                       f"quest {ds['quest_1k']:.1f}/1k (dialogue ?), simile {ds['simile_1k']:.1f}/1k (target <4), contr {ds['contr_1k']:.1f}/1k (target ~15), "
-                       f"props {ds['prop_1k']:.1f}/1k (target <2), hype {ds['hype_1k']:.1f}/1k (target <4).")
-            diag = "\n".join([summary] + ([f"- {line}" for line in notes] if notes else [
-                "- All rhythm and voice metrics are inside Top-15 RoyalRoad ranges; preserve paragraph breaks and focus on vivid voice, dialogue spark, and continuity."]))
+            if tune.get("story_first"):
+                must = [x for x in notes if x.startswith(("Draft is ", "Continuity check:")) or x == tune.get("polish_note")]
+                craft = [x for x in notes if x not in must][:3]
+                diag = "\n".join([f"- {line}" for line in (must + craft)] or [
+                    "- Focus on vivid voice, human dialogue spark, sharp pacing, and tight continuity."])
+            else:
+                ds = draft_shape
+                summary = (f"- Current draft rhythm ({dw}w vs {target}w target): para_med {ds['para_median']:.0f}w (target 26-38w), "
+                           f"para>=50w {ds['para_ge50_share']:.0%} (target 20-35%), sent_med {ds['median']:.0f}w (target 11-13w), "
+                           f"comma {ds['comma_1k']:.0f}/1k (target ~55), ly {ds['ly_1k']:.1f}/1k (target 6-18), word_len {ds['word_len']:.2f} (target ~4.45), "
+                           f"dash {ds['dash_1k']:.1f}/1k (target <4), was {ds['was_1k']:.1f}/1k (target ~20-30), but {ds['but_1k']:.1f}/1k (target ~5-7), "
+                           f"ing {ds['ing_1k']:.1f}/1k (target <9), hyph {ds['hyph_1k']:.1f}/1k (target <6), inter {ds['inter_1k']:.1f}/1k (free indirect thought), "
+                           f"quest {ds['quest_1k']:.1f}/1k (dialogue ?), simile {ds['simile_1k']:.1f}/1k (target <4), contr {ds['contr_1k']:.1f}/1k (target ~15), "
+                           f"props {ds['prop_1k']:.1f}/1k (target <2), hype {ds['hype_1k']:.1f}/1k (target <4).")
+                diag = "\n".join([summary] + ([f"- {line}" for line in notes] if notes else [
+                    "- All rhythm and voice metrics are inside Top-15 RoyalRoad ranges; preserve paragraph breaks and focus on vivid voice, dialogue spark, and continuity."]))
             parts = [("voice", "ch00/bible.md#voice", checks.voice_reference(bible)), ("sheet", f"{last}/sheet.txt", before_text),
                      ("state", f"{here}/state.md", text(root, f"{here}/state.md")), ("plan", f"{here}/plan.md", plan),
                      ("diagnostics", f"{here}/diagnostics", diag), ("draft", f"{here}/draft.md", draft_body)]

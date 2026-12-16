@@ -34,17 +34,25 @@ def draft_for(prompt, extra=""):
     return "\n\n".join([PROSE] * 3 + [f"[Installed Skills: {2 * n}]"] + [PROSE] * max(words // 50, 20) + ([extra] if extra else []))
 
 
+def arc_for(prompt):
+    n = int(re.search(r"Chapters (\d+)-", prompt)[1])
+    return ("## Premise Anchor & Stakes\nKeep the Ch 1 glitched Slot central.\n"
+            "## Core Cast & Trajectories\nElias, Mara Kest, Rook.\n"
+            "## Seeds & Payoffs\nLantern Keeper's bronze key pays off by the finale.\n"
+            "## 6-Chapter Roadmap\n" + "\n".join(f"Chapter {k}: Beat for chapter {k}." for k in range(n, n + 6)))
+
+
 class Fake:
     """A CLI that answers by stage; a reply may be a function of the prompt or an exception."""
 
     def __init__(self, **replies):
-        self.replies = {"pitch": BIBLE, "plan": plan_for, "draft": draft_for, "polish": draft_for, **replies}
+        self.replies = {"pitch": BIBLE, "arc": arc_for, "plan": plan_for, "draft": draft_for, "polish": draft_for, **replies}
         self.asked = []
 
     def __call__(self, argv, input=None, **kwargs):
         prompt = input.decode()
         stage = next(s for s, head in (
-            ("pitch", "Develop"), ("plan", "Plan"), ("draft", "Write"), ("polish", "You are a"))
+            ("pitch", "Develop"), ("arc", "Architect"), ("plan", "Plan"), ("draft", "Write"), ("polish", "You are a"))
             if prompt.startswith(head))
         self.asked.append(stage)
         answer = self.replies[stage]
@@ -268,8 +276,9 @@ class SerialTests(unittest.TestCase):
             for f, txt in (base | {"chapter.md": "Short stub.\n"}).items():
                 (self.root / f"ch{k:02d}" / f).write_text(txt, encoding="utf-8")
         self.run_next(fake, 1, polish=False)
-        self.assertIn("opens a new 6-chapter arc (Chapters 7-12)", files.read(self.root / "ch07" / "calls" / "plan-d1" / "prompt.txt"))
+        self.assertIn("Architect the next 6-chapter arc (Chapters 7-12)", files.read(self.root / "ch07" / "calls" / "arc-d1" / "prompt.txt"))
         self.assertTrue((self.root / "ch07" / "arc.md").is_file())
+        self.assertIn("ACTIVE ARC:", files.read(self.root / "ch07" / "calls" / "plan-d1" / "prompt.txt"))
         (self.root / "ch07" / "arc.md").write_text("Chapter 8: Return to the Lantern Keeper's bronze key.\n", encoding="utf-8")
         with patch.object(recall, "embed", side_effect=ValueError):
             self.run_next(fake, 1, polish=False)
@@ -281,10 +290,14 @@ class SerialTests(unittest.TestCase):
             for f, txt in (base | {"chapter.md": "Short stub.\n"}).items():
                 (self.root / f"ch{k:02d}" / f).write_text(txt, encoding="utf-8")
         self.run_next(fake, 1, polish=False)
-        p13 = files.read(self.root / "ch13" / "calls" / "plan-d1" / "prompt.txt")
-        self.assertIn("ACTIVE ARC:", p13)
-        self.assertIn("opens a new 6-chapter arc (Chapters 13-18)", p13)
+        a13 = files.read(self.root / "ch13" / "calls" / "arc-d1" / "prompt.txt")
+        self.assertIn("PRIOR ARCS:", a13)
+        self.assertIn("Lantern Keeper's bronze key", a13)
         self.assertTrue((self.root / "ch13" / "arc.md").is_file())
+        files.save(self.root / "tuning.json", {"story_first": True})
+        self.run_next(fake, 1, polish=True)
+        sf_pol = files.read(self.root / "ch14" / "calls" / "polish-d1" / "prompt.txt")
+        self.assertNotIn("Current draft rhythm", sf_pol)
 
 
 class CliTests(unittest.TestCase):

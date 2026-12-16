@@ -167,6 +167,12 @@ class DocumentTests(unittest.TestCase):
         self.assertEqual(checks.plan_shape(long_arc, 7, ranks), [])
         self.assertTrue(checks.plan_shape(PLAN, 2, ranks, before={"Installed Skills": "2"}))
         self.assertEqual(checks.plan_shape(PLAN, 2, ranks, before={"Installed Skills": "1"}), [])
+        good_arc = ("## Premise Anchor & Stakes\nEscalates the Ch 1 glitched Slot in the Cloud Spire.\n"
+                    "## Core Cast & Trajectories\nMara, Rook, and Jamie.\n"
+                    "## Seeds & Payoffs\nBronze key opens the spire vault in Ch 12.\n"
+                    "## 6-Chapter Roadmap\n" + "\n".join(f"Chapter {k}: Escalating beat {k}." for k in range(7, 13)))
+        self.assertEqual(checks.hard("arc", good_arc, n=7), [])
+        self.assertTrue(checks.hard("arc", "## Premise Anchor & Stakes\nOnly one section.\n", n=7))
 
     def test_leak_and_person(self):
         for leaked in ("**Title:** Hold Breath", "CHAPTER THREE: HOLD BREATH", "## Chapter Eleven", "Arc Beat",
