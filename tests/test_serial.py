@@ -294,10 +294,13 @@ class SerialTests(unittest.TestCase):
         self.assertIn("PRIOR ARCS:", a13)
         self.assertIn("Lantern Keeper's bronze key", a13)
         self.assertTrue((self.root / "ch13" / "arc.md").is_file())
-        files.save(self.root / "tuning.json", {"story_first": True})
         self.run_next(fake, 1, polish=True)
         sf_pol = files.read(self.root / "ch14" / "calls" / "polish-d1" / "prompt.txt")
         self.assertNotIn("Current draft rhythm", sf_pol)
+        self.assertNotIn("Too few ordinary 'was'", sf_pol)
+        files.save(self.root / "tuning.json", {"story_first": False})
+        self.run_next(fake, 1, polish=True)
+        self.assertIn("Current draft rhythm", files.read(self.root / "ch15" / "calls" / "polish-d1" / "prompt.txt"))
 
 
 class CliTests(unittest.TestCase):

@@ -83,10 +83,16 @@ Wave 129 fixed `arena.py` `dossier()` (`cup-22`..`cup-84`, 100% control beat). W
 won the pure-`agy` 6/12/18/24ch Grand Slam & placed #3 (`1500`, 5-5) vs 5 `codex:high` 24ch novels (`cup-80`).
 
 ## 2026-12-07 polish-compression-tells-and-voice
-Waves 169-191 tightened bloated-draft `polish` compression (`trim_cap` 0.925x / 0.945x on 3-scene finales),
-top+bottom retry failure feedback with local 1-in-4 paragraph trim guidance, and `not trim` expansion gating;
-cut `POLISH` reward-hacking tells (filter-verb checklist -> free indirect thought, `wasn't/didn't X, but Y`,
-`while ... was -ing`, `didn't wait`, tough-guy sign-offs) and `gemini-4-neon` speech-tag/stage attractors
-(`muttered`/`barked`/`hissed`/`rasped`/`spat`/`whipped`/`winch`/`catwalk`/`dais`/`slag`/`rusted`); hardened
-`sheet.py` (`notification`/`alert`/`expended`/`prey consumed`). `regressor-v187-neon` went 5-0-0 (`1842`, `cup-132`)
-and solo #2 (`1547`, 3-0-2, three 2-0 sweeps) vs 5 `codex:high` 24ch RL novels (`cup-128`).
+Waves 169-191 tightened bloated-draft `polish` compression (`trim_cap`), retry feedback, and `not trim` gating;
+cut `POLISH` reward-hacking tells (`He/She knew`, `wasn't/didn't X, but Y`, `while ... was -ing`, `didn't wait`)
+and `gemini-4-neon` speech-tag/stage attractors; hardened `sheet.py`. `regressor-v187-neon` went 5-0-0 (`cup-132`)
+and solo #2 (`1547`, 3-0-2) vs 5 `codex:high` 24ch RL novels (`cup-128`).
+
+## 2026-12-16 multi-arc-planner-5ch-arena-and-story-first-default
+Waves 192-195 added a dedicated 1-call Multi-Arc Planner (`ARC` stage at ch 7/13/19 reading `PRIOR ARCS`, locking
+Premise Anchor, Core Cast Trajectories, Seeds & Payoffs, and Varied Arc Climaxes), upgraded `arena.py` to denser
+5-chapter sampling (`1,6,12,18,24`) with `Arc Sheet Milestones` & `Cast Retention` (`hunter-v190-neon` became the
+first pure-`agy` novel to sweep 13x champ `cultivation-v109-rl` 2-0 in `cup-139`, 25th full novel), and ran two
+identical-bible A/B replications on fresh held-out briefs (`cartographer.txt`, `brewer.txt`): `story_first` swept
+`packed` 4-0 (`+132`/`+126` Elo in `cup-140`/`cup-141`) by removing the 17-metric rhythm dump and forced `was -ing`
+stuffing—promoted to default in Wave 195.
