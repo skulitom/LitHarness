@@ -92,6 +92,12 @@ class ArenaTests(unittest.TestCase):
             md = files.read(board)
             self.assertIn("Leaderboard", md)
             self.assertIn("Judge Calibration", md)
+            d12 = arena.dossier("alpha-slug", chapters=[1, 6, 12])
+            self.assertIn("Arc Sheet Milestones", d12)
+            self.assertIn("Ch 6: Rank=Iron, Level=6 | Ch 12: Rank=Iron, Level=12", d12)
+            files.write(home / "serials/alpha-slug/ch00/bible.md", "# T\n\n## Cast\n- **Mara**: ally.\n- **Rook**: rival.\n")
+            files.write(home / "serials/alpha-slug/ch12/chapter.md", "Mara met the hero on the pier.\n")
+            self.assertEqual(arena.book_metrics("alpha-slug")["cast"], "1/2")
 
 
 if __name__ == "__main__":

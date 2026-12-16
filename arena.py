@@ -110,18 +110,23 @@ def dossier(book_id: str, chapters: list[int] | None = None, char_budget: int = 
     if total < 1:
         raise ValueError(f"{slug}: no completed chapters found")
     chosen = pick_chapters(total, chapters)
-    horizon = chosen[-1]
+    horizon, budget = chosen[-1], min(36_000, max(char_budget, 7_200 * len(chosen)))
     blurb = (checks.section(serial.text(root, "ch00/bible.md"), ("Blurb", "Listing")) or "").strip()[:1400]
     latest_sheet = serial.text(root, f"ch{horizon:02d}/sheet.txt").strip()[:900]
     parts = [f"Scope: {horizon} chapters evaluated (sampling chapters {', '.join(map(str, chosen))})."]
     if blurb:
         parts.append("Premise Blurb:\n" + blurb)
-    per_ch = max(2500, (char_budget - sum(len(p) for p in parts) - len(latest_sheet) - 400) // len(chosen))
+    per_ch = max(2500, (budget - sum(len(p) for p in parts) - len(latest_sheet) - 600) // len(chosen))
     for i, ch in enumerate(chosen):
         excerpt = _trim_paragraphs(serial.text(root, f"ch{ch:02d}/chapter.md").strip(), per_ch)
         if shuffled:
             excerpt = _shuffle_paragraphs(excerpt, seed=1009 * (i + 1) + sum(ord(c) for c in slug))
         parts.append(f"=== Chapter {ch} of {horizon} ===\n{excerpt}")
+    if horizon >= 12:
+        ms = [f"Ch {k}: " + ", ".join(f"{lb}={v}" for lb, v in list(sheet.read(serial.text(root, f"ch{k:02d}/sheet.txt")).items())[:3])
+              for k in range(6, horizon + 1, 6) if (root / f"ch{k:02d}/sheet.txt").is_file()]
+        if ms:
+            parts.append("=== Arc Sheet Milestones ===\n" + " | ".join(ms))
     if latest_sheet:
         parts.append(f"=== Latest Status Sheet (after Chapter {horizon}) ===\n{latest_sheet}")
     return "\n\n".join(parts)
@@ -249,27 +254,29 @@ def book_metrics(book_id: str) -> dict:
     root = serial.folder(slug)
     n = serial.done(root)
     if n < 1:
-        return {"agent": "unknown", "chapters": 0, "words": 0, "sheet": 0, "tells_over": 0, "surface": "-", "band": "-"}
+        return {"agent": "unknown", "chapters": 0, "words": 0, "sheet": 0, "tells_over": 0, "surface": "-", "band": "-", "cast": "-"}
     m = serial.manifest(root)
     agents = [d.get("agent", "") for k, e in m.get("stages", {}).items() if k.endswith("/draft") for d in e.get("draws", [])]
     agent = (agents[-1] if agents else "unknown") + (" [SHUFFLED]" if shuffled else "")
-    tot_w, over_t = 0, 0
+    tot_w, over_t, tail = 0, 0, []
     for ch in range(1, n + 1):
         txt = serial.text(root, f"ch{ch:02d}/chapter.md")
-        tot_w += tells.words(txt)
-        over_t += int(bool(tells.over(txt)))
+        tot_w += tells.words(txt); over_t += int(bool(tells.over(txt)))
+        if ch > max(0, n - 6):
+            tail.append(txt)
     labels = len(sheet.read(serial.text(root, f"ch{n:02d}/sheet.txt")))
-    surf, band = "-", "-"
-    base_dir = root / "baseline"
-    mds = sorted(base_dir.glob("*.md")) if base_dir.is_dir() else []
+    cast_sec = checks.section(serial.text(root, "ch00/bible.md"), ("Cast", "People")) or ""
+    cast_names = list(dict.fromkeys(re.findall(r"^[ \t]*[-*][ \t]*\**([A-Z][a-z]{2,})\b", cast_sec, re.M)))
+    tail_txt = "\n".join(tail)
+    kept = sum(bool(re.search(rf"\b{re.escape(nm)}\b", tail_txt)) for nm in cast_names)
+    cast = f"{kept}/{len(cast_names)}" if cast_names else "-"
+    surf, band, mds = "-", "-", sorted((root / "baseline").glob("*.md")) if (root / "baseline").is_dir() else []
     if mds:
-        btxt = files.read(mds[-1])
-        ch_lines = re.findall(r"outside the genre's 10-90% band on (\d+) of 6 content families.*surface (\d+) of 3", btxt)
+        ch_lines = re.findall(r"outside the genre's 10-90% band on (\d+) of 6 content families.*surface (\d+) of 3", files.read(mds[-1]))
         if ch_lines:
-            surf = f"{sum(int(s) == 0 for _, s in ch_lines)}/{len(ch_lines)}"
-            band = f"{sum(int(c) <= 2 for c, _ in ch_lines)}/{len(ch_lines)}"
+            surf, band = f"{sum(int(s) == 0 for _, s in ch_lines)}/{len(ch_lines)}", f"{sum(int(c) <= 2 for c, _ in ch_lines)}/{len(ch_lines)}"
     return {"agent": agent, "chapters": n, "words": tot_w, "sheet": labels, "tells_over": over_t,
-            "surface": surf, "band": band}
+            "surface": surf, "band": band, "cast": cast}
 
 
 def render_report(name: str, books: list[str], rows: list[dict], metrics: dict[str, dict]) -> tuple[str, dict]:
@@ -283,8 +290,8 @@ def render_report(name: str, books: list[str], rows: list[dict], metrics: dict[s
         "Order-swapped, blinded dossiers; a book wins only when chosen in both orders (splits score 0.5-0.5).", "",
         "## Leaderboard (Track B Arena Elo + Track A Objective Metrics)", "",
         "| # | Book | Writer Agent | Ch | Words (w/ch) | Arena Elo | W-D-L | " + " | ".join(f"{c} Elo" for c in j_cols)
-        + " | Sheet | Tells>cap | RR surface 0/3 | RR 0-2 band |",
-        "|---|---|---|---:|---:|---:|---|" + "---:|" * len(j_cols) + "---:|---:|---|---|",
+        + " | Sheet | Tells>cap | Cast | RR surface 0/3 | RR 0-2 band |",
+        "|---|---|---|---:|---:|---:|---|" + "---:|" * len(j_cols) + "---:|---:|---|---|---|",
     ]
     for idx, b in enumerate(ranked, 1):
         mt, w, d, l = metrics[b], *scored["wdl"][b]
@@ -292,7 +299,7 @@ def render_report(name: str, books: list[str], rows: list[dict], metrics: dict[s
         wpc = mt["words"] // max(mt["chapters"], 1)
         lines.append(
             f"| {idx} | {b} | {mt['agent']} | {mt['chapters']} | {mt['words']:,} ({wpc:,}) | **{scored['overall'][b]:.0f}** | "
-            f"{w}-{d}-{l} | {j_elos} | {mt['sheet']} | {mt['tells_over']} | {mt['surface']} | {mt['band']} |"
+            f"{w}-{d}-{l} | {j_elos} | {mt['sheet']} | {mt['tells_over']} | {mt.get('cast', '-')} | {mt['surface']} | {mt['band']} |"
         )
     lines += ["", "## Judge Calibration (Bias & Control Checks)", "",
               "| Judge | Pairs | Consistency | Slot-A Pick % | Beat Shuffled Control |",
@@ -369,25 +376,21 @@ def write_report(name: str) -> Path:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Blinded, order-swapped cross-agent LitHarness book competition.")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    p_dos = sub.add_parser("dossier")
-    p_dos.add_argument("slug"); p_dos.add_argument("--chapters", default="")
-    p_run = sub.add_parser("run")
-    p_run.add_argument("--name", required=True); p_run.add_argument("--books", required=True)
+    p_dos = sub.add_parser("dossier"); p_dos.add_argument("slug"); p_dos.add_argument("--chapters", default="")
+    p_run = sub.add_parser("run"); p_run.add_argument("--name", required=True); p_run.add_argument("--books", required=True)
     p_run.add_argument("--judges", default=",".join(DEFAULT_JUDGES)); p_run.add_argument("--chapters", default="")
     p_run.add_argument("--control", default=""); p_run.add_argument("--jobs", type=int, default=2)
     sub.add_parser("report").add_argument("--name", required=True)
     args = ap.parse_args(argv)
     if args.cmd == "dossier":
-        chs = [int(x) for x in args.chapters.split(",") if x.strip()] or None
-        print(dossier(args.slug, chapters=chs))
-        return 0
-    if args.cmd == "run":
-        chs = [int(x) for x in args.chapters.split(",") if x.strip()] or None
+        print(dossier(args.slug, chapters=[int(x) for x in args.chapters.split(",") if x.strip()] or None))
+    elif args.cmd == "run":
         run_arena(args.name, [b.strip() for b in args.books.split(",") if b.strip()],
                   [j.strip() for j in args.judges.split(",") if j.strip()],
-                  chapters=chs, control=args.control.strip() or None, jobs=args.jobs)
-        return 0
-    write_report(args.name)
+                  chapters=[int(x) for x in args.chapters.split(",") if x.strip()] or None,
+                  control=args.control.strip() or None, jobs=args.jobs)
+    else:
+        write_report(args.name)
     return 0
 
 
