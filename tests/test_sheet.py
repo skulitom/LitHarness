@@ -126,3 +126,5 @@ class SheetTests(unittest.TestCase):
         self.assertEqual(sheet.replay({"Rank": "Provisional"}, "[Origin World: 419 — Foreclosed (Debt Transfer Active)]\n[Audit Docket: 7 — Open]\n", ["Provisional"])[0], {"Rank": "Provisional"})
         salvage = "[Target: Belfry Crab]\n[Target Grade: Rare]\n[Effect: +24 Hull Mass, -44 Hunger Debt]\n[Hull Mass: 84/120]\n[Hunger Debt: 0/80]\n"
         self.assertEqual(sheet.replay({"Hull Mass": "60/120", "Hunger Debt": "44/80"}, salvage, RANKS)[0], {"Hull Mass": "84/120", "Hunger Debt": "0/80"})
+        sk_exit = "[Skill Unlocked: Over-Conjugate]\n[Skill Rank: Draft]\n[Breath: 0/30]\n[Clarity: 11]\n"
+        self.assertEqual(sheet.replay({"Rank": "Draft", "Breath": "9/30", "Clarity": "10"}, sk_exit, ["Draft", "Clause"])[0], {"Rank": "Draft", "Breath": "0/30", "Clarity": "11"})

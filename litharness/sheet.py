@@ -14,10 +14,10 @@ ENTITY_CARD = re.compile(
 KILL_BANNER = re.compile(r"\b(?:slain|killed|defeated|cleared|eliminated|vanquished|neutralized|destroyed)\b", re.I)
 STATS_UPDATED = re.compile(r"^\s*(?:attributes?|stats?)\s+(?:updated|allocated|increased|gained)\s*:\s*(.+)$", re.I)
 STAT_ITEM = re.compile(r"^([A-Za-z][A-Za-z ]{1,24}?)\s*(?::\s*|\s+)(?:\d+(?:\s*/\s*\d+)?\s*(?:->|→|=>)\s*)?(\d+(?:\s*/\s*\d+)?)$")
-SKILL_INLINE = re.compile(r"^\s*(?:skill\s*:|title\s+(?:earned|acquired|unlocked)\b|reward\b)", re.I)
+SKILL_INLINE = re.compile(
+    r"^\s*(?:skill\s*(?::|(?:acquired|seed|unlocked|upgraded|card|taken|gained|learned|claimed)\b)|title\s+(?:earned|acquired|unlocked)\b|reward\b)", re.I)
 ITEM_CARD = re.compile(
-    r"^\s*(?:skill\s+(?:acquired|seed|unlocked|upgraded|card|taken|gained|learned|claimed)|"
-    r"kill\s+confirmed|core\s+fusion|core(?=\s*:)|enchantment|spell[\s-]engine|destiny[\s-]card|destiny\s+invoked|card|"
+    r"^\s*(?:kill\s+confirmed|core\s+fusion|core(?=\s*:)|enchantment|spell[\s-]engine|destiny[\s-]card|destiny\s+invoked|card|"
     r"(?:(?:recognized|binding|scored|formal|official|sanctioned)\s+)?(?:contest|bout|duel)|(?:(?:rank|class|guild|promotion)\s+)?trial(?!\s*(?::\s*)?(?:complete|completed|cleared|passed|won)\b|\s+(?:condition|feat|result|reward|summary)\b)|"
     r"quest(?!\s*(?::\s*)?(?:complete|completed|cleared)\b)|objective|"
     r"(?:artifact|relic|trophy|item|catalyst|consumable|weapon|armor|armour|equipment)"
