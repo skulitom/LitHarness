@@ -89,10 +89,10 @@ and `gemini-4-neon` speech-tag/stage attractors; hardened `sheet.py`. `regressor
 and solo #2 (`1547`, 3-0-2) vs 5 `codex:high` 24ch RL novels (`cup-128`).
 
 ## 2026-12-16 multi-arc-planner-5ch-arena-and-story-first-default
-Waves 192-195 added a dedicated 1-call Multi-Arc Planner (`ARC` stage at ch 7/13/19 reading `PRIOR ARCS`, locking
-Premise Anchor, Core Cast Trajectories, Seeds & Payoffs, and Varied Arc Climaxes), upgraded `arena.py` to denser
-5-chapter sampling (`1,6,12,18,24`) with `Arc Sheet Milestones` & `Cast Retention` (`hunter-v190-neon` became the
-first pure-`agy` novel to sweep 13x champ `cultivation-v109-rl` 2-0 in `cup-139`, 25th full novel), and ran two
-identical-bible A/B replications on fresh held-out briefs (`cartographer.txt`, `brewer.txt`): `story_first` swept
-`packed` 4-0 (`+132`/`+126` Elo in `cup-140`/`cup-141`) by removing the 17-metric rhythm dump and forced `was -ing`
-stuffing—promoted to default in Wave 195.
+Waves 192-197 added a 1-call Multi-Arc Planner (`ARC` stage at ch 7/13/19 reading `PRIOR ARCS` with varied climax
+shapes & mid-arc breakthroughs), 5-chapter Arena sampling (`1,6,12,18,24`) with `Arc Sheet Milestones` & `Cast
+Retention` (`hunter-v190-neon` swept 13x champ `cultivation-v109-rl` 2-0 in `cup-139`), and promoted `story_first`
+polish to default after 4-0 identical-bible A/Bs (`+132`/`+126` Elo, `cup-140`/`cup-141`; `cartographer-v194-storyfirst`
+went 5-0-0 pure-`agy` in `cup-144` and undefeated 2-3-0 solo #2 vs all 5 `codex:high` 24ch titans in `cup-145`).
+Waves 196-197 cut italicized plot-summary one-liners, weather/foreman Ch 1 cliches, and compound-adjective bloat
+while encoding failure-mode spatial buildcraft, natural contractions, and standalone 1-line impact beats.
