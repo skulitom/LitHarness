@@ -210,7 +210,7 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None, cfg:
     """Actionable craft diagnostics for the polish pass, calibrated on Top-50 3rd-person RoyalRoad prose."""
     s, located, c, notes, n_words = s or shape(text), located or locate(text), cfg or {}, [], words(text)
     add = notes.append
-    if s["para_median"] < 18 or (s["para_ge50_share"] < 0.10 and s["para_median"] < 28) or s["para_le12_share"] > 0.48:
+    if s["para_median"] < 18 or (s["para_ge50_share"] < 0.10 and s["para_median"] < 24) or s["para_le12_share"] > 0.48:
         add(f"Paragraphs are too fragmented (median {s['para_median']:.0f}w, {s['para_le12_share']:.0%} <=12w, {s['para_ge50_share']:.0%} >=50w vs top-genre ~26-34w median). Merge short narration beats into varied 20-80w paragraphs and add brief action beats to bare dialogue while keeping every new speaker on their own paragraph.")
     elif s["para_median"] > 48 or s["para_ge50_share"] > 0.52:
         add(f"Paragraphs are too dense (median {s['para_median']:.0f}w, {s['para_ge50_share']:.0%} >=50w vs top-genre ~26-34w median). Split unbroken 90+ word walls into varied 20-80w paragraphs and keep every speaker on a new paragraph.")

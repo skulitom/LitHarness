@@ -39,7 +39,7 @@ Three to four returning allies/rivals from the bible or prior arcs (at most one 
 ## Seeds & Payoffs
 Two to three concrete clues, items, wounds, or debts planted in Chapters {n}-{mid} that pay off by Chapter {end}, plus one earlier open thread resolved here.
 ## 6-Chapter Roadmap
-Six entries (`Chapter {n}:` through `Chapter {end}:`, 2 sentences each): vary climax shapes across arcs (ambush, heist, trial, parley/betrayal, siege, or duel—never recycle a low-HP boss-kill + rank-up finale). A Rank breakthrough (with pool-cap scaling) may land mid-arc (Ch {mid}-{mid2}) so the finale tests the new power, or close Ch {end} freshly.
+Six entries (`Chapter {n}:` through `Chapter {end}:`, 2 sentences each): include one earned Rank breakthrough (with pool-cap scaling)—landing mid-arc (Ch {mid}-{mid2}) so the finale tests the new power, or closing Ch {end} freshly—and vary climax shapes across arcs (ambush, heist, trial, parley/betrayal, siege, or duel; never recycle a low-HP boss-kill + rank-up finale).
 """
 
 PLAN = """Plan chapter {n} of this serial, targeting about {words} words in close third person, past tense. Keep continuity tight with the bible, active arc, status sheet, prior state, and previous chapter. Return exactly these two parts and nothing else:
