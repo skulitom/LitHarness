@@ -173,6 +173,7 @@ class DocumentTests(unittest.TestCase):
                     "## 6-Chapter Roadmap\n" + "\n".join(f"Chapter {k}: Escalating beat {k}." for k in range(7, 13)))
         self.assertEqual(checks.hard("arc", good_arc, n=7), [])
         self.assertTrue(checks.hard("arc", "## Premise Anchor & Stakes\nOnly one section.\n", n=7))
+        self.assertEqual(checks.planned("- **Rise:** `Rise: Grit: 17 -> 18 | scene 2 | hold` (print `[Grit: 18]`).")[:4], ("Grit", "17", "18", "2"))
 
     def test_leak_and_person(self):
         for leaked in ("**Title:** Hold Breath", "CHAPTER THREE: HOLD BREATH", "## Chapter Eleven", "Arc Beat",
