@@ -270,14 +270,14 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None, cfg:
         need = max(10, round((5.8 - s["but_1k"]) * n_words / 1000))
         ex = f" (e.g. from this draft: {'; '.join(repr(x) for x in s['but_ex'])})" if s.get("but_ex") else ""
         add(f"Too rarely using the everyday conjunction 'but' ({s['but_1k']:.1f}/1k vs genre ~6.6/1k). Join ~{need} contrast pairs with ', but' or 'But ...' (e.g. 'He swung hard, but the shield held.')—never write synthetic 'wasn't/didn't X, but Y' antithesis{ex}.")
-    if s["ing_1k"] > c.get("ing_cap", 9.5) and n_words >= 600:
+    if s["ing_1k"] > c.get("ing_cap", 4.5) and n_words >= 600:
         sample = ", ".join(dict.fromkeys(s["ing_hits"][:6]))
-        add(f"Overusing trailing ', -ing' participial clauses ({s['ing_1k']:.1f}/1k vs genre ~5.9/1k; e.g. {sample}). Cut half of these ', <verb>ing' tails into finite clauses using 'As'/'When', 'was'/'were'/'had', or ', but' while keeping comma flow (e.g. 'Heat washed over him, blistering paint and leaving soot' -> 'As heat washed over him, it blistered the paint, and soot was already coating the wall.').")
+        add(f"Overusing trailing ', -ing' participial clauses ({s['ing_1k']:.1f}/1k vs top ~1-3/1k; e.g. {sample}). Rewrite most ', <verb>ing' action tails as direct finite verbs, two crisp sentences, or ', and'/ ', but' clauses (e.g. 'He swung, sending sparks across the stone' -> 'He swung and sent sparks across the stone.' or 'Heat hit him. Paint blistered off the wall.').")
     if s["hyph_1k"] > 7.0 and n_words >= 600:
         sample = ", ".join(dict.fromkeys(s["hyph_hits"][:8]))
         add(f"Overusing hyphenated compounds ({s['hyph_1k']:.1f}/1k vs genre ~2.0/1k; e.g. {sample}). Unpack invented noun-noun compounds ('forge-tents' -> 'forge tents', 'frost-spear' -> 'frost spear') down to ~2-4/1k; keep standard compound adjectives ('sixty-foot', 'three-mile', 'multi-core', 'full-scale', 'white-hot') and proper names intact—never strip hyphens into broken pairs like 'sixty foot'.")
-    if s["simile_1k"] > 4.8 and n_words >= 600:
-        add(f"Overusing 'like ...' / 'as if' similes ({s['simile_1k']:.1f}/1k vs genre ~3.0/1k). Cut half the 'like ...' comparisons and state concrete sensory details directly.")
+    if s["simile_1k"] > 3.0 and n_words >= 600:
+        add(f"Overusing 'like ...' / 'as if' similes ({s['simile_1k']:.1f}/1k vs top ~1-2/1k). Cut half the 'like ...' comparisons and state concrete sensory details directly.")
     if len(s["crutches"]) >= 2:
         sample = ", ".join(repr(x) for x in s["crutches"][:6])
         add(f"Repeated stock action/facial crutches ({len(s['crutches'])} hits: {sample}). Rewrite each with fresh, specific physical or behavioral detail instead of stock grin/smile/jaw/eyes/stomach/breath tics.")
