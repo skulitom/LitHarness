@@ -35,7 +35,7 @@ ARC = """Architect the next 6-chapter arc (Chapters {n}-{end}) of this serial fr
 ## Premise Anchor & Stakes
 How Chapters {n}-{end} escalate the Chapter 1 premise, progression engine, and central mystery in a fresh arena (if {end} is 24 or a volume finale, drive toward a decisive Book climax).
 ## Core Cast & Trajectories
-Three to four returning allies/rivals from the bible or prior arcs (at most one new arc figure): how each relationship, alliance, or vendetta concretely changes across these six chapters.
+Three to four returning allies/rivals (max one new figure; avoid Vaelen/Vane/Kael/Voss): how each alliance or vendetta changes across these six chapters.
 ## Seeds & Payoffs
 Two to three concrete clues, items, wounds, or debts planted in Chapters {n}-{mid} that pay off by Chapter {end}, plus one earlier open thread resolved here.
 ## 6-Chapter Roadmap

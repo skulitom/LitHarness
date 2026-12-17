@@ -53,6 +53,7 @@ def key(label: str) -> str:
 def is_notice(label: str) -> bool:
     k = key(label)
     return (k in NOTICE_KEYS or k.startswith("recommended") or k.endswith(NOTICE_SUFFIX)
+            or (k != "strain" and k.endswith("strain"))
             or bool(re.search(r"\b(?:cost|award)\b", label, re.I)) or len(label) > 32 or len(label.split()) > 4)
 
 
