@@ -88,12 +88,12 @@ cut `POLISH` reward-hacking tells (`He/She knew`, `wasn't/didn't X, but Y`, `whi
 and `gemini-4-neon` speech-tag/stage attractors; hardened `sheet.py`. `regressor-v187-neon` went 5-0-0 (`cup-132`)
 and solo #2 (`1547`, 3-0-2) vs 5 `codex:high` 24ch RL novels (`cup-128`).
 
-## 2026-12-17 waves-192-to-204-multi-arc-story-first-and-voice-parity
-Waves 192-204 added a 1-call Multi-Arc Planner (`ARC` at ch 7/13/19 requiring 1 earned Rank breakthrough per
-6ch arc with varied climax shapes), 5ch Arena sampling (`1,6,12,18,24`), and `story_first` polish (`+132` Elo).
-Waves 196-204 cut italic summaries, weather/foreman Ch 1 cliches, compound-adjective bloat, 14x `", -ing"`
-tails, `* Strain` sheet leaks, lore-thesis speeches, horizon walk-offs, and cross-chapter body/prop crutches,
-while unlocking deadpan human wit, sideways dialogue, frequent contractions (`stiff/formal` priority), and
-unexplained world-scale wonders. Reached 33 full 24ch novels (`2.62M` words): pure-`agy` `mothkeeper-v203-high`
-(`74/75` draw-1, `0` tells) won Solo `#1` (`1744`, `cup-176`) and tied `#1` (`1749`, `4-1-0`, sweeping 4 of 5
-`codex:high` titans `2-0` in `cup-177`).
+## 2026-12-17 waves-192-to-205-multi-arc-innovation-and-voice-parity
+Waves 192-205 added the 1-call Multi-Arc Planner (`ARC` at ch 7/13/19), 5ch Arena sampling, and ranked
+`story_first` polish (`+132` Elo). Waves 196-205 cut Ch 1 cliches, compound-adjective bloat, 14x `", -ing"`
+tails, `* Strain` sheet leaks, thesis/horizon endings, cross-chapter body/prop crutches, and unnecessary
+non-progression prose numbers (`tells.num_1k`), while unlocking deadpan wit, contractions, world wonders,
+and System personality/rule-quirk innovation. Reached 33 full 24ch novels (`2.62M` words): pure-`agy`
+`mothkeeper-v203-high` (`74/75` draw-1, `0` tells) won Solo `#1` (`1744`, `cup-176`) and tied `#1` (`1749`,
+`4-1-0`, sweeping 4 of 5 `codex:high` titans `2-0` in `cup-177`); Wave 204 `locksmith-v204-high` beat
+`mothkeeper` & `bellringer` on Voice/Prose (`cup-178`).

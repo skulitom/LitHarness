@@ -61,6 +61,11 @@ _HYPH_OK = frozenset(
     "one two three four five six seven eight nine ten eleven twelve fifteen twenty thirty forty fifty sixty seventy eighty ninety hundred "
     "half well high low long short full dead self non pre re co ex mid anti sub un single double triple multi bare waist chest knee fist palm point level follow brand".split())
 _SIMILE = re.compile(r"(?<!would )(?<!could )(?<!should )(?<!to )\b(?:like|as if|as though)\b", re.I)
+_PROSE_NUM = re.compile(
+    r"\b(?:\d+|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty|thirty|forty|fifty|sixty|hundred)"
+    r"(?:[\s\-]+(?:paces?|feet|foot|inches?|yards?|miles?|steps?|seconds?|minutes?|hours?|days?|nights?|weeks?|months?|years?|"
+    r"coppers?|silvers?|golds?|slugs?|coins?|pounds?|tons?|heartbeats?|spans?|arches?|floors?|wards?|gates?|piers?|docks?))\b"
+    r"|\b(?:arch|viaduct|span|bay|dock|pier|gate|house|vat|ward|floor|lane|shelf|rack|berth)\s+(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fourteen|fifteen)\b", re.I)
 _CRUTCH = re.compile(
     r"\b(?:for one \w+ (?:second|instant|heartbeat|moment)|so (?:hard|fast|badly|tight|loud) (?:his|her|he|she|it|the)\b|"
     r"whole damn|do a damn thing|planted (?:his|her) boots|sitting at \d+|breath\s+(?:caught|hitched)|flush\s+crept\s+up|color\s+drained|"
@@ -173,6 +178,7 @@ def shape(text: str) -> dict:
     starts = [s.split()[0].lower().strip('"\'“”‘’*(') for s in s_list if s.split()]
     ing_hits = [m.group().strip() for m in _ING_TAIL.finditer(prose)]
     hyph_hits = [w for w in _HYPH.findall(prose) if w.split("-", 1)[0].lower() not in _HYPH_OK]
+    num_hits = [m.group().strip() for m in _PROSE_NUM.finditer(prose)]
     hype_hits = [w.lower() for w in _HYPE_TIC.findall(prose)]
     narr_s = [m.group() for p in paras for m in _SENTENCE.finditer(_SPEECH.sub(_cut, p)) if WORD.search(m.group())]
     plain_s = [s for s in narr_s if 10 <= words(s) <= 28 and s[0].isupper()]
@@ -199,6 +205,7 @@ def shape(text: str) -> dict:
                    + [s[:95] for s in plain_s if not _BUT.search(s) and not _CONTRAST.search(s) and _NEG.search(s)])[:3],
         "ing_hits": ing_hits, "ing_1k": 1000.0 * len(ing_hits) / total_w,
         "hyph_hits": hyph_hits, "hyph_1k": 1000.0 * len(hyph_hits) / total_w,
+        "num_hits": num_hits, "num_1k": 1000.0 * len(num_hits) / total_w,
         "simile_1k": 1000.0 * len(_SIMILE.findall(prose)) / total_w, "crutches": [m.group() for m in _CRUTCH.finditer(prose)],
         "start_article": sum(w in _ARTICLES for w in starts) / (len(starts) or 1),
         "word_len": float(mean(len(w) for w in ws)) if ws else 0.0,
@@ -278,6 +285,9 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None, cfg:
         add(f"Overusing hyphenated compounds ({s['hyph_1k']:.1f}/1k vs genre ~2.0/1k; e.g. {sample}). Unpack invented noun-noun compounds ('forge-tents' -> 'forge tents', 'frost-spear' -> 'frost spear') down to ~2-4/1k; keep standard compound adjectives ('sixty-foot', 'three-mile', 'multi-core', 'full-scale', 'white-hot') and proper names intact—never strip hyphens into broken pairs like 'sixty foot'.")
     if s["simile_1k"] > 3.0 and n_words >= 600:
         add(f"Overusing 'like ...' / 'as if' similes ({s['simile_1k']:.1f}/1k vs top ~1-2/1k). Cut half the 'like ...' comparisons and state concrete sensory details directly.")
+    if s["num_1k"] > c.get("num_cap", 4.5) and n_words >= 600:
+        sample = ", ".join(dict.fromkeys(s["num_hits"][:6]))
+        add(f"Too many unnecessary non-progression numbers ({s['num_1k']:.1f}/1k; e.g. {sample}). Save crisp numbers for stats, levels, ranks, pools, and skill costs—replace mundane distances, coin amounts, timers, and numbered places with plain sensory words ('a step back', 'a handful of coin', 'the north arch').")
     if len(s["crutches"]) >= 2:
         sample = ", ".join(repr(x) for x in s["crutches"][:6])
         add(f"Repeated stock action/facial crutches ({len(s['crutches'])} hits: {sample}). Rewrite each with fresh, specific physical or behavioral detail instead of stock grin/smile/jaw/eyes/stomach/breath tics.")

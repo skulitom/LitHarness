@@ -163,3 +163,6 @@ class TellsTests(unittest.TestCase):
         self.assertGreaterEqual(len(tells.shape("Tasting copper, he felt a tight grin pull at his mouth as copper flooded his tongue.")["crutches"]), 3)
         self.assertGreater(tells.shape("He barked and muttered across the slick rusted catwalk winch dais while slag whipped past. " * 20)["prop_1k"], 3.5)
         self.assertGreater(tells.shape("He barked, hissed, rasped, spat, and muttered as his lethal brutal blade whipped fast. " * 20)["hype_1k"], 4.5)
+        nummy = "\n\n".join(["He stepped three paces past Arch 14, paid four coppers for six inches of twine, waited ten heartbeats on Viaduct Three, and crossed five yards. " * 12] * 4)
+        self.assertIn("non-progression numbers", "\n".join(tells.diagnose(nummy)))
+        self.assertEqual(tells.shape("[Level: 5]\n[Tension: 45/45]\nShe stepped back from the north arch with a handful of coin.")["num_1k"], 0.0)

@@ -269,9 +269,9 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
             if tune.get("story_first", True):
                 must = [x for x in notes if x.startswith(("Draft is ", "Continuity check:")) or x == tune.get("polish_note")]
                 skip = ("Too few ordinary 'was'", "Too rarely using the everyday conjunction 'but'", "Low comma/clause flow", "Voice reads overly stripped", "Diction reads overly stripped")
-                high = ("multiple dialogue speakers", "AI-tic", "crutches", "hardware props", "melodramatic speech tags", "trailing ', -ing'", "hyphenated compounds", "similes", "overly long/ornate", "stiff/formal", "streak", "fragmented", "too dense")
+                high = ("multiple dialogue speakers", "AI-tic", "trailing ', -ing'", "melodramatic speech tags", "hyphenated compounds", "similes", "unnecessary non-progression numbers", "crutches", "hardware props", "overly long/ornate", "stiff/formal", "streak", "fragmented", "too dense")
                 pool = [x for x in notes if x not in must and not x.startswith(skip)]
-                craft = sorted(pool, key=lambda x: not any(h in x for h in high))[:3]
+                craft = sorted(pool, key=lambda x: next((i for i, h in enumerate(high) if h in x), len(high)))[:4]
                 diag = "\n".join([f"- {line}" for line in (must + craft)] or [
                     "- Focus on vivid voice, crisp active verbs, sharp character dialogue, and tight continuity."])
             else:
