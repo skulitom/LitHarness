@@ -88,12 +88,12 @@ cut `POLISH` reward-hacking tells (`He/She knew`, `wasn't/didn't X, but Y`, `whi
 and `gemini-4-neon` speech-tag/stage attractors; hardened `sheet.py`. `regressor-v187-neon` went 5-0-0 (`cup-132`)
 and solo #2 (`1547`, 3-0-2) vs 5 `codex:high` 24ch RL novels (`cup-128`).
 
-## 2026-12-17 waves-192-to-200-multi-arc-story-first-and-voice-parity
-Waves 192-200 added a 1-call Multi-Arc Planner (`ARC` at ch 7/13/19 reading `PRIOR ARCS`, requiring 1 earned
+## 2026-12-17 waves-192-to-203-multi-arc-story-first-and-voice-parity
+Waves 192-203 added a 1-call Multi-Arc Planner (`ARC` at ch 7/13/19 reading `PRIOR ARCS`, requiring 1 earned
 Rank breakthrough per 6ch arc with varied climax shapes), 5ch Arena sampling (`1,6,12,18,24`) with `Arc Sheet
-Milestones` & `Cast Retention`, and promoted `story_first` polish after 4-0 identical-bible A/Bs (`+132`/`+126` Elo,
-`cup-140`/`cup-141`). Waves 196-200 cut italic summaries, weather/foreman Ch 1 cliches, compound-adjective bloat,
-and 14x trailing `", <verb>ing"` tails while encoding failure-mode buildcraft, 1-line impact beats, and plain
-spoken cadence. Reached 30 full 24ch novels: `cartographer-v194-storyfirst` tied #1 `regressor-v132-rl` (`1678`,
-`cup-161`); `bellringer-v197` hit the first `24/24` RR-surface pure-`agy` novel and split 1-1 vs `regressor-v132-rl`;
-`regressor-v198` swept `regressor-v187-neon` 8-0 across 6/12/18/24ch.
+Milestones` & `Cast Retention`, and promoted `story_first` polish after 4-0 identical-bible A/Bs (`+132`/`+126` Elo).
+Waves 196-203 cut italic summaries, weather/foreman Ch 1 cliches, compound-adjective bloat, 14x trailing `", -ing"`
+tails, per-item `* Strain` sheet leaks, lore-thesis speeches, inline stat-readouts, and horizon walk-offs, while
+encoding failure-mode buildcraft, 1-line impact beats, and human-memory subtext. Reached 31 full 24ch novels
+(`2.525M` words): `cartographer-v194-storyfirst` tied #1 (`1678`, `cup-161`); `bellringer-v197` & `glasswright-v200-high`
+hit `24/24` RR surface (`ing_1k` down 21x to `0.52/1k`; `agy:high` swept identical-bible `med` 2-0, `+160` Elo).
