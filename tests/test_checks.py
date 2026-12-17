@@ -202,6 +202,8 @@ class DocumentTests(unittest.TestCase):
         self.assertEqual(checks.rise("Burst!\n[Reflex: 15]\nPermanent!\n[Reflex: 14]\n", 4, {"Reflex": "12"}, [], ("Reflex", "12", "14", "2", "act")), [])
         self.assertTrue(checks.rise("Burst!\n[Reflex: 15]\nBack!\n[Reflex: 12]\n", 4, {"Reflex": "12"}, [], ("Reflex", "12", "14", "2", "act")))
         self.assertEqual(checks.fields("[Heat Load: 26/24 (Overheat)]", {"Heat Load": "10/24"}, []), [])
+        self.assertEqual(checks.fields("[Strain: 74/65]", {"Strain": "40/65"}, []), [])
+        self.assertTrue(checks.fields("[Vitality: 74/65]", {"Vitality": "40/65"}, []))
 
 
 class CheckVerbTests(unittest.TestCase):

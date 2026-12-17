@@ -54,6 +54,7 @@ DISCOVERY = re.compile(r"^[ \t>*_-]*(?:[`*]*Rise[`*]*[ \t]*:[`*]*[ \t]*)+[`*]*Di
                        r"(\d+(?:[ \t]*[-–][ \t]*\d+)?)[ \t]*\|[ \t]*(.*?)[ \t]*$", re.M | re.I)
 ROW = re.compile(r"^([ \t]*)((?:[-*]|\**\d+[.)])[ \t]+)?\S", re.M)
 OVERCHARGE = re.compile(r"\b(?:redline|overload\w*|overcharg\w*|overheal\w*|overheat\w*|overclock\w*|overpressur\w*|overdriv\w*|overflow\w*|exceed\w*|surging|boosted|temp)\b", re.I)
+OVERCHARGE_LABEL = re.compile(r"\b(?:strain|heat|load|burden|stress|corrupt\w*|overdraw|pressure|fracture)\b", re.I)
 
 
 def around(text: str, start: int, end: int) -> str:
@@ -161,7 +162,7 @@ def bad(label: str, raw: str, ranks: list[str], known: bool, allow_over: bool = 
     parsed = sheet.value(raw, ranks)
     if parsed is None:
         return f"[{label}: {raw}] does not parse" if known else None
-    if parsed[1] is not None and (parsed[1] < 1 or (parsed[0] > parsed[1] and not (allow_over and OVERCHARGE.search(raw)))):
+    if parsed[1] is not None and (parsed[1] < 1 or (parsed[0] > parsed[1] and not (allow_over and (OVERCHARGE.search(raw) or OVERCHARGE_LABEL.search(label))))):
         return f"[{label}: {raw}] is not a pool n/m with m >= 1 and n <= m"
     return None
 

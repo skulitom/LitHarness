@@ -23,7 +23,8 @@ ITEM_CARD = re.compile(
     r"(?:artifact|relic|trophy|item|catalyst|consumable|weapon|armor|armour|equipment)"
     r"(?!\s+(?:consumed|absorbed|used|activated|bound|equipped|updated|retained|recognized|accepted|claimed|verified)\b))\b", re.I)
 CARD_EXIT = re.compile(
-    r"^\s*(?:status|character|sheet|(?:[a-z]+\s+){0,2}(?:trial|quest|contest|bout|duel)\s+(?:complete|completed|cleared|passed|won))\b", re.I)
+    r"^\s*(?:status|character|sheet|rank\s+(?:breakthrough|up|promotion|advancement|ascension)\b|"
+    r"(?:[a-z]+\s+){0,2}(?:trial|quest|contest|bout|duel)\s+(?:complete|completed|cleared|passed|won))\b", re.I)
 HERO_PROGRESS = re.compile(r"^\s*(?:level(?:\s+(?:up|gained))?|unspent\s+points?)\s*:", re.I)
 LEVEL_BANNER = re.compile(r"(?:^\s*|[-—–;]\s*)level\s+up\b.*(?:\blevel\s+|(?:->|→|=>|:)\s*)(\d+)\b", re.I)
 RANK_BANNER = re.compile(

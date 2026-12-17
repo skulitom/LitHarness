@@ -121,3 +121,4 @@ class SheetTests(unittest.TestCase):
         self.assertEqual(sheet.replay({"Rank": "Hide Grade"}, "[Breakthrough Achieved: Fang Grade]\n[Rank: Fang Grade]", ["Hide Grade", "Fang Grade"])[0], {"Rank": "Fang Grade"})
         prey_c, ev12 = sheet.replay({"Rank": "Iron", "Vitality": "15/65"}, "[PREY CONSUMED: Rift Drake]\n[Biomass Expended: 25]\n[Rank: Bronze]\n[Vitality: 11/85]\n", RANKS)
         self.assertEqual((prey_c, [(k, l, n) for k, l, _, n, _ in ev12]), ({"Rank": "Bronze", "Vitality": "11/85"}, [("rise", "Rank", "Bronze"), ("rise", "Vitality", "11/85")]))
+        self.assertEqual(sheet.replay({"Rank": "Iron"}, "[Target Eliminated: Boss]\n[Rank Breakthrough]\n[Rank: Bronze]\n", RANKS)[0], {"Rank": "Bronze"})
