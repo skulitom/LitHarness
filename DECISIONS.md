@@ -90,7 +90,7 @@ and solo #2 (`1547`, 3-0-2) vs 5 `codex:high` 24ch RL novels (`cup-128`).
 
 ## 2026-12-17 waves-192-to-206-multi-arc-innovation-and-voice-parity
 Waves 192-206 added the 1-call Multi-Arc Planner (`ARC` at ch 7/13/19), 5ch Arena sampling, and ranked
-`story_first` polish (`+132` Elo, `0.88` trim ratio). Waves 196-206 cut Ch 1 cliches, compound bloat, 14x
+`story_first` polish (`+132` Elo). Waves 196-206 cut Ch 1 cliches, compound bloat, 14x
 `", -ing"` tails, `* Strain` & diegetic ID-dash sheet leaks (`sheet.py` entity-reward exit), thesis/horizon
 endings, body/prop crutches, and non-progression prose numbers (`tells.num_1k`, down 74x to `0.14/1k`),
 while unlocking deadpan wit, world wonders, and active System personality/innovation. Reached 33 full 24ch
