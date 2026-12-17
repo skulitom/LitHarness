@@ -88,12 +88,11 @@ cut `POLISH` reward-hacking tells (`He/She knew`, `wasn't/didn't X, but Y`, `whi
 and `gemini-4-neon` speech-tag/stage attractors; hardened `sheet.py`. `regressor-v187-neon` went 5-0-0 (`cup-132`)
 and solo #2 (`1547`, 3-0-2) vs 5 `codex:high` 24ch RL novels (`cup-128`).
 
-## 2026-12-17 waves-192-to-206-multi-arc-innovation-and-voice-parity
-Waves 192-206 added the 1-call Multi-Arc Planner (`ARC` at ch 7/13/19), 5ch Arena sampling, and ranked
-`story_first` polish (`+132` Elo). Waves 196-206 cut Ch 1 cliches, compound bloat, 14x
-`", -ing"` tails, `* Strain` & diegetic ID-dash sheet leaks (`sheet.py` entity-reward exit), thesis/horizon
-endings, body/prop crutches, and non-progression prose numbers (`tells.num_1k`, down 74x to `0.14/1k`),
-while unlocking deadpan wit, world wonders, and active System personality/innovation. Reached 33 full 24ch
-novels (`2.62M`w): pure-`agy` `mothkeeper-v203-high` won Solo `#1` (`1744`, `cup-176`) and tied `#1` (`1749`,
-`4-1-0`, sweeping 4 of 5 `codex:high` titans `2-0` in `cup-177`); `locksmith-v204-high` tied `mothkeeper`
-(`1504`, `cup-180`) and swept `bellringer-v202-high` `6-0`.
+## 2026-12-17 waves-192-to-207-multi-arc-innovation-and-voice-parity
+Waves 192-207 added the Multi-Arc Planner (`ARC` at ch 7/13/19 requiring adaptive antagonist counter-play and
+headline-mechanic climaxes), 5ch Arena sampling, and ranked `story_first` polish. Waves 196-207 cut Ch 1
+cliches, compound bloat, 14x `", -ing"` tails, diegetic sheet leaks, thesis/horizon endings, body crutches,
+and non-progression prose numbers (`tells.num_1k`, down 74x to `0.14-0.42/1k`), while unlocking deadpan wit,
+active System personality, world wonders, and irreversible personal cost. Reached 34 full 24ch novels (`2.67M`w):
+`mothkeeper-v203-high` won Solo `#1` (`1744`, `cup-176`) & Co-`#1` vs 5 `codex:high` titans (`1749`, `cup-177`);
+Wave 206 `deathbroker-v206-high` (`74/75` draw-1, `23/24` RR surface) went undefeated Co-`#2` (`1549`, `cup-185`).
