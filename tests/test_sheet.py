@@ -123,3 +123,6 @@ class SheetTests(unittest.TestCase):
         self.assertEqual((prey_c, [(k, l, n) for k, l, _, n, _ in ev12]), ({"Rank": "Bronze", "Vitality": "11/85"}, [("rise", "Rank", "Bronze"), ("rise", "Vitality", "11/85")]))
         self.assertEqual(sheet.replay({"Rank": "Iron"}, "[Target Eliminated: Boss]\n[Rank Breakthrough]\n[Rank: Bronze]\n", RANKS)[0], {"Rank": "Bronze"})
         self.assertEqual(sheet.replay({"Rank": "Iron", "Strain": "10/40"}, "[Loupe Strain: 28/25]\n[Strain: 20/40]\n", RANKS)[0], {"Rank": "Iron", "Strain": "20/40"})
+        self.assertEqual(sheet.replay({"Rank": "Provisional"}, "[Origin World: 419 — Foreclosed (Debt Transfer Active)]\n[Audit Docket: 7 — Open]\n", ["Provisional"])[0], {"Rank": "Provisional"})
+        salvage = "[Target: Belfry Crab]\n[Target Grade: Rare]\n[Effect: +24 Hull Mass, -44 Hunger Debt]\n[Hull Mass: 84/120]\n[Hunger Debt: 0/80]\n"
+        self.assertEqual(sheet.replay({"Hull Mass": "60/120", "Hunger Debt": "44/80"}, salvage, RANKS)[0], {"Hull Mass": "84/120", "Hunger Debt": "0/80"})

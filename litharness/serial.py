@@ -259,7 +259,7 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
             if missed:
                 notes.insert(0, f"Continuity check: draft grants +N to {', '.join(missed)} inside a summary notice without printing "
                                 f"standalone [{missed[0]}: new] lines—print each changed STATUS SHEET label on its own [Label: value] line.")
-            ratio = (0.945 if n % 6 == 0 else 0.925) if dw > round(2.25 * target) else (0.955 if dw > round(1.80 * target) else (1.06 if dw > round(1.30 * target) else 1.25))
+            ratio = (0.945 if n % 6 == 0 else 0.925) if dw > round(2.25 * target) else (0.955 if dw > round(1.80 * target) else (0.88 if dw > round(1.30 * target) else 1.25))
             trim_cap = max(round(1.35 * target), round(dw * ratio))
             if dw > round(1.30 * target):
                 lo, hi = max(target, round(dw * tune.get("trim_lo", 0.68))), max(round(1.15 * target), round(dw * tune.get("trim_hi", 0.80)))

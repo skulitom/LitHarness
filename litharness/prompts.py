@@ -13,7 +13,7 @@ Return Markdown in exactly this shape (1,000-1,600 words, max 2,000):
 
 # The Serial's Title
 ## Blurb
-A punchy 1-2 paragraph RoyalRoad synopsis hooking immediately: protagonist, inciting rupture, game-breaking progression edge, and the climb ahead.
+A punchy 1-2 paragraph RoyalRoad synopsis: protagonist, inciting rupture, progression edge, and the climb ahead.
 ## Protagonist & Voice
 Name, age/nature, background, flaws, and fire (fresh name—avoid Kael, Kaelen, Lyra, Vance, Voss, Rowan, Maren, Dorian, Aruq, Iru, Sera, Devon, Cho, Tomasz). Build a sharp, unsentimental, dryly funny hero with an unmistakable Narrative Voice (deadpan understatement, odd mundane observations, bite—never earnest grimdark grit), survival goal, and progression ambition.
 ## The Hook & Progression Engine
@@ -25,7 +25,7 @@ Start: 3-8 `[Label: value]` lines (whole number, Ladder rank, or `n/m`; tight 5-
 ## World, Scale & Mystery
 Opening zone and vast world beyond: pair vivid local culture/ecology with surreal, unexplained world-scale wonders treated as ordinary (skip tower/academy templates and aether, spire, prism, brass, rails, basalt, ozone, cinder, ember, furnace, crucible, slag, sunken, or terraced), lethal beasts, factions, loot economy, and overarching mystery.
 ## Cast
-Three to five distinct characters with contrasting voices, pragmatic incentives, and fresh names (skip sneering-noble, young-master, or eccentric-guildmaster types; avoid Vaelen, Vane, Solis, Halstead, Oakhart, Kestrel, Morales, Mercer, Preceptor, Inquisitor, Pale Warden, or Protagonist list): name, role, ambition, speech style, dynamic.
+Three to five distinct characters with contrasting voices, pragmatic incentives, and fresh names (skip sneering-noble, young-master, eccentric-guildmaster, cartoon comic-relief, or conveniently oblivious types; avoid Vaelen, Vane, Solis, Halstead, Oakhart, Kestrel, Morales, Mercer, Preceptor, Inquisitor, Pale Warden, or Protagonist list): name, role, ambition, speech style, dynamic.
 ## Opening Arc
 6-chapter roadmap (Ch 1-6, 2-3 sentences each): varied stages, early action, compounding synergies, an active rival plus adaptive threat, and a Ch 6 Rank breakthrough settling Ch 1's threat before widening the world.
 """
@@ -63,7 +63,7 @@ Chapter {n}'s arc beat and mode (Opening Hook, Hunt & Loot, Delve, Rival Clash, 
 ## Scenes
 Two numbered scenes (3 only for a climax) totaling ~{words}w (1 location, 1 turn, word budget each—no crammed sub-adventures): atmosphere (with one strange, unexplained world detail treated as ordinary), high-stakes conflict (not errands), buildcraft reaction, wry banter, and concrete turn.
 ## Progression
-Tangible growth, level/rank up, stat spend, skill twist, title, or loot on-page tied to felt cost/failure—favor lateral rule-exploits over raw stat bloat and test new powers on-page.
+Tangible growth, level/rank up, stat spend, skill twist, title, or loot on-page tied to felt cost/failure—favor lateral rule-exploits over raw stat bloat and keep signature skills firing tactically in every climax (never disable or sideline them for talk).
 Include one line in this form:
 Rise: Label: old -> new | scene k | the on-page action that earns it
 (Prefer a STATUS SHEET label—e.g. Level: 1 -> 2, Strength: 8 -> 10, Mana: 40/40 -> 55/55, or Rank—and print exact `[Label: new]`. Only on a breather after a sheet rise: Rise: Discovery | scene k | new rule unlocked.)
@@ -72,7 +72,7 @@ Characters on the page (2-4 with distinct energies; don't multiply named extras 
 ## Ending
 One sharp hook stopping dead-cold on an unsettling detail, quiet human line, or agency turn (no lore-thesis speeches, itinerary sign-offs, stacked cliffhangers, horizon walk-offs, or contrived accidents/broadcasts/popups/knocks).
 
-In chapter 1, hook fast with vivid voice and world immersion, bring the System and real danger onto the page, and deliver an exhilarating first taste of power. State under 700 words, plan under 650 words.
+In chapter 1, hook fast with vivid voice, bring the System and real danger onto the page, and deliver a first taste of power. State <700w, plan <650w.
 """
 
 DRAFT = """Write chapter {n} of this serial from the brief, bible, status sheet, state, and plan below. Aim for {words} words (~800-1,000w per scene; wrap cleanly under 1.5x {words} words). Write in close third person, past tense.
@@ -86,7 +86,7 @@ Commercial RoyalRoad / Kindle Unlimited LitRPG & Progression Fantasy craft stand
 - **Clean contiguous System blocks**: One `[...]` line per stat/notice as a tight block (no blank lines inside; blank lines before/after). Print only changed lines or fresh cards after an initial sheet; use exact STATUS SHEET labels for hero stats, `[Skill Rank: ...]`/`[Grade: ...]` in cards, and `[Target Grade: ...]` for enemies so `[Rank: ...]` stays hero-only.
 - **Continuity & hook**: Establish objects, injuries, and terrain before use, follow the plan without naming "Chapter N", and stop dead-cold on one unsettling detail or quiet line (no lore-thesis speeches, itinerary sign-offs, or horizon walk-offs).
 
-Return ONLY the chapter text: no chapter title or Markdown headings, `***` for scene breaks, and no outline, analysis, afterword, or word-count claim.
+Return ONLY the chapter text: no title or Markdown headings, `***` for scene breaks, and no outline, analysis, or word-count claim.
 """
 
 POLISH = """You are a top LitRPG and Progression Fantasy line editor polishing chapter {n} for effortless, plainspoken #1 RoyalRoad / Kindle Unlimited momentum.
@@ -99,7 +99,7 @@ Make the prose genuinely indistinguishable from top published LitRPG:
 3. **Flowing rhythm & dialogue paragraphing**: Cut repetitive trailing `", <verb>ing"` tails into crisp finite verbs or two short sentences, break `"The X ..."` / `"Then ..."` chains, and mix punchy 4-12w beats (including standalone 1-line impact paragraphs) with occasional 20-30w layered sentences using `, but` and natural commas. Keep balanced breaks (`para_med` 25-36w), ground dialogue with quiet gestures and real spoken questions (`?`), cut cartoon taunts, fight one-liners, repeated phrasing, and bible echoes, start a new paragraph per speaker, and fix every PROSE DIAGNOSTICS item.
 4. **Savor buildcraft, System voice & continuity**: Make skill gains, level-ups, and combat hits visceral; preserve the System's distinct voice/quirks in its notices; verify items, injuries, spent pools, and Rank tags match STATUS SHEET and STATE.
 
-Return ONLY the polished chapter text: no title, headings, editorial notes, or commentary; use `***` for scene breaks.
+Return ONLY the polished chapter text: no title, headings, or commentary; use `***` for scene breaks.
 """
 
 PARTS = {

@@ -36,7 +36,7 @@ NOTICE_KEYS = frozenset(
     "experience xp requirement requirements condition source harvest contribution prey preygrade preyovercome breakthrough breakthroughachieved "
     "titlebenefit disputeresolved skilltaken promotion rankup temporaryclaim skillimpression humanallocation "
     "streetroute escortdesignationrequired streetpassage currentskillretained skillsafterinstallation "
-    "storedmana storedcharge storedenergy uses contestants".split())
+    "storedmana storedcharge storedenergy uses contestants originworld claim docket clause case policy voucher".split())
 NOTICE_SUFFIX = tuple(
     "cost required remaining remainingthiscontest awarded gained available anchored cleared claimed complete "
     "completed resolved reached locked triggered activated detected breached reduced increased restored decreased "
@@ -144,7 +144,8 @@ def fields(text: str) -> list[tuple[str, str, int]]:
                             if block_bare:
                                 del out[block_start:]
                             card = "entity"
-                        if card == "item" and key(field[1]) in {"effect", "description", "trait", "passive", "function", "ability"}:
+                        if (card == "item" and key(field[1]) in {"effect", "description", "trait", "passive", "function", "ability"}) or (
+                                card == "entity" and (key(field[1]) == "reward" or (key(field[1]) == "effect" and re.search(r"[+-]\d+", field[2])))):
                             card = ""
                         if card == "skill" and (key(field[1]) != "rank" or re.search(r"->|→|=>", field[2])) and not is_notice(field[1]):
                             card = ""
@@ -208,6 +209,8 @@ def replay(sheet: dict[str, str], text: str, ranks: list[str]) -> tuple[dict[str
             raw = str((prev[0] if prev is not None else 0) + int(m[1]))
         now = order(raw, ranks)
         if now is None:
+            continue
+        if k not in names and re.search(r"[—–]\s*[A-Za-z]", raw) and not re.search(r"(?:->|→|=>)", raw):
             continue
         name = names.setdefault(k, label)
         before = order(current[name], ranks) if name in current else None
