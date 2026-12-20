@@ -212,7 +212,8 @@ def replay(sheet: dict[str, str], text: str, ranks: list[str]) -> tuple[dict[str
         now = order(raw, ranks)
         if now is None:
             continue
-        if k not in names and re.search(r"[—–]\s*[A-Za-z]", raw) and not re.search(r"(?:->|→|=>)", raw):
+        if k not in names and (re.match(r"^(?:ally|companion|second|rival|npc|warden|captain)\b", label, re.I)
+                               or (re.search(r"[—–]\s*[A-Za-z]", raw) and not re.search(r"(?:->|→|=>)", raw))):
             continue
         name = names.setdefault(k, label)
         before = order(current[name], ranks) if name in current else None

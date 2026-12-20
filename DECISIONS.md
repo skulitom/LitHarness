@@ -88,11 +88,11 @@ cut `POLISH` reward-hacking tells (`He/She knew`, `wasn't/didn't X, but Y`, `whi
 and `gemini-4-neon` speech-tag/stage attractors; hardened `sheet.py`. `regressor-v187-neon` went 5-0-0 (`cup-132`)
 and solo #2 (`1547`, 3-0-2) vs 5 `codex:high` 24ch RL novels (`cup-128`).
 
-## 2026-12-20 waves-192-to-210-multi-arc-innovation-and-tactical-craft
-Waves 192-210 added Multi-Arc Planning (`ARC` at ch 7/13/19 with adaptive counter-play, escalating villain
+## 2026-12-20 waves-192-to-211-multi-arc-innovation-and-clean-sweep
+Waves 192-211 added Multi-Arc Planning (`ARC` at ch 7/13/19 with adaptive counter-play, escalating villain
 ladders, Ch 1 wonder payoffs, and painful irreversible costs), 5ch Arena sampling, ranked `story_first` polish,
-10-ch hyphenated `tells.cross_echoes()`, and `sheet.py` arrow-suffix replay. Cut `", -ing"` tails, sheet leaks,
-non-progression numbers (`tells.num_1k`, down 114x to `0.09/1k`), and recycled tags/endings while adding on-page
-pool budgeting and felt core stats. Reached 37 full 24ch novels (`2.81M`w): pure-`agy` Wave-208 `massbroker`
-won the Double Crown (`cup-195` `1668`, `cup-196` `1740`, `4-0` vs `regressor`), and Wave-209 non-human
-`hullmimic` hit `22/24` RR band, `23/24` surface, `ing=0.32/1k`, and undefeated Solo `#2` in `cup-201` (`1546`).
+10-ch hyphenated `tells.cross_echoes()`, `sheet.py` arrow-suffix/ally guards, and lived-in texture cues. Cut
+`", -ing"` tails, sheet leaks, non-progression numbers (`tells.num_1k` down 114x to `0.09/1k`), and recycled
+endings while adding on-page pool math and felt core stats. Reached 38 full 24ch novels (`2.85M`w): pure-`agy`
+Wave-210 `sharedbar` achieved Triple-Perfect Track A (`24/24` band & surface, `0` tells, `ing=0.15/1k`) and our
+first-ever `5-0-0` (`10-0` games, `1830` Elo) Clean Sweep of all five `codex:high` RL titans (`cup-206`).
