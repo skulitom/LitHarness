@@ -203,6 +203,7 @@ class DocumentTests(unittest.TestCase):
         self.assertTrue(checks.rise("Burst!\n[Reflex: 15]\nBack!\n[Reflex: 12]\n", 4, {"Reflex": "12"}, [], ("Reflex", "12", "14", "2", "act")))
         self.assertEqual(checks.fields("[Heat Load: 26/24 (Overheat)]", {"Heat Load": "10/24"}, []), [])
         self.assertEqual(checks.fields("[Strain: 74/65]", {"Strain": "40/65"}, []), [])
+        self.assertEqual(checks.fields("[Vessel: 48/40]\n[Warning: Vessel capacity exceeded. Over-Draw applied.]", {"Vessel": "0/40"}, []), [])
         self.assertTrue(checks.fields("[Vitality: 74/65]", {"Vitality": "40/65"}, []))
 
 

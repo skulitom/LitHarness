@@ -53,7 +53,7 @@ RISE = re.compile(r"^[ \t>*_-]*(?:[`*]*Rise[`*]*[ \t]*:[`*]*[ \t]*)+[`*]*([^:\n`
 DISCOVERY = re.compile(r"^[ \t>*_-]*(?:[`*]*Rise[`*]*[ \t]*:[`*]*[ \t]*)+[`*]*Discovery[`*]*[ \t]*\|[ \t]*(?:scenes?|movements?)[ \t]*"
                        r"(\d+(?:[ \t]*[-–][ \t]*\d+)?)[ \t]*\|[ \t]*(.*?)[ \t]*$", re.M | re.I)
 ROW = re.compile(r"^([ \t]*)((?:[-*]|\**\d+[.)])[ \t]+)?\S", re.M)
-OVERCHARGE = re.compile(r"\b(?:redline|overload\w*|overcharg\w*|overheal\w*|overheat\w*|overclock\w*|overpressur\w*|overdriv\w*|overflow\w*|exceed\w*|surging|boosted|temp)\b", re.I)
+OVERCHARGE = re.compile(r"\b(?:redline|overload\w*|overcharg\w*|overheal\w*|overheat\w*|overclock\w*|overpressur\w*|overdriv\w*|over[\s-]?draw\w*|overflow\w*|exceed\w*|surging|boosted|temp)\b", re.I)
 OVERCHARGE_LABEL = re.compile(r"\b(?:strain|heat|load|burden|stress|corrupt\w*|overdraw|pressure|fracture)\b", re.I)
 
 
@@ -158,11 +158,11 @@ def rise(chapter: str, n: int, before: dict, ranks: list[str], rise_plan=None) -
     return fails
 
 
-def bad(label: str, raw: str, ranks: list[str], known: bool, allow_over: bool = False) -> str | None:
+def bad(label: str, raw: str, ranks: list[str], known: bool, allow_over: bool = False, ctx: str = "") -> str | None:
     parsed = sheet.value(raw, ranks)
     if parsed is None:
         return f"[{label}: {raw}] does not parse" if known else None
-    if parsed[1] is not None and (parsed[1] < 1 or (parsed[0] > parsed[1] and not (allow_over and (OVERCHARGE.search(raw) or OVERCHARGE_LABEL.search(label))))):
+    if parsed[1] is not None and (parsed[1] < 1 or (parsed[0] > parsed[1] and not (allow_over and (OVERCHARGE.search(raw) or OVERCHARGE_LABEL.search(label) or OVERCHARGE.search(ctx))))):
         return f"[{label}: {raw}] is not a pool n/m with m >= 1 and n <= m"
     return None
 
@@ -170,13 +170,13 @@ def bad(label: str, raw: str, ranks: list[str], known: bool, allow_over: bool = 
 def fields(text: str, before: dict, ranks: list[str], rise_plan=None) -> list[str]:
     """Status fields that break the sheet; allows whole numbers including 0, +N deltas, and up to sheet.CAP labels."""
     known, fails = {sheet.key(label) for label in before}, []
-    for label, raw, _ in sheet.fields(text):
+    for label, raw, off in sheet.fields(text):
         if rise_plan and sheet.key(label) == sheet.key(rise_plan[0]) and raw.strip() == rise_plan[1].strip():
             continue
         if sheet.DELTA.match(sheet._token(raw)):
             known |= {sheet.key(label)}
             continue
-        fails += [f"fields: {problem}"] if (problem := bad(label, raw, ranks, sheet.key(label) in known, allow_over=True)) else []
+        fails += [f"fields: {problem}"] if (problem := bad(label, raw, ranks, sheet.key(label) in known, allow_over=True, ctx=text[off:off + 200])) else []
         known |= {sheet.key(label)} if sheet.value(raw, ranks) is not None else set()
     return fails + [f"fields: {len(known)} labels would pass the {sheet.CAP}-line sheet"] * (len(known) > sheet.CAP)
 

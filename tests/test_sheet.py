@@ -128,3 +128,4 @@ class SheetTests(unittest.TestCase):
         self.assertEqual(sheet.replay({"Hull Mass": "60/120", "Hunger Debt": "44/80"}, salvage, RANKS)[0], {"Hull Mass": "84/120", "Hunger Debt": "0/80"})
         sk_exit = "[Skill Unlocked: Over-Conjugate]\n[Skill Rank: Draft]\n[Breath: 0/30]\n[Clarity: 11]\n"
         self.assertEqual(sheet.replay({"Rank": "Draft", "Breath": "9/30", "Clarity": "10"}, sk_exit, ["Draft", "Clause"])[0], {"Rank": "Draft", "Breath": "0/30", "Clarity": "11"})
+        self.assertEqual(sheet.replay({"Audacity": "10"}, "[Item Destroyed: Glass Piton]\n[Audacity: 11]\n", RANKS)[0], {"Audacity": "11"})
