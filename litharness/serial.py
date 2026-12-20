@@ -245,6 +245,10 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
         if polish:
             dw = tells.words(draft_body)
             notes = tells.diagnose(draft_body, draft_shape, cfg={**(tune.get("diag") or {}), "trim": dw > round(1.30 * target)})
+            if n >= 4 and len(echoes := tells.cross_echoes(draft_body, [text(root, f"ch{k:02d}/chapter.md") for k in range(max(1, n - 6), n)])) >= 2:
+                notes.append("Cross-chapter pet-phrase echo: replace sensory/body/prop crutches reused across earlier chapters ("
+                             + ", ".join(f"{p!r} x{c}" for p, c in echoes[:5])
+                             + ") with fresh scene-specific detail (keep canonical item names if plot-required, but vary physical sensations, wardrobe tags, and System-flash phrasing).")
             if tune.get("polish_note"):
                 notes.append(tune["polish_note"])
             replayed, bmap = sheet.replay(before, draft_body, ranks)[1], {sheet.key(k): v for k, v in before.items()}
@@ -269,7 +273,7 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
             if tune.get("story_first", True):
                 must = [x for x in notes if x.startswith(("Draft is ", "Continuity check:")) or x == tune.get("polish_note")]
                 skip = ("Too few ordinary 'was'", "Too rarely using the everyday conjunction 'but'", "Low comma/clause flow", "Voice reads overly stripped", "Diction reads overly stripped")
-                high = ("multiple dialogue speakers", "AI-tic", "trailing ', -ing'", "melodramatic speech tags", "hyphenated compounds", "similes", "unnecessary non-progression numbers", "crutches", "hardware props", "overly long/ornate", "stiff/formal", "streak", "fragmented", "too dense")
+                high = ("multiple dialogue speakers", "AI-tic", "Cross-chapter pet-phrase", "trailing ', -ing'", "melodramatic speech tags", "hyphenated compounds", "similes", "unnecessary non-progression numbers", "crutches", "hardware props", "overly long/ornate", "stiff/formal", "streak", "fragmented", "too dense")
                 pool = [x for x in notes if x not in must and not x.startswith(skip)]
                 craft = sorted(pool, key=lambda x: next((i for i, h in enumerate(high) if h in x), len(high)))[:4]
                 diag = "\n".join([f"- {line}" for line in (must + craft)] or [

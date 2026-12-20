@@ -88,11 +88,12 @@ cut `POLISH` reward-hacking tells (`He/She knew`, `wasn't/didn't X, but Y`, `whi
 and `gemini-4-neon` speech-tag/stage attractors; hardened `sheet.py`. `regressor-v187-neon` went 5-0-0 (`cup-132`)
 and solo #2 (`1547`, 3-0-2) vs 5 `codex:high` 24ch RL novels (`cup-128`).
 
-## 2026-12-17 waves-192-to-207-multi-arc-innovation-and-voice-parity
-Waves 192-207 added the Multi-Arc Planner (`ARC` at ch 7/13/19 requiring adaptive antagonist counter-play and
-headline-mechanic climaxes), 5ch Arena sampling, and ranked `story_first` polish. Waves 196-207 cut Ch 1
-cliches, compound bloat, 14x `", -ing"` tails, diegetic sheet leaks, thesis/horizon endings, body crutches,
-and non-progression prose numbers (`tells.num_1k`, down 74x to `0.14-0.42/1k`), while unlocking deadpan wit,
-active System personality, world wonders, and irreversible personal cost. Reached 34 full 24ch novels (`2.67M`w):
-`mothkeeper-v203-high` won Solo `#1` (`1744`, `cup-176`) & Co-`#1` vs 5 `codex:high` titans (`1749`, `cup-177`);
-Wave 206 `deathbroker-v206-high` (`74/75` draw-1, `23/24` RR surface) went undefeated Co-`#2` (`1549`, `cup-185`).
+## 2026-12-20 waves-192-to-208-multi-arc-innovation-and-echo-elimination
+Waves 192-208 added the Multi-Arc Planner (`ARC` at ch 7/13/19 with adaptive counter-play and headline-mechanic
+climaxes), 5ch Arena sampling, ranked `story_first` polish, and a self-discovering cross-chapter pet-phrase
+echo detector (`tells.cross_echoes()`). Waves 196-208 cut Ch 1 cliches, compound bloat, 14x `", -ing"` tails,
+diegetic sheet leaks, thesis/horizon endings, and non-progression numbers (`tells.num_1k`, down 86x to `0.12/1k`),
+while unlocking deadpan wit, active System personality, and irreversible personal cost. Reached 35 full 24ch
+novels (`2.71M`w): pure-`agy` `mothkeeper-v203-high` (`1744`/`1749`) and Wave 207 `verbthief-v207-high`
+(`24/24` RR surface, `48/48` draft+polish draw-1, `6-0` vs `mothkeeper`, Co-`#1` `1746` vs all 5 `codex:high`
+titans in `cup-191`) locked out `#1` & `#2` above both `codex:high` titans (`cup-190`).

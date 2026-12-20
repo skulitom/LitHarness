@@ -166,3 +166,7 @@ class TellsTests(unittest.TestCase):
         nummy = "\n\n".join(["He stepped three paces past Arch 14, paid four coppers for six inches of twine, waited ten heartbeats on Viaduct Three, and crossed five yards. " * 12] * 4)
         self.assertIn("non-progression numbers", "\n".join(tells.diagnose(nummy)))
         self.assertEqual(tells.shape("[Level: 5]\n[Tension: 45/45]\nShe stepped back from the north arch with a handful of coin.")["num_1k"], 0.0)
+        p1 = 'Cliff-Harrow gleamed. Her bruised side throbbed behind her eyes as red text printed across the fog. "My bruised side!" she said.\n\n[Red Text: 5]'
+        p2 = 'She climbed past Cliff-Harrow. A bruised side ached behind her eyes while red text printed across the valley.'
+        echoes = dict(tells.cross_echoes("Pain hit her bruised side behind her eyes as Cliff-Harrow shook.", [p1, p2]))
+        self.assertIn("bruised side", echoes); self.assertIn("behind her eyes", echoes); self.assertNotIn("cliff harrow", echoes)

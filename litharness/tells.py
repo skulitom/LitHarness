@@ -77,6 +77,14 @@ _CRUTCH = re.compile(
     r"went\s+(?:strangely|eerily|unnaturally|deadly)\s+(?:quiet|still|silent)|didn['’]t\s+wait|(?:wasn|weren|didn)['’]t\s+[^.!?\n]{2,50},\s+but)\b"
     r"|\?\s+(?:It\s+had\s+to\s+be|No\.\s+None\s+of\s+it|Of\s+course\s+(?:not|it\s+was)|Maybe\s+not|Not\s+a\s+chance|Hardly)\b|\b(?:weren['’]t\s+they|wasn['’]t\s+it|didn['’]t\s+he|didn['’]t\s+she|couldn['’]t\s+it)\?", re.I)
 _ARTICLES = frozenset({"the", "a", "an"})
+_ECHO_STOP = frozenset(
+    "the a an and or but of in on at to for with from by into onto over under off out up down as "
+    "he she they him her them it its his their my our your this that these those was were had have has "
+    "been is are not no all one two three could would should will can may might must before after until "
+    "while when where what who which than then just only even still back away again said asked told "
+    "went came took gave made kept left stood looked stared turned stepped pulled pushed reached both "
+    "other another every each more most some many much very too also here there".split())
+_ECHO_TOK = re.compile(r"[A-Za-z]+(?:['’][A-Za-z]+)?")
 _SPEAKER_SWITCH = re.compile(
     r'["“][^"“”\n]{2,}["”][^"“”\n]{1,90}\b(?:asked|said|replied|called|whispered|muttered|snapped|yelled|shouted|added|answered)\b'
     r'[^"“”\n]{0,90}["“][^"“”\n]{2,}["”][^"“”\n]{1,90}\b(?:asked|said|replied|called|whispered|muttered|snapped|yelled|shouted|added|answered)\b', re.I)
@@ -297,3 +305,32 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None, cfg:
             sample = located[fam][0][:120] if located[fam] else ""
             add(f"AI-tic '{fam}' above ceiling ({len(located[fam])} hits, e.g. {sample!r}). Rewrite naturally.")
     return notes
+
+
+def cross_echoes(draft: str, priors: list[str]) -> list[tuple[str, int]]:
+    """Lowercase sensory/body/prop 2-3 word phrases reused from earlier chapters (narration only)."""
+    def _ngrams(txt: str) -> set[str]:
+        out: set[str] = set()
+        for sent in re.split(r"[.!?\n;—]+", narration(txt)):
+            toks = _ECHO_TOK.findall(sent)
+            for k in (2, 3):
+                for i in range(len(toks) - k + 1):
+                    g = toks[i:i + k]
+                    if any(w[0].isupper() or "'" in w or "’" in w for w in g):
+                        continue
+                    lo = [w.lower() for w in g]
+                    if lo[0] in _ECHO_STOP or lo[-1] in _ECHO_STOP or sum(len(w) >= 4 and w not in _ECHO_STOP for w in lo) < 2:
+                        continue
+                    out.add(" ".join(lo))
+        return out
+
+    if len(priors) < 2:
+        return []
+    p_sets, need = [_ngrams(p) for p in priors], (3 if len(priors) >= 5 else 2)
+    hits = sorted(((p, c) for p in _ngrams(draft) if (c := sum(p in s for s in p_sets)) >= need),
+                  key=lambda x: (-x[1], -len(x[0]), x[0]))
+    kept: list[tuple[str, int]] = []
+    for p, c in hits:
+        if not any(p in kp for kp, _ in kept):
+            kept.append((p, c))
+    return kept[:6]
