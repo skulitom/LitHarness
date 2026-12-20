@@ -15,7 +15,7 @@ Return Markdown in exactly this shape (1,000-1,600 words, max 2,000):
 ## Blurb
 Punchy 1-2 paragraph RoyalRoad synopsis: protagonist, rupture, progression edge, and climb ahead.
 ## Protagonist & Voice
-Name, age/nature, background, flaws, fire (fresh name—avoid Kael, Kaelen, Lyra, Vance, Voss, Rowan, Maren, Dorian, Aruq, Iru, Sera, Devon, Cho, Tomasz, Tamsin, Nessa, Bram, Gideon, Palk). Sharp, unsentimental, dryly funny hero with unmistakable Narrative Voice (deadpan understatement, odd mundane observations, bite—never grimdark grit), survival goal, and ambition.
+Name, age/nature, flaws, fire (fresh name—avoid Kael, Kaelen, Lyra, Vance, Voss, Rowan, Maren, Dorian, Aruq, Iru, Sera, Devon, Cho, Tomasz, Tamsin, Nessa, Bram, Gideon, Palk, Milo, Nilo, Breck). Build an unmistakable theatrical or offbeat voice (or high-friction involuntary partnership weaponized by the System)—sharp, dryly funny (deadpan understatement, bite—never grimdark grit), with clear drive.
 ## The Hook & Progression Engine
 Why their unique cheat, class, or System path thrills as it scales: open in-medias-res on an odd moment shattered by a weird, lethal rupture delivering an exhilarating Ch 1 payoff; favor inventive spatial, ecological, legal, biological, or failure-mode powers whose recoil or irreversible cost genuinely hurts and strips capability across arcs (never generic buffs, painless loopholes, or cozy warm upgrades), with adaptive rivals and scarce catalysts.
 ## System & Mechanics
@@ -27,7 +27,7 @@ Opening zone and vast world beyond: vivid ecology plus surreal, unexplained worl
 ## Cast
 3-5 distinct characters with contrasting voices, temperaments (don't default foes to polite clerks/auditors), incentives, and fresh names (skip sneering-noble, young-master, eccentric-guildmaster, cartoon comic-relief, or oblivious types; avoid Vaelen, Vane, Solis, Halstead, Oakhart, Kestrel, Morales, Mercer, Preceptor, Inquisitor, Pale Warden, or Protagonist list): name, role, ambition, speech style, dynamic.
 ## Opening Arc
-6-chapter roadmap (Ch 1-6, 2-3 sentences each): varied stages, early action, 2+ compounding skills unlocked across Ch 1-6, active rival, and Ch 6 Rank breakthrough scaling pool cap immediately.
+6-chapter roadmap (Ch 1-6, 2-3 sentences each): varied stages, early action, 2+ compounding skills across Ch 1-6, active rival, and Ch 6 Rank breakthrough scaling pool cap with an on-page irreversible-cost sacrifice.
 """
 
 ARC = """Architect the next 6-chapter arc (Chapters {n}-{end}) of this serial from the brief, bible, status sheet, current state, prior arcs, and latest chapter. Keep Ch 1's hook, buildcraft engine, and central mystery front-and-center—no filler or dropped cast. Return Markdown in these four sections (max 650 words):
@@ -35,11 +35,11 @@ ARC = """Architect the next 6-chapter arc (Chapters {n}-{end}) of this serial fr
 ## Premise Anchor & Stakes
 How Chapters {n}-{end} escalate Ch 1's premise, headline mechanic, painful irreversible cost, and mystery in a fresh arena as rivals counter the hero's prior-arc combo (escalate a villain ladder—defeat, flip, or supersede earlier foes with a higher-tier, contrasting-temperament threat instead of repeating one captain/clerk; if {end} is 24 or a finale, drive to a decisive Book climax).
 ## Core Cast & Trajectories
-3-4 returning allies/rivals (max 1 new figure; avoid Vaelen/Vane/Kael/Voss/Maren/Gideon/Tamsin/Bram/Nessa/Palk): how each alliance or vendetta changes.
+3-4 returning allies/rivals (max 1 new figure; avoid Vaelen/Vane/Kael/Voss/Maren/Gideon/Tamsin/Bram/Nessa/Palk/Milo/Nilo/Breck): how each alliance or vendetta changes.
 ## Seeds & Payoffs
-Two to three concrete clues, items, wounds, or debts planted in Ch {n}-{mid} paying off by Ch {end}, plus one earlier open thread resolved here (on Arc 3-4, Ch 13-24, pay off a Ch 1 unexplained world-wonder or mundane personal object in a structural reveal).
+2-3 concrete clues, items, wounds, or debts planted in Ch {n}-{mid} paying off by Ch {end}, plus one earlier open thread resolved (on Arc 3-4, Ch 13-24, pay off a Ch 1 world-wonder or mundane personal object in a structural reveal).
 ## 6-Chapter Roadmap
-6 entries (`Chapter {n}:` through `Chapter {end}:`, 2 sentences each): one earned Rank breakthrough with pool-cap scaling (Ch {mid}-{mid2} or Ch {end}), headline mechanic fired at full stakes in Ch {end} (never sidelined), and varied climax and chapter-ending shapes (ambush, heist, trial, betrayal, siege, duel—never recycle low-HP boss-kills or one repeated closing omen/aftermath template).
+6 entries (`Chapter {n}:`–`Chapter {end}:`, 2 sentences each): earned Rank breakthrough scaling pool cap (Ch {mid}-{mid2} or Ch {end}), headline mechanic plus an on-page irreversible-cost sacrifice at full stakes in Ch {end}, and varied climax/ending shapes (ambush, heist, trial, betrayal, siege, duel—never recycle low-HP boss-kills or repeated closing templates).
 """
 
 PLAN = """Plan chapter {n} of this serial, targeting about {words} words in close third person, past tense. Keep continuity tight with the bible, active arc, status sheet, prior state, and previous chapter. Return exactly these two parts and nothing else:
@@ -70,7 +70,7 @@ Rise: Label: old -> new | scene k | the on-page action that earns it
 ## People
 Characters on the page (2-4 with distinct energies; don't multiply named extras or paste bible taglines).
 ## Ending
-One sharp hook stopping dead-cold on a fresh unsettling detail, quiet human line, or agency turn—never repeat a prior chapter's closing omen/aftermath template, lore-thesis speech, itinerary sign-off, stacked cliffhanger, horizon walk-off, or contrived accident/popup/knock.
+One sharp hook stopping dead-cold on a fresh unsettling detail, quiet line, or agency turn—never repeat a prior closing template, thesis speech, itinerary sign-off, stacked cliffhanger, horizon walk-off, or contrived popup/knock.
 
 In chapter 1, hook fast with vivid voice, bring the System and real danger onto the page, and deliver a first taste of power. State <700w, plan <650w.
 """
@@ -79,7 +79,7 @@ DRAFT = """Write chapter {n} of this serial from the brief, bible, status sheet,
 
 Commercial RoyalRoad / Kindle Unlimited LitRPG & Progression Fantasy craft standard:
 - **Conversational voice & wonder**: Plain, short words—start straight in action, thought, or speech (no weather-plus-boots preamble), never self-correct (`"—wait, no"`), and drop hardware props, dramatic modifiers, stacked hyphens (`steel-toe`, `cold-storage` -> plain words), and excess `like a` similes. Favor finite verbs, dry humor, odd regional habits and tactile texture in lulls, contractions (`he'd`, `didn't`, `wasn't`), and concrete detail—never pad with flat `was -ing`, recycled impacts (`wet pop/crunch`, `low laugh`), body-pain anchors (`behind his collarbone`), `'heartbeats'` timers, or prop-tags.
-- **Emotional heat & deadpan bite**: Let moments hit with adrenaline, panic, anger, greed, wonder, and pride, threading wry understatement into lethal scenes—no fight one-liners, grit clichés (`"held together by spite"`), or recaps. Let characters shout, swear, gasp, or laugh when big moments land.
+- **Emotional heat & deadpan bite**: Let moments hit with adrenaline, panic, anger, greed, wonder, and pride, threading wry understatement into lethal scenes—no fight one-liners, grit clichés (`"held together by spite"`), or recaps. Let characters shout, swear, or laugh when big moments land.
 - **Flowing rhythm & clean punctuation**: Mix brisk 1-line impact beats (3-12w) with occasional rich 60-90w atmospheric/tactical paragraphs and 20-30w sentences using commas, sparing em-dashes, `...`, and `but`/`as`/`when` clauses—cut trailing `", <verb>ing"` tails (`"He swung, sending..."` -> `"He swung and sent..."` or two sentences), `"The X verbed"` chains, `"wasn't just X—it was Y"` antithesis, hyphenated skills, or crutches (`"for one <adj> second"`, `"so hard his..."`, `"whole damn"`). Never backtick skills/stats.
 - **Savor progression & clean numbers**: Let the hero read gains, exploit System rules, budget exact pool costs on-page, and feel core stats govern physical leverage or limits—keep raw stat labels inside `[...]` blocks, save crisp numbers for real progression (stats, levels, pools, skill costs), and replace mundane distances, coins, timers, or numbered places (`three paces`, `Arch 14`, `four coppers`) with plain words (`a step back`, `a handful of coin`). Anchor reveals in one odd human memory, not thesis speeches.
 - **Living dialogue**: Use plain `said`, spoken `?`, gestures, bystanders, and laughter—let characters deflect, bargain, or drop dry barbs from private agendas instead of reciting plot facts, barking bullies, or stock banter (`"Put it on my tab"`, `"Not on my clock"`), never snarled/muttered/barked/hissed tags; new paragraph per speaker. Skip recycled wardrobe/mannerism tags (`double-knotted laces`, `spotless coat`) and generic rush clichés (`fire rushed through veins`, `cold steadiness settled`). Give rivals polite speech, weaving wry un-italicized observations (cost math, odd memories; max 1-2 startled `*italics*`/ch) into lulls.
