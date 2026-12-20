@@ -131,3 +131,4 @@ class SheetTests(unittest.TestCase):
         self.assertEqual(sheet.replay({"Audacity": "10"}, "[Item Destroyed: Glass Piton]\n[Audacity: 11]\n", RANKS)[0], {"Audacity": "11"})
         self.assertEqual(sheet.replay({"Predator Cold": "56/100"}, "[Predator Cold permanently reduced: 56/100 -> 48/100]\n[Threat Reduced: Low]\n", RANKS)[0], {"Predator Cold": "48/100"})
         self.assertEqual(sheet.replay({"Self Boundary": "64/100"}, "[Second Boundary: 0/100]\n[Ally Health: 12/40]\n[Self Boundary: 48/100]\n", RANKS)[0], {"Self Boundary": "48/100"})
+        self.assertEqual(sheet.replay({"Claim": "6"}, "[Claim: 419 — Foreclosed]\n[Claim: 7]\n", RANKS)[0], {"Claim": "7"})

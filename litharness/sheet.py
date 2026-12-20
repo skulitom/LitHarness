@@ -36,7 +36,7 @@ NOTICE_KEYS = frozenset(
     "experience xp requirement requirements condition source harvest contribution prey preygrade preyovercome breakthrough breakthroughachieved "
     "titlebenefit disputeresolved skilltaken promotion rankup temporaryclaim skillimpression humanallocation "
     "streetroute escortdesignationrequired streetpassage currentskillretained skillsafterinstallation "
-    "storedmana storedcharge storedenergy uses contestants originworld claim docket clause case policy voucher".split())
+    "storedmana storedcharge storedenergy uses contestants originworld docket clause case policy voucher".split())
 NOTICE_SUFFIX = tuple(
     "cost required remaining remainingthiscontest awarded gained available anchored cleared claimed complete "
     "completed resolved reached locked triggered activated detected breached reduced increased restored decreased "

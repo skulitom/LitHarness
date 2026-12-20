@@ -88,11 +88,11 @@ cut `POLISH` reward-hacking tells (`He/She knew`, `wasn't/didn't X, but Y`, `whi
 and `gemini-4-neon` speech-tag/stage attractors; hardened `sheet.py`. `regressor-v187-neon` went 5-0-0 (`cup-132`)
 and solo #2 (`1547`, 3-0-2) vs 5 `codex:high` 24ch RL novels (`cup-128`).
 
-## 2026-12-20 waves-192-to-212-multi-arc-innovation-and-triple-crown
-Waves 192-212 added Multi-Arc Planning (`ARC` at ch 7/13/19 with adaptive counter-play, villain ladders,
-Ch 1 wonder payoffs, and on-page climax cost sacrifices), 5ch Arena sampling, ranked `story_first` polish,
-10-ch `tells.cross_echoes()`, and `sheet.py` arrow-suffix/ally guards. Cut `", -ing"` tails, sheet leaks, and
-non-progression numbers (`tells.num_1k` down 206x to `0.05/1k` with `22/24` zeroes on `seamfault`). Reached 39
-full 24ch novels (`2.90M`w): 7 straight pure-`agy` novels finished undefeated `#1`/`#2` vs all 5 `codex:high`
-RL titans, led by Wave-210 `sharedbar`'s Triple Crown (`24/24` band & surface, `0` tells, `5-0-0` `1830` Elo
-sweep in `cup-206`, Solo `#1` `1747` in `cup-210`) and Wave-211 `seamfault` (Co-`#1` `1598` in `cup-211`).
+## 2026-12-20 waves-192-to-213-multi-arc-innovation-and-40-novels
+Waves 192-213 added Multi-Arc Planning (`ARC` at ch 7/13/19 with adaptive counter-play, villain ladders,
+Ch 1 wonder payoffs, and varied irreversible-cost triggers), 5ch Arena sampling, ranked `story_first` polish,
+10-ch `tells.cross_echoes()`, and `sheet.py` arrow-suffix/ally/Claim guards. Cut `", -ing"` tails, sheet leaks,
+and non-progression numbers (`tells.num_1k` down 206x to `0.05/1k`). Reached 40 full 24ch novels (`2.94M`w):
+Wave-210 `sharedbar` swept the Triple Crown (`24/24` band & surface, `0` tells, `5-0-0` `1830` Elo in `cup-206`,
+Solo `#1` `1747` in `cup-210`), Wave-211 `seamfault` hit Co-`#1` (`1598` in `cup-211`), and Wave-212
+`leasedbody` jumped `+412` Elo at 6ch (`cup-212`) while exposing 4-peat Overdraw repetition fixed in Wave 213.
