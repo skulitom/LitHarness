@@ -149,8 +149,10 @@ def fields(text: str) -> list[tuple[str, str, int]]:
                             card = ""
                         if card == "skill" and (key(field[1]) != "rank" or re.search(r"->|→|=>", field[2])) and not is_notice(field[1]):
                             card = ""
-                        if not card and not is_notice(field[1]):
-                            out.append((field[1], field[2], offset))
+                        lbl = (re.sub(r"\s+(?:permanently\s+)?(?:reduced|decreased|increased|raised|lowered|restored|updated|burned|drained)$", "", field[1], flags=re.I)
+                               if re.search(r"->|→|=>", field[2]) else field[1])
+                        if not card and not is_notice(lbl):
+                            out.append((lbl, field[2], offset))
                     elif not card:
                         block_bare = True
         offset += len(line)
