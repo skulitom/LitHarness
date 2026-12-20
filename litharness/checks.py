@@ -176,7 +176,7 @@ def fields(text: str, before: dict, ranks: list[str], rise_plan=None) -> list[st
         if sheet.DELTA.match(sheet._token(raw)):
             known |= {sheet.key(label)}
             continue
-        fails += [f"fields: {problem}"] if (problem := bad(label, raw, ranks, sheet.key(label) in known, allow_over=True, ctx=text[off:off + 200])) else []
+        fails += [f"fields: {problem}"] if (problem := bad(label, raw, ranks, sheet.key(label) in known, allow_over=True, ctx=text[max(0, off - 120):off + 200])) else []
         known |= {sheet.key(label)} if sheet.value(raw, ranks) is not None else set()
     return fails + [f"fields: {len(known)} labels would pass the {sheet.CAP}-line sheet"] * (len(known) > sheet.CAP)
 
