@@ -245,10 +245,10 @@ def chapter(root: Path, n: int, call, agent: str, polish: bool = True) -> Path:
         if polish:
             dw = tells.words(draft_body)
             notes = tells.diagnose(draft_body, draft_shape, cfg={**(tune.get("diag") or {}), "trim": dw > round(1.30 * target)})
-            if n >= 4 and len(echoes := tells.cross_echoes(draft_body, [text(root, f"ch{k:02d}/chapter.md") for k in range(max(1, n - 6), n)])) >= 2:
-                notes.append("Cross-chapter pet-phrase echo: replace sensory/body/prop crutches reused across earlier chapters ("
+            if n >= 4 and len(echoes := tells.cross_echoes(draft_body, [text(root, f"ch{k:02d}/chapter.md") for k in range(max(1, n - 10), n)])) >= 2:
+                notes.append("Cross-chapter pet-phrase echo: replace sensory/body/prop/wardrobe crutches reused across earlier chapters ("
                              + ", ".join(f"{p!r} x{c}" for p, c in echoes[:5])
-                             + ") with fresh scene-specific detail (keep canonical item names if plot-required, but vary physical sensations, wardrobe tags, and System-flash phrasing).")
+                             + ") with fresh scene-specific detail (keep canonical item names if plot-required, but vary physical sensations, character/wardrobe tags, closing motifs, and System-flash phrasing).")
             if tune.get("polish_note"):
                 notes.append(tune["polish_note"])
             replayed, bmap = sheet.replay(before, draft_body, ranks)[1], {sheet.key(k): v for k, v in before.items()}

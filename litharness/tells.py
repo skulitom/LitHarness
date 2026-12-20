@@ -84,7 +84,7 @@ _ECHO_STOP = frozenset(
     "while when where what who which than then just only even still back away again said asked told "
     "went came took gave made kept left stood looked stared turned stepped pulled pushed reached both "
     "other another every each more most some many much very too also here there".split())
-_ECHO_TOK = re.compile(r"[A-Za-z]+(?:['’][A-Za-z]+)?")
+_ECHO_TOK = re.compile(r"[A-Za-z]+(?:['’-][A-Za-z]+)*")
 _SPEAKER_SWITCH = re.compile(
     r'["“][^"“”\n]{2,}["”][^"“”\n]{1,90}\b(?:asked|said|replied|called|whispered|muttered|snapped|yelled|shouted|added|answered)\b'
     r'[^"“”\n]{0,90}["“][^"“”\n]{2,}["”][^"“”\n]{1,90}\b(?:asked|said|replied|called|whispered|muttered|snapped|yelled|shouted|added|answered)\b', re.I)

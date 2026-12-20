@@ -88,12 +88,11 @@ cut `POLISH` reward-hacking tells (`He/She knew`, `wasn't/didn't X, but Y`, `whi
 and `gemini-4-neon` speech-tag/stage attractors; hardened `sheet.py`. `regressor-v187-neon` went 5-0-0 (`cup-132`)
 and solo #2 (`1547`, 3-0-2) vs 5 `codex:high` 24ch RL novels (`cup-128`).
 
-## 2026-12-20 waves-192-to-208-multi-arc-innovation-and-echo-elimination
-Waves 192-208 added the Multi-Arc Planner (`ARC` at ch 7/13/19 with adaptive counter-play and headline-mechanic
-climaxes), 5ch Arena sampling, ranked `story_first` polish, and a self-discovering cross-chapter pet-phrase
-echo detector (`tells.cross_echoes()`). Waves 196-208 cut Ch 1 cliches, compound bloat, 14x `", -ing"` tails,
-diegetic sheet leaks, thesis/horizon endings, and non-progression numbers (`tells.num_1k`, down 86x to `0.12/1k`),
-while unlocking deadpan wit, active System personality, and irreversible personal cost. Reached 35 full 24ch
-novels (`2.71M`w): pure-`agy` `mothkeeper-v203-high` (`1744`/`1749`) and Wave 207 `verbthief-v207-high`
-(`24/24` RR surface, `48/48` draft+polish draw-1, `6-0` vs `mothkeeper`, Co-`#1` `1746` vs all 5 `codex:high`
-titans in `cup-191`) locked out `#1` & `#2` above both `codex:high` titans (`cup-190`).
+## 2026-12-20 waves-192-to-209-multi-arc-innovation-and-tactical-craft
+Waves 192-209 added the Multi-Arc Planner (`ARC` at ch 7/13/19 with adaptive counter-play, headline-mechanic
+climaxes, and Ch 1 wonder payoffs), 5ch Arena sampling, ranked `story_first` polish, and a 10-chapter
+self-discovering cross-chapter echo detector (`tells.cross_echoes()`). Cut compound bloat, `", -ing"` tails,
+sheet leaks, non-progression numbers (`tells.num_1k`, down 114x to `0.09/1k`), and recycled character tags/ending
+templates, while pushing on-page pool budgeting, felt core-stat leverage, active System voice, and irreversible
+cost. Reached 36 full 24ch novels (`2.76M`w): pure-`agy` Wave-208 `massbroker-v208-high` swept the Double Crown—
+Solo `#1` in both `cup-195` (`1668`) and `cup-196` All-Five `codex:high` Titans Gauntlet (`1740`, `2-0` vs `regressor`).
