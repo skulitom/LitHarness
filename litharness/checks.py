@@ -222,7 +222,7 @@ def plan_shape(output: str, n: int, ranks: list[str], before: dict | None = None
         if not rise_plan[4]:
             fails.append("'Rise: Label: old -> new | scene k | act' lacks its act")
         elif need_numeric_rise and grew is None:
-            fails.append("this chapter requires a concrete numeric/rank sheet Rise (e.g. Level, Rank, pool max, stat, or skill count)")
+            fails.append(f"'{rise_plan[2]}' is not a numeric value or bible Ladder rank ({', '.join(ranks)}); use a concrete numeric stat/pool-cap Rise (e.g. Mana: 40/100 -> 40/160) or an exact Ladder rank")
         elif grew is False:
             fails.append(f"the Rise {rise_plan[1]} -> {rise_plan[2]} does not rise")
         elif cur is not None and sheet.rises(cur, rise_plan[2], ranks) is False and not (n == 1 and grew and sheet.value(cur, ranks) == sheet.value(rise_plan[2], ranks)):

@@ -20,7 +20,7 @@ Name, age/nature, flaws, fire (fresh name—avoid Kael, Kaelen, Lyra, Vance, Vos
 Why their cheat, class, or System path thrills as it scales: open in-medias-res on an odd moment shattered by a lethal rupture with an exhilarating Ch 1 payoff; favor rule-bending, zero-sum, or body/reality-mutating powers (skip potion/element-throw loops) whose irreversible cost hurts AND visibly transforms how the hero fights, perceives, or exploits the System across arcs (never passive penalties or warm upgrades), with adaptive rivals and scarce catalysts.
 ## System & Mechanics
 Give the System a memorable voice or twist (dry surveyor, cold physics-auditor, glitching patch-log, predatory contract, dying god, alien biology—skip "Ledger"/chimes unless asked; plain skill/gear names, no hyphenated Title-Case). Keep commentary sparse, dry, institutional/eerie inside contiguous `[...]` blocks (no `>`), using `[Skill Rank: ...]`/`[Grade: ...]` in cards so `[Rank: ...]` stays hero-only.
-Ladder: 4+ rank/tier names, lowest first, comma-separated.
+Ladder: 5+ rank/tier names, lowest first, comma-separated.
 Start: 3-8 `[Label: value]` lines (whole number, Ladder rank, or `n/m`; tight 5-15 stats, 20-100 pools).
 ## World, Scale & Mystery
 Opening zone and vast world beyond: vivid ecology plus surreal, unexplained world-scale wonders treated as ordinary (skip tower/academy templates and aether, spire, prism, brass, rails, basalt, ozone, cinder, ember, furnace, crucible, slag, sunken, terraced), lethal beasts, factions, loot economy, and mystery.

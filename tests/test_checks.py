@@ -167,6 +167,8 @@ class DocumentTests(unittest.TestCase):
         self.assertEqual(checks.plan_shape(long_arc, 7, ranks), [])
         self.assertTrue(checks.plan_shape(PLAN, 2, ranks, before={"Installed Skills": "2"}))
         self.assertEqual(checks.plan_shape(PLAN, 2, ranks, before={"Installed Skills": "1"}), [])
+        bad_rank = PLAN.replace("Installed Skills: 0 -> 2", "Rank: Gold -> Apex")
+        self.assertIn("Ladder rank", "\n".join(checks.plan_shape(bad_rank, 22, ranks, need_numeric_rise=True)))
         good_arc = ("## Premise Anchor & Stakes\nEscalates the Ch 1 glitched Slot in the Cloud Spire.\n"
                     "## Core Cast & Trajectories\nMara, Rook, and Jamie.\n"
                     "## Seeds & Payoffs\nBronze key opens the spire vault in Ch 12.\n"
