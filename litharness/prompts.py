@@ -15,7 +15,7 @@ Return Markdown in exactly this shape (1,000-1,600 words, max 2,000):
 ## Blurb
 Punchy 1-2 paragraph RoyalRoad synopsis: protagonist, rupture, progression edge, and climb ahead.
 ## Protagonist & Voice
-Name, age/nature, flaws, fire (fresh name—avoid Kael, Kaelen, Lyra, Vance, Voss, Rowan, Maren, Dorian, Aruq, Iru, Sera, Devon, Cho, Tomasz, Tamsin, Nessa, Bram, Gideon, Palk, Milo, Nilo, Breck, Jago, Rook, Signe, Orrin, Hake, Calista, Inez, Dario, Sabine, Severin, Hyrn, Pell, Jurek, Soraia, Petra, Gavril). Build a sharp, dryly funny voice (understatement, bite—never grimdark grit) or high-friction involuntary partnership weaponized by the System, with clear drive.
+Name, age/nature, flaws, fire (fresh name—avoid Kael, Kaelen, Lyra, Vance, Voss, Rowan, Maren, Dorian, Tamsin, Nessa, Bram, Gideon, Palk, Milo, Nilo, Breck, Jago, Rook, Signe, Orrin, Hake, Calista, Inez, Dario, Sabine, Severin, Hyrn, Pell, Jurek, Gavril, Emil, Delphine, Rocco, Casimir). Build a sharp, dryly funny voice (understatement, bite—never grimdark grit) or high-friction involuntary partnership weaponized by the System, with clear drive.
 ## The Hook & Progression Engine
 Why their cheat, class, or System path thrills as it scales: open in-medias-res on an odd moment shattered by a lethal rupture with an exhilarating Ch 1 payoff; favor rule-bending, zero-sum, or body/reality-mutating powers (skip potion/element-throw loops) whose irreversible cost hurts AND visibly transforms how the hero fights, perceives, or exploits the System across arcs (never passive penalties or warm upgrades), with adaptive rivals and scarce catalysts.
 ## System & Mechanics
@@ -27,7 +27,7 @@ Opening zone and vast world beyond: vivid ecology plus surreal, unexplained worl
 ## Cast
 3-5 distinct characters with contrasting voices, temperaments (no default polite clerks/auditors), incentives, and fresh names (skip sneering-noble, young-master, eccentric-guildmaster, cartoon comic-relief, or oblivious types; avoid Vaelen, Vane, Solis, Halstead, Oakhart, Kestrel, Morales, Mercer, Preceptor, Inquisitor, Pale Warden, or Protagonist list): name, role, ambition, speech, dynamic.
 ## Opening Arc
-6-chapter roadmap (Ch 1-6, 2-3 sentences each): varied stages, early action, 2+ compounding skills across Ch 1-6, active rival, and Ch 6 Rank breakthrough scaling pool cap with an on-page irreversible-cost sacrifice.
+6-chapter roadmap (Ch 1-6, 2-3 sentences each): varied stages, early action, 2+ compounding skills, active rival, and Ch 6 decisive rival takedown with Rank breakthrough scaling pool cap and an irreversible sacrifice paying off a Ch 1 personal detail (no escape-only Ch 6).
 """
 
 ARC = """Architect the next 6-chapter arc (Chapters {n}-{end}) of this serial from the brief, bible, status sheet, current state, prior arcs, and latest chapter. Keep Ch 1's hook, buildcraft engine, and central mystery front-and-center—no filler or dropped cast. Return Markdown in these four sections (max 650 words):
@@ -35,11 +35,11 @@ ARC = """Architect the next 6-chapter arc (Chapters {n}-{end}) of this serial fr
 ## Premise Anchor & Stakes
 How Chapters {n}-{end} escalate Ch 1's premise, mechanic, active cost-as-transformation (where irreversible loss alters combat or identity), and mystery in a fresh arena as rivals counter prior combos (escalate a villain ladder—defeat, flip, or supersede earlier foes with a higher-tier, contrasting-temperament threat; if {end} is 24 or a finale, drive to a Book climax).
 ## Core Cast & Trajectories
-3-4 returning allies/rivals (max 1 new figure; avoid Vaelen/Vane/Kael/Voss/Maren/Gideon/Tamsin/Bram/Nessa/Palk/Milo/Nilo/Breck/Jago/Rook/Signe/Orrin/Hake/Calista/Inez/Dario/Sabine/Severin/Hyrn/Pell/Jurek/Gavril): how each bond changes.
+3-4 returning allies/rivals (max 1 new figure; avoid Vaelen/Vane/Kael/Voss/Maren/Gideon/Tamsin/Bram/Nessa/Palk/Milo/Nilo/Breck/Jago/Rook/Signe/Orrin/Hake/Calista/Inez/Dario/Sabine/Hyrn/Pell/Jurek/Emil/Delphine/Rocco): how each bond changes.
 ## Seeds & Payoffs
-2-3 concrete clues, items, wounds, or debts planted in Ch {n}-{mid} paying off by Ch {end}, plus one earlier open thread resolved (on Arc 3-4, Ch 13-24, pay off a Ch 1 world-wonder or mundane personal object in a structural reveal).
+2-3 clues, items, wounds, or debts planted in Ch {n}-{mid} paying off by Ch {end}, plus one earlier thread resolved (on Arc 3-4, Ch 13-24, pay off a Ch 1 world-wonder or personal object in a structural reveal).
 ## 6-Chapter Roadmap
-6 entries (`Chapter {n}:`–`Chapter {end}:`, 2 sentences each): earned Rank breakthrough scaling pool cap (Ch {mid}-{mid2} or Ch {end}), headline mechanic at full stakes in Ch {end}, varied cost triggers (upfront tithe, rival bleed, trial bargain, or overdraw—never repeat one 0-pool overdraw or finisher across consecutive finales), and varied climax/ending shapes (ambush, heist, trial, betrayal, siege, duel).
+6 entries (`Chapter {n}:`–`Chapter {end}:`, 2 sentences each): Rank breakthrough scaling pool cap (Ch {mid}-{mid2} or Ch {end}), headline mechanic at full stakes in Ch {end}, varied cost triggers (upfront tithe, rival bleed, trial bargain, or overdraw—never repeat one 0-pool overdraw across consecutive finales), and varied climax shapes (ambush, heist, trial, betrayal, siege, duel).
 """
 
 PLAN = """Plan chapter {n} of this serial, targeting about {words} words in close third person, past tense. Keep continuity tight with the bible, active arc, status sheet, prior state, and previous chapter. Return exactly these two parts and nothing else:

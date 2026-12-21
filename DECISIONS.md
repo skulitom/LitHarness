@@ -88,11 +88,10 @@ cut `POLISH` reward-hacking tells (`He/She knew`, `wasn't/didn't X, but Y`, `whi
 and `gemini-4-neon` speech-tag/stage attractors; hardened `sheet.py`. `regressor-v187-neon` went 5-0-0 (`cup-132`)
 and solo #2 (`1547`, 3-0-2) vs 5 `codex:high` 24ch RL novels (`cup-128`).
 
-## 2026-12-20 waves-192-to-217-innovation-3m-words-and-boss-slam
-Waves 192-217 added Multi-Arc Planning (`ARC` at ch 7/13/19 with villain ladders, Ch 1 wonder payoffs, varied
-cost-as-transformation triggers), 5ch Arena sampling, `story_first` polish, 10-ch `tells.cross_echoes()`,
-low-short-beat & 4.5/1k hyphen `diagnose()` gates, lived-in prose cues, and `sheet.py` Boss/Dungeon & notice
-guards. Cut `", -ing"` tails and non-progression numbers (`num_1k` down 206x to `0.05/1k`). Crossed 3.08M words
-across 43 full 24ch novels & 8,158 matches: `sharedbar` (`1830`), `feralfamiliar` (`1837`), and Wave-215/216
-`bossreclaim` (`5-0-0` `1837` Elo at `93%` consistency in `cup-230`, Co-`#1` `1612` in `cup-229`, `23/24` band
-& surface) delivered three perfect 10-0 sweeps of all five `codex:high` RL Titans.
+## 2026-12-20 waves-192-to-219-innovation-3m-words-and-44-novels
+Waves 192-219 added Multi-Arc Planning (`ARC` at ch 7/13/19 with villain ladders, Ch 1 wonder & Ch 6 takedown
+payoffs, cost-as-transformation), 5ch Arena sampling, `story_first` polish, 10-ch `cross_echoes()`, short-beat
+& 4.5/1k hyphen `diagnose()` gates, lived-in prose cues, and `sheet.py` Boss/Skill-Rank/notice guards. Crossed
+3.12M words across 44 full 24ch novels & 8,278 matches: `sharedbar` (`1830`), `feralfamiliar` (`1837`), and
+`bossreclaim` (`1837` at `93%` consistency, `23/24` band & surface) swept all five `codex:high` RL Titans 5-0-0;
+Wave-217 `banquet` set all-time prose records (`hyph 1.13/1k`, `num 0.09/1k`) & finished undefeated `#2` (`1604`).
