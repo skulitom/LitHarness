@@ -135,3 +135,4 @@ class SheetTests(unittest.TestCase):
         self.assertEqual(sheet.replay({"Poise": "12"}, "[Poise Leverage: 12]\n[Poise Leverage Applied: 12]\n[Charge Drained: 16]\n[Poise: 13]\n", RANKS)[0], {"Poise": "13"})
         self.assertEqual(sheet.start("Start:\n[Rank: Husk]\n[Boss Vigor: 40/40]\n[Might: 11]\n"), {"Rank": "Husk", "Boss Vigor": "40/40", "Might": "11"})
         self.assertEqual(sheet.replay({"Boss Vigor": "40/40", "Might": "11"}, "[Boss: Iron Stag]\n[Might: 99]\n\nNext.\n\n[Boss Vigor: 28/40]\n[Might: 12]\n", RANKS)[0], {"Boss Vigor": "28/40", "Might": "12"})
+        self.assertEqual(sheet.replay({"Rank": "Scullion"}, "[Skill Acquired: Gloom Exhale]\n[Skill Rank: Basic]\n[Rank: Butcher]\n", ["Scullion", "Butcher"])[0], {"Rank": "Butcher"})
