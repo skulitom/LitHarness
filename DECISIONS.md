@@ -88,10 +88,10 @@ cut `POLISH` reward-hacking tells (`He/She knew`, `wasn't/didn't X, but Y`, `whi
 and `gemini-4-neon` speech-tag/stage attractors; hardened `sheet.py`. `regressor-v187-neon` went 5-0-0 (`cup-132`)
 and solo #2 (`1547`, 3-0-2) vs 5 `codex:high` 24ch RL novels (`cup-128`).
 
-## 2026-12-20 waves-192-to-219-innovation-3m-words-and-44-novels
-Waves 192-219 added Multi-Arc Planning (`ARC` at ch 7/13/19 with villain ladders, Ch 1 wonder & Ch 6 takedown
+## 2026-12-20 waves-192-to-221-innovation-3m-words-and-45-novels
+Waves 192-221 added Multi-Arc Planning (`ARC` at ch 7/13/19 with villain ladders, Ch 1 wonder & Ch 6 takedown
 payoffs, cost-as-transformation), 5ch Arena sampling, `story_first` polish, 10-ch `cross_echoes()`, short-beat
-& 4.5/1k hyphen `diagnose()` gates, lived-in prose cues, and `sheet.py` Boss/Skill-Rank/notice guards. Crossed
-3.12M words across 44 full 24ch novels & 8,278 matches: `sharedbar` (`1830`), `feralfamiliar` (`1837`), and
-`bossreclaim` (`1837` at `93%` consistency, `23/24` band & surface) swept all five `codex:high` RL Titans 5-0-0;
-Wave-217 `banquet` set all-time prose records (`hyph 1.13/1k`, `num 0.09/1k`) & finished undefeated `#2` (`1604`).
+& 4.5/1k hyphen `diagnose()` gates, lived-in prose & anti-stat-as-subject cues, and `sheet.py` Boss/Skill-Rank/
+Catalyst/notice guards. Crossed 3.17M words across 45 full 24ch novels & 8,398 matches: `sharedbar` (`1830`),
+`feralfamiliar` (`1837`), `bossreclaim` (`1837` at `93%` consistency), and Wave-219/220 `paradoxlooter` (Solo
+`#1` `1757`, `4-1-0`, `num 0.08/1k`) delivered six `#1` Gauntlet crowns; 11 of last 12 finished undefeated `#1/#2`.

@@ -137,3 +137,4 @@ class SheetTests(unittest.TestCase):
         self.assertEqual(sheet.replay({"Boss Vigor": "40/40", "Might": "11"}, "[Boss: Iron Stag]\n[Might: 99]\n\nNext.\n\n[Boss Vigor: 28/40]\n[Might: 12]\n", RANKS)[0], {"Boss Vigor": "28/40", "Might": "12"})
         self.assertEqual(sheet.replay({"Rank": "Scullion"}, "[Skill Acquired: Gloom Exhale]\n[Skill Rank: Basic]\n[Rank: Butcher]\n", ["Scullion", "Butcher"])[0], {"Rank": "Butcher"})
         self.assertEqual(sheet.replay({"Focus": "13"}, "[CATALYST AUDIT: DEAD BRANCH MARROW]\n[Focus: 14]\n", RANKS)[0], {"Focus": "14"})
+        self.assertEqual(sheet.replay({"Focus": "17"}, "[Eligible Claimants: 3]\n[Focus: 18]\n", RANKS)[0], {"Focus": "18"})
