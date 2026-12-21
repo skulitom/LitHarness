@@ -18,13 +18,13 @@ SKILL_INLINE = re.compile(
     r"^\s*(?:skill\s*(?::|(?:acquired|seed|unlocked|upgraded|card|taken|gained|learned|claimed)\b)|title\s+(?:earned|acquired|unlocked)\b|reward\b)", re.I)
 ITEM_CARD = re.compile(
     r"^\s*(?:kill\s+confirmed|core\s+fusion|core(?=\s*:)|enchantment|spell[\s-]engine|destiny[\s-]card|destiny\s+invoked|card|"
-    r"(?:(?:recognized|binding|scored|formal|official|sanctioned)\s+)?(?:contest|bout|duel)|(?:(?:rank|class|guild|promotion)\s+)?trial(?!\s*(?::\s*)?(?:complete|completed|cleared|passed|won)\b|\s+(?:condition|feat|result|reward|summary)\b)|"
+    r"(?:(?:recognized|binding|scored|formal|official|sanctioned)\s+)?(?:contest|bout|duel)|(?:(?:rank|class|guild|promotion)\s+)?trial(?!\s*(?::\s*)?(?:\w+\s+)?(?:complete|completed|cleared|passed|won)\b|\s+(?:condition|feat|result|reward|summary)\b)|"
     r"quest(?!\s*(?::\s*)?(?:complete|completed|cleared)\b)|objective|"
     r"(?:artifact|relic|trophy|item|catalyst|consumable|weapon|armor|armour|equipment)"
     r"(?!\s+(?:consumed|absorbed|used|activated|bound|equipped|updated|retained|recognized|accepted|claimed|verified|destroyed|shattered|broken|fractured|lost|expended|audit|audited|harvested|logged)\b))\b", re.I)
 CARD_EXIT = re.compile(
     r"^\s*(?:status|character|sheet|rank\s+(?:breakthrough|up|promotion|advancement|ascension)\b|"
-    r"(?:[a-z]+\s+){0,2}(?:trial|quest|contest|bout|duel)\s+(?:complete|completed|cleared|passed|won))\b", re.I)
+    r"(?:[a-z]+\s+){0,2}(?:trial|quest|contest|bout|duel)(?:\s+[a-z]+)?\s+(?:complete|completed|cleared|passed|won))\b", re.I)
 HERO_PROGRESS = re.compile(r"^\s*(?:level(?:\s+(?:up|gained))?|unspent\s+points?)\s*:", re.I)
 LEVEL_BANNER = re.compile(r"(?:^\s*|[-—–;]\s*)level\s+up\b.*(?:\blevel\s+|(?:->|→|=>|:)\s*)(\d+)\b", re.I)
 RANK_BANNER = re.compile(
@@ -42,7 +42,7 @@ NOTICE_SUFFIX = tuple(
     "completed resolved reached locked triggered activated detected breached reduced increased restored decreased "
     "updated recovery stabilized breakthrough durability surging spiking rising falling ascended expanded extended "
     "upgraded evolved elimination eliminations threatgrade threatrank consumed absorbed regenerated recovered "
-    "replenished refilled surviving opened compatibility attached records population earned spent expended initiated skillrank skilllevel household bid increase decrease credited elapsed custody full broken applied leverage drained claimants".split())
+    "replenished refilled surviving opened compatibility attached records population earned spent expended initiated skillrank skilllevel household bid increase decrease credited elapsed custody full broken applied leverage drained claimants burn".split())
 CAP = 24
 
 

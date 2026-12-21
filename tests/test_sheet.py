@@ -139,3 +139,4 @@ class SheetTests(unittest.TestCase):
         self.assertEqual(sheet.replay({"Focus": "13"}, "[CATALYST AUDIT: DEAD BRANCH MARROW]\n[Focus: 14]\n", RANKS)[0], {"Focus": "14"})
         self.assertEqual(sheet.replay({"Focus": "17"}, "[Eligible Claimants: 3]\n[Focus: 18]\n", RANKS)[0], {"Focus": "18"})
         self.assertEqual(sheet.replay({"Resonance": "7"}, "[Item Assessed: Oathbound Vambrace | Grade: Knighted]\n[Resonance: 8]\n", RANKS)[0], {"Resonance": "8"})
+        self.assertEqual(sheet.replay({"Rank": "Folded", "Edge Charge": "2/70"}, "[Trial Bargain Cleared: Live-Load]\n[Rank: Tempered]\n[Edge Charge: 46/110]\n[Voluntary Cold Iron Burn: 16]\n", ["Folded", "Tempered"])[0], {"Rank": "Tempered", "Edge Charge": "46/110"})
