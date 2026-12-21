@@ -141,3 +141,4 @@ class SheetTests(unittest.TestCase):
         self.assertEqual(sheet.replay({"Resonance": "7"}, "[Item Assessed: Oathbound Vambrace | Grade: Knighted]\n[Resonance: 8]\n", RANKS)[0], {"Resonance": "8"})
         self.assertEqual(sheet.replay({"Rank": "Folded", "Edge Charge": "2/70"}, "[Trial Bargain Cleared: Live-Load]\n[Rank: Tempered]\n[Edge Charge: 46/110]\n[Voluntary Cold Iron Burn: 16]\n", ["Folded", "Tempered"])[0], {"Rank": "Tempered", "Edge Charge": "46/110"})
         self.assertEqual(sheet.replay({"Edge Charge": "0/220"}, "[Edge Charge Siphoned: 54]\n[Edge Charge: 54/220]\n", RANKS)[0], {"Edge Charge": "54/220"})
+        self.assertEqual(sheet.replay({"Rank": "Flicker", "Lumen Tether": "0/40"}, "[Item Acquired: Heliostat Core Lens]\n[Grade: Superior]\n[Rank: Penumbra]\n[Lumen Tether: 0/65]\n[Tether Expenditure: 16]\n[Thermal Occlusion Penalty: 2]\n", ["Flicker", "Penumbra"])[0], {"Rank": "Penumbra", "Lumen Tether": "0/65"})

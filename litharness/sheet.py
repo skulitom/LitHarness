@@ -21,7 +21,7 @@ ITEM_CARD = re.compile(
     r"(?:(?:recognized|binding|scored|formal|official|sanctioned)\s+)?(?:contest|bout|duel)|(?:(?:rank|class|guild|promotion)\s+)?trial(?!\s*(?::\s*)?(?:\w+\s+)?(?:complete|completed|cleared|passed|won)\b|\s+(?:condition|feat|result|reward|summary)\b)|"
     r"quest(?!\s*(?::\s*)?(?:complete|completed|cleared)\b)|objective|"
     r"(?:artifact|relic|trophy|item|catalyst|consumable|weapon|armor|armour|equipment)"
-    r"(?!\s+(?:consumed|absorbed|used|activated|bound|equipped|updated|retained|recognized|accepted|claimed|verified|destroyed|shattered|broken|fractured|lost|expended|audit|audited|harvested|logged)\b))\b", re.I)
+    r"(?!\s+(?:consumed|absorbed|used|activated|bound|equipped|updated|retained|recognized|accepted|claimed|verified|destroyed|shattered|broken|fractured|lost|expended|audit|audited|harvested|logged|acquired)\b))\b", re.I)
 CARD_EXIT = re.compile(
     r"^\s*(?:status|character|sheet|rank\s+(?:breakthrough|up|promotion|advancement|ascension)\b|"
     r"(?:[a-z]+\s+){0,2}(?:trial|quest|contest|bout|duel)(?:\s+[a-z]+)?\s+(?:complete|completed|cleared|passed|won))\b", re.I)
@@ -42,7 +42,7 @@ NOTICE_SUFFIX = tuple(
     "completed resolved reached locked triggered activated detected breached reduced increased restored decreased "
     "updated recovery stabilized breakthrough durability surging spiking rising falling ascended expanded extended "
     "upgraded evolved elimination eliminations threatgrade threatrank consumed absorbed regenerated recovered "
-    "replenished refilled surviving opened compatibility attached records population earned spent expended initiated skillrank skilllevel household bid increase decrease credited elapsed custody full broken applied leverage drained claimants burn siphoned".split())
+    "replenished refilled surviving opened compatibility attached records population earned spent expended initiated skillrank skilllevel household bid increase decrease credited elapsed custody full broken applied leverage drained claimants burn siphoned expenditure penalty".split())
 CAP = 24
 
 
