@@ -116,6 +116,8 @@ class TellsTests(unittest.TestCase):
         self.assertIn("', -ing'", "\n".join(tells.diagnose(ing_heavy)))
         hyph_heavy = "\n\n".join(["The soot-darkened frost-spear cut the ash-choked forge-tents by twenty-four paces. " * 16] * 4)
         self.assertIn("hyphenated compounds", "\n".join(tells.diagnose(hyph_heavy)))
+        hyph_mid = "\n\n".join([("He walked past the mossy wall near stone-moss beds and watched the lantern burn down to tallow while cold air drifted under the old arch. " * 4)] * 6)
+        self.assertIn("hyphenated compounds", "\n".join(tells.diagnose(hyph_mid)))
         self.assertEqual(tells.shape("Twenty-four self-taught men stood on the pre-dawn hill.")["hyph_1k"], 0.0)
         self.assertEqual(tells.shape("Half-buried five-foot stakes stood dead-center on the high-grade ledge.")["hyph_1k"], 0.0)
         flat = "\n\n".join(["He walked along the stone dock and checked the ropes and iron crates." * 14] * 4)

@@ -288,9 +288,9 @@ def diagnose(text: str, s: dict | None = None, located: dict | None = None, cfg:
     if s["ing_1k"] > c.get("ing_cap", 4.5) and n_words >= 600:
         sample = ", ".join(dict.fromkeys(s["ing_hits"][:6]))
         add(f"Overusing trailing ', -ing' participial clauses ({s['ing_1k']:.1f}/1k vs top ~1-3/1k; e.g. {sample}). Rewrite most ', <verb>ing' action tails as direct finite verbs, two crisp sentences, or ', and'/ ', but' clauses (e.g. 'He swung, sending sparks across the stone' -> 'He swung and sent sparks across the stone.' or 'Heat hit him. Paint blistered off the wall.').")
-    if s["hyph_1k"] > 7.0 and n_words >= 600:
+    if s["hyph_1k"] > 4.5 and n_words >= 600:
         sample = ", ".join(dict.fromkeys(s["hyph_hits"][:8]))
-        add(f"Overusing hyphenated compounds ({s['hyph_1k']:.1f}/1k vs genre ~2.0/1k; e.g. {sample}). Unpack invented noun-noun compounds ('forge-tents' -> 'forge tents', 'frost-spear' -> 'frost spear') down to ~2-4/1k; keep standard compound adjectives ('sixty-foot', 'three-mile', 'multi-core', 'full-scale', 'white-hot') and proper names intact—never strip hyphens into broken pairs like 'sixty foot'.")
+        add(f"Overusing hyphenated compounds ({s['hyph_1k']:.1f}/1k vs genre ~2.0/1k; e.g. {sample}). Unpack invented noun-noun compounds ('forge-tents' -> 'forge tents', 'frost-spear' -> 'frost spear') down to ~1-3/1k; keep standard compound adjectives ('sixty-foot', 'three-mile', 'multi-core', 'full-scale', 'white-hot') and proper names intact—never strip hyphens into broken pairs like 'sixty foot'.")
     if s["simile_1k"] > 3.0 and n_words >= 600:
         add(f"Overusing 'like ...' / 'as if' similes ({s['simile_1k']:.1f}/1k vs top ~1-2/1k). Cut half the 'like ...' comparisons and state concrete sensory details directly.")
     if s["num_1k"] > c.get("num_cap", 4.5) and n_words >= 600:

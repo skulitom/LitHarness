@@ -88,11 +88,11 @@ cut `POLISH` reward-hacking tells (`He/She knew`, `wasn't/didn't X, but Y`, `whi
 and `gemini-4-neon` speech-tag/stage attractors; hardened `sheet.py`. `regressor-v187-neon` went 5-0-0 (`cup-132`)
 and solo #2 (`1547`, 3-0-2) vs 5 `codex:high` 24ch RL novels (`cup-128`).
 
-## 2026-12-20 waves-192-to-215-multi-arc-innovation-and-3m-words
-Waves 192-215 added Multi-Arc Planning (`ARC` at ch 7/13/19 with villain ladders, Ch 1 wonder payoffs, varied
+## 2026-12-20 waves-192-to-217-innovation-3m-words-and-boss-slam
+Waves 192-217 added Multi-Arc Planning (`ARC` at ch 7/13/19 with villain ladders, Ch 1 wonder payoffs, varied
 cost-as-transformation triggers), 5ch Arena sampling, `story_first` polish, 10-ch `tells.cross_echoes()`,
-low-short-beat `diagnose()` gating, and `sheet.py` arrow/ally/Claim/Leverage/Drained guards. Cut `", -ing"`
-tails and non-progression numbers (`num_1k` down 206x to `0.05/1k`). Crossed 3.03M words across 42 full 24ch
-novels & 8,008 Arena matches: `sharedbar` swept Triple Crown (`5-0-0` `1830` Elo in `cup-206`), `feralfamiliar`
-set the all-time Gauntlet record (`5-0-0` `1837` Elo in `cup-221`, Solo `#1` `1673` in `cup-220`), and Wave-214
-`seasonsmuggler` finished undefeated `#2` (`1598` in `cup-225`).
+low-short-beat & 4.5/1k hyphen `diagnose()` gates, lived-in prose cues, and `sheet.py` Boss/Dungeon & notice
+guards. Cut `", -ing"` tails and non-progression numbers (`num_1k` down 206x to `0.05/1k`). Crossed 3.08M words
+across 43 full 24ch novels & 8,158 matches: `sharedbar` (`1830`), `feralfamiliar` (`1837`), and Wave-215/216
+`bossreclaim` (`5-0-0` `1837` Elo at `93%` consistency in `cup-230`, Co-`#1` `1612` in `cup-229`, `23/24` band
+& surface) delivered three perfect 10-0 sweeps of all five `codex:high` RL Titans.
