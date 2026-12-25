@@ -145,3 +145,4 @@ class SheetTests(unittest.TestCase):
         self.assertEqual(sheet.replay({"Rank": "Atlas"}, "[Scale: Atlas (Three Basin Convergence)]\n[Rank: Worldline]\n", ["Atlas", "Worldline"])[0], {"Rank": "Worldline"})
         self.assertEqual(sheet.replay({"Rank": "Nuisance"}, "[Rank: Provoker (Nuisance -> Provoker)]\n", ["Nuisance", "Provoker"])[0], {"Rank": "Provoker"})
         self.assertEqual(sheet.replay({"Threat Pool": "105/1500"}, "[Audit Clamp Surcharge: 0]\n[Threat Pool: 105/1500]\n", RANKS)[0], {"Threat Pool": "105/1500"})
+        self.assertEqual(sheet.replay({"Drop Weight": "120/120", "Black Feather": "50/100"}, "[Skill Activated: Force Drop | Skill Rank: Trinket]\n[Target Liquidated: Brokerage Vault Lock | Grade: Curio]\n[Drop Weight: 75/120]\n[Black Feather: 44/100]\n", RANKS)[0], {"Drop Weight": "75/120", "Black Feather": "44/100"})

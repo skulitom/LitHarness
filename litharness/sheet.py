@@ -11,7 +11,7 @@ DELTA = re.compile(r"^\+(\d+)$")
 ENTITY_CARD = re.compile(
     r"^\s*(?:monster|enemy(?!\s+(?:sigil|skill|spell|ability))|creature|beast|boss(?=\s*(?::|(?:stage|chamber|room|encounter|unit|fight|event|detected|appeared|slain)\b))|"
     r"target(?!\s+(?:grade|rank)\b)|prey(?!\s+(?:grade|overcome|consumed|devoured|absorbed)\b)|dungeon(?=\s*(?::|(?:core|gate|floor|level|stage|room|sanctuary|alert|notice)\b)))\b", re.I)
-KILL_BANNER = re.compile(r"\b(?:slain|killed|defeated|cleared|eliminated|vanquished|neutralized|destroyed)\b", re.I)
+KILL_BANNER = re.compile(r"\b(?:slain|killed|defeated|cleared|eliminated|vanquished|neutralized|destroyed|liquidated)\b", re.I)
 STATS_UPDATED = re.compile(r"^\s*(?:attributes?|stats?)\s+(?:updated|allocated|increased|gained)\s*:\s*(.+)$", re.I)
 STAT_ITEM = re.compile(r"^([A-Za-z][A-Za-z ]{1,24}?)\s*(?::\s*|\s+)(?:\d+(?:\s*/\s*\d+)?\s*(?:->|→|=>)\s*)?(\d+(?:\s*/\s*\d+)?)$")
 SKILL_INLINE = re.compile(
