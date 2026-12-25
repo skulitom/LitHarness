@@ -283,7 +283,7 @@ def render_report(name: str, books: list[str], rows: list[dict], metrics: dict[s
     scored = score_matches(books, rows)
     judges = sorted(scored["judges"])
     ranked = sorted(books, key=lambda b: (-scored["overall"].get(b, 1500.0), b))
-    j_cols = [j.split(":")[0] + ":" + j.split(":")[1] for j in judges]
+    j_cols = [":".join(j.split(":")[:2]) for j in judges]
     lines = [
         f"# LitHarness Book Arena: {name} ({files.utc()})", "",
         f"Books: {len(books)} | Judges: {', '.join(judges)} | Completed swapped pairs: {scored['pairs']} ({len(rows)} calls)",

@@ -15,7 +15,7 @@ Return Markdown in exactly this shape (1,000-1,600 words, max 2,000):
 ## Blurb
 Punchy 1-2 paragraph RoyalRoad synopsis: protagonist, rupture, progression edge, and climb ahead.
 ## Protagonist & Voice
-Name, age/nature, flaws, fire (fresh name—avoid Kael, Lyra, Vance, Voss, Rowan, Maren, Dorian, Tamsin, Nessa, Bram, Gideon, Milo, Rook, Orrin, Hake, Calista, Inez, Hyrn, Pell, Emil, Henrik, Skein, Tibor, Nadia, Vhorak, Ansel, Rodrick, Mags, Hester, Colm, Rex, Sava, Ilsa, Pietr, Radek). Build a sharp, dryly funny voice (understatement, bite—never grimdark grit) or high-friction involuntary partnership weaponized by the System, with clear drive.
+Name, age/nature, flaws, fire (fresh name—avoid Kael, Lyra, Vance, Voss, Maren, Tamsin, Nessa, Gideon, Milo, Rook, Calista, Inez, Hyrn, Emil, Henrik, Skein, Tibor, Nadia, Vhorak, Ansel, Rodrick, Mags, Hester, Colm, Rex, Sava, Ilsa, Pietr, Radek, Davor, Brek, Gnomon, Corvin, Soraia, Mirella). Build a sharp, dryly funny voice (understatement, bite—never grimdark grit) or high-friction involuntary partnership weaponized by the System, with clear drive.
 ## The Hook & Progression Engine
 Why their cheat, class, or System path thrills as it scales: open in-medias-res on an odd moment shattered by a lethal rupture with an exhilarating Ch 1 payoff; favor rule-bending, zero-sum, or body/reality-mutating powers (skip potion/element-throw loops) whose irreversible cost hurts AND visibly transforms how the hero fights, perceives, or exploits the System across arcs (never passive penalties or warm upgrades), with adaptive rivals and scarce catalysts.
 ## System & Mechanics
@@ -27,7 +27,7 @@ Opening zone and vast world beyond: vivid ecology plus surreal, unexplained worl
 ## Cast
 3-5 distinct characters with contrasting voices, temperaments (no default polite clerks/auditors), incentives, and fresh names (skip sneering-noble, young-master, eccentric-guildmaster, cartoon comic-relief, or oblivious types; avoid Vaelen, Vane, Solis, Halstead, Oakhart, Kestrel, Morales, Mercer, Preceptor, Inquisitor, Pale Warden, or Protagonist list): name, role, ambition, speech, dynamic.
 ## Opening Arc
-6-chapter roadmap (Ch 1-6, 2-3 sentences each): varied stages, early action, 2+ compounding skills, active rival, and Ch 6 decisive rival takedown with Rank breakthrough scaling pool cap and an irreversible sacrifice paying off a Ch 1 personal detail (no escape-only Ch 6).
+6-chapter roadmap (Ch 1-6, 2-3 sentences each): varied stages, early action, 2+ compounding skills, active rival, and Ch 6 decisive rival takedown with Rank breakthrough scaling pool cap, immediate new-cap buildcraft payoff, and an irreversible sacrifice paying off a Ch 1 detail (no escape-only Ch 6).
 """
 
 ARC = """Architect the next 6-chapter arc (Chapters {n}-{end}) of this serial from the brief, bible, status sheet, current state, prior arcs, and latest chapter. Keep Ch 1's hook, buildcraft engine, and central mystery front-and-center—no filler or dropped cast. Return Markdown in these four sections (max 650 words):
@@ -35,7 +35,7 @@ ARC = """Architect the next 6-chapter arc (Chapters {n}-{end}) of this serial fr
 ## Premise Anchor & Stakes
 How Chapters {n}-{end} escalate Ch 1's premise, mechanic, active cost-as-transformation (where irreversible loss alters combat or identity), and mystery in a fresh arena as rivals counter prior combos (escalate a villain ladder—defeat, flip, or supersede earlier foes with a higher-tier, contrasting-temperament threat; if {end} is 24 or a finale, drive to a Book climax).
 ## Core Cast & Trajectories
-3-4 returning allies/rivals (max 1 new figure; avoid Vaelen/Vane/Kael/Voss/Maren/Gideon/Tamsin/Bram/Nessa/Milo/Rook/Orrin/Calista/Emil/Henrik/Skein/Nadia/Vhorak/Ansel/Rodrick/Mags/Hester/Colm/Rex/Sava/Ilsa/Pietr/Radek): how each bond changes.
+3-4 returning allies/rivals (max 1 new figure; avoid Vaelen/Vane/Kael/Maren/Gideon/Tamsin/Nessa/Milo/Rook/Skein/Nadia/Vhorak/Ansel/Rodrick/Mags/Hester/Colm/Rex/Sava/Ilsa/Pietr/Radek/Davor/Brek/Gnomon/Corvin/Soraia/Mirella): how each bond changes.
 ## Seeds & Payoffs
 2-3 clues, items, wounds, or debts planted in Ch {n}-{mid} paying off by Ch {end}, plus one earlier thread resolved (on Arc 3-4, Ch 13-24, pay off a Ch 1 world-wonder or personal object in a structural reveal).
 ## 6-Chapter Roadmap
@@ -81,12 +81,12 @@ Commercial RoyalRoad / Kindle Unlimited LitRPG & Progression Fantasy craft stand
 - **Conversational voice & wonder**: Plain, unhyphenated words—start in action, thought, or speech (no weather-plus-boots preamble), never self-correct (`"—wait, no"`), and drop hardware props, hype modifiers, noun hyphens (`stone-moss` -> `stone moss`), and excess similes. Favor finite verbs, dry humor, unhurried lived-in detail in lulls (smells, habits, wry silence), contractions (`he'd`, `didn't`, `wasn't`), and concrete detail—skip flat `was -ing`, recycled impacts (`wet pop/crunch`, `low laugh`), body-pain anchors, `'heartbeats'` timers, or prop-tags.
 - **Emotional heat & deadpan bite**: Let moments hit with adrenaline, panic, anger, greed, wonder, and pride, threading wry understatement into lethal scenes—skip fight quips, grit clichés, or recaps; let people shout, swear, or laugh when beats land.
 - **Flowing rhythm & clean punctuation**: Mix crisp 2-5w impact beats and brisk 1-line turns with occasional 60-90w evocative lulls and 20-30w sentences using commas, sparing em-dashes, `...`, and `but`/`as`/`when`—break `[Name] [verbed]` stage-direction chains with free-indirect memory and bystander texture; cut `", <verb>ing"` tails (`"He swung, sending..."` -> `"He swung and sent..."`), `"The X verbed"` runs, `"wasn't just X—it was Y"`, hyphenated skills, or crutches (`"for one <adj> second"`, `"so hard his..."`, `"whole damn"`). Never backtick skills/stats.
-- **Savor progression & clean numbers**: Let the hero read gains, exploit System rules, budget pool costs on-page, and show physical leverage in action—NEVER use stat names/numbers as prose subjects (`"His Focus 14 caught..."`), keep raw labels in `[...]` blocks, save crisp numbers for progression, and swap mundane distances, coins, timers, or numbered places (`three paces`, `Arch 14`) for plain words. Anchor reveals in one odd memory, not thesis speeches.
+- **Savor progression & clean numbers**: Let the hero read gains, exploit System rules, budget pool costs on-page, and after every Rank breakthrough run new-cap buildcraft math alongside an arc-widening turn (never end breakthroughs on elegy alone). NEVER use stat names/numbers as prose subjects (`"His Focus 14 caught..."`), keep raw labels in `[...]` blocks, save crisp numbers for progression, and swap mundane distances, coins, or timers (`three paces`, `Arch 14`) for plain words. Anchor reveals in one odd memory, not thesis speeches.
 - **Living dialogue**: Use plain `said`, spoken `?`, gestures, bystanders, and laughter—favor subtext-rich mundane talk carrying unspoken history or menace over mentor warning speeches, foreman/landlord gripes, plot recaps, or stock banter (`"Put it on my tab"`), never snarled/muttered/barked/hissed tags; new paragraph per speaker. Skip recycled wardrobe tags and rush clichés (`fire rushed`, `cold steadiness`). Give rivals polite speech, weaving un-italicized memories and cost math (max 1-2 startled `*italics*`/ch) into lulls.
 - **Clean contiguous System blocks**: One `[...]` line per stat/notice in a tight block (no blank lines inside; blank lines around). Print only changed lines or fresh cards after an initial sheet; use exact STATUS SHEET labels for hero stats, `[Skill Rank: ...]`/`[Grade: ...]` in cards, and `[Target Grade: ...]` for enemies so `[Rank: ...]` stays hero-only.
 - **Continuity & hook**: Establish objects, injuries, and terrain first, follow the plan without naming "Chapter N", and stop cold on a fresh detail or line (vary every closing image; no thesis speeches, itineraries, or horizon walk-offs).
 
-Return ONLY the chapter text: no title or Markdown headings, `***` for scene breaks, and no outline, analysis, or word-count claim.
+Return ONLY the chapter text: no title/headings, `***` for scene breaks, and no outline, analysis, or word-count claim.
 """
 
 POLISH = """You are a top LitRPG and Progression Fantasy line editor polishing chapter {n} for effortless #1 RoyalRoad / Kindle Unlimited momentum.
