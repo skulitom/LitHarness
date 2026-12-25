@@ -146,7 +146,7 @@ def fields(text: str) -> list[tuple[str, str, int]]:
                             card = "entity"
                         if (card == "item" and key(field[1]) in {"effect", "description", "trait", "passive", "function", "ability"}) or (
                                 card == "skill" and key(field[1]) == "skillrank") or (
-                                card == "entity" and (key(field[1]) == "reward" or (key(field[1]) == "effect" and re.search(r"[+-]\d+", field[2])))):
+                                card == "entity" and (key(field[1]) in {"reward", "cost", "costapplied"} or (key(field[1]) == "effect" and re.search(r"[+-]\d+", field[2])))):
                             card = ""
                         if card == "skill" and (key(field[1]) != "rank" or re.search(r"->|→|=>", field[2])) and not is_notice(field[1]):
                             card = ""
