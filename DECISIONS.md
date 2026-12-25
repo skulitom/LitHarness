@@ -88,11 +88,11 @@ cut `POLISH` reward-hacking tells (`He/She knew`, `wasn't/didn't X, but Y`, `whi
 and `gemini-4-neon` speech-tag/stage attractors; hardened `sheet.py`. `regressor-v187-neon` went 5-0-0 (`cup-132`)
 and solo #2 (`1547`, 3-0-2) vs 5 `codex:high` 24ch RL novels (`cup-128`).
 
-## 2026-12-25 waves-192-to-230-innovation-3m-words-and-50-novels
-Waves 192-230 added Multi-Arc Planning (`ARC` at ch 7/13/19, 5+ tier Ladders, Ch 1 wonder & Ch 6 takedown
+## 2026-12-25 waves-192-to-232-innovation-3m-words-and-51-novels
+Waves 192-232 added Multi-Arc Planning (`ARC` at ch 7/13/19, 5+ tier Ladders, Ch 1 wonder & Ch 6 takedown
 payoffs, active cost-as-transformation), 5ch Arena sampling, `story_first` polish, 10-ch `cross_echoes()`,
 short-beat & 4.5/1k hyphen `diagnose()` gates, subtext dialogue, post-breakthrough buildcraft payoff & named-zone
-rules, `arena.py` bare-judge fix, and `sheet.py` card/scale/notice guards. Hit **50 full 24ch novels** (66 serials,
-3.39M words, 251 cups / 8,920 matches on `Skulitom/LitHarness`): Novel #49 `interfacemimic` (`76/76` draw-1,
-`12-0` 6ch `1844`, `10-0` Gauntlet `1837`) & Novel #50 `checkpoint` (`#1` `1642` cup-252 in `#1-#5` pure-`agy`
-lockout + all-time Gauntlet record `1845` `10-0` at `93%` consistency; 16 of last 17 undefeated `#1/#2`).
+rules, `arena.py` bare-judge fix, and `sheet.py` card/paren/scale/surcharge guards. Crossed **51 full 24ch novels**
+(67 serials, 3.44M words, 254 cups / 9,034 matches on `Skulitom/LitHarness`): three straight `10-0` Titans Gauntlet
+sweeps by `interfacemimic` (`1837`), `checkpoint` (`1845` record, `#1` `1642`), & `aggrothief` (`1837`, undefeated
+`#1` `1704` cup-255 in `10-0` pure-`agy` lockout over `regressor` at `50%` Slot-A, `23/24` RR surface & band).
