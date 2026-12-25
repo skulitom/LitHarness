@@ -88,10 +88,10 @@ cut `POLISH` reward-hacking tells (`He/She knew`, `wasn't/didn't X, but Y`, `whi
 and `gemini-4-neon` speech-tag/stage attractors; hardened `sheet.py`. `regressor-v187-neon` went 5-0-0 (`cup-132`)
 and solo #2 (`1547`, 3-0-2) vs 5 `codex:high` 24ch RL novels (`cup-128`).
 
-## 2026-12-20 waves-192-to-225-innovation-3m-words-and-46-novels
-Waves 192-225 added Multi-Arc Planning (`ARC` at ch 7/13/19, 5+ tier Ladders, Ch 1 wonder & Ch 6 takedown
-payoffs, cost-as-transformation), 5ch Arena sampling, `story_first` polish, 10-ch `cross_echoes()`, short-beat
-& 4.5/1k hyphen `diagnose()` gates, lived-in prose & anti-stat-as-subject cues, and `sheet.py` Boss/Skill-Rank/
-pipe-item/Trial/notice guards. Crossed 3.21M words across 46 full 24ch novels & 8,488 matches: `sharedbar`,
-`feralfamiliar`, `bossreclaim`, and `paradoxlooter` won six `#1` Gauntlet crowns; Wave-221 `sentientblade`
-hit `24/24` RR surface, `hype 0.96/1k`, & undefeated `#2` (`1661`, `8-2` games); 12 of last 13 undefeated `#1/#2`.
+## 2026-12-25 waves-192-to-227-innovation-3m-words-and-47-novels
+Waves 192-227 added Multi-Arc Planning (`ARC` at ch 7/13/19, 5+ tier Ladders, Ch 1 wonder & Ch 6 takedown
+payoffs, active cost-as-transformation), 5ch Arena sampling, `story_first` polish, 10-ch `cross_echoes()`,
+short-beat & 4.5/1k hyphen `diagnose()` gates, subtext-rich mundane dialogue & free-indirect memory prose rules,
+and `sheet.py` Boss/Skill-Rank/pipe-item/Trial/acquired/notice guards. Crossed 3.25M words across 47 full 24ch
+novels & 8,578 matches (`Skulitom/LitHarness`): `sharedbar`, `feralfamiliar`, `bossreclaim`, and `paradoxlooter`
+won six `#1` Gauntlet crowns; 13 of last 14 pure-`agy` novels finished undefeated `#1/#2` vs `codex:high` RL.
