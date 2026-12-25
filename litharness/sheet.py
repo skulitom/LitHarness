@@ -69,7 +69,7 @@ def _token(raw: str) -> str:
     cleaned = re.sub(r"(?<=\d),(?=\d{3}\b)", "", raw.strip().strip("*`"))
     if re.search(r"(?:->|→|=>)", cleaned):
         cleaned = re.split(r"\s*(?:->|→|=>)\s*", cleaned)[-1]
-    return re.split(r"\s*(?:,\s|[—–(;]|\s-\s)", cleaned, maxsplit=1)[0].strip(" .!")
+    return re.split(r"\s*(?:,\s|[—–(;]|\s-\s)", cleaned, maxsplit=1)[0].strip(" .!)")
 
 
 def value(raw: str, ranks: list[str]) -> tuple[int, int | None] | None:

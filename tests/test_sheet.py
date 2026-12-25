@@ -143,3 +143,4 @@ class SheetTests(unittest.TestCase):
         self.assertEqual(sheet.replay({"Edge Charge": "0/220"}, "[Edge Charge Siphoned: 54]\n[Edge Charge: 54/220]\n", RANKS)[0], {"Edge Charge": "54/220"})
         self.assertEqual(sheet.replay({"Rank": "Flicker", "Lumen Tether": "0/40"}, "[Item Acquired: Heliostat Core Lens]\n[Grade: Superior]\n[Rank: Penumbra]\n[Lumen Tether: 0/65]\n[Tether Expenditure: 16]\n[Thermal Occlusion Penalty: 2]\n", ["Flicker", "Penumbra"])[0], {"Rank": "Penumbra", "Lumen Tether": "0/65"})
         self.assertEqual(sheet.replay({"Rank": "Atlas"}, "[Scale: Atlas (Three Basin Convergence)]\n[Rank: Worldline]\n", ["Atlas", "Worldline"])[0], {"Rank": "Worldline"})
+        self.assertEqual(sheet.replay({"Rank": "Nuisance"}, "[Rank: Provoker (Nuisance -> Provoker)]\n", ["Nuisance", "Provoker"])[0], {"Rank": "Provoker"})
