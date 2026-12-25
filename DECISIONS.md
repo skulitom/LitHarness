@@ -88,10 +88,10 @@ cut `POLISH` reward-hacking tells (`He/She knew`, `wasn't/didn't X, but Y`, `whi
 and `gemini-4-neon` speech-tag/stage attractors; hardened `sheet.py`. `regressor-v187-neon` went 5-0-0 (`cup-132`)
 and solo #2 (`1547`, 3-0-2) vs 5 `codex:high` 24ch RL novels (`cup-128`).
 
-## 2026-12-25 waves-192-to-228-innovation-3m-words-and-48-novels
-Waves 192-228 added Multi-Arc Planning (`ARC` at ch 7/13/19, 5+ tier Ladders, Ch 1 wonder & Ch 6 takedown
+## 2026-12-25 waves-192-to-229-innovation-3m-words-and-50-novels
+Waves 192-229 added Multi-Arc Planning (`ARC` at ch 7/13/19, 5+ tier Ladders, Ch 1 wonder & Ch 6 takedown
 payoffs, active cost-as-transformation), 5ch Arena sampling, `story_first` polish, 10-ch `cross_echoes()`,
-short-beat & 4.5/1k hyphen `diagnose()` gates, subtext-rich mundane dialogue, breakthrough buildcraft payoff
+short-beat & 4.5/1k hyphen `diagnose()` gates, subtext-rich dialogue & post-breakthrough buildcraft payoff
 rules, `arena.py` bare-judge fix, and `sheet.py` Boss/Skill-Rank/pipe-item/Trial/scale/notice guards. Crossed
-3.30M words across 48 full 24ch novels & 8,692 matches (`Skulitom/LitHarness`): Wave-227 `forgersatlas` went
-undefeated across 6ch (`1715` co-#1), 24ch Grand Championship (`1651` #2), & Titans Gauntlet (`1603` co-#2).
+3.35M words across 49 full 24ch novels & 8,806 matches (`Skulitom/LitHarness`): Wave-228 `interfacemimic` hit
+`76/76` draw-1, `24/24` RR band, `12-0` 6ch (`1844`), & `10-0` Titans Gauntlet (`1837`, 15 of last 16 `#1/#2`).
