@@ -15,7 +15,7 @@ Return Markdown in exactly this shape (1,000-1,600 words, max 2,000):
 ## Blurb
 Punchy 1-2 paragraph RoyalRoad synopsis: protagonist, rupture, progression edge, and climb ahead.
 ## Protagonist & Voice
-Name, age/nature, flaws, fire (fresh name—avoid Kael, Lyra, Calista, Tibor, Hester, Colm, Rex, Sava, Ilsa, Pietr, Radek, Davor, Brek, Gnomon, Corvin, Soraia, Mirella, Tink, Oswell, Dunstan, Marda, Ylva, Sabina, Kerf, Cyprian, Hollis, Orla, Torben, Fabian, Brindle, Tova, Pim, Bellamy, Vesh, Galt). Build a sharp, dryly funny voice (understatement, bite—never grimdark grit) or high-friction involuntary partnership weaponized by the System, with clear drive.
+Name, age/nature, flaws, fire (fresh name—avoid Kael, Lyra, Colm, Rex, Sava, Ilsa, Pietr, Radek, Davor, Brek, Gnomon, Corvin, Soraia, Mirella, Tink, Oswell, Dunstan, Marda, Ylva, Sabina, Kerf, Cyprian, Hollis, Orla, Torben, Fabian, Brindle, Tova, Pim, Bellamy, Vesh, Galt, Skib, Ludo, Alden, Bessy, Slake). Build a sharp, dryly funny voice (understatement, bite—never grimdark grit) or high-friction involuntary partnership weaponized by the System, with clear drive.
 ## The Hook & Progression Engine
 Why their cheat, class, or System path thrills as it scales: open in-medias-res on an odd moment shattered by a lethal rupture with an exhilarating Ch 1 payoff; favor rule-bending, zero-sum, or body/reality-mutating powers (skip potion/element-throw loops) whose irreversible cost hurts AND visibly transforms how the hero fights, perceives, or exploits the System across arcs (never passive penalties or warm upgrades), with adaptive rivals and scarce catalysts.
 ## System & Mechanics
@@ -35,7 +35,7 @@ ARC = """Architect the next 6-chapter arc (Chapters {n}-{end}) of this serial fr
 ## Premise Anchor & Stakes
 How Chapters {n}-{end} escalate Ch 1's premise, mechanic, active cost-as-transformation (where irreversible loss alters combat or identity), and mystery in a fresh arena as rivals counter prior combos (escalate a villain ladder—defeat, flip, or supersede earlier foes with a higher-tier, contrasting-temperament threat; if {end} is 24 or a finale, drive to a Book climax).
 ## Core Cast & Trajectories
-3-4 returning allies/rivals (max 1 new figure; avoid Vaelen/Vane/Kael/Davor/Brek/Gnomon/Corvin/Soraia/Mirella/Tink/Oswell/Dunstan/Marda/Ylva/Sabina/Kerf/Cyprian/Hollis/Orla/Torben/Fabian/Brindle/Tova/Pim/Bellamy/Vesh/Galt): how each bond changes.
+3-4 returning allies/rivals (max 1 new figure; avoid Vaelen/Vane/Kael/Tink/Oswell/Dunstan/Marda/Ylva/Sabina/Kerf/Cyprian/Hollis/Orla/Torben/Fabian/Brindle/Tova/Pim/Bellamy/Vesh/Galt/Skib/Ludo/Alden/Bessy/Slake): how each bond changes.
 ## Seeds & Payoffs
 2-3 clues, items, wounds, or debts planted in Ch {n}-{mid} paying off by Ch {end}, plus one earlier thread resolved (on Arc 3-4, Ch 13-24, pay off a Ch 1 world-wonder or personal object in a structural reveal).
 ## 6-Chapter Roadmap
