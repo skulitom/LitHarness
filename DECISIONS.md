@@ -88,9 +88,9 @@ cut `POLISH` reward-hacking tells (`He/She knew`, `wasn't/didn't X, but Y`, `whi
 and `gemini-4-neon` speech-tag/stage attractors; hardened `sheet.py`. `regressor-v187-neon` went 5-0-0 (`cup-132`)
 and solo #2 (`1547`, 3-0-2) vs 5 `codex:high` 24ch RL novels (`cup-128`).
 
-## 2026-12-25 waves-192-to-244-innovation-relatability-and-56-novels
-Waves 192-244 added Multi-Arc Planning (`ARC` at ch 7/13/19, 5+ tier Ladders, 4-arc cost-countdown ~50/20/8/0
+## 2026-12-25 waves-192-to-246-innovation-relatability-and-57-novels
+Waves 192-246 added Multi-Arc Planning (`ARC` at ch 7/13/19, 5+ tier Ladders, 4-arc cost-countdown ~50/20/8/0
 with unsoftened Ch 24 `0/100` bite keeping warmth/Book-2 drive), 5ch Arena sampling, `story_first` polish,
-clean named-zone prose (`num_1k` down to `0.07/1k`), `sheet.py` card/notice/fee/drain/clearance guards, and
-relatable human protagonists + reader-relatability in `arena.py`. Reached **56 full 24ch novels** (72 serials,
-1,549 ch, 3.66M words, 269+ cups on `Skulitom/LitHarness`): `patchnotes` swept Titans 5-0-0 & broke `loottable` 58-0.
+clean named-zone prose (`num_1k` down to `0.07/1k`), `sheet.py` card/notice/known-hero-pool exits, and
+relatable human protagonists + reader-relatability in `arena.py`. Reached **57 full 24ch novels** (73 serials,
+1,573 ch, 3.71M words, 272+ cups on `Skulitom/LitHarness`): `skillgraft` swept a `22-0` Grand Slam (`1845`, 95% cons).
