@@ -21,7 +21,7 @@ ITEM_CARD = re.compile(
     r"(?:(?:recognized|binding|scored|formal|official|sanctioned)\s+)?(?:contest|bout|duel)|(?:(?:rank|class|guild|promotion)\s+)?trial(?!\s*(?::\s*)?(?:\w+\s+)?(?:complete|completed|cleared|passed|won)\b|\s+(?:condition|feat|result|reward|summary)\b)|"
     r"quest(?!\s*(?::\s*)?(?:complete|completed|cleared)\b)|objective|"
     r"(?:artifact|relic|trophy|item|catalyst|consumable|weapon|armor|armour|equipment)"
-    r"(?!\s+(?:consumed|absorbed|used|activated|bound|equipped|updated|retained|recognized|accepted|claimed|verified|destroyed|shattered|broken|fractured|lost|expended|audit|audited|harvested|logged|acquired)\b))\b", re.I)
+    r"(?!\s+(?:consumed|absorbed|used|activated|bound|equipped|updated|retained|recognized|accepted|claimed|verified|destroyed|shattered|broken|fractured|lost|expended|audit|audited|harvested|logged|acquired|seated)\b))\b", re.I)
 CARD_EXIT = re.compile(
     r"^\s*(?:status|character|sheet|rank\s+(?:breakthrough|up|promotion|advancement|ascension)\b|"
     r"(?:[a-z]+\s+){0,2}(?:trial|quest|contest|bout|duel)(?:\s+[a-z]+)?\s+(?:complete|completed|cleared|passed|won))\b", re.I)
@@ -103,7 +103,7 @@ def rises(old_raw: str, new_raw: str, ranks: list[str]) -> bool | None:
     return (new[1] or new[0]) > (old[1] or old[0])
 
 
-def fields(text: str) -> list[tuple[str, str, int]]:
+def fields(text: str, known: set[str] | frozenset[str] = frozenset()) -> list[tuple[str, str, int]]:
     """(label, raw value, offset) for hero status lines shaped Label: value, skipping Skill/Item/Enemy cards."""
     out, card, offset, block_start, block_hero, block_bare = [], "", 0, 0, False, False
     for line in text.splitlines(keepends=True):
@@ -144,7 +144,8 @@ def fields(text: str) -> list[tuple[str, str, int]]:
                             if block_bare:
                                 del out[block_start:]
                             card = "entity"
-                        if (card == "item" and key(field[1]) in {"effect", "description", "trait", "passive", "function", "ability", "cost", "costapplied"}) or (
+                        if (card in {"item", "entity"} and key(field[1]) in known and POOL.match(_token(field[2])) and key(field[1]) not in {"health", "hp", "mana", "mp", "stamina"}) or (
+                                card == "item" and key(field[1]) in {"effect", "description", "trait", "passive", "function", "ability", "cost", "costapplied"}) or (
                                 card == "skill" and key(field[1]) == "skillrank") or (
                                 card == "entity" and (key(field[1]) in {"reward", "cost", "costapplied"} or (key(field[1]) in {"effect", "warning"} and re.search(r"[+-]\d+|\b(?:drain|overdraw|cost|burn|pool)\b", field[2], re.I)))):
                             card = ""
@@ -200,7 +201,7 @@ def replay(sheet: dict[str, str], text: str, ranks: list[str]) -> tuple[dict[str
     """Each label takes its last printed value. Events are (kind, label, old, new, offset) with kind
     rise, fall or new; a label printed unparseable stays a System notice and changes nothing."""
     current, events, names = dict(sheet), [], {key(label): label for label in sheet}
-    for label, raw, offset in fields(text):
+    for label, raw, offset in fields(text, set(names)):
         k = key(label)
         if k not in names and k.startswith(("current", "max")) and (base := k[7 if k.startswith("current") else 3:]) in names:
             k = base
