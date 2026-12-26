@@ -119,7 +119,7 @@ def fields(text: str) -> list[tuple[str, str, int]]:
             elif ITEM_CARD.match(inner):
                 card = "" if "|" in inner else "item"
             elif SKILL_INLINE.match(inner) or (KILL_BANNER.search(inner) and not CARD_EXIT.match(inner)):
-                card, block_hero = "skill", block_hero or bool(KILL_BANNER.search(inner))
+                card, block_hero = "" if re.match(r"^\s*(?:notice|note|alert|warning)\s*:", inner, re.I) else "skill", block_hero or bool(KILL_BANNER.search(inner))
             elif re.match(r"^\s*#?\d+[.)]\s+", inner):
                 pass
             else:
