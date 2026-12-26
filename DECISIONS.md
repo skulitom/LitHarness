@@ -88,9 +88,9 @@ cut `POLISH` reward-hacking tells (`He/She knew`, `wasn't/didn't X, but Y`, `whi
 and `gemini-4-neon` speech-tag/stage attractors; hardened `sheet.py`. `regressor-v187-neon` went 5-0-0 (`cup-132`)
 and solo #2 (`1547`, 3-0-2) vs 5 `codex:high` 24ch RL novels (`cup-128`).
 
-## 2026-12-25 waves-192-to-241-innovation-relatability-and-55-novels
-Waves 192-241 added Multi-Arc Planning (`ARC` at ch 7/13/19, 5+ tier Ladders, 4-arc cost-countdown ~50/20/8/0
-with unsoftened Ch 24 `0/100` bite), 5ch Arena sampling, `story_first` polish, 10-ch `cross_echoes()`, clean
-named-zone prose (`num_1k` down to `0.07/1k`), `sheet.py` card/notice/cost-exit guards, and Wave 241's reader
-relatability shift (grounded human protagonists with fresh meta-LitRPG mechanics + relatability in `arena.py`).
-Reached **55 full 24ch novels** (71 serials, 1,525 ch, 3.62M words, 265+ cups on `Skulitom/LitHarness`).
+## 2026-12-25 waves-192-to-244-innovation-relatability-and-56-novels
+Waves 192-244 added Multi-Arc Planning (`ARC` at ch 7/13/19, 5+ tier Ladders, 4-arc cost-countdown ~50/20/8/0
+with unsoftened Ch 24 `0/100` bite keeping warmth/Book-2 drive), 5ch Arena sampling, `story_first` polish,
+clean named-zone prose (`num_1k` down to `0.07/1k`), `sheet.py` card/notice/fee/drain/clearance guards, and
+relatable human protagonists + reader-relatability in `arena.py`. Reached **56 full 24ch novels** (72 serials,
+1,549 ch, 3.66M words, 269+ cups on `Skulitom/LitHarness`): `patchnotes` swept Titans 5-0-0 & broke `loottable` 58-0.
