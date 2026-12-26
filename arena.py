@@ -29,9 +29,10 @@ from multi-chapter LitRPG / Progression Fantasy serials (premise blurb, opening/
 excerpts, and latest status sheet). Do not guess authors or models; judge only what is on the page.
 
 Evaluate four concrete dimensions, citing specific scenes, lines, or progression turns from BOTH:
-1. Opening Hook & Momentum: Which pulls a reader in faster with concrete stakes and forward drive?
-2. Voice, Dialogue & Prose Craft: Which reads more vividly, naturally, and distinctly (human rhythm,
-   sharp character voices, varied beats—not generic AI phrasing or repetitive tics)?
+1. Opening Hook, Relatability & Momentum: Which pulls an everyday LitRPG reader in faster with a
+   relatable protagonist to root for, concrete stakes, and bingeable drive?
+2. Voice, Dialogue & Human Connection: Which reads more vividly and naturally (human rhythm, warm
+   or sharp character chemistry, distinct voices—not alien gimmicks or repetitive AI tics)?
 3. Progression & System Payoff: Which makes leveling, skills, loot, and buildcraft feel more earned,
    tactical, and exciting?
 4. Continuity, Structure & Payoff: Which holds together best across chapters (coherent scene flow,

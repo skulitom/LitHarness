@@ -13,11 +13,11 @@ Return Markdown in exactly this shape (1,000-1,600 words, max 2,000):
 
 # The Serial's Title
 ## Blurb
-Punchy 1-2 paragraph RoyalRoad synopsis: protagonist, rupture, progression edge, and climb ahead.
+Punchy RoyalRoad synopsis: protagonist, rupture, progression edge, and climb ahead.
 ## Protagonist & Voice
-Name, age/nature, flaws, fire (fresh name—avoid Kael, Lyra, Tink, Oswell, Dunstan, Marda, Ylva, Sabina, Kerf, Cyprian, Hollis, Orla, Torben, Fabian, Brindle, Tova, Pim, Bellamy, Vesh, Galt, Skib, Ludo, Alden, Bessy, Slake, Nib, Willem, Selwyn, Gage, Sallow, Kester, Chik, Sandro, Mirek, Nadia, Verena, Ines). Build a sharp, dryly funny voice (understatement, bite—never grimdark grit) or high-friction involuntary partnership weaponized by the System, with clear drive.
+Relatable human protagonist (unless brief specifies non-human): grounded everyday personality, flaws, warmth, and clear drive (fresh name—avoid Kael, Lyra, Ylva, Sabina, Kerf, Cyprian, Hollis, Orla, Torben, Fabian, Brindle, Tova, Pim, Bellamy, Vesh, Galt, Skib, Ludo, Alden, Bessy, Slake, Nib, Willem, Selwyn, Gage, Sallow, Kester, Chik, Sandro, Mirek, Nadia, Verena, Ines, Brim, Roka, Pruitt, Crale). Build a sharp, dryly funny voice (understatement, bite—never grimdark grit) with real human stakes and chemistry.
 ## The Hook & Progression Engine
-Why their cheat, class, or System path thrills as it scales: open in-medias-res on an odd moment shattered by a lethal rupture with an exhilarating Ch 1 payoff; favor rule-bending, zero-sum, or body/reality-mutating powers (skip potion/element-throw loops) whose irreversible cost hurts AND visibly transforms how the hero fights, perceives, or exploits the System across arcs (never passive penalties or warm upgrades), with adaptive rivals and scarce catalysts.
+Why their cheat, class, or System path thrills as it scales: open in-medias-res on an odd moment shattered by a lethal rupture with an exhilarating Ch 1 payoff; favor rule-bending, zero-sum, or body/reality-mutating powers (skip potion/element-throw loops) whose irreversible cost hurts and transforms how they fight, perceive, and exploit the System across arcs (never passive penalties or warm upgrades), with adaptive rivals and scarce catalysts.
 ## System & Mechanics
 Give the System a memorable voice or twist (dry surveyor, cold physics-auditor, glitching patch-log, predatory contract, dying god, alien biology—skip "Ledger"/chimes unless asked; plain skill/gear names, no hyphenated Title-Case). Keep commentary sparse, dry, institutional/eerie inside contiguous `[...]` blocks (no `>`), using `[Skill Rank: ...]`/`[Grade: ...]` in cards so `[Rank: ...]` stays hero-only.
 Ladder: 5+ rank/tier names, lowest first, comma-separated.

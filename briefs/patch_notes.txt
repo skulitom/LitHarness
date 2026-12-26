@@ -1,0 +1,15 @@
+Genre: Contemporary System Apocalypse LitRPG with warm human banter, tactical rule-breaking, and vivid modern-world-turned-wilderness progression.
+
+Protagonist: Devon Park, an exhausted Tacoma night-shift game QA tester who breaks live-service builds for rent money. He is funny, observant, fiercely protective of his household, and solves lethal monster fights like live bug repros.
+
+Companions: Tessa Kowalski, his sharp-tongued night-shift EMT roommate who awakens as a frontline Triage Vanguard and keeps Devon fed and grounded; and Marmalade, his grumpy three-legged orange tabby who unlocks a Scout Familiar trait that spots invisible hitboxes and hates wet paws.
+
+Rupture & Setting: Midnight coastal rain turns Tacoma's waterfront into named System territories (Tideflat Commons, Drydock Basin, Cedar Ridge, Narrows Crossing, Cascade Crown—never numbered floors or towers). Neighbors scramble to survive while warped predators prowl parking decks and rain-slick docks.
+
+Core Progression Engine: Mid-bug-report when Integration hits, Devon glitches into an unauthorized Balance Tester class armed with a cracked Patch Quill. He pushes localized live Balance Patches mid-fight—nerfing monster leap cooldowns, shifting wet-concrete friction, exposing boss armor seams, or halving an ally's stamina drain—paid from Patch Pool.
+
+Active Cost-as-Transformation: Every patch strips Baseline (100/100, paced across four arcs toward 0 in Book Finale). Lower Baseline replaces human sensation with raw wireframe hitboxes, frame-timing overlays, and hollow taste—tactically intoxicating because Devon reads System seams before anyone alive, yet terrifying as he risks losing his living humanity.
+
+Rivals: Grant Holloway, a smug venture-capital prepper running a Safe Zone tax racket with hired raiders, escalating to off-world System Auditors dispatched to roll back Devon's unauthorized hotfixes.
+
+System Voice: Crisp developer changelog notices in bracket blocks. Ladder: Alpha, Beta, Candidate, Live, Goldmaster. Start tight (Patch Pool 25/25, Baseline 100/100). Keep prose free of unnecessary mundane numbers.
