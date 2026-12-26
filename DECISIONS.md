@@ -88,9 +88,9 @@ cut `POLISH` reward-hacking tells (`He/She knew`, `wasn't/didn't X, but Y`, `whi
 and `gemini-4-neon` speech-tag/stage attractors; hardened `sheet.py`. `regressor-v187-neon` went 5-0-0 (`cup-132`)
 and solo #2 (`1547`, 3-0-2) vs 5 `codex:high` 24ch RL novels (`cup-128`).
 
-## 2026-12-25 waves-192-to-249-innovation-relatability-and-59-novels
-Waves 192-249 added Multi-Arc Planning (`ARC` at ch 7/13/19, 5+ tier Ladders, 4-arc cost-countdown ~50/20/8/0
-with unsoftened Ch 24 `0/100` bite keeping warmth/Book-2 drive, no free Rank-up refills), 5ch Arena sampling,
-clean named-zone prose (`waymark` `0.03/1k`, 23/24 zeroes), `sheet.py` card/known-hero-pool exits, and
-relatable human protagonists + reader-relatability in `arena.py`. Reached **59 full 24ch novels** (75 serials,
-1,621 ch, 3.80M words, 278+ cups on `Skulitom/LitHarness`): `cup-279` (100% cons, 50% Slot-A) #1 `skillgraft` 46-0 / #2 `statusflip`.
+## 2026-12-25 waves-192-to-250-60-novels-and-10k-arena-matches
+Waves 192-250 built Multi-Arc Planning (`ARC` ch 7/13/19, 5+ tier Ladders, 4-arc cost-countdown ~50/20/8/0
+keeping warmth/Book-2 drive, no free Rank-up refills), 5ch Arena sampling, clean named-zone prose (`waymark`
+`0.03/1k`, 23/24 zeroes), `sheet.py` known-hero-pool exits, and relatable human protagonists + reader-relatability
+in `arena.py`. Hit **60 full 24ch novels** (76 serials, 1,645 ch, **3.85M words**, **281 cups / 10,060 matches** on
+`Skulitom/LitHarness`): `cup-282` (100% cons, 50% Slot-A) #1 `partybroker` `22-0` / #2 `skillgraft` / #3 `statusflip`!
