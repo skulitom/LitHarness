@@ -36,13 +36,13 @@ NOTICE_KEYS = frozenset(
     "experience xp requirement requirements condition source harvest contribution prey preygrade preyovercome breakthrough breakthroughachieved "
     "titlebenefit disputeresolved skilltaken promotion rankup temporaryclaim skillimpression humanallocation "
     "streetroute escortdesignationrequired streetpassage currentskillretained skillsafterinstallation "
-    "storedmana storedcharge storedenergy uses contestants originworld docket clause case policy voucher scale".split())
+    "storedmana storedcharge storedenergy uses contestants originworld docket clause case policy voucher scale clearance".split())
 NOTICE_SUFFIX = tuple(
     "cost required remaining remainingthiscontest awarded gained available anchored cleared claimed complete "
     "completed resolved reached locked triggered activated detected breached reduced increased restored decreased "
     "updated recovery stabilized breakthrough durability surging spiking rising falling ascended expanded extended "
     "upgraded evolved elimination eliminations threatgrade threatrank consumed absorbed regenerated recovered "
-    "replenished refilled surviving opened compatibility attached records population earned spent expended initiated skillrank skilllevel household bid increase decrease credited elapsed custody full broken applied leverage drained claimants burn siphoned expenditure penalty surcharge scaled".split())
+    "replenished refilled surviving opened compatibility attached records population earned spent expended initiated skillrank skilllevel household bid increase decrease credited elapsed custody full broken applied leverage drain drained claimants burn siphoned expenditure penalty surcharge scaled".split())
 CAP = 24
 
 
