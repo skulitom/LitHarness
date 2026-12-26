@@ -42,7 +42,7 @@ NOTICE_SUFFIX = tuple(
     "completed resolved reached locked triggered activated detected breached reduced increased restored decreased "
     "updated recovery stabilized breakthrough durability surging spiking rising falling ascended expanded extended "
     "upgraded evolved elimination eliminations threatgrade threatrank consumed absorbed regenerated recovered "
-    "replenished refilled surviving opened compatibility attached records population earned spent expended initiated skillrank skilllevel household bid increase decrease credited elapsed custody full broken applied leverage drain drained claimants burn siphoned expenditure penalty surcharge scaled".split())
+    "replenished refilled surviving opened compatibility attached records population earned spent expended initiated skillrank skilllevel household bid increase decrease credited elapsed custody full broken applied leverage drain drained claimants burn siphoned expenditure penalty surcharge scaled value".split())
 CAP = 24
 
 
@@ -146,7 +146,7 @@ def fields(text: str) -> list[tuple[str, str, int]]:
                             card = "entity"
                         if (card == "item" and key(field[1]) in {"effect", "description", "trait", "passive", "function", "ability", "cost", "costapplied"}) or (
                                 card == "skill" and key(field[1]) == "skillrank") or (
-                                card == "entity" and (key(field[1]) in {"reward", "cost", "costapplied"} or (key(field[1]) == "effect" and re.search(r"[+-]\d+", field[2])))):
+                                card == "entity" and (key(field[1]) in {"reward", "cost", "costapplied"} or (key(field[1]) in {"effect", "warning"} and re.search(r"[+-]\d+|\b(?:drain|overdraw|cost|burn|pool)\b", field[2], re.I)))):
                             card = ""
                         if card == "skill" and (key(field[1]) != "rank" or re.search(r"->|→|=>", field[2])) and not is_notice(field[1]):
                             card = ""
