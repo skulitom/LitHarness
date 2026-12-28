@@ -157,3 +157,4 @@ class SheetTests(unittest.TestCase):
         self.assertEqual(sheet.replay({"Rank": "Flywheel"}, "[ADVANCEMENT LOGGED: Governor]\n[Rank: Governor]\n", ["Flywheel", "Governor"])[0], {"Rank": "Governor"})
         self.assertEqual(sheet.replay({"Rank": "Temper"}, "[Skill Rank (Hostile Respec): Keystone]\n[Rank: Keystone]\n", ["Temper", "Keystone"])[0], {"Rank": "Keystone"})
         self.assertEqual(sheet.replay({"Rank": "Baste", "Thread Pool": "2/30"}, "[Seam-Tag Ledger // Threshold Cleared]\n[Rank: Stitch]\n[Thread Pool: 2/55]\n", ["Baste", "Stitch"])[0], {"Rank": "Stitch", "Thread Pool": "2/55"})
+        self.assertEqual(sheet.replay({"Rank": "Planed", "Draw": "9"}, "[Target Load: Joined]\n[Draw: 10]\n", ["Planed", "Joined"])[0], {"Rank": "Planed", "Draw": "10"})
