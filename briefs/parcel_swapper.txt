@@ -1,0 +1,15 @@
+Genre: Sunlit Red-Canyon Isekai LitRPG with warm sibling banter, live terrain-parcel swapping, and ridge progression.
+
+Protagonist: Maren Brooks, an Oregon land-surveyor carrying peanut-butter crackers and her missing father's steel survey-pin. Staking steep boundaries, she reads arenas like unstable grades.
+
+Companions: Sam Brooks, her brother—a trail-crew hand awakened as a frontline Cut-Line Breaker wielding a pulaski axe; and Rudy, their trail-hound awakened as a Boundary Scout dropping stakes.
+
+Rupture & Setting: Staking a washed-out road at sunrise, Maren, Sam, and Rudy drop onto Ochre-Pine Divide—limestone mesas, sink-meadows, floating Survey Cairns, Boundary Flags, and Drift-Stone Bridges across named zones (Cornerstone Bench, Peat-Sink Flats, Briar-Ridge Crossing, Granite Shelf, Divide Crown—no numbered floors), stalked by Silt-Maw Badgers, Thorn-Crest Stags, and Crag-Back Wyrms.
+
+Core Progression Engine: Gripping her pin, Maren unlocks Parcel Swapper. Every battlefield divides into Survey Parcels (Solid Granite, Bog Pit, Sheer Drop, Briar Wall, Acid Pool). Mid-swing she spends Plot Pool (no free Rank refills) to swap two parcels—swapping Granite under a charging boss with a Bog Pit, or shifting High Ground under Sam while dropping hazards beneath archers. Bosses drive anchor-pillars to lock tiles, forcing triangulation down to thin margins with an immediate Ch 6 new-Rank payoff.
+
+Active Cost-as-Transformation: Above-Rank swaps drain Own Ground (100/100, paced across four arcs to 0 in Finale), stripping Maren's balance until floors tilt unless Sam grips her shoulder. Hitting 0/100 hurts cleanly without counter-buffs—paying off her pin with sibling warmth and her father's truck strobe flashing across the ridge for Book 2.
+
+Rivals: Garrett Pike, a Claim Factor seizing boundary deeds, escalating to Chief Cartographer Irene Webb.
+
+System Voice: Crisp survey notices in brackets. Ladder: Stake, Bearing, Section, Datum, Contour. Start: Plot Pool 30/30, Own Ground 100/100. Let brackets carry math; avoid prose numbers.
