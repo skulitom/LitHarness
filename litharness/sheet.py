@@ -23,8 +23,8 @@ ITEM_CARD = re.compile(
     r"(?:artifact|relic|trophy|item|catalyst|consumable|weapon|armor|armour|equipment)"
     r"(?!\s+(?:consumed|absorbed|used|activated|bound|equipped|updated|retained|recognized|accepted|claimed|verified|destroyed|shattered|broken|fractured|lost|expended|audit|audited|harvested|logged|acquired|seated)\b))\b", re.I)
 CARD_EXIT = re.compile(
-    r"^\s*(?:status|character|sheet|rank\s+(?:breakthrough|up|promotion|advancement|ascension)\b|"
-    r"(?:[a-z]+\s+){0,2}(?:trial|quest|contest|bout|duel)(?:\s+[a-z]+)?\s+(?:complete|completed|cleared|passed|won))\b", re.I)
+    r"(?:^\s*(?:status|character|sheet|rank\s+(?:breakthrough|up|promotion|advancement|ascension)\b|"
+    r"(?:[a-z]+\s+){0,2}(?:trial|quest|contest|bout|duel)(?:\s+[a-z]+)?\s+(?:complete|completed|cleared|passed|won))|\b(?:threshold|milestone|stage)\s+(?:complete|completed|cleared|passed|won))\b", re.I)
 HERO_PROGRESS = re.compile(r"^\s*(?:level(?:\s+(?:up|gained))?|unspent\s+points?)\s*:", re.I)
 LEVEL_BANNER = re.compile(r"(?:^\s*|[-—–;]\s*)level\s+up\b.*(?:\blevel\s+|(?:->|→|=>|:)\s*)(\d+)\b", re.I)
 RANK_BANNER = re.compile(
@@ -118,7 +118,7 @@ def fields(text: str, known: set[str] | frozenset[str] = frozenset()) -> list[tu
                 card = "entity"
             elif ITEM_CARD.match(inner):
                 card = "" if "|" in inner else "item"
-            elif SKILL_INLINE.match(inner) or (KILL_BANNER.search(inner) and not CARD_EXIT.match(inner)):
+            elif SKILL_INLINE.match(inner) or (KILL_BANNER.search(inner) and not CARD_EXIT.search(inner)):
                 card, block_hero = "" if re.match(r"^\s*(?:notice|note|alert|warning)\s*:", inner, re.I) else "skill", block_hero or bool(KILL_BANNER.search(inner))
             elif re.match(r"^\s*#?\d+[.)]\s+", inner):
                 pass
@@ -135,7 +135,7 @@ def fields(text: str, known: set[str] | frozenset[str] = frozenset()) -> list[tu
                         for item in re.split(r"\s*[,;]\s*", upd[1]):
                             if (pair := STAT_ITEM.match(item.strip())) and not is_notice(pair[1]):
                                 out.append((pair[1].strip(), pair[2], offset))
-                    elif CARD_EXIT.match(part) or (card == "item" and HERO_PROGRESS.match(part)):
+                    elif CARD_EXIT.search(part) or (card == "item" and HERO_PROGRESS.match(part)):
                         card, block_hero = "", True
                         if (field := FIELD.match(part)) and not is_notice(field[1]):
                             out.append((field[1], field[2], offset))
