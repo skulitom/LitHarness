@@ -160,3 +160,4 @@ class SheetTests(unittest.TestCase):
         self.assertEqual(sheet.replay({"Rank": "Planed", "Draw": "9"}, "[Target Load: Joined]\n[Draw: 10]\n", ["Planed", "Joined"])[0], {"Rank": "Planed", "Draw": "10"})
         self.assertEqual(sheet.replay({"Own Name": "100/100", "Favor Pool": "8/30"}, "[Tether aborted. Favor lost: 4]\n[Debt Collector | Own Name: 58/100]\n[Favor Pool: 12/30]\n", RANKS)[0], {"Own Name": "100/100", "Favor Pool": "12/30"})
         self.assertEqual(sheet.replay({"Rank": "Tap"}, "[RANK ADVANCE: FUSE]\n[Rank: Fuse]\n", ["Tap", "Fuse"])[0], {"Rank": "Fuse"})
+        self.assertEqual(sheet.replay({"Rank": "Bearing"}, "[Rank Advanced: Section]\n[Rank: Section]\n", ["Bearing", "Section"])[0], {"Rank": "Section"})
