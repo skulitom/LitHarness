@@ -42,7 +42,7 @@ NOTICE_SUFFIX = tuple(
     "completed resolved reached locked triggered activated detected breached reduced increased restored decreased "
     "updated recovery stabilized breakthrough durability surging spiking rising falling ascended expanded extended "
     "upgraded evolved elimination eliminations threatgrade threatrank consumed absorbed regenerated recovered "
-    "replenished refilled surviving opened compatibility attached records population earned spent expended initiated skillrank skilllevel household bid increase decrease credited elapsed custody full broken applied leverage drain drained claimants burn siphoned expenditure penalty surcharge scaled value fee logged".split())
+    "replenished refilled surviving opened compatibility attached records population earned spent expended initiated skillrank skilllevel household bid increase decrease credited elapsed custody full broken applied leverage drain drained claimants burn siphoned expenditure penalty surcharge scaled value fee logged lost".split())
 CAP = 24
 
 
@@ -53,7 +53,7 @@ def key(label: str) -> str:
 def is_notice(label: str) -> bool:
     k = key(label)
     return (k in NOTICE_KEYS or k.startswith(("recommended", "skillrank", "target")) or k.endswith(NOTICE_SUFFIX)
-            or (k != "strain" and k.endswith("strain"))
+            or (k != "strain" and k.endswith("strain")) or "." in label
             or bool(re.search(r"\b(?:cost|award)\b", label, re.I)) or len(label) > 32 or len(label.split()) > 4)
 
 
@@ -156,6 +156,8 @@ def fields(text: str, known: set[str] | frozenset[str] = frozenset()) -> list[tu
                         if not card and not is_notice(lbl):
                             out.append((lbl, field[2], offset))
                     elif not card:
+                        if "|" in inner:
+                            break
                         block_bare = True
         offset += len(line)
     return out
