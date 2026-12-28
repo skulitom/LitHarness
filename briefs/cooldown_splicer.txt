@@ -1,0 +1,15 @@
+Genre: Sunlit Alpine Frost-Ridge Isekai LitRPG with warm twin-sibling banter, live cooldown-timer swapping, and mountain-gorge progression.
+
+Protagonist: Gabe Kowalski, a steady Appalachian rural storm lineman carrying salted peanuts and his late grandfather's cracked stopwatch. Trained on energized lines, he reads boss windups like overloaded breakers ready to trip.
+
+Companions: Maya Kowalski, his twin sister—a volunteer wildfire EMT awakened as a frontline Pike-Pole Medic wielding a hooked rescue pole; and Diesel, their stout cattle dog awakened as a Relay Runner darting between arcs.
+
+Rupture & Setting: Restoring an iced feeder pole in an Ohio blizzard, Gabe, Maya, and Diesel drop onto Glass-Pine Ridge—frost-crags, glacial wind-chutes, Singing Pylons, Drift-Wire Gondolas, and Wind-Chime Cairns across named zones (Substation Shelf, Hoarfrost Pass, Crowfoot Gorge, Thunderhead Bench, Crown-Wire Peak—no numbered floors), stalked by Arc-Horn Ibex, Sleet-Fang Lynxes, and Storm-Bull Wyverns.
+
+Core Progression Engine: Gripping his grandfather's stopwatch, Gabe unlocks Cooldown Splicer. Every skill, roar, and ultimate ticks on a visible Cooldown Bar. Mid-swing he spends Relay Pool (no free Rank refills) to swap, stall, or short-circuit Cooldown Timers—slapping Maya's long ward cooldown onto a boss's slam while resetting her ward ready, or splicing enemy timers into overload. Bosses purge locks, forcing lean load-shedding counterplay down to thin margins.
+
+Active Cost-as-Transformation: Above-Rank splices drain Own Tempo (100/100, paced across four arcs to 0 in Finale), stripping Gabe's sense of time until he relies on Maya's wrist-pulse. Hitting 0/100 hurts cleanly without counter-buffs—paying off his stopwatch with sibling warmth and his grandfather's truck airhorn echoing across the ridge for Book 2.
+
+Rivals: Harlan Cross, a Grid Collector hoarding rapid-reset relays, escalating to Chief Dispatcher Ingrid Voss.
+
+System Voice: Crisp utility notices in brackets. Ladder: Tap, Fuse, Breaker, Busbar, Mainline. Start: Relay Pool 30/30, Own Tempo 100/100. Avoid unnecessary numbers.
