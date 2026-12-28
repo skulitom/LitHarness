@@ -1,0 +1,15 @@
+Genre: Sunlit Wind-Arch Chasm Isekai LitRPG with warm sibling banter, live hitbox and collision-frame shifting, and sky-span progression.
+
+Protagonist: Benny Sato, a dry Seattle bridge rigger carrying barley tea and his mother's steel plumb-bob. Used to tight crane clearances, he reads monster lunges like swinging loads.
+
+Companions: Chloe Sato, his sister—a marine welder awakened as a frontline Arc-Cleaver Striker wielding a pry-axe; and Puddles, their basset hound awakened as a Low-Clearance Tracker nosing enemies off balance.
+
+Rupture & Setting: Checking a suspension cable above Puget Sound, Benny, Chloe, and Puddles drop onto Amber-Salt Span—ochre wind-arches, emerald fog-chasms, floating Plumb-Weight Monoliths, Sky-Harp Cables, and Cloud-Dock Piers across named zones (Clearance Bench, Wind-Arch Crossing, Shear-Wall Reach, Span-Head Shoals, Horizon Anchor—no numbered floors), stalked by Blade-Wing Condors, Vault-Jaw Monitors, and Rift-Ram Goliaths.
+
+Core Progression Engine: Gripping his mother's plumb-bob, Benny unlocks Hitbox Architect. Every blade, shield, and boss projects a Collision Frame. Mid-swing he spends Frame Pool (no free Rank refills) to shrink, detach, or shift Frames—thinning an enemy cleaver's hitbox so Chloe steps through untouched, or detaching a boss's weak-spot hurtbox onto bare stone beside Chloe's pry-axe. Bosses recalibrate frames mid-fight, forcing lean rigging geometry down to thin margins.
+
+Active Cost-as-Transformation: Above-Rank shifts drain Own Margin (100/100, paced across four arcs to 0 in Finale), thinning Benny's sense of edge until he relies on Chloe's shoulder to stay grounded. Hitting 0/100 hurts cleanly without counter-buffs—paying off his plumb-bob with sibling warmth and their Puget Sound ferry's foghorn echoing across the chasm for Book 2.
+
+Rivals: Warren Holt, a Span Collector seizing clearance deeds, escalating to Chief Surveyor Sylvia Crane.
+
+System Voice: Crisp rigging notices in brackets. Ladder: Plumb, Level, True, Square, Span. Start: Frame Pool 30/30, Own Margin 100/100. Avoid unnecessary numbers.

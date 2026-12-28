@@ -88,10 +88,10 @@ cut `POLISH` reward-hacking tells (`He/She knew`, `wasn't/didn't X, but Y`, `whi
 and `gemini-4-neon` speech-tag/stage attractors; hardened `sheet.py`. `regressor-v187-neon` went 5-0-0 (`cup-132`)
 and solo #2 (`1547`, 3-0-2) vs 5 `codex:high` 24ch RL novels (`cup-128`).
 
-## 2026-12-28 waves-192-to-259-4m-words-65-novels
-Waves 192-259 built Multi-Arc Planning (`ARC` ch 7/13/19, 5+ tier Ladders, 4-arc cost-countdown ~50/20/8/0
+## 2026-12-28 waves-192-to-261-4m-words-66-novels
+Waves 192-261 built Multi-Arc Planning (`ARC` ch 7/13/19, 5+ tier Ladders, 4-arc cost-countdown ~50/20/8/0
 keeping warmth/Book-2 drive, no free Rank-up refills), 5ch Arena sampling, clean named-zone prose (`waymark`
-`0.03/1k`, `recipehack` `0.14/1k`), `sheet.py` known-hero-pool/threshold-cleared/target*/pipe-entity/lost exits,
+`0.03/1k`, `recipehack` `0.14/1k`), `sheet.py` known-hero-pool/threshold-cleared/target*/pipe-entity/rank-advance exits,
 relatable human protagonists + relatability in `arena.py`, and `--words 1850` RoyalRoad-length serials. Surpassed
-**4.12M published words** (**65 full 24ch novels**, 81 serials, 1,765 ch, **4,125,667w**, **296 cups / 10,630 matches**,
-`leaks=0`): `phasemech` (`1865` `6-0-0`), `affixswap` (`1826` 6ch), `rephack` (`1665` Co-#2), **10 straight `10-0` (`100-0`!) RL Gauntlets**.
+**4.18M published words** (**66 full 24ch novels**, 82 serials, 1,789 ch, **4,185,262w**, **Historic `cup-300` / 10,744 matches**,
+`leaks=0`): `phasemech` (`1770`), `cooldown` (`1851` 6ch `6-0-0`, `#2` undefeated `cup-300`), `rephack`, **11 straight `10-0` (`110-0`!) RL Gauntlets**.
