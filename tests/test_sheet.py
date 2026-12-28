@@ -155,3 +155,4 @@ class SheetTests(unittest.TestCase):
         self.assertEqual(sheet.replay({"Baseline": "2/100"}, "[Irreversible Fee: Remaining Baseline (2/100 -> 0/100)]\n[Baseline: 0/100]\n", RANKS)[0], {"Baseline": "0/100"})
         self.assertEqual(sheet.replay({"Sap Pool": "50/120", "Living Pulse": "50/100"}, "[Target: Sap Leech — Siphon]\n[Target Grade: Crown]\n[Sap Pool: 30/120]\n[Living Pulse: 20/100]\n", RANKS)[0], {"Sap Pool": "30/120", "Living Pulse": "20/100"})
         self.assertEqual(sheet.replay({"Rank": "Flywheel"}, "[ADVANCEMENT LOGGED: Governor]\n[Rank: Governor]\n", ["Flywheel", "Governor"])[0], {"Rank": "Governor"})
+        self.assertEqual(sheet.replay({"Rank": "Temper"}, "[Skill Rank (Hostile Respec): Keystone]\n[Rank: Keystone]\n", ["Temper", "Keystone"])[0], {"Rank": "Keystone"})

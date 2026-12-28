@@ -88,9 +88,9 @@ cut `POLISH` reward-hacking tells (`He/She knew`, `wasn't/didn't X, but Y`, `whi
 and `gemini-4-neon` speech-tag/stage attractors; hardened `sheet.py`. `regressor-v187-neon` went 5-0-0 (`cup-132`)
 and solo #2 (`1547`, 3-0-2) vs 5 `codex:high` 24ch RL novels (`cup-128`).
 
-## 2026-12-28 waves-192-to-252-61-novels-and-relatable-human-sweep
-Waves 192-252 built Multi-Arc Planning (`ARC` ch 7/13/19, 5+ tier Ladders, 4-arc cost-countdown ~50/20/8/0
+## 2026-12-28 waves-192-to-253-62-novels-toward-4m-words
+Waves 192-253 built Multi-Arc Planning (`ARC` ch 7/13/19, 5+ tier Ladders, 4-arc cost-countdown ~50/20/8/0
 keeping warmth/Book-2 drive, no free Rank-up refills), 5ch Arena sampling, clean named-zone prose (`waymark`
-`0.03/1k`), `sheet.py` known-hero-pool & logged exits, and relatable human protagonists + relatability in
-`arena.py`. Hit **61 full 24ch novels** (77 serials, 1,669 ch, **3.90M words**, **284 cups / 10,174 matches**):
-3 straight `100%`-cons / `50%`-Slot-A cups (`cup-285` #1 `phasemech` 22-0 & 48/48 RR, #2 `partybroker`, #3 `skillgraft`).
+`0.03/1k`), `sheet.py` known-hero-pool/logged/skillrank exits, and relatable human protagonists + relatability
+in `arena.py`. Hit **62 full 24ch novels** (78 serials, 1,693 ch, **3.94M words**, **287 cups / 10,288 matches**):
+`phasemech` `34-0` (`1861`), `liverespec` `#1` 6ch / `#3` 24ch, and 7 straight `10-0` RL Titans Gauntlets.
