@@ -166,3 +166,4 @@ class SheetTests(unittest.TestCase):
         self.assertEqual(sheet.replay({"Own Heat": "20/100"}, "[Forced Siphon Bleed: 8/100]\n[Own Heat: 8/100]\n", RANKS)[0], {"Own Heat": "8/100"})
         self.assertEqual(sheet.replay({"Rank": "Silver"}, "[Rank: Gold — Vessel Capacity Preserved]\n", RANKS)[0], {"Rank": "Gold"})
         self.assertEqual(sheet.replay({"Leverage": "12"}, "[Bid Leverage: 4]\n[Leverage: 13]\n", RANKS)[0], {"Leverage": "13"})
+        self.assertEqual(sheet.replay({"Rank": "Bronze"}, "[Authority: Gold]\n[Rank: Silver]\n", RANKS)[0], {"Rank": "Silver"})
