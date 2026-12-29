@@ -163,3 +163,4 @@ class SheetTests(unittest.TestCase):
         self.assertEqual(sheet.replay({"Rank": "Bearing"}, "[Rank Advanced: Section]\n[Rank: Section]\n", ["Bearing", "Section"])[0], {"Rank": "Section"})
         self.assertEqual(sheet.replay({"Rank": "Note", "Grit": "8"}, "[Ward Grade: Measure]\n[Grit: 9]\n", ["Note", "Measure"])[0], {"Rank": "Note", "Grit": "9"})
         self.assertEqual(sheet.replay({"Nerve": "12"}, "[Target: Intake Pin]\n\n[STAT ADVANCEMENT]\n[Nerve: 13]\n", RANKS)[0], {"Nerve": "13"})
+        self.assertEqual(sheet.replay({"Own Heat": "20/100"}, "[Forced Siphon Bleed: 8/100]\n[Own Heat: 8/100]\n", RANKS)[0], {"Own Heat": "8/100"})
