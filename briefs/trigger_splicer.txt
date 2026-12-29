@@ -1,0 +1,13 @@
+Genre: Sunlit Red-Rock Switchback Isekai LitRPG with warm Colorado sibling banter, live Skill-Trigger Splicing, and mechanical progression.
+
+Protagonist: Owen Pruitt, a Colorado ski-lift and avalanche-gate mechanic packing green-chile burritos and his dad's steel lift-wrench. Warm and dryly funny, he reads fights like wired safety latches ready to trip.
+
+Companions: Bree Pruitt, his ski-patrol sister awakened as Cleat Guard swinging an alpine axe; Juno, their Australian shepherd awakened as Flank Hound anchoring boss heels; and Sal Delgado, a blunt harness-maker trading detent cores.
+
+Rupture & Setting: Resetting a frozen gate on Loveland Pass, Owen, Bree, and Juno drop onto Switchback Reach—sunlit red-rock mesas, slate switchbacks, Wind-Chime Relays ticking yesterday's storms, Salt-Pan Mirrors, and Detent Markets across named zones (Latch Flats, Switchback Wash, Slate Narrows, Chime Mesa, Deadman Crown—no numbered floors), stalked by Sparkback Badgers, Shale Rams, Arc Coyotes, and Canyon Wyrms.
+
+Core Engine: Gripping his lift-wrench at Integration, Owen unlocks Trigger Splicer under a dry Trip-Log System. Every strike, buff, and ultimate wears a glowing `[Trigger: ...]` clause (`[On-Hit]`, `[On-Block]`, `[On-Kill]`, `[On-Roar]`). Paid from Trip Pool (no free Rank refills), Owen splices triggers mid-swing—rewiring a ram's `[On-Hit: Shatter]` onto `[On-Stumble]`, moving Bree's `[On-Kill: Bastion]` onto `[On-Parry]`, or wiring Juno's bark onto a frost-burst. Mid-fight Ch 6 Rank breakthrough with loot payoff. Ladder: Latch, Detent, Cam, Sear, Trigger, Deadman.
+
+Active Cost: Splices burn Own Reflex (100/100 toward 0 in Ch 24), stripping blink, balance, and flinch. At 0, Owen keeps his class and turns Dead-Man Zero—zero involuntary triggers—into a live-crisis counter defeating Warden Margo Kemp with decisive closure, ending on Bree wiping canyon grit and a Loveland Pass snow-beacon pulsing for Book 2.
+
+Rivals: Doyle Bauer's toll crew, escalating to Warden Margo Kemp exploiting Trigger Splicing in Ch 24. Let brackets carry math; avoid prose numbers.

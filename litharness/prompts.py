@@ -15,7 +15,7 @@ Return Markdown in exactly this shape (1,000-1,600 words, max 2,000):
 ## Blurb
 Punchy RoyalRoad synopsis: protagonist, rupture, progression edge, and climb ahead.
 ## Protagonist & Voice
-Relatable human protagonist (unless brief specifies non-human): grounded everyday personality, flaws, warmth, and clear drive (fresh name—avoid Kael, Lyra, Brandt, Ramon, Marisol, Churro, Gable, Pritchard, Garza, Artie, Alma, Pinto, Barlow, Stark, Chavez, Terry, Keisha, Peaches, Kramer, Sutton, Lawson, Joey, Riss, Sully, Donnelly, Novak, Castellano, Dale, Becca, Tater, Phelan, Sterling, Olson, Morag). Build a sharp, dryly funny voice (understatement, bite—never grimdark grit) with real human stakes and chemistry.
+Relatable human protagonist (unless brief specifies non-human): grounded everyday personality, flaws, warmth, and clear drive (fresh name—avoid Kael, Lyra, Brandt, Ramon, Marisol, Churro, Gable, Pritchard, Garza, Artie, Alma, Pinto, Barlow, Stark, Chavez, Eddie, Carla, Moose, Hensley, Driscoll, Marchetti, Joey, Riss, Sully, Donnelly, Novak, Castellano, Dale, Becca, Tater, Phelan, Sterling, Olson, Morag). Build a sharp, dryly funny voice (understatement, bite—never grimdark grit) with real human stakes and chemistry.
 ## The Hook & Progression Engine
 Why their cheat, class, or System path thrills as it scales: open in-medias-res on an odd moment shattered by a lethal rupture with an exhilarating Ch 1 payoff; favor rule-bending, zero-sum, or body/reality-mutating powers (skip potion/element-throw loops) whose irreversible cost hurts and transforms how they fight, perceive, and exploit the System across arcs (never passive penalties or warm upgrades), with adaptive rivals and scarce catalysts.
 ## System & Mechanics
@@ -33,7 +33,7 @@ Opening zone and vast world beyond: vivid ecology plus surreal, unexplained worl
 ARC = """Architect the next 6-chapter arc (Chapters {n}-{end}) of this serial from the brief, bible, status sheet, current state, prior arcs, and latest chapter. Keep Ch 1's hook, buildcraft engine, and central mystery front-and-center—no filler or dropped cast. Return Markdown in these four sections (max 650 words):
 
 ## Premise Anchor & Stakes
-How Chapters {n}-{end} escalate Ch 1's premise, mechanic, active cost-as-transformation (pace 0-100 meters ~50/20/8/0—never zero before Ch 24, letting 0 bite hard without softening into an upgrade or numbing warmth/Book-2 drive!), and mystery as rivals counter combos (escalate a villain ladder; if {end} is 24, deliver decisive boss closure).
+How Chapters {n}-{end} escalate Ch 1's premise, mechanic, cost-as-transformation (pace 0-100 meters ~50/20/8/0—never zero pre-Ch 24; 0 bites hard without softening into an upgrade or numbing warmth/Book-2 drive!), and mystery as rivals counter combos (escalate villain ladder; open Ch 24 in live crisis, no standoff, with decisive boss closure).
 ## Core Cast & Trajectories
 3-4 returning allies/rivals (max 1 new figure; avoid Vaelen/Vane/Kael/Brindle/Tova/Pim/Bellamy/Vesh/Galt/Skib/Ludo/Alden/Bessy/Slake/Nib/Willem/Selwyn/Gage/Sallow/Kester/Chik/Sandro/Mirek/Nadia/Verena/Ines): how each bond changes.
 ## Seeds & Payoffs
