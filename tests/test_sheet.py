@@ -167,3 +167,4 @@ class SheetTests(unittest.TestCase):
         self.assertEqual(sheet.replay({"Rank": "Silver"}, "[Rank: Gold — Vessel Capacity Preserved]\n", RANKS)[0], {"Rank": "Gold"})
         self.assertEqual(sheet.replay({"Leverage": "12"}, "[Bid Leverage: 4]\n[Leverage: 13]\n", RANKS)[0], {"Leverage": "13"})
         self.assertEqual(sheet.replay({"Rank": "Bronze"}, "[Authority: Gold]\n[Rank: Silver]\n", RANKS)[0], {"Rank": "Silver"})
+        self.assertEqual(sheet.replay({"Ante Pool": "50/50"}, "[Ante Tithe Deducted: 10]\n[Ante Pool: 40/50]\n", RANKS)[0], {"Ante Pool": "40/50"})
