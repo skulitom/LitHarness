@@ -169,3 +169,4 @@ class SheetTests(unittest.TestCase):
         self.assertEqual(sheet.replay({"Rank": "Bronze"}, "[Authority: Gold]\n[Rank: Silver]\n", RANKS)[0], {"Rank": "Silver"})
         self.assertEqual(sheet.replay({"Ante Pool": "50/50"}, "[Ante Tithe Deducted: 10]\n[Ante Pool: 40/50]\n", RANKS)[0], {"Ante Pool": "40/50"})
         self.assertEqual(sheet.replay({"Tally Pool": "45/45", "Own Count": "100/100"}, "[Dive Charges: 0/2]\n[Carapace Stacks: 1/4]\n[Charge Momentum: 2/3]\n[Fury: 6/4]\n[Carapace: 4/3]\n[Own Count threshold crossed: 60/100]\n[Tally Pool: 38/65]\n[Own Count: 60/100]\n", RANKS)[0], {"Tally Pool": "38/65", "Own Count": "60/100"})
+        self.assertEqual(sheet.replay({"Tally Pool": "65/65"}, "[Clamp: 2/1]\n[Transit Ward: 1/1]\n[Wax Seal: 2/2]\n[Load Tension: 2/3]\n[Brace: 2/2]\n[Docket Tithe paid: 12]\n[Tally Pool: 16/90]\n", RANKS)[0], {"Tally Pool": "16/90"})

@@ -42,7 +42,7 @@ NOTICE_SUFFIX = tuple(
     "completed resolved reached locked triggered activated detected breached reduced increased restored decreased "
     "updated recovery stabilized breakthrough durability surging spiking rising falling ascended expanded extended "
     "upgraded evolved elimination eliminations threatgrade threatrank consumed absorbed regenerated recovered "
-    "replenished refilled surviving opened compatibility attached records population earned spent expended initiated skillrank skilllevel household bid increase decrease credited elapsed custody full broken applied drain drained claimants burn siphoned expenditure penalty surcharge scaled value fee logged lost grade bleed deducted stacks charges crossed".split())
+    "replenished refilled surviving opened compatibility attached records population earned spent expended initiated skillrank skilllevel household bid increase decrease credited elapsed custody full broken applied drain drained claimants burn siphoned expenditure penalty surcharge scaled value fee logged lost grade bleed deducted stacks charges crossed paid".split())
 CAP = 24
 
 
@@ -213,18 +213,18 @@ def replay(sheet: dict[str, str], text: str, ranks: list[str]) -> tuple[dict[str
             if prev is not None and prev[1] is not None:
                 continue
             raw = str((prev[0] if prev is not None else 0) + int(m[1]))
-        now = order(raw, ranks)
-        if now is None:
+        parsed = value(raw, ranks)
+        if parsed is None:
             continue
-        if k not in names and (re.match(r"^(?:ally|companion|second|rival|npc|warden|captain)\b", label, re.I)
-                               or (re.search(r"[—–]\s*[A-Za-z]", raw) and not re.search(r"(?:->|→|=>)", raw))):
+        now = parsed[0] if parsed[1] is None else parsed[1]
+        if k not in names and (re.match(r"^(?:ally|companion|second|rival|npc|warden|captain)\b", label, re.I) or (re.search(r"[—–]\s*[A-Za-z]", raw) and not re.search(r"(?:->|→|=>)", raw)) or (parsed[1] is not None and (parsed[0] > parsed[1] or (parsed[1] <= 5 and not re.search(r"(?:slots?|bonds?|seats?|pool|\bload\s*$)", label, re.I))))):
             continue
         name = names.setdefault(k, label)
         before = order(current[name], ranks) if name in current else None
         # Ignore isolated enemy-appraisal rank flashes jumping >2 Ladder tiers (e.g. Spark -> Apex).
         if ranks and key(_token(raw)) in {key(r) for r in ranks} and before is not None and abs(now - before) > 2:
             continue
-        parsed, prev_v = value(raw, ranks), value(current[name], ranks) if name in current else None
+        prev_v = value(current[name], ranks) if name in current else None
         if prev_v is not None and prev_v[1] is not None and parsed[1] is None and _token(raw).isdecimal():
             now, stored = max(parsed[0], prev_v[1]), f"{parsed[0]}/{max(parsed[0], prev_v[1])}"
         else:
