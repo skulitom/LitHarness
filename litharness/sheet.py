@@ -42,7 +42,7 @@ NOTICE_SUFFIX = tuple(
     "completed resolved reached locked triggered activated detected breached reduced increased restored decreased "
     "updated recovery stabilized breakthrough durability surging spiking rising falling ascended expanded extended "
     "upgraded evolved elimination eliminations threatgrade threatrank consumed absorbed regenerated recovered "
-    "replenished refilled surviving opened compatibility attached records population earned spent expended initiated skillrank skilllevel household bid increase decrease credited elapsed custody full broken applied drain drained claimants burn siphoned expenditure penalty surcharge scaled value fee logged lost grade bleed deducted stacks charges crossed paid".split())
+    "replenished refilled surviving opened compatibility attached records population earned spent expended initiated skillrank skilllevel household bid increase decrease credited elapsed custody full broken applied drain drained claimants burn siphoned expenditure penalty surcharge scaled value fee logged lost grade bleed deducted stacks charges crossed paid suffered".split())
 CAP = 24
 
 
@@ -217,7 +217,7 @@ def replay(sheet: dict[str, str], text: str, ranks: list[str]) -> tuple[dict[str
         if parsed is None:
             continue
         now = parsed[0] if parsed[1] is None else parsed[1]
-        if k not in names and (re.match(r"^(?:ally|companion|second|rival|npc|warden|captain)\b", label, re.I) or (re.search(r"[—–]\s*[A-Za-z]", raw) and not re.search(r"(?:->|→|=>)", raw)) or (parsed[1] is not None and (parsed[0] > parsed[1] or (parsed[1] <= 5 and not re.search(r"(?:slots?|bonds?|seats?|pool|\bload\s*$)", label, re.I))))):
+        if k not in names and (re.match(r"^(?:ally|companion|second|rival|npc|warden|captain)\b", label, re.I) or (re.search(r"[—–]\s*[A-Za-z]", raw) and not re.search(r"(?:->|→|=>)", raw)) or (parsed[1] is not None and (parsed[0] > parsed[1] or (parsed[1] <= 9 and not re.search(r"(?:slots?|bonds?|seats?|pool|anchor\s+load)", label, re.I))))):
             continue
         name = names.setdefault(k, label)
         before = order(current[name], ranks) if name in current else None
