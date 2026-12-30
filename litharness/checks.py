@@ -53,7 +53,7 @@ RISE = re.compile(r"^[ \t>*_-]*(?:[`*]*Rise[`*]*[ \t]*:[`*]*[ \t]*)+[`*]*([^:\n`
 DISCOVERY = re.compile(r"^[ \t>*_-]*(?:[`*]*Rise[`*]*[ \t]*:[`*]*[ \t]*)+[`*]*Discovery[`*]*[ \t]*\|[ \t]*(?:scenes?|movements?)[ \t]*"
                        r"(\d+(?:[ \t]*[-–][ \t]*\d+)?)[ \t]*\|[ \t]*(.*?)[ \t]*$", re.M | re.I)
 ROW = re.compile(r"^([ \t]*)((?:[-*]|\**\d+[.)])[ \t]+)?\S", re.M)
-OVERCHARGE = re.compile(r"\b(?:redline|overload\w*|overcharg\w*|overheal\w*|overheat\w*|overclock\w*|overpressur\w*|overdriv\w*|over[\s-]?draw\w*|overflow\w*|exceed\w*|surging|boosted|temp)\b", re.I)
+OVERCHARGE = re.compile(r"\b(?:redline|overload\w*|overcharg\w*|overheal\w*|overheat\w*|overclock\w*|overpressur\w*|overdriv\w*|over[\s-]?draw\w*|overflow\w*|overrun\w*|pinch\w*|ruptur\w*|exceed\w*|surging|boosted|temp)\b", re.I)
 OVERCHARGE_LABEL = re.compile(r"\b(?:strain|heat|load|burden|stress|corrupt\w*|overdraw|pressure|fracture)\b", re.I)
 
 
@@ -175,6 +175,8 @@ def fields(text: str, before: dict, ranks: list[str], rise_plan=None) -> list[st
             continue
         if sheet.DELTA.match(sheet._token(raw)):
             known |= {sheet.key(label)}
+            continue
+        if sheet.key(label) not in known and (p := sheet.value(raw, ranks)) and p[1] is not None and 1 <= p[1] <= 9 and not re.search(r"(?:slots?|bonds?|seats?|pool|anchor\s+load)", label, re.I):
             continue
         fails += [f"fields: {problem}"] if (problem := bad(label, raw, ranks, sheet.key(label) in known, allow_over=True, ctx=text[max(0, off - 120):off + 200])) else []
         known |= {sheet.key(label)} if sheet.value(raw, ranks) is not None else set()

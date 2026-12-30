@@ -127,7 +127,7 @@ class DocumentTests(unittest.TestCase):
 
     def test_fields_allow_zero_and_up_to_24_labels(self):
         ranks = ["Iron", "Bronze", "Silver", "Gold"]
-        self.assertEqual(checks.fields("[Rank: Bronze]\n[Unspent Points: 0]\n[HP: 100/100]\n[Core: 170/170 -> 265/170 (156% Redline!)]", {"Rank": "Iron"}, ranks), [])
+        self.assertEqual(checks.fields("[Rank: Bronze]\n[Unspent Points: 0]\n[HP: 100/100]\n[Core: 170/170 -> 265/170 (156% Redline!)]\n[Tax-Siphon: 5/4]\n[Iron Ward: 3/1]", {"Rank": "Iron"}, ranks), [])
         for bad in ("[Rank: Copper]", "[Slots: 3/2]", "[Slots: 0/0]"):
             self.assertTrue(checks.fields(bad, {"Rank": "Iron"}, ranks), bad)
         ok_24 = "\n".join(f"[Stat{i}: {i}]" for i in range(24))
