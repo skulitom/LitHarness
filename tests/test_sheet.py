@@ -168,3 +168,4 @@ class SheetTests(unittest.TestCase):
         self.assertEqual(sheet.replay({"Leverage": "12"}, "[Bid Leverage: 4]\n[Leverage: 13]\n", RANKS)[0], {"Leverage": "13"})
         self.assertEqual(sheet.replay({"Rank": "Bronze"}, "[Authority: Gold]\n[Rank: Silver]\n", RANKS)[0], {"Rank": "Silver"})
         self.assertEqual(sheet.replay({"Ante Pool": "50/50"}, "[Ante Tithe Deducted: 10]\n[Ante Pool: 40/50]\n", RANKS)[0], {"Ante Pool": "40/50"})
+        self.assertEqual(sheet.replay({"Tally Pool": "45/45", "Own Count": "100/100"}, "[Dive Charges: 0/2]\n[Carapace Stacks: 1/4]\n[Charge Momentum: 2/3]\n[Fury: 6/4]\n[Carapace: 4/3]\n[Own Count threshold crossed: 60/100]\n[Tally Pool: 38/65]\n[Own Count: 60/100]\n", RANKS)[0], {"Tally Pool": "38/65", "Own Count": "60/100"})
