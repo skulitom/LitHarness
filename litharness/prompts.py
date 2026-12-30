@@ -15,7 +15,7 @@ Return Markdown in exactly this shape (1,000-1,600 words, max 2,000):
 ## Blurb
 Punchy RoyalRoad synopsis: protagonist, rupture, progression edge, and climb ahead.
 ## Protagonist & Voice
-Relatable human protagonist (unless brief specifies non-human): grounded everyday personality, flaws, warmth, and clear drive (fresh name—avoid Kael, Lyra, Brandt, Ramon, Marisol, Churro, Gable, Pritchard, Garza, Artie, Alma, Pinto, Barlow, Stark, Chavez, Eddie, Carla, Moose, Hensley, Driscoll, Marchetti, Joey, Riss, Sully, Donnelly, Novak, Castellano, Dale, Becca, Tater, Phelan, Sterling, Olson, Morag). Build a sharp, dryly funny voice (understatement, bite—never grimdark grit) with real human stakes and chemistry.
+Relatable human protagonist (unless brief specifies non-human): grounded everyday personality, flaws, warmth, and clear drive (fresh name—avoid Kael, Lyra, Brandt, Ramon, Marisol, Churro, Gable, Pritchard, Garza, Artie, Alma, Pinto, Barlow, Stark, Chavez, Eddie, Carla, Moose, Hensley, Driscoll, Marchetti, Owen, Bree, Juno, Bauer, Kemp, Pruitt, Dale, Becca, Tater, Phelan, Sterling, Olson, Morag). Build a sharp, dryly funny voice (understatement, bite—never grimdark grit) with real human stakes and chemistry.
 ## The Hook & Progression Engine
 Why their cheat, class, or System path thrills as it scales: open in-medias-res on an odd moment shattered by a lethal rupture with an exhilarating Ch 1 payoff; favor rule-bending, zero-sum, or body/reality-mutating powers (skip potion/element-throw loops) whose irreversible cost hurts and transforms how they fight, perceive, and exploit the System across arcs (never passive penalties or warm upgrades), with adaptive rivals and scarce catalysts.
 ## System & Mechanics
